@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<script src="./carnet-sources.js?v=1102b"></script>
+<script src="./carnet-engine.js?v=1102b"></script>
+<script src="./carnet-traduction.js?v=1103"></script>
+<script src="./carnet-accueil.js"></script>
+<style>html,body{margin:0;height:100%}#dc-root,#dc-root>.sc-host{height:100%}a{color:inherit;text-decoration:none}a:hover{color:inherit}[data-fxq]::placeholder{color:var(--g,#8A8A8A);opacity:1}</style>
+</helmet>
+<div ref="{{ rootRef }}" lang="fr" style="position:relative;width:100%;height:100%;overflow:hidden;background:var(--bg0,#141414);color:var(--i,#EDEDED);font-family:'Inter',system-ui,sans-serif;--bg0:{{ T.bg }};--i:{{ T.i }};--g:{{ T.g }};--s:{{ T.s }};--c:{{ T.c }};--ch:{{ T.ch }};--l:{{ T.l }};--yt:{{ T.yt }};--on:{{ T.on }};--onf:{{ T.onF }};--bk:{{ T.bk }};--veil:{{ T.veil }}">
+  <sc-if value="{{ g.blur }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;overflow:hidden;background:var(--bk,#2B2724)">
+      <sc-for list="{{ backs }}" as="b" hint-placeholder-count="0">
+        <div style="position:absolute;inset:-12%;background:{{ b.bg }};filter:blur(64px) saturate(1.1);opacity:{{ b.op }};transition:opacity 1.6s ease"></div>
+      </sc-for>
+      <div style="position:absolute;inset:0;background:var(--veil,rgba(14,14,14,.2))"></div>
+    </div>
+  </sc-if>
+  <div ref="{{ scRef }}" onScroll="{{ onScroll }}" style="position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain;overflow-anchor:none">
+    <div style="position:sticky;top:0;height:0;z-index:6;display:flex;justify-content:center;pointer-events:none">
+      <button onClick="{{ toastGo }}" style="pointer-events:{{ toast.pe }};margin-top:12px;max-width:calc(100% - 32px);width:max-content;height:38px;padding:0 16px 0 13px;box-sizing:border-box;border-radius:99px;border:1px solid var(--l,rgba(255,255,255,.08));background:var(--c,#232323);color:var(--i,#EDEDED);display:flex;align-items:center;gap:9px;font:500 13px 'Inter',system-ui,sans-serif;cursor:pointer;box-shadow:0 14px 34px -12px rgba(0,0,0,.5);opacity:{{ toast.op }};transform:translateY({{ toast.y }}px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)">
+        <span style="flex:none;width:7px;height:7px;border-radius:50%;background:#FFC531"></span>
+        <span style="flex:none;font-weight:600">À l’instant</span>
+        <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--s,#B5B5B5)">{{ toast.t }}</span>
+      </button>
+    </div>
+    <div style="position:relative;width:100%;max-width:{{ g.sheetW }}px;min-height:{{ g.sheetMinH }};margin:{{ g.sheetM }};background:var(--bg0,#141414);box-shadow:{{ g.sheetSh }};box-sizing:border-box;padding-bottom:{{ g.sheetPb }}px">
+      <div style="max-width:{{ g.colW }}px;margin:0 auto;padding:{{ g.padT }}px {{ g.px }}px 0;box-sizing:border-box;display:flex;flex-direction:column">
+        <div data-in="1" style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:{{ g.stripPb }}px;font-size:13px;color:var(--g,#8A8A8A)">
+          <span style="font-weight:600;color:var(--i,#EDEDED);letter-spacing:-.01em">{{ brand }}</span>
+          <span style="white-space:nowrap">{{ dateL }}</span>
+        </div>
+        <div data-in="1" style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:10px">
+          <h1 style="margin:0;font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:{{ g.h1 }}px;line-height:1.22;letter-spacing:-0.05em">{{ hello }}<span style="position:relative;display:inline-block;width:0;height:0;vertical-align:top;margin-left:7px;transform:scale({{ g.trS }});transform-origin:0 0"><span style="position:absolute;left:-1.5px;top:5px;width:3px;height:9px;transform-origin:1.5px 0;transform:rotate(-100deg) translateY(5px)"><span data-bar="h" style="display:block;width:100%;height:100%;border-radius:2px;background:#FFC531;transform-origin:top"></span></span><span style="position:absolute;left:-1.5px;top:5px;width:3px;height:13px;transform-origin:1.5px 0;transform:rotate(-138deg) translateY(5px)"><span data-bar="h" style="display:block;width:100%;height:100%;border-radius:2px;background:#FFC531;transform-origin:top"></span></span><span style="position:absolute;left:-1.5px;top:5px;width:3px;height:9px;transform-origin:1.5px 0;transform:rotate(-176deg) translateY(5px)"><span data-bar="h" style="display:block;width:100%;height:100%;border-radius:2px;background:#FFC531;transform-origin:top"></span></span></span></h1>
+          <div style="display:flex;gap:6px;align-items:center;flex:none">
+            <span style="height:26px;padding:0 10px;border-radius:99px;background:var(--c,#232323);font-size:12px;display:flex;align-items:center;font-variant-numeric:tabular-nums">{{ clock }}</span>
+            <button onClick="{{ onCarnet }}" style="height:26px;padding:0 11px;border-radius:99px;border:0;background:var(--c,#232323);color:var(--i,#EDEDED);font:500 12px 'Inter',system-ui,sans-serif;cursor:pointer;transition:background-color .2s" style-hover="background:var(--ch,#2F2F2F)">Le Carnet</button>
+          </div>
+        </div>
+        <p data-in="1" style="margin:0;font-family:'Inter',system-ui,sans-serif;font-size:{{ g.h1 }}px;line-height:1.3;color:var(--g,#8A8A8A);text-wrap:pretty;font-weight:600;letter-spacing:-0.05em"><sc-for list="{{ opSegs }}" as="x" hint-placeholder-count="0"><span onClick="{{ x.go }}" style="color:{{ x.c }};cursor:{{ x.cur }}">{{ x.t }}</span></sc-for></p>
+        <div data-in="1" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding-top:20px;font-size:13px;line-height:1.4;color:var(--g,#8A8A8A)">
+          <span style="display:flex;align-items:center;gap:8px"><span data-pulse="1" style="flex:none;width:6px;height:6px;border-radius:50%;background:#FFC531"></span><span>{{ relu }}</span></span>
+        </div>
+        <sc-if value="{{ feuille }}" hint-placeholder-val="{{ true }}">
+          <div data-in="1" style="display:flex;flex-direction:column;gap:8px;padding-top:26px">
+            <span style="font-size:13px;color:var(--g,#8A8A8A)">Tes sources · touche pour n’afficher qu’elle</span>
+            <sc-for list="{{ rows2 }}" as="r" hint-placeholder-count="2">
+              <div style="overflow:hidden;margin:0 {{ g.mqM }}px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)">
+                <div data-mq="{{ r.id }}" data-mqk="{{ r.k }}" data-mqd="{{ r.d }}" style="display:flex;width:max-content">
+                  <div style="display:flex;gap:8px;padding-right:8px">
+                    <sc-for list="{{ r.xs }}" as="c" hint-placeholder-count="5"><button onClick="{{ c.go }}" aria-pressed="{{ c.onS }}" style="flex:none;display:flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 6px;border-radius:99px;border:0;background:{{ c.bg }};color:{{ c.fg }};font:500 14px 'Inter',system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .3s ease,color .3s ease"><span style="flex:none;width:24px;height:24px;border-radius:50%;background:{{ c.logo }}"></span>{{ c.n }}<span style="font-size:12px;opacity:.6;font-variant-numeric:tabular-nums">{{ c.cnt }}</span></button></sc-for>
+                  </div>
+                  <div aria-hidden="true" style="display:flex;gap:8px;padding-right:8px">
+                    <sc-for list="{{ r.xs }}" as="c" hint-placeholder-count="0"><button onClick="{{ c.go }}" tabIndex="-1" style="flex:none;display:flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 6px;border-radius:99px;border:0;background:{{ c.bg }};color:{{ c.fg }};font:500 14px 'Inter',system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .3s ease,color .3s ease"><span style="flex:none;width:24px;height:24px;border-radius:50%;background:{{ c.logo }}"></span>{{ c.n }}<span style="font-size:12px;opacity:.6;font-variant-numeric:tabular-nums">{{ c.cnt }}</span></button></sc-for>
+                  </div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
+        <div data-in="1" data-ctl="1" style="display:flex;flex-direction:column;gap:12px;padding-top:{{ g.ctlPt }}px">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+            <div role="group" aria-label="Tri" style="display:flex;gap:6px;flex-wrap:wrap">
+              <sc-for list="{{ lenses }}" as="l" hint-placeholder-count="3"><button onClick="{{ l.pick }}" aria-pressed="{{ l.on }}" style="height:34px;padding:0 13px;border-radius:8px;border:0;background:{{ l.bg }};color:{{ l.fg }};font:600 13px 'Inter',system-ui,sans-serif;display:flex;align-items:center;gap:7px;white-space:nowrap;cursor:pointer;transition:background-color .3s ease,color .3s ease">{{ l.label }}<span style="font-weight:500;opacity:.6;font-variant-numeric:tabular-nums">{{ l.n }}</span></button></sc-for>
+            </div>
+            <div role="group" aria-label="Affichage" style="display:flex;gap:2px;padding:3px;border-radius:10px;background:var(--c,#232323)">
+              <sc-for list="{{ vues }}" as="v" hint-placeholder-count="2"><button onClick="{{ v.pick }}" aria-pressed="{{ v.on }}" style="height:28px;padding:0 11px;border-radius:7px;border:0;background:{{ v.bg }};color:{{ v.fg }};font:500 12px 'Inter',system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .3s ease,color .3s ease">{{ v.label }}</button></sc-for>
+            </div>
+          </div>
+          <label style="display:flex;align-items:center;gap:10px;height:46px;border-bottom:1px solid var(--l,rgba(255,255,255,.075))">
+            <input data-fxq="1" value="{{ q }}" onChange="{{ setQ }}" onKeyDown="{{ qKey }}" placeholder="Chercher un sujet, une source, un auteur" aria-label="Chercher dans le flux" style="flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;color:var(--i,#EDEDED);font-family:'Inter',system-ui,sans-serif;font-size:{{ g.qFs }}px;font-weight:600">
+            <sc-if value="{{ hasQ }}" hint-placeholder-val="{{ false }}"><button onClick="{{ clearQ }}" style="flex:none;height:26px;padding:0 11px;border-radius:99px;border:0;background:var(--c,#232323);color:var(--i,#EDEDED);font:500 12px 'Inter',system-ui,sans-serif;cursor:pointer">Effacer</button></sc-if>
+          </label>
+          <sc-if value="{{ hasWhy }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;line-height:1.4;color:var(--g,#8A8A8A);text-wrap:pretty">{{ why }}</span></sc-if>
+          <sc-if value="{{ hasFil }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <sc-for list="{{ fils }}" as="f" hint-placeholder-count="0"><button onClick="{{ f.clear }}" style="height:30px;padding:0 11px 0 13px;border-radius:99px;border:0;background:var(--on,#EDEDED);color:var(--onf,#141414);font:600 12px 'Inter',system-ui,sans-serif;display:flex;align-items:center;gap:8px;cursor:pointer">{{ f.label }}<span style="font-weight:400;font-size:14px;opacity:.6">×</span></button></sc-for>
+            </div>
+          </sc-if>
+        </div>
+        <sc-if value="{{ loading }}" hint-placeholder-val="{{ true }}">
+          <div style="display:flex;align-items:center;gap:10px;padding-top:64px;font-family:'Inter',system-ui,sans-serif;font-size:{{ g.h1 }}px;color:var(--g,#8A8A8A);font-weight:600;letter-spacing:-0.05em"><span data-pulse="1" style="flex:none;width:6px;height:6px;border-radius:50%;background:#FFC531"></span>Carnet lit tes sources…</div>
+        </sc-if>
+      </div>
+      <sc-for list="{{ groups }}" as="gr" hint-placeholder-count="0">
+        <div data-gk="{{ gr.key }}" style="max-width:{{ g.colW }}px;margin:0 auto;padding:{{ g.grPt }}px {{ g.px }}px 0;box-sizing:border-box">
+          <div data-rv="1" style="display:flex;flex-direction:{{ g.grDir }};align-items:{{ g.grAl }};justify-content:space-between;gap:4px 16px;flex-wrap:wrap;padding-bottom:{{ g.grHb }}px">
+            <h2 style="margin:0;font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:{{ g.grFs }}px;line-height:{{ g.grLh }};letter-spacing:{{ g.grLs }};letter-spacing:-0.05em">{{ gr.title }}</h2>
+            <span style="font-family:{{ g.grSubFf }};font-size:{{ g.grSubFs }}px;line-height:1.25;color:var(--g,#8A8A8A);text-wrap:pretty;letter-spacing:-0.04em">{{ gr.sub }}</span>
+          </div>
+          <div style="display:{{ g.lsD }};grid-template-columns:{{ g.lsCols }};column-gap:{{ g.lsGap }}px;align-items:{{ g.lsAi }};flex-direction:column;border-top:1px solid var(--l,rgba(255,255,255,.075))">
+            <sc-for list="{{ gr.rows }}" as="it" hint-placeholder-count="0">
+              <sc-if value="{{ it.isMk }}" hint-placeholder-val="{{ false }}">
+                <div data-anc="mk" style="grid-column:1 / -1;display:flex;align-items:center;gap:12px;padding:{{ g.mkPad }}px 0;border-bottom:1px solid var(--l,rgba(255,255,255,.075))">
+                  <span style="flex:none;width:6px;height:6px;border-radius:50%;background:#FFC531"></span>
+                  <span style="flex:none;max-width:80%;font-family:{{ g.mkFf }};font-style:{{ g.mkFi }};font-size:{{ g.mkFs }}px;line-height:1.3;color:var(--yt,#FFC531);font-weight:600;letter-spacing:-0.04em">{{ it.mk }}</span>
+                  <span style="flex:1;min-width:16px;height:1px;background:linear-gradient(90deg,rgba(255,197,49,.75),rgba(255,197,49,0))"></span>
+                </div>
+              </sc-if>
+              <sc-if value="{{ it.isA }}" hint-placeholder-val="{{ false }}">
+                <div data-anc="{{ it.id }}" data-aid="{{ it.id }}" data-img="{{ it.img }}" data-live="{{ it.live }}" style="border-bottom:1px solid var(--l,rgba(255,255,255,.075))">
+                  <sc-if value="{{ liste }}" hint-placeholder-val="{{ true }}">
+                    <div onClick="{{ it.toggle }}" style="display:grid;grid-template-columns:{{ g.rowCols }};column-gap:{{ g.rowGap }}px;align-items:start;padding:{{ g.rowPad }}px 0;cursor:pointer">
+                      <span style="display:{{ g.timeD }};padding-top:{{ g.timePt }}px;font-size:13px;line-height:1.3;color:{{ it.hmC }};font-variant-numeric:tabular-nums">{{ it.hm }}</span>
+                      <div style="display:flex;flex-direction:column;gap:7px;min-width:0">
+                        <span style="display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:{{ it.tCl }};overflow:hidden;font-family:'Inter',system-ui,sans-serif;font-size:{{ g.tFs }}px;line-height:1.25;letter-spacing:-0.04em;color:{{ it.tC }};text-wrap:pretty;transition:color .4s ease;font-weight:600">{{ it.t }}</span>
+                        <span style="display:flex;flex-wrap:wrap;align-items:center;column-gap:7px;row-gap:2px;font-size:13px;line-height:1.4;color:var(--g,#8A8A8A)"><sc-if value="{{ it.neuf }}" hint-placeholder-val="{{ false }}"><span style="flex:none;width:6px;height:6px;border-radius:50%;background:#FFC531"></span></sc-if><span>{{ it.meta }}</span><sc-if value="{{ it.hasAu }}" hint-placeholder-val="{{ false }}"><span>· Par&nbsp;<sc-for list="{{ it.au }}" as="u" hint-placeholder-count="0"><span>{{ u.sep }}<a href="#" onClick="{{ u.go }}" style="color:var(--s,#B5B5B5)" style-hover="color:var(--i,#EDEDED)">{{ u.n }}</a></span></sc-for></span></sc-if></span>
+                      </div>
+                      <div style="width:100%;aspect-ratio:1 / 1;border-radius:8px;overflow:hidden;background:{{ it.ph }};filter:{{ it.phF }};display:flex;align-items:center;justify-content:center;transition:filter .6s ease"><sc-if value="{{ it.noImg }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Inter',system-ui,sans-serif;font-size:{{ g.iniFs }}px;line-height:1;color:#FFFFFF;font-weight:600;letter-spacing:-0.05em">{{ it.ini }}</span></sc-if></div>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ cartes }}" hint-placeholder-val="{{ false }}">
+                    <div onClick="{{ it.toggle }}" style="display:flex;flex-direction:column;gap:16px;padding:{{ g.cardPad }}px 0;cursor:pointer">
+                      <sc-if value="{{ it.hasImg }}" hint-placeholder-val="{{ false }}"><div style="width:100%;aspect-ratio:{{ g.cAr }};border-radius:{{ g.cR }}px;background:{{ it.ph }};filter:{{ it.phF }};transition:filter .6s ease"></div></sc-if>
+                      <div style="display:grid;grid-template-columns:{{ g.cardCols }};column-gap:{{ g.rowGap }}px">
+                        <span style="display:{{ g.cTimeD }};padding-top:{{ g.cTimePt }}px;font-size:13px;line-height:1.3;color:{{ it.hmC }};font-variant-numeric:tabular-nums">{{ it.hm }}</span>
+                        <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+                          <span style="display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:{{ it.tCl }};overflow:hidden;font-family:'Inter',system-ui,sans-serif;font-size:{{ g.cFs }}px;line-height:1.16;letter-spacing:-0.05em;color:{{ it.tC }};text-wrap:pretty;transition:color .4s ease;font-weight:600">{{ it.t }}</span>
+                          <span style="display:flex;flex-wrap:wrap;align-items:center;column-gap:7px;row-gap:2px;font-size:13px;line-height:1.4;color:var(--g,#8A8A8A)"><sc-if value="{{ it.neuf }}" hint-placeholder-val="{{ false }}"><span style="flex:none;width:6px;height:6px;border-radius:50%;background:#FFC531"></span></sc-if><span>{{ it.meta }}</span><sc-if value="{{ it.hasAu }}" hint-placeholder-val="{{ false }}"><span>· Par&nbsp;<sc-for list="{{ it.au }}" as="u" hint-placeholder-count="0"><span>{{ u.sep }}<a href="#" onClick="{{ u.go }}" style="color:var(--s,#B5B5B5)" style-hover="color:var(--i,#EDEDED)">{{ u.n }}</a></span></sc-for></span></sc-if></span>
+                        </div>
+                      </div>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ it.accOn }}" hint-placeholder-val="{{ false }}">
+                    <div data-acc="{{ it.id }}" style="overflow:hidden">
+                      <div style="display:flex;flex-direction:column;gap:16px;padding:2px 0 {{ g.accPb }}px {{ g.accPl }}px">
+                        <sc-if value="{{ it.accImg }}" hint-placeholder-val="{{ false }}"><div style="width:100%;aspect-ratio:16 / 10;border-radius:10px;background:{{ it.ph }}"></div></sc-if>
+                        <sc-if value="{{ it.hasD }}" hint-placeholder-val="{{ false }}"><p style="margin:0;font-family:'Inter',system-ui,sans-serif;font-size:{{ g.dFs }}px;line-height:1.45;color:var(--s,#B5B5B5);text-wrap:pretty;letter-spacing:-0.04em">{{ it.d }}</p></sc-if>
+                        <span style="font-size:13px;line-height:1.4;color:var(--g,#8A8A8A)">{{ it.full }}</span>
+                        <div style="display:flex;flex-wrap:wrap;gap:6px">
+                          <button onClick="{{ it.read }}" style="height:36px;padding:0 16px;border-radius:99px;border:0;background:var(--on,#EDEDED);color:var(--onf,#141414);font:600 13px 'Inter',system-ui,sans-serif;display:flex;align-items:center;gap:8px;cursor:pointer" style-active="transform:scale(.97)">Lire<span aria-hidden="true">→</span></button>
+                          <button onClick="{{ it.save }}" aria-pressed="{{ it.svOn }}" style="height:36px;padding:0 14px;border-radius:99px;border:0;background:{{ it.svBg }};color:{{ it.svFg }};font:500 13px 'Inter',system-ui,sans-serif;cursor:pointer;transition:background-color .3s ease,color .3s ease" style-active="transform:scale(.97)">{{ it.svL }}</button>
+                          <button onClick="{{ it.follow }}" aria-pressed="{{ it.fwOn }}" style="height:36px;padding:0 14px;border-radius:99px;border:0;background:{{ it.fwBg }};color:{{ it.fwFg }};font:500 13px 'Inter',system-ui,sans-serif;cursor:pointer;transition:background-color .3s ease,color .3s ease" style-active="transform:scale(.97)">{{ it.fwL }}</button>
+                        </div>
+                      </div>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-if>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+      <sc-if value="{{ hasFin }}" hint-placeholder-val="{{ false }}">
+        <div data-rv="1" style="max-width:{{ g.colW }}px;margin:0 auto;padding:{{ g.finPt }}px {{ g.px }}px {{ g.finPb }}px;box-sizing:border-box;display:flex;flex-direction:column;gap:22px">
+          <div style="display:flex;flex-direction:column">
+            <h2 style="margin:0;font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:{{ g.finFs }}px;line-height:1.08;letter-spacing:-0.05em;text-wrap:balance">{{ fin.t }}</h2>
+            <span style="font-family:'Inter',system-ui,sans-serif;font-size:{{ g.finFs }}px;line-height:1.08;letter-spacing:-0.05em;color:var(--g,#8A8A8A);text-wrap:balance;font-weight:600">{{ fin.s }}</span>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <sc-if value="{{ fin.more }}" hint-placeholder-val="{{ false }}"><button onClick="{{ more }}" style="height:40px;padding:0 18px;border-radius:99px;border:0;background:var(--on,#EDEDED);color:var(--onf,#141414);font:600 14px 'Inter',system-ui,sans-serif;cursor:pointer" style-active="transform:scale(.97)">{{ fin.moreL }}</button></sc-if>
+            <sc-if value="{{ fin.clr }}" hint-placeholder-val="{{ false }}"><button onClick="{{ clearAll }}" style="height:40px;padding:0 18px;border-radius:99px;border:0;background:var(--c,#232323);color:var(--i,#EDEDED);font:500 14px 'Inter',system-ui,sans-serif;cursor:pointer">Tout revoir</button></sc-if>
+            <sc-if value="{{ fin.top }}" hint-placeholder-val="{{ false }}"><button onClick="{{ toTop }}" style="height:40px;padding:0 18px;border-radius:99px;border:0;background:var(--c,#232323);color:var(--i,#EDEDED);font:500 14px 'Inter',system-ui,sans-serif;cursor:pointer">Revenir en haut</button></sc-if>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ grand }}" hint-placeholder-val="{{ false }}">
+        <div style="position:sticky;bottom:0;z-index:4;background:var(--bg0,#141414);border-top:1px solid var(--l,rgba(255,255,255,.075))">
+          <div style="max-width:{{ g.barW }}px;margin:0 auto;height:{{ g.barH }}px;padding:0 {{ g.barPx }}px;box-sizing:border-box;display:flex;align-items:center;gap:14px">
+            <button onClick="{{ toTop }}" style="flex:none;border:0;background:rgba(0,0,0,0);padding:0;color:var(--i,#EDEDED);font-family:'Inter',system-ui,sans-serif;font-size:{{ g.curFs }}px;line-height:1;white-space:nowrap;cursor:pointer;font-weight:600;letter-spacing:-0.04em">{{ curL }}</button>
+            </div>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;variant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Feuille&quot;,&quot;Grand&quot;],&quot;default&quot;:&quot;Feuille&quot;,&quot;tsType&quot;:&quot;'Feuille' | 'Grand'&quot;},&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Sombre&quot;,&quot;Clair&quot;],&quot;default&quot;:&quot;Sombre&quot;,&quot;tsType&quot;:&quot;'Sombre' | 'Clair'&quot;},&quot;vue&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Liste&quot;,&quot;Grandes cartes&quot;],&quot;default&quot;:&quot;Liste&quot;,&quot;tsType&quot;:&quot;'Liste' | 'Grandes cartes'&quot;},&quot;plein&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;onOpen&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(id: string) =&gt; void&quot;},&quot;onCarnet&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;() =&gt; void&quot;}}">
+const Y = '#FFC531', EO = 'cubic-bezier(.2,.8,.2,1)';
+const TH = {
+  Sombre: { bg: '#141414', i: '#EDEDED', g: '#8A8A8A', s: '#B5B5B5', c: '#232323', ch: '#2F2F2F', l: 'rgba(255,255,255,.075)', yt: '#FFC531', on: '#EDEDED', onF: '#141414', bk: '#2B2724', veil: 'rgba(14,14,14,.2)' },
+  Clair: { bg: '#F6F5F2', i: '#161616', g: '#6F6F6F', s: '#3D3D3D', c: '#E9E7E2', ch: '#DEDBD4', l: 'rgba(0,0,0,.085)', yt: '#8F5E00', on: '#161616', onF: '#F6F5F2', bk: '#D9D4CC', veil: 'rgba(246,245,242,.2)' } };
+const JR = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'], MO = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const LSG = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+const LSS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const pl = (n, w) => n + ' ' + w + (n > 1 ? 's' : '');
+const hmS = (t) => { const d = new Date(t); return d.getHours() + '\u00A0h\u00A0' + String(d.getMinutes()).padStart(2, '0'); };
+const hmC = (t) => { const d = new Date(t); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+const ago = (t) => { const m = Math.max(1, Math.round((Date.now() - t) / 6e4)); return m < 60 ? 'il y a ' + m + ' min' : m < 1440 ? 'il y a ' + Math.round(m / 60) + ' h' : 'il y a ' + Math.round(m / 1440) + ' j'; };
+const BG = (u) => 'center / cover no-repeat url("' + String(u).replace(/"/g, '%22') + '")';
+const auList = (s) => String(s || '').replace(/^(par|by)\s+/i, '').split(/\s*(?:,|;|&|\bet\b|\band\b)\s*/i).map(x => x.trim()).filter(x => x.length > 2 && x.length < 50 && !/@|http/.test(x));
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+function bucket(t) {
+  const now = new Date(), d0 = new Date(now); d0.setHours(0, 0, 0, 0); const today = +d0, yest = today - 864e5, week = today - 6 * 864e5, nh = now.getHours(), d = new Date(t), hr = d.getHours(), h = (Date.now() - t) / 36e5;
+  if (t >= today) { if (h < 1) return ['r', 'Dernière heure.', 'Dernière heure']; if (hr < 6) return nh < 9 ? ['n', 'Cette nuit.', 'Cette nuit'] : ['n', 'Tôt ce matin.', 'Tôt ce matin'];
+    if (hr < 12) return ['m', 'Ce matin.', 'Ce matin']; if (hr < 14) return ['mi', nh < 14 ? 'Ce midi.' : 'À midi.', 'Midi']; if (hr < 18) return ['a', 'Cet après-midi.', 'Cet après-midi']; return ['s', 'Ce soir.', 'Ce soir']; }
+  if (t >= yest) return hr >= 18 ? ['hs', 'Hier soir.', 'Hier soir'] : hr >= 12 ? ['ha', 'Hier après-midi.', 'Hier après-midi'] : ['h', 'Hier matin.', 'Hier matin'];
+  if (t >= yest - 864e5) return ['ah', 'Avant-hier.', 'Avant-hier'];
+  if (t >= week) return ['d' + d.getDate(), cap(JR[d.getDay()]) + ' ' + d.getDate() + '.', cap(JR[d.getDay()]) + ' ' + d.getDate()];
+  const ws = new Date(d); ws.setHours(0, 0, 0, 0); ws.setDate(ws.getDate() - ((ws.getDay() + 6) % 7));
+  return ['k' + (+ws), 'Semaine du ' + ws.getDate() + ' ' + MO[ws.getMonth()] + '.', 'Semaine du ' + ws.getDate()];
+}
+const logoOf = (k) => { const A = window.CarnetAccueil, S = A && A.SRC && A.SRC[k]; let d = ''; try { d = new URL(S.u).hostname.replace(/^www\./, ''); } catch (e) {} const E = window.CarnetEngine, u = d && E && E.logo ? E.logo(d) : 'https://www.google.com/s2/favicons?domain=' + d + '&sz=128'; return d ? 'center / 64% no-repeat url("' + u + '"), #FFFFFF' : ((S && S.c) || '#444444'); };
+
+class Component extends DCLogic {
+  state = { m: null, w: 390, h: 844, open: null, closing: null, src: null, au: null, lens: 'all', q: '', lim: 40, vue: null, sv: {}, fw: {}, toast: null, bg: null, cur: null, clock: Date.now(), started: false };
+  rootRef = React.createRef(); scRef = React.createRef();
+  vu = LSG('carnet-flux-vu-v1', {}); lu = LSG('carnet-flux-lu-v1', {}); bad = {}; _pr = {}; live = new Map(); _arr = new Set(); _backs = []; _seen = new WeakSet(); _seenA = new WeakSet(); _fx = new WeakSet(); _tm = new Map(); t0 = Date.now();
+
+  componentDidMount() {
+    setTimeout(() => window.__perfWrap && window.__perfWrap(this, 'flux'), 0);
+    const el = this.rootRef.current;
+    if (el && window.ResizeObserver) { this._ro = new ResizeObserver(() => { const r = el.getBoundingClientRect(); if (Math.abs(r.width - this.state.w) > 1 || Math.abs(r.height - this.state.h) > 1) this.setState({ w: r.width, h: r.height }); }); this._ro.observe(el); }
+    const lim = Date.now() - 4 * 864e5; Object.keys(this.vu).forEach(k => { if (this.vu[k] < lim) delete this.vu[k]; });
+    const go = () => { const A = window.CarnetAccueil; if (!A) return false; this._un = A.sub(m => this.onModel(m)); return true; };
+    if (this.app()) this.fromProps(); else if (!go()) this._poll = setInterval(() => { if (go()) clearInterval(this._poll); }, 150);
+    this._clk = setInterval(() => this.setState({ clock: Date.now() }), 20000);
+    setTimeout(() => this.after(), 0);
+  }
+  componentWillUnmount() { [this._poll, this._clk].forEach(clearInterval); [this._tt, this._vs, this._bt].forEach(clearTimeout); this._tm.forEach(clearTimeout); if (this._un) this._un(); [this._ro, this._io, this._io2].forEach(o => o && o.disconnect()); }
+  componentDidUpdate(pp) { if (this.app() && pp && (pp.arts !== this.props.arts || pp.charge !== this.props.charge)) this.fromProps(); this.after(); }
+  app() { return this.props.source === 'app'; }
+  fromProps() {
+    const xs = (this.props.arts || []).filter(a => a && a.t), now = Date.now(), SW = /^(alors|avant|avoir|cette|celle|ceux|dans|depuis|elles|entre|etait|faire|leurs|mais|meme|nous|pour|plus|sans|selon|sont|sous|tous|tout|toute|toutes|tres|vous|apres|aussi|encore|comme|quand|cette|leur|notre|votre|selon|their|there|which|about|after|would|could|these|those|being)$/;
+    xs.forEach(a => { if (!a.tk) a.tk = new Set(norm(a.t).split(/[^a-z0-9]+/).filter(w => w.length >= 5 && !SW.test(w))); });
+    if (this._ids && this._idsOk) { const nx = xs.filter(a => !this._ids.has(a.id) && now - a.date < 30 * 6e4); nx.forEach(a => this.live.set(a.id, now));
+      if (nx.length) { clearTimeout(this._tt); this.setState({ toast: { id: nx[0].id, t: nx[0].t } }); this._tt = setTimeout(() => this.setState({ toast: null }), 6500); } }
+    if (xs.length) { this._ids = new Set(xs.map(a => a.id)); this._idsOk = !this.props.charge; }
+    if (!xs.length && !this.state.m) return;
+    this.onModel({ arts: xs, now, prev: this.props.depuis, loading: !!this.props.charge, real: true, arrivals: [] });
+  }
+
+  onModel(m) {
+    m.arts.slice(0, 140).forEach(a => { if (!a.img || this._pr[a.id]) return; this._pr[a.id] = 1; const im = new Image(); im.onerror = () => { this.bad[a.id] = 1; if (!this._bt) this._bt = setTimeout(() => { this._bt = 0; this.forceUpdate(); }, 300); }; im.src = a.img; });
+    const first = !this.state.m;
+    if (first) (m.arrivals || []).forEach(x => this._arr.add(x.id));
+    else {
+      const nx = (m.arrivals || []).filter(x => !this._arr.has(x.id)); nx.forEach(x => { this._arr.add(x.id); this.live.set(x.id, Date.now()); });
+      const a = nx.length && m.arts.find(z => z.id === nx[nx.length - 1].id);
+      if (a) { clearTimeout(this._tt); this.setState({ toast: { id: a.id, t: a.t } }); this._tt = setTimeout(() => this.setState({ toast: null }), 6500); }
+    }
+    this.anchor(); this.setState({ m, started: true });
+    if (first) { const a = m.arts.find(z => z.img); if (a) this.setBg(a.img); }
+  }
+  isLive(id) { const t = this.live.get(id); return !!t && Date.now() - t < 90000; }
+  anchor() {
+    const sc = this.scRef.current; if (!sc || sc.scrollTop < 30) return; const top = sc.getBoundingClientRect().top;
+    const el = Array.from(sc.querySelectorAll('[data-anc]')).find(e => e.getBoundingClientRect().top >= top);
+    if (el) this._anc = { id: el.getAttribute('data-anc'), y: el.getBoundingClientRect().top };
+  }
+  vue() { const ls = LSG('carnet-flux-vue', null); return this.state.vue || (this.app() ? ls || this.props.vue : this.props.vue || ls) || 'Grandes cartes'; }
+  geo() {
+    const { w } = this.state, G = this.props.variant === 'Grand', wide = w >= 760, full = !!this.props.plein, sheet = wide && !full, tcol = G && wide;
+    const sheetW = sheet ? Math.min(w - 180, G ? 1060 : 1000) : w, colW = !wide ? w : full ? Math.min(w - (w >= 1100 ? 160 : 112), G ? 900 : 760) : Math.min(sheetW - 140, G ? 780 : 680);
+    const tw = 64, gap = wide ? 24 : 16, cg = wide && this.vue() !== 'Liste';
+    return { lsD: cg ? 'grid' : 'flex', lsCols: cg ? 'repeat(auto-fill,minmax(260px,1fr))' : 'none', lsGap: cg ? 28 : 0, lsAi: cg ? 'start' : 'stretch', cTimeD: cg ? 'none' : (tcol ? 'block' : 'none'), cAr: cg ? '16 / 9' : '341 / 193', cR: cg ? 11 : 8, G, wide, w, tcol, blur: sheet, sheetW, colW, sheetM: sheet ? '72px auto' : '0', sheetSh: sheet ? '0 40px 120px -40px rgba(0,0,0,.6)' : 'none', sheetMinH: sheet ? '0' : '100%', sheetPb: G ? 0 : 28,
+      px: wide ? 0 : 20, padT: wide ? 56 : 20, stripPb: wide ? 56 : 40, h1: G ? (wide ? 30 : 24) : (wide ? 24 : 21), trS: G ? (wide ? 1.25 : 1.05) : 1, mqM: wide ? 0 : -20, ctlPt: G ? 30 : 26, qFs: wide ? 19 : 18,
+      grPt: G ? (wide ? 120 : 84) : (wide ? 88 : 64), grHb: G ? (wide ? 26 : 18) : (wide ? 22 : 18), grDir: G ? 'row' : 'column', grAl: G ? 'baseline' : 'flex-start',
+      grFs: G ? (wide ? 80 : 52) : (wide ? 24 : 21), grLh: G ? 0.95 : 1.22, grLs: G ? '-.025em' : '0', grSubFf: G ? ''Inter',system-ui,sans-serif' : ''Inter',system-ui,sans-serif', grSubFs: G ? 13 : (wide ? 24 : 21),
+      rowCols: (tcol ? tw + 'px ' : '') + 'minmax(0,1fr) ' + (G ? (wide ? 112 : 64) : (wide ? 84 : 64)) + 'px', rowGap: gap, rowPad: G ? (wide ? 22 : 18) : (wide ? 16 : 14), timeD: tcol ? 'block' : 'none', timePt: 8,
+      tFs: G ? (wide ? 27 : 22) : (wide ? 19 : 17), iniFs: G ? (wide ? 40 : 26) : (wide ? 30 : 24),
+      cardCols: tcol && !cg ? tw + 'px minmax(0,1fr)' : 'minmax(0,1fr)', cardPad: cg ? 22 : wide ? 26 : 20, pFs: cg ? 18 : wide ? 27 : 21, pPad: cg ? 28 : wide ? 54 : 36, cFs: cg ? (G ? 22 : 19) : G ? (wide ? 36 : 27) : (wide ? 27 : 23), cTimePt: 11,
+      accPl: tcol && !cg ? tw + gap : 0, accPb: wide ? 26 : 22, dFs: G ? (wide ? 20 : 18) : (wide ? 18 : 17),
+      mkPad: G ? (wide ? 20 : 16) : 14, mkFf: G ? ''Inter',system-ui,sans-serif' : ''Inter',system-ui,sans-serif', mkFi: 'normal', mkFs: G ? (wide ? 21 : 18) : 13,
+      finPt: G ? (wide ? 140 : 100) : (wide ? 120 : 88), finPb: G ? (wide ? 96 : 64) : 0, finFs: G ? (wide ? 56 : 38) : (wide ? 44 : 34),
+      barW: sheet ? sheetW : w, barH: wide ? 64 : 58, barPx: wide ? 28 : 16, curFs: wide ? 20 : 18 };
+  }
+  ess(m) {
+    if (this._essM === m) return this._ess; const A = m.arts.filter(a => a.tk && a.tk.size), set = new Set();
+    for (let i = 0; i < A.length; i++) for (let j = i + 1; j < A.length; j++) { const a = A[i], b = A[j]; if (a.s === b.s) continue; let n = 0; for (const w of a.tk) { if (b.tk.has(w) && ++n >= 2) break; } if (n >= 2) { set.add(a.id); set.add(b.id); } }
+    this._essM = m; this._ess = set; return set;
+  }
+  chapo(a) { let d = String(a.d || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); if (norm(d).startsWith(norm(a.t).slice(0, 40))) d = ''; return d.length > 300 ? d.slice(0, 297).replace(/\s+\S*$/, '') + '…' : d; }
+  renderVals() {
+    const st = this.state, m = st.m, g = this.geo(), G = g.G, T = TH[this.props.theme === 'Clair' ? 'Clair' : 'Sombre'];
+    const APP = this.app(), P0 = this.props, L0 = P0.lentilles || {};
+    const vue = this.vue(), liste = vue !== 'Grandes cartes', now = Date.now(), prev = APP ? (P0.depuis || now - 864e5) : m ? m.prev : now - 3 * 36e5, I = 'var(--i,#EDEDED)', GR = 'var(--g,#8A8A8A)';
+    const all = m ? m.arts.filter(a => a && a.t) : [], LG = {}; if (APP) all.forEach(a => { if (!LG[a.s]) LG[a.s] = a.logo; });
+    const lu = (id) => P0.lus ? !!P0.lus[id] : !!this.lu[id], vuOld = (id) => { const t = this.vu[id]; return !!t && t < this.t0; };
+    const svOf = (id) => P0.saved ? !!P0.saved[id] : !!st.sv[id], fwOf = (id) => P0.suivis ? !!P0.suivis[id] : !!st.fw[id];
+    const sName = (k) => { const a = all.find(x => x.s === k); return a ? a.src : k; };
+    const d0 = new Date(); d0.setHours(0, 0, 0, 0); const dayL = (t) => t >= +d0 ? 'aujourd’hui' : t >= +d0 - 864e5 ? 'hier' : JR[new Date(t).getDay()] + ' ' + new Date(t).getDate();
+    const qn = norm(st.q).trim(), ES = new Set([...(m ? this.ess(m) : []), ...(APP && L0.ess ? L0.ess : [])]), PV = APP && L0.pv ? new Set(L0.pv) : null;
+    const base = all.filter(a => (!st.src || a.s === st.src) && (!st.au || auList(a.author).includes(st.au)) && (!qn || norm(a.t + ' ' + (a.src || '') + ' ' + (a.author || '') + ' ' + (a.d || '')).includes(qn)));
+    const LZ = { all: () => true, pv: (a) => !!PV && PV.has(a.id), new: (a) => a.date > prev, ess: (a) => ES.has(a.id) };
+    const lens = LZ[st.lens] && (st.lens !== 'pv' || PV) ? st.lens : 'all', list = base.filter(LZ[lens]), shown = list.slice(0, st.lim);
+    const LD = [['all', 'Tout', ''], ['pv', 'Pour toi', 'Choisis d’après tes lectures, tes sauvegardes et tes sources préférées. Toujours dans l’ordre.'], ['new', 'Nouveau', 'Paru depuis ton passage de ' + hmS(prev) + '.'], ['ess', 'Essentiel', 'Les sujets que reprennent au moins deux de tes sources.']];
+    const lenses = LD.filter(x => x[0] !== 'pv' || PV).map(([k, label]) => { const on = k === lens; return { label, n: String(base.filter(LZ[k]).length), on: String(on), bg: on ? 'var(--on,#EDEDED)' : 'var(--c,#232323)', fg: on ? 'var(--onf,#141414)' : I, pick: () => this.setState({ lens: k, lim: 40, open: null, closing: null }) }; });
+    const vues = ['Liste', 'Grandes cartes'].map(v => { const on = v === vue; return { label: v === 'Liste' ? 'Liste' : 'Cartes', on: String(on), bg: on ? 'var(--bg0,#141414)' : 'rgba(0,0,0,0)', fg: on ? I : GR, pick: () => { if (on) return; LSS('carnet-flux-vue', v); this.setState({ vue: v }); } }; });
+    const open = st.open, closing = st.closing, stop = (e) => { if (e) { e.preventDefault(); e.stopPropagation(); } };
+    const chipC = (on) => ({ bg: on ? 'var(--on,#EDEDED)' : 'var(--c,#232323)', fg: on ? 'var(--onf,#141414)' : I });
+    const art = (a) => {
+      const v = vuOld(a.id) || lu(a.id), au = auList(a.author), img = a.img && !this.bad[a.id] ? a.img : '', lv = this.isLive(a.id), sv = svOf(a.id), fw = fwOf(a.id), d = this.chapo(a), svC = chipC(sv), fwC = chipC(fw);
+      return { isA: true, isMk: false, id: a.id, img, t: a.t, src: a.src || '', tCl: G && open !== a.id ? '3' : 'unset', hm: hmC(a.date), hmC: lv ? 'var(--yt,#FFC531)' : GR, tC: v ? GR : I, neuf: a.date > prev && !v,
+        meta: [lv ? 'À l’instant' : '', a.src, g.tcol ? '' : hmS(a.date), lu(a.id) ? 'Lu' : ''].filter(Boolean).join(' · '),
+        hasAu: au.length > 0, au: au.slice(0, 2).map((n, i) => ({ n, sep: i ? ', ' : '', go: (e) => { stop(e); this.setState({ au: n, lim: 40, open: null, closing: null }); this.toCtl(); } })),
+        ph: img ? BG(img) + ', ' + (a.c || '#333333') : (a.c || '#333333'), hasImg: !!img, noImg: !img, ini: (a.src || '?').charAt(0).toUpperCase(), phF: v ? 'grayscale(1) brightness(.82)' : 'none', live: lv ? a.id : '',
+        accOn: open === a.id || closing === a.id, accImg: liste && !!img, d, hasD: !!d, full: [a.src, dayL(a.date) + ' à ' + hmS(a.date), ago(a.date)].join(' · '),
+        toggle: () => this.toggle(a.id), read: (e) => { stop(e); this.read(a); },
+        svOn: String(sv), svL: sv ? 'Sauvegardé' : 'Sauvegarder', svBg: svC.bg, svFg: svC.fg, save: (e) => { stop(e); if (P0.saved && P0.onSave) P0.onSave(a.id); else { this.setState(s => ({ sv: Object.assign({}, s.sv, { [a.id]: !sv }) })); if (P0.onSave) P0.onSave(a.id); } },
+        fwOn: String(fw), fwL: fw ? 'Suivi' : 'Suivre', fwBg: fwC.bg, fwFg: fwC.fg, follow: (e) => { stop(e); if (P0.suivis && P0.onFollow) P0.onFollow(a.id); else { this.setState(s => ({ fw: Object.assign({}, s.fw, { [a.id]: !fw }) })); if (P0.onFollow) P0.onFollow(a.id); } } };
+    };
+    const pd = dayL(prev), whenL = (pd === 'aujourd’hui' ? '' : pd + ', ') + hmS(prev), mkL = G ? 'Ici, ton dernier passage. ' + cap(whenL) + '.' : 'Ton dernier passage, ' + whenL + ' · au-dessus, c’est neuf';
+    let mk = !(m && lens === 'all' && shown.some(a => a.date > prev) && shown.some(a => a.date <= prev));
+    const gm = new Map();
+    shown.forEach(a => { const [k, ti, sh] = bucket(a.date); if (!gm.has(k)) gm.set(k, { key: k, title: ti, short: sh, arts: [], rows: [] }); const gr = gm.get(k);
+      if (!mk && a.date <= prev) { mk = true; gr.rows.push({ isMk: true, isA: false, id: 'mk', mk: mkL }); }
+      gr.arts.push(a); gr.rows.push(art(a)); });
+    const groups = [...gm.values()].map(gr => { const n = gr.arts.length, nn = gr.arts.filter(a => a.date > prev).length, last = hmS(gr.arts[0].date);
+      return { key: gr.key, title: gr.title, short: gr.short, rows: gr.rows, sub: G ? [pl(n, 'article'), nn ? pl(nn, 'neuf') : '', 'dernier à\u00A0' + last].filter(Boolean).join(' · ') : pl(n, 'article') + (nn ? ', dont ' + pl(nn, 'neuf') : '') + '. Le dernier à\u00A0' + last + '.' }; });
+    const nw = all.filter(a => a.date > prev), byS = {}; nw.forEach(a => { byS[a.s] = (byS[a.s] || 0) + 1; });
+    const topS = Object.keys(byS).sort((x, y) => byS[y] - byS[x]);
+    const P = (t, c, k) => ({ t, c: c || GR, go: k ? () => this.pickSrc(k) : null, cur: k ? 'pointer' : 'default' });
+    let opSegs;
+    if (!all.length) opSegs = [P('Carnet lit tes sources. Quelques secondes.')];
+    else if (!nw.length) opSegs = [P('Rien de neuf depuis ton passage de ' + hmS(prev) + '. Le dernier article date de '), P(hmS(all[0].date), I), P('.')];
+    else { opSegs = [P((now - prev > 20 * 36e5 ? 'Depuis hier' : 'Depuis ton passage') + ', '), P(pl(nw.length, 'article'), I), P('. '), P(sName(topS[0]), I, topS[0])];
+      if (topS[1]) opSegs.push(P(' parle le plus, '), P(sName(topS[1]), I, topS[1]), P(' suit.')); else opSegs.push(P(' est seul à publier.')); }
+    const sk = [...new Set(all.map(a => a.s))].sort((x, y) => (byS[y] || 0) - (byS[x] || 0) || sName(x).localeCompare(sName(y)));
+    const chip = (k) => { const on = st.src === k, c = chipC(on); return { k, n: sName(k), cnt: byS[k] ? '+' + byS[k] : '', logo: APP ? (LG[k] || '#444444') : logoOf(k), onS: String(on), bg: c.bg, fg: c.fg, go: () => this.pickSrc(k) }; };
+    const fill = (xs) => { let o = xs.slice(); while (o.length && o.length < 9) o = o.concat(xs); return o; };
+    const cs = sk.map(chip), mqk = sk.join(',') + '|' + Math.round(g.w);
+    const rows2 = G ? [] : [{ id: 'r1', k: 'r1|' + mqk, d: '1', xs: fill(cs.filter((x, i) => i % 2 === 0)) }, { id: 'r2', k: 'r2|' + mqk, d: '-1', xs: fill(cs.filter((x, i) => i % 2 === 1)) }].filter(r => r.xs.length);
+    const fils = [];
+    if (st.src) fils.push({ label: 'Seulement ' + sName(st.src), clear: () => this.setState({ src: null, lim: 40 }) });
+    if (st.au) fils.push({ label: 'Articles de ' + st.au, clear: () => this.setState({ au: null, lim: 40 }) });
+    const rest = list.length - shown.length, filt = !!(st.src || st.au || qn || lens !== 'all');
+    const oldest = list.length ? bucket(list[list.length - 1].date)[2] : '', jq = /^(Semaine|Dernière)/.test(oldest) ? 'la ' + oldest.toLowerCase() : oldest.toLowerCase();
+    let fin = null; const vide = APP && !P0.charge && !all.length;
+    if (vide) { fin = { t: 'Ton flux est vide.', s: 'Suis quelques sources depuis le menu : leurs articles arriveront ici, dans l’ordre.' }; opSegs = [P('Aucun article pour l’instant.')]; }
+    if (all.length) {
+      if (!list.length) fin = { t: qn ? 'Rien pour « ' + st.q.trim() + ' ».' : lens === 'new' ? 'Rien de neuf.' : 'Rien ici.', s: qn ? 'Essaie un autre mot, ou une autre source.' : 'Tes sources se taisent depuis ton passage de ' + hmS(prev) + '.', clr: filt };
+      else if (rest > 0) fin = { t: 'Encore ' + pl(rest, 'article') + '.', s: 'Le flux remonte jusqu’à ' + jq + '.', more: true, moreL: 'Afficher ' + Math.min(40, rest) + ' de plus' };
+      else fin = { t: filt ? 'C’est tout pour ce tri.' : 'Tu as tout vu.', s: filt ? 'Le reste du flux t’attend.' : 'Le flux remonte jusqu’à ' + jq + '. La suite arrivera toute seule.', clr: filt, top: !filt };
+    }
+    const tt = st.toast, dn = new Date(), hr = dn.getHours(), curG = groups.find(x => x.key === st.cur) || groups[0];
+    return { T, g, brand: APP ? 'Le flux' : 'Carnet · Le flux', feuille: !G, grand: G, liste, cartes: !liste, dateL: JR[dn.getDay()] + ' ' + dn.getDate() + ' ' + MO[dn.getMonth()], hello: hr < 5 || hr >= 18 ? 'Bonsoir.' : 'Bonjour.', clock: hmC(st.clock),
+      relu: !m ? 'Lecture de tes sources…' : (m.loading ? 'Lecture en cours' : 'Relu à ' + hmS(m.now)) + ' · ' + pl(sk.length, 'source') + (m.real ? '' : ' · articles de démonstration'),
+      opSegs, rows2, bar: G ? fill(cs) : [], barK: 'b|' + mqk, lenses, vues, why: (LD.find(x => x[0] === lens) || [])[2] || '', hasWhy: lens !== 'all', fils, hasFil: fils.length > 0,
+      q: st.q, hasQ: !!st.q, setQ: (e) => this.setState({ q: e.target.value, lim: 40, open: null, closing: null }), clearQ: () => this.setState({ q: '' }), qKey: (e) => { if (e.key === 'Escape') this.setState({ q: '' }); },
+      loading: !all.length && !vide, groups, hasFin: !!fin, fin: Object.assign({ more: false, clr: false, top: false, moreL: '' }, fin || {}), more: () => this.setState(s => ({ lim: s.lim + 40 })),
+      clearAll: () => this.setState({ src: null, au: null, q: '', lens: 'all', lim: 40 }), toTop: () => this.toTop(), curL: curG ? curG.title : 'Le flux.',
+      toast: { pe: tt ? 'auto' : 'none', op: tt ? '1' : '0', y: tt ? 0 : -10, t: tt ? tt.t : '' }, toastGo: () => this.toastGo(),
+      backs: this._backs.map(u => ({ bg: BG(u), op: u === st.bg ? '1' : '0' })), onScroll: () => this.onScroll(), onCarnet: () => { if (this.props.onCarnet) this.props.onCarnet(); }, rootRef: this.rootRef, scRef: this.scRef };
+  }
+  pickSrc(k) { this.setState(s => ({ src: s.src === k ? null : k, lim: 40, open: null, closing: null })); this.toCtl(); }
+  toCtl() { const sc = this.scRef.current, el = sc && sc.querySelector('[data-ctl]'); if (!el) return; const y = el.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - 16; if (sc.scrollTop > y) sc.scrollTo({ top: y, behavior: 'smooth' }); }
+  toTop() { const sc = this.scRef.current; if (sc) sc.scrollTo({ top: 0, behavior: 'smooth' }); }
+  toastGo() { const t = this.state.toast; if (!t) return; clearTimeout(this._tt); this._goTo = t.id; this.setState({ toast: null, open: t.id, closing: null, src: null, au: null, q: '', lens: 'all' }); }
+  toggle(id) {
+    const st = this.state, sc = this.scRef.current;
+    if (st.open === id) { this.collapse(id); return; }
+    if (st.open && sc) { const oe = sc.querySelector('[data-acc="' + CSS.escape(st.open) + '"]'), ne = sc.querySelector('[data-aid="' + CSS.escape(id) + '"]'); if (oe && ne && (oe.compareDocumentPosition(ne) & Node.DOCUMENT_POSITION_FOLLOWING)) this._comp = { id, y: ne.getBoundingClientRect().top }; }
+    const a = st.m && st.m.arts.find(x => x.id === id); if (a && a.img && !this.bad[id]) this.setBg(a.img);
+    this._goTo = id; this.setState({ open: id, closing: null });
+  }
+  collapse(id) {
+    const sc = this.scRef.current, el = sc && sc.querySelector('[data-acc="' + CSS.escape(id) + '"]');
+    if (!el) { this.setState({ open: null, closing: null }); return; }
+    el.__in = false; this.setState({ open: null, closing: id });
+    const an = el.animate([{ height: el.offsetHeight + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 320, easing: EO, fill: 'forwards' });
+    an.onfinish = () => { if (this.state.closing === id) this.setState({ closing: null }); };
+  }
+  read(a) { this.lu[a.id] = Date.now(); LSS('carnet-flux-lu-v1', this.lu); if (this.props.onOpen) this.props.onOpen(a.id); else if (a.link && a.link !== '#') window.open(a.link, '_blank', 'noopener'); this.forceUpdate(); }
+  setBg(u) { if (!u || u === this.state.bg) return; this._backs = this._backs.filter(x => x !== u).concat(u).slice(-3); this.setState({ bg: u }); }
+  onScroll() {
+    if (this._raf) return;
+    this._raf = requestAnimationFrame(() => {
+      this._raf = 0; const sc = this.scRef.current, g = this.geo(); if (!sc) return; const mid = sc.getBoundingClientRect().top + sc.clientHeight * 0.45;
+      if (g.G) { let k = null; sc.querySelectorAll('[data-gk]').forEach(el => { if (el.getBoundingClientRect().top < mid) k = el.getAttribute('data-gk'); }); if (k !== this.state.cur) this.setState({ cur: k }); }
+      if (g.blur && !this.state.open) { let best = null, bd = 1e9; sc.querySelectorAll('[data-aid]').forEach(el => { const u = el.getAttribute('data-img'); if (!u) return; const b = el.getBoundingClientRect(), d = Math.abs(b.top + b.height / 2 - mid); if (d < bd) { bd = d; best = u; } }); if (best) this.setBg(best); }
+    });
+  }
+  burst(bars, d0) {
+    bars.forEach(b => b.getAnimations().forEach(a => a.cancel()));
+    bars.forEach((b, i) => {
+      b.animate([{ scale: '1 0' }, { scale: '1 1.25', offset: .6 }, { scale: '1 1' }], { duration: 560, delay: d0 + (i % 3) * 70, easing: EO, fill: 'backwards' });
+      b.animate([{ scale: '1 1' }, { scale: '1 .68' }, { scale: '1 1' }], { duration: 2400, delay: d0 + 1500 + (i % 3) * 200, iterations: Infinity, easing: 'ease-in-out' });
+    });
+  }
+  after() {
+    const sc = this.scRef.current; if (!sc) return; const st = this.state, sb = sc.getBoundingClientRect().bottom;
+    if (this._anc) { const a = this._anc; this._anc = null; const el = sc.querySelector('[data-anc="' + CSS.escape(a.id) + '"]'); if (el) sc.scrollTop += el.getBoundingClientRect().top - a.y; }
+    if (this._comp) { const c = this._comp; this._comp = null; const el = sc.querySelector('[data-aid="' + CSS.escape(c.id) + '"]'); if (el) sc.scrollTop += el.getBoundingClientRect().top - c.y; }
+    if (!this._intro) { this._intro = true; sc.querySelectorAll('[data-in]').forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 80 + i * 60, easing: EO, fill: 'backwards' })); this.burst(sc.querySelectorAll('[data-bar="h"]'), 650); }
+    if (st.started && !this._intro2) { const gs = Array.from(sc.querySelectorAll('[data-gk]')); if (gs.length) { this._intro2 = true; let i = 0; gs.forEach(el => { if (el.getBoundingClientRect().top < sb) el.querySelectorAll('[data-rv],[data-aid]').forEach(x => { if (x.getBoundingClientRect().top < sb) x.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 800, delay: 120 + (i++) * 55, easing: EO, fill: 'backwards' }); }); }); } }
+    if (window.IntersectionObserver) {
+      if (!this._io) this._io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { this._io.unobserve(en.target); en.target.animate([{ opacity: 0, transform: 'translateY(24px)' }, { opacity: 1, transform: 'none' }], { duration: 900, easing: EO, fill: 'backwards' }); } }), { root: sc, threshold: 0.1 });
+      sc.querySelectorAll('[data-rv]').forEach(el => { if (this._seen.has(el)) return; this._seen.add(el); if (el.getBoundingClientRect().top < sb) return; this._io.observe(el); });
+      if (!this._io2) this._io2 = new IntersectionObserver(es => es.forEach(en => { const id = en.target.getAttribute('data-aid'); if (!id) return;
+        if (en.isIntersecting) { if (!this.vu[id] && !this._tm.has(id)) this._tm.set(id, setTimeout(() => { this.vu[id] = Date.now(); clearTimeout(this._vs); this._vs = setTimeout(() => LSS('carnet-flux-vu-v1', this.vu), 800); }, 1200)); }
+        else if (!this.vu[id]) { clearTimeout(this._tm.get(id)); this._tm.delete(id); } }), { root: sc, threshold: 0.6 });
+      sc.querySelectorAll('[data-aid]').forEach(el => { if (this._seenA.has(el)) return; this._seenA.add(el); this._io2.observe(el); });
+    }
+    sc.querySelectorAll('[data-pulse]').forEach(el => { if (this._fx.has(el)) return; this._fx.add(el); el.animate([{ opacity: 1 }, { opacity: .3 }, { opacity: 1 }], { duration: 2800, iterations: Infinity, easing: 'ease-in-out' }); });
+    sc.querySelectorAll('[data-live]').forEach(el => { const v = el.getAttribute('data-live'); if (!v || el.__lv === v) return; el.__lv = v; el.animate([{ opacity: 0, transform: 'translateY(-6px)', backgroundColor: 'rgba(255,197,49,.16)' }, { opacity: 1, transform: 'none', backgroundColor: 'rgba(255,197,49,.08)', offset: .3 }, { backgroundColor: 'rgba(255,197,49,0)' }], { duration: 3200, easing: EO }); });
+    sc.querySelectorAll('[data-mq]').forEach(tr => { const a = tr.firstElementChild; if (!a) return; const W = a.offsetWidth, k = tr.getAttribute('data-mqk') + '|' + W; if (tr.__k === k) return; tr.__k = k; tr.getAnimations().forEach(x => x.cancel()); if (!W) return;
+      const fr = [{ transform: 'translateX(0px)' }, { transform: 'translateX(' + (-W) + 'px)' }], an = tr.animate(tr.getAttribute('data-mqd') === '-1' ? fr.reverse() : fr, { duration: W / 30 * 1000, iterations: Infinity }); tr.onpointerenter = () => an.pause(); tr.onpointerleave = () => an.play(); });
+    if (st.open) { const el = sc.querySelector('[data-acc="' + CSS.escape(st.open) + '"]'); if (el && !el.__in) { el.__in = true; el.getAnimations().forEach(x => x.cancel()); el.animate([{ height: '0px', opacity: 0 }, { height: el.scrollHeight + 'px', opacity: 1 }], { duration: 440, easing: EO }); } }
+    if (this._goTo) { const id = this._goTo, row = sc.querySelector('[data-aid="' + CSS.escape(id) + '"]'); if (row) { this._goTo = null; const acc = row.querySelector('[data-acc]'), top = row.getBoundingClientRect().top - sc.getBoundingClientRect().top, full = row.offsetHeight + (acc ? acc.scrollHeight - acc.offsetHeight : 0), over = top + full - (sc.clientHeight - 24);
+      const dy = top < 16 ? top - 16 : over > 0 ? Math.min(over, top - 16) : 0; if (dy) sc.scrollTo({ top: sc.scrollTop + dy, behavior: 'smooth' }); } }
+  }
+}
+</script>
+</body>
+</html>

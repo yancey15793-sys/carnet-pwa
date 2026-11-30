@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet">
+<style>@keyframes ifIn{from{opacity:0;transform:translateY(10px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}@keyframes ifBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}</style>
+</helmet>
+<sc-if value="{{ show }}" hint-placeholder-val="{{ true }}">
+  <sc-if value="{{ vA }}" hint-placeholder-val="{{ true }}">
+    <div onMouseEnter="{{ pause }}" onMouseLeave="{{ resume }}" onTouchStart="{{ pause }}" style="height:260px;box-sizing:border-box;background:#111113;color:#fff;border-radius:28px;padding:16px 16px 22px;display:flex;flex-direction:column;gap:18px;overflow:hidden">
+      <div role="tablist" style="display:flex;gap:4px;padding:4px;background:#1F1F22;border-radius:999px;align-self:flex-start">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+          <button role="tab" aria-selected="{{ t.on }}" onClick="{{ t.go }}" style="position:relative;overflow:hidden;height:32px;padding:0 14px;border:0;border-radius:999px;cursor:pointer;font-family:'Inter',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:11px;letter-spacing:.5px;background:{{ t.bgA }};color:{{ t.fgA }};transition:background .3s,color .3s">{{ t.l }}</button>
+        </sc-for>
+      </div>
+      <div style="flex:1;min-height:0;padding:0 10px;display:flex;flex-direction:column;justify-content:flex-end">
+        <sc-if value="{{ isQ }}"><div style="display:flex;flex-direction:column;gap:12px"><span style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:clamp(24px,5.6vw,30px);line-height:1.06;letter-spacing:-0.05em;text-wrap:balance;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden"><span style="color:{{ ac }}">“</span>{{ q }}</span></div></sc-if>
+        <sc-if value="{{ isS }}"><div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:clamp(76px,20vw,104px);line-height:.85;letter-spacing:-0.05em;color:{{ ac }}">{{ stN }}<span style="font-size:24px;letter-spacing:-0.04em;color:#fff"> {{ stU }}</span></span><span style="font-size:14px;line-height:1.35;color:#C7C7CC;text-wrap:pretty;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ stCap }}</span></div></sc-if>
+        <sc-if value="{{ isH }}"><div onClick="{{ evNext }}" style="cursor:pointer;display:flex;flex-direction:column;gap:8px"><div style="display:flex;align-items:baseline;justify-content:space-between"><span style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:clamp(60px,16vw,84px);line-height:.85;letter-spacing:-0.05em;color:{{ ac }}">{{ evY }}</span><span style="font-family:'Inter',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:11px;color:#8E8E93">{{ evPos }} ›</span></div><span style="font-size:14px;line-height:1.35;color:#C7C7CC;text-wrap:pretty;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">{{ evT }}</span></div></sc-if>
+      </div>
+      <div style="margin:0 10px;height:2px;background:#2C2C2E;border-radius:1px;overflow:hidden">{{ barA }}</div>
+    </div>
+  </sc-if>
+  <sc-if value="{{ vB }}" hint-placeholder-val="{{ false }}">
+    <div onMouseEnter="{{ pause }}" onMouseLeave="{{ resume }}" onTouchStart="{{ pause }}" style="height:260px;box-sizing:border-box;background:var(--panel,#F2F2F5);color:var(--ink,#1D1D1F);border-radius:24px;padding:22px 24px 24px;display:flex;flex-direction:column;gap:16px;overflow:hidden">
+      <div role="tablist" style="display:flex;gap:14px;align-items:baseline">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+          <button role="tab" aria-selected="{{ t.on }}" onClick="{{ t.go }}" style="border:0;background:transparent;padding:0;cursor:pointer;font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:20px;letter-spacing:-0.04em;color:var(--ink,#1D1D1F);opacity:{{ t.opB }};transition:opacity .3s">{{ t.lw }}</button>
+        </sc-for>
+      </div>
+      <div style="flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;border-top:2px solid var(--ink,#1D1D1F);padding-top:14px">
+        <sc-if value="{{ isQ }}"><span style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:clamp(24px,5.6vw,30px);line-height:1.06;letter-spacing:-0.05em;text-wrap:balance;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden">{{ q }}</span></sc-if>
+        <sc-if value="{{ isS }}"><div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:clamp(76px,20vw,104px);line-height:.85;letter-spacing:-0.05em">{{ stN }}<span style="font-size:24px;letter-spacing:-0.04em"> {{ stU }}</span></span><span style="font-size:14px;line-height:1.35;color:var(--t6,#6E6E73);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ stCap }}</span></div></sc-if>
+        <sc-if value="{{ isH }}"><div onClick="{{ evNext }}" style="cursor:pointer;display:flex;flex-direction:column;gap:8px"><div style="display:flex;align-items:baseline;justify-content:space-between"><span style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:clamp(60px,16vw,84px);line-height:.85;letter-spacing:-0.05em">{{ evY }}</span><span style="font-family:'Inter',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:11px;color:var(--t6,#6E6E73)">{{ evPos }} ›</span></div><span style="font-size:14px;line-height:1.35;color:var(--t6,#6E6E73);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">{{ evT }}</span></div></sc-if>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{ vD }}" hint-placeholder-val="{{ false }}">
+    <div onMouseEnter="{{ pause }}" onMouseLeave="{{ resume }}" onTouchStart="{{ pause }}" style="height:168px;box-sizing:border-box;color:var(--ink,#1D1D1F);display:flex;flex-direction:column;gap:14px">
+      <div role="tablist" style="flex:none;display:flex;gap:20px;border-bottom:1px solid var(--line,rgba(0,0,0,0.1));overflow-x:auto;scrollbar-width:none">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+          <button role="tab" aria-selected="{{ t.on }}" aria-label="{{ t.lw }}" onClick="{{ t.go }}" style="position:relative;flex:none;height:30px;border:0;background:transparent;padding:0;cursor:pointer;display:flex;align-items:center;color:var(--ink,#1D1D1F);opacity:{{ t.opD }};transition:opacity .3s"><span style="font-family:'Inter',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:11px;letter-spacing:1px">{{ t.l }}</span><span style="position:absolute;left:0;right:0;bottom:-1.5px;height:2px;border-radius:1px;background:{{ t.barD }};transition:background .3s"></span></button>
+        </sc-for>
+      </div>
+      <div style="flex:1;min-height:0;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:8px">
+        <span style="font-family:'Inter',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:10.5px;letter-spacing:.5px;color:var(--t6,#6E6E73)">{{ dLabel }}</span>
+        <sc-if value="{{ isQ }}"><span style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:clamp(20px,4.6vw,26px);line-height:1.08;letter-spacing:-0.04em;text-wrap:balance;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">{{ q }}</span></sc-if>
+        <sc-if value="{{ isS }}"><div style="display:flex;align-items:center;gap:14px"><span style="flex:none;font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:clamp(52px,13vw,68px);line-height:.85;letter-spacing:-0.05em">{{ stN }}</span><span style="display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:17px;letter-spacing:-0.02em">{{ stU }}</span><span style="font-size:13px;line-height:1.35;color:var(--t6,#6E6E73);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">{{ stCap }}</span></span></div></sc-if>
+        <sc-if value="{{ isW }}"><div style="display:flex;align-items:center;gap:14px"><span style="flex:none;font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:clamp(52px,13vw,68px);line-height:.85;letter-spacing:-0.05em">{{ wT }}</span><span style="display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:17px;letter-spacing:-0.02em">{{ wLab }}</span><span style="font-size:13px;line-height:1.35;color:var(--t6,#6E6E73)">{{ wCap }}</span></span></div></sc-if>
+        <sc-if value="{{ isH }}"><div onClick="{{ evNext }}" style="cursor:pointer;display:flex;align-items:center;gap:14px"><span style="flex:none;font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:clamp(44px,11vw,58px);line-height:.85;letter-spacing:-0.05em">{{ evY }}</span><span style="font-size:13px;line-height:1.35;color:var(--t6,#6E6E73);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden">{{ evT }}</span></div></sc-if>
+      </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{ vC }}" hint-placeholder-val="{{ false }}">
+    <div onMouseEnter="{{ pause }}" onMouseLeave="{{ resume }}" onTouchStart="{{ pause }}" style="height:260px;box-sizing:border-box;background:#111113;color:#fff;border-radius:28px;display:grid;grid-template-columns:52px minmax(0,1fr);overflow:hidden">
+      <div role="tablist" style="display:flex;flex-direction:column;border-right:1px solid #2C2C2E">
+        <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+          <button role="tab" aria-selected="{{ t.on }}" aria-label="{{ t.lw }}" onClick="{{ t.go }}" style="position:relative;flex:1;border:0;background:transparent;cursor:pointer;display:grid;place-items:center;color:{{ t.fgC }};transition:color .3s"><span style="writing-mode:vertical-rl;transform:rotate(180deg);font-family:'Inter',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:10.5px;letter-spacing:1px">{{ t.l }}</span><span style="position:absolute;right:-1px;top:14px;bottom:14px;width:2px;border-radius:1px;background:{{ t.barC }};transition:background .3s"></span></button>
+        </sc-for>
+      </div>
+      <div style="min-width:0;padding:22px 22px 24px;display:flex;flex-direction:column;justify-content:space-between">
+        <span style="font-family:'Inter',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:11px;letter-spacing:.5px;color:{{ ac }}">{{ label }}</span>
+        <sc-if value="{{ isQ }}"><span style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:clamp(22px,5.2vw,28px);line-height:1.06;letter-spacing:-0.05em;text-wrap:balance;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden">{{ q }}</span></sc-if>
+        <sc-if value="{{ isS }}"><div style="display:flex;flex-direction:column;gap:8px"><span style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:clamp(68px,18vw,96px);line-height:.85;letter-spacing:-0.05em;color:{{ ac }}">{{ stN }}</span><span style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:20px;letter-spacing:-0.04em">{{ stU }}</span><span style="font-size:13.5px;line-height:1.35;color:#C7C7CC;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ stCap }}</span></div></sc-if>
+        <sc-if value="{{ isH }}"><div onClick="{{ evNext }}" style="cursor:pointer;display:flex;flex-direction:column;gap:8px"><span style="font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:clamp(56px,15vw,80px);line-height:.85;letter-spacing:-0.05em;color:{{ ac }}">{{ evY }}</span><span style="font-size:13.5px;line-height:1.35;color:#C7C7CC;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">{{ evT }}</span><span style="font-family:'Inter',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:11px;color:#8E8E93">{{ evPos }} ›</span></div></sc-if>
+      </div>
+    </div>
+  </sc-if>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:280},&quot;titles&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;string[]&quot;},&quot;themeName&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Actualités&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#9CC4FF&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;variant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;a&quot;,&quot;b&quot;,&quot;c&quot;],&quot;default&quot;:&quot;a&quot;,&quot;tsType&quot;:&quot;string&quot;}}">
+class Component extends DCLogic {
+  state = { ev: [], tab: 0, ei: 0, paused: false, cyc: 0, wx: window.ifWx || null };
+  componentDidMount() {
+    const W = window, now = new Date(), k = 'ifEv' + now.getDate() + '-' + now.getMonth();
+    this._t = setInterval(() => { if (!this.state.paused) this.setState(s => ({ tab: s.tab + 1, cyc: s.cyc + 1 })); }, 7000);
+    if (!W.ifWx) (W.ifWxP = W.ifWxP || fetch('https://ipapi.co/json/').then(r => r.json()).then(j => j && j.latitude ? { lat: j.latitude, lon: j.longitude, city: j.city || '' } : null).catch(() => null)
+      .then(g => { g = g || { lat: 48.8566, lon: 2.3522, city: 'Paris' };
+        return fetch('https://api.open-meteo.com/v1/forecast?latitude=' + g.lat + '&longitude=' + g.lon + '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1')
+          .then(r => r.json()).then(j => j && j.current ? (W.ifWx = { city: g.city, t: Math.round(j.current.temperature_2m), f: Math.round(j.current.apparent_temperature), c: j.current.weather_code, w: Math.round(j.current.wind_speed_10m), mx: j.daily ? Math.round(j.daily.temperature_2m_max[0]) : null, mn: j.daily ? Math.round(j.daily.temperature_2m_min[0]) : null }) : null); }))
+      .then(wx => { if (wx && !this._dead) this.setState({ wx }); }).catch(() => {});
+    if (W[k]) { this.setState({ ev: W[k] }); return; }
+    const mm = String(now.getMonth() + 1).padStart(2, '0'), dd = String(now.getDate()).padStart(2, '0');
+    (W[k + 'p'] = W[k + 'p'] || fetch('https://api.wikimedia.org/feed/v1/wikipedia/fr/onthisday/events/' + mm + '/' + dd).then(r => r.json()).then(j => {
+      const evs = (j.events || []).filter(e => e.text && e.text.length < 150).sort((a, b) => b.year - a.year);
+      return W[k] = [0, 1, 2, 3].map(i => evs[Math.floor(i * evs.length / 4)]).filter(Boolean).map(e => ({ y: String(e.year), t: e.text }));
+    })).then(ev => this.setState({ ev: ev || [] })).catch(() => {});
+  }
+  componentWillUnmount() { this._dead = true; clearInterval(this._t); }
+  renderVals() {
+    const p = this.props, s = this.state, T = (p.titles || []).filter(Boolean), V = p.variant || 'a';
+    const q = T.find(t => t.length > 30 && t.length < 110) || T[0] || '';
+    const NUM = /(\d{1,3}(?:[  .]\d{3})+|\d+(?:,\d+)?)\s?(%|milliards?|millions?|euros|€|morts|ans|jours|points?)/i;
+    let st = null; for (const t of T) { const m = t.match(NUM); if (m && t !== q) { st = { n: m[1], u: m[2], cap: t }; break; } }
+    const wx = V === 'd' ? s.wx : null;
+    const keys = [].concat(wx ? ['w'] : [], q ? ['q'] : [], st ? ['s'] : [], s.ev.length ? ['h'] : []), keysOk = keys.length ? keys : ['q'], cur = keysOk[s.tab % keysOk.length], ac = p.accent || '#9CC4FF';
+    const WC = (c) => c === 0 ? 'Ciel dégagé' : c <= 2 ? 'Éclaircies' : c === 3 ? 'Couvert' : c <= 48 ? 'Brouillard' : c <= 57 ? 'Bruine' : c <= 67 ? 'Pluie' : c <= 77 ? 'Neige' : c <= 82 ? 'Averses' : c <= 86 ? 'Averses de neige' : 'Orage';
+    const L = { w: ['MÉTÉO', 'Météo'], q: ['PHRASE', 'Phrase'], s: ['CHIFFRE', 'Chiffre'], h: ['HISTOIRE', 'Histoire'] };
+    const tabs = keysOk.map((k, i) => { const on = k === cur; return { l: L[k][0], lw: L[k][1], on,
+      go: () => this.setState({ tab: i, paused: true }),
+      bgA: on ? ac : 'transparent', fgA: on ? '#111113' : '#8E8E93', opB: on ? '1' : '0.28', fgC: on ? '#fff' : '#636366', barC: on ? ac : 'transparent', opD: on ? '1' : '0.32', barD: on ? 'var(--ink,#1D1D1F)' : 'transparent' }; });
+    const M = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'], nd = new Date();
+    const dLabel = cur === 'w' ? ('LA MÉTÉO' + (wx.city ? ' · ' + wx.city.toUpperCase() : '')) : cur === 'q' ? 'LA PHRASE DU JOUR' : cur === 's' ? 'LE CHIFFRE DU JOUR' : 'AUJOURD’HUI DANS L’HISTOIRE · ' + nd.getDate() + ' ' + M[nd.getMonth()].toUpperCase() + ' · ' + ((s.ei % (s.ev.length || 1)) + 1) + '/' + s.ev.length;
+    const e = s.ev[s.ei % (s.ev.length || 1)] || {};
+    return { show: keys.length > 0, isW: cur === 'w', wT: wx ? wx.t + '°' : '', wLab: wx ? WC(wx.c) : '', wCap: wx ? 'Ressenti ' + wx.f + '°' + (wx.mx != null ? ' · min ' + wx.mn + '° · max ' + wx.mx + '°' : '') + ' · vent ' + wx.w + ' km/h' : '', vA: V === 'a', vB: V === 'b', vC: V === 'c', vD: V === 'd', dLabel, tabs, isQ: cur === 'q', isS: cur === 's', isH: cur === 'h', q, ac,
+      label: ((p.themeName || '') + ' · DU JOUR').replace(/^ · /, '').toUpperCase(),
+      stN: st ? st.n : '', stU: st ? st.u : '', stCap: st ? st.cap : '',
+      evY: e.y || '', evT: e.t || '', evPos: (s.ei % (s.ev.length || 1)) + 1 + ' / ' + s.ev.length,
+      evNext: () => this.setState(x => ({ ei: x.ei + 1, paused: true })),
+      pause: () => this.setState({ paused: true }), resume: () => this.setState({ paused: false }),
+      barA: React.createElement('div', { key: s.cyc + '-' + s.tab + '-' + s.paused, style: { height: '100%', background: ac, transformOrigin: 'left', animation: s.paused ? 'none' : 'ifBar 7s linear both', transform: s.paused ? 'scaleX(1)' : undefined, opacity: s.paused ? 0.35 : 1 } }) };
+  }
+}
+</script>
+</body>
+</html>

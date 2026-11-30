@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<script src="./carnet-sources.js?v=1102b"></script>
+<script src="./carnet-engine.js?v=1102b"></script>
+<script src="./carnet-traduction.js?v=1103"></script>
+<style>@keyframes ppPulse{0%,100%{opacity:1}50%{opacity:.45}}[data-pp-car]::-webkit-scrollbar{display:none;height:0}a{color:inherit;text-decoration:none}a:hover{color:#FFFFFF}input::placeholder{color:#6B6B6B}</style>
+</helmet>
+<div ref="{{ rootRef }}" data-screen-label="Premiers pas" lang="fr" style="position:relative;width:100%;height:100%;min-height:480px;overflow:hidden;background:#141414;color:#EDEDED;font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased">
+  <sc-if value="{{ g.wide }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;overflow:hidden;background:#2B2724">
+      <sc-for list="{{ backs }}" as="b" hint-placeholder-count="0">
+        <div style="position:absolute;inset:-12%;background:{{ b.bg }};filter:blur(48px) saturate(1.15) brightness(.62);opacity:{{ b.op }};transition:opacity 1.6s ease"></div>
+      </sc-for>
+      <div style="position:absolute;inset:0;background:rgba(14,14,14,.16)"></div>
+    </div>
+  </sc-if>
+  <div ref="{{ scRef }}" style="position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain;overflow-anchor:none">
+    <div style="position:relative;width:100%;max-width:{{ g.sheetW }}px;min-height:{{ g.sheetMinH }};margin:{{ g.sheetM }};background:#141414;box-shadow:{{ g.sheetSh }};box-sizing:border-box;display:flex;flex-direction:column">
+      <div style="flex:1;width:100%;max-width:{{ g.colW }}px;margin:0 auto;padding:{{ g.padT }}px {{ g.px }}px 48px;box-sizing:border-box;display:flex;flex-direction:column">
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:#8A8A8A">
+          <span style="font-weight:600;color:#EDEDED;letter-spacing:-.01em">Carnet</span>
+          <span style="display:flex;align-items:center;gap:10px">
+            <span style="white-space:nowrap">{{ stepL }}</span>
+            <sc-if value="{{ canSkip }}" hint-placeholder-val="{{ false }}"><button onClick="{{ skip }}" style="height:26px;padding:0 11px;border-radius:99px;border:0;background:#232323;color:#EDEDED;font:500 12px 'Inter',system-ui,sans-serif;cursor:pointer" style-hover="background:#2F2F2F">Passer</button></sc-if>
+          </span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:14px">
+          <span style="height:2px;border-radius:2px;background:#2A2A2A;overflow:hidden"><span style="display:block;height:100%;width:{{ p1 }};background:#EDEDED;transition:width .8s cubic-bezier(.22,1,.36,1)"></span></span>
+          <span style="height:2px;border-radius:2px;background:#2A2A2A;overflow:hidden"><span style="display:block;height:100%;width:{{ p2 }};background:#EDEDED;transition:width .8s cubic-bezier(.22,1,.36,1)"></span></span>
+        </div>
+
+        <sc-if value="{{ notReady }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding-top:40px;font-family:'Inter',system-ui,sans-serif;font-size:22px;color:#8A8A8A;letter-spacing:-0.04em">Je prépare le catalogue…</p></sc-if>
+
+        <sc-if value="{{ isS1 }}" hint-placeholder-val="{{ true }}">
+          <h1 data-in="1" style="margin:0;padding-top:{{ g.h1Pt }}px;font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:{{ g.h1 }}px;line-height:{{ g.h1Lh }};letter-spacing:{{ g.h1Ls }};letter-spacing:-0.05em">{{ hello }}<span aria-hidden="true" style="position:relative;display:inline-block;width:0;height:0;vertical-align:top;margin-left:.27em"><span style="position:absolute;left:-.06em;top:.2em;width:max(3px,.11em);height:.35em;transform-origin:50% 0;transform:rotate(-100deg) translateY(.2em)"><span data-bar="h" style="display:block;width:100%;height:100%;border-radius:2px;background:#FFC531;transform-origin:top"></span></span><span style="position:absolute;left:-.06em;top:.2em;width:max(3px,.11em);height:.5em;transform-origin:50% 0;transform:rotate(-138deg) translateY(.2em)"><span data-bar="h" style="display:block;width:100%;height:100%;border-radius:2px;background:#FFC531;transform-origin:top"></span></span><span style="position:absolute;left:-.06em;top:.2em;width:max(3px,.11em);height:.35em;transform-origin:50% 0;transform:rotate(-176deg) translateY(.2em)"><span data-bar="h" style="display:block;width:100%;height:100%;border-radius:2px;background:#FFC531;transform-origin:top"></span></span></span></h1>
+          <p data-in="1" style="margin:0;padding-top:{{ g.leadPt }}px;max-width:30em;font-family:'Inter',system-ui,sans-serif;font-size:{{ g.lead }}px;line-height:1.3;color:#8A8A8A;text-wrap:pretty;letter-spacing:-0.05em">Moi, c’est Carnet. Je retiens ce que tu as déjà lu : à chaque passage, je ne te montre que <span style="color:#EDEDED">ce qui est nouveau pour toi</span>. <span style="color:#EDEDED">Dis-moi qui tu lis.</span></p>
+
+          <sc-if value="{{ isFeuille }}" hint-placeholder-val="{{ true }}">
+            <div data-in="1" style="display:flex;flex-direction:column;gap:10px;padding-top:28px;min-width:0">
+              <span style="font-size:13px;color:#8A8A8A">Les plus suivis · touche pour suivre</span>
+              <div style="overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)">
+                <div data-mq="r1" data-mqk="r1" data-mqall="1" style="display:flex;width:max-content">
+                  <div style="display:flex;gap:8px;padding-right:8px">
+                    <sc-for list="{{ cat1 }}" as="c" hint-placeholder-count="6"><button onClick="{{ c.go }}" aria-pressed="{{ c.onS }}" style="flex:none;display:flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 6px;border-radius:99px;border:0;background:{{ c.bg }};color:{{ c.fg }};font:500 14px 'Inter',system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .3s ease,color .3s ease"><span style="flex:none;width:24px;height:24px;border-radius:50%;background:{{ c.logo }}"></span>{{ c.name }}<span style="flex:none;width:6px;height:6px;border-radius:50%;background:{{ c.dot }};transition:background-color .3s ease"></span></button></sc-for>
+                  </div>
+                  <div style="display:flex;gap:8px;padding-right:8px">
+                    <sc-for list="{{ cat1 }}" as="c" hint-placeholder-count="0"><button onClick="{{ c.go }}" aria-pressed="{{ c.onS }}" tabIndex="-1" style="flex:none;display:flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 6px;border-radius:99px;border:0;background:{{ c.bg }};color:{{ c.fg }};font:500 14px 'Inter',system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .3s ease,color .3s ease"><span style="flex:none;width:24px;height:24px;border-radius:50%;background:{{ c.logo }}"></span>{{ c.name }}<span style="flex:none;width:6px;height:6px;border-radius:50%;background:{{ c.dot }};transition:background-color .3s ease"></span></button></sc-for>
+                  </div>
+                </div>
+              </div>
+              <div style="overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)">
+                <div data-mq="r2" data-mqk="r2" data-mqall="1" data-mqd="-1" style="display:flex;width:max-content">
+                  <div style="display:flex;gap:8px;padding-right:8px">
+                    <sc-for list="{{ cat2 }}" as="c" hint-placeholder-count="6"><button onClick="{{ c.go }}" aria-pressed="{{ c.onS }}" style="flex:none;display:flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 6px;border-radius:99px;border:0;background:{{ c.bg }};color:{{ c.fg }};font:500 14px 'Inter',system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .3s ease,color .3s ease"><span style="flex:none;width:24px;height:24px;border-radius:50%;background:{{ c.logo }}"></span>{{ c.name }}<span style="flex:none;width:6px;height:6px;border-radius:50%;background:{{ c.dot }};transition:background-color .3s ease"></span></button></sc-for>
+                  </div>
+                  <div style="display:flex;gap:8px;padding-right:8px">
+                    <sc-for list="{{ cat2 }}" as="c" hint-placeholder-count="0"><button onClick="{{ c.go }}" aria-pressed="{{ c.onS }}" tabIndex="-1" style="flex:none;display:flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 6px;border-radius:99px;border:0;background:{{ c.bg }};color:{{ c.fg }};font:500 14px 'Inter',system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .3s ease,color .3s ease"><span style="flex:none;width:24px;height:24px;border-radius:50%;background:{{ c.logo }}"></span>{{ c.name }}<span style="flex:none;width:6px;height:6px;border-radius:50%;background:{{ c.dot }};transition:background-color .3s ease"></span></button></sc-for>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </sc-if>
+
+          <label data-in="1" style="position:relative;display:block;margin-top:28px">
+            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#8A8A8A" stroke-width="2" stroke-linecap="round" style="position:absolute;left:16px;top:50%;transform:translateY(-50%);pointer-events:none"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4.2-4.2"></path></svg>
+            <input value="{{ q }}" onChange="{{ setQ }}" placeholder="Une source, un thème…" aria-label="Rechercher une source ou un thème" style="width:100%;box-sizing:border-box;height:46px;padding:0 44px 0 44px;border-radius:99px;border:1px solid rgba(255,255,255,.08);background:#1C1C1C;font:400 15px 'Inter',system-ui,sans-serif;color:#EDEDED;outline:none;transition:border-color .2s" style-focus="border-color:rgba(255,255,255,.35)"></input>
+            <sc-if value="{{ hasQ }}"><button onClick="{{ clearQ }}" aria-label="Effacer" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:#232323;color:#EDEDED;cursor:pointer;display:grid;place-items:center"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"></path></svg></button></sc-if>
+          </label>
+
+          <sc-if value="{{ hasQ }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;flex-direction:column;padding-top:{{ g.secPt }}px">
+              <div style="display:flex;flex-direction:column;padding-bottom:14px">
+                <h2 style="margin:0;font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:{{ g.lead }}px;line-height:1.22;letter-spacing:-0.05em">Résultats</h2>
+                <span style="font-family:'Inter',system-ui,sans-serif;font-size:{{ g.lead }}px;line-height:1.22;color:#8A8A8A;letter-spacing:-0.05em">{{ resMeta }}</span>
+              </div>
+              <div style="display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.1)">
+                <sc-for list="{{ results }}" as="s" hint-placeholder-count="4">
+                  <div style="position:relative;display:flex;flex-direction:column;border-bottom:1px solid rgba(255,255,255,.065)">
+                    <div onClick="{{ s.tapRow }}" role="button" tabIndex="0" aria-expanded="{{ s.openS }}" aria-label="{{ s.name }}" style="display:flex;align-items:center;gap:12px;padding:{{ g.srcPad }}px 0;cursor:pointer;-webkit-tap-highlight-color:transparent">
+                      <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
+                        <span style="display:flex;align-items:center;gap:10px;min-width:0">
+                          <span style="flex:none;width:20px;height:20px;border-radius:5px;background:{{ s.logo }}"></span>
+                          <span style="min-width:0;font-family:'Inter',system-ui,sans-serif;font-size:{{ g.srcFs }}px;line-height:1.12;letter-spacing:-0.04em;color:{{ s.nameC }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s">{{ s.name }}</span>
+                          <sc-if value="{{ s.on }}"><span aria-hidden="true" style="flex:none;align-self:flex-start;position:relative;display:inline-block;width:0;height:0;font-size:{{ g.srcFs }}px;margin-left:.1em;letter-spacing:-0.04em"><span style="position:absolute;left:-.06em;top:.2em;width:max(3px,.11em);height:.35em;transform-origin:50% 0;transform:rotate(-100deg) translateY(.2em)"><span data-bar="{{ s.k }}" style="display:block;width:100%;height:100%;border-radius:2px;background:#FFC531;transform-origin:top"></span></span><span style="position:absolute;left:-.06em;top:.2em;width:max(3px,.11em);height:.5em;transform-origin:50% 0;transform:rotate(-138deg) translateY(.2em)"><span data-bar="{{ s.k }}" style="display:block;width:100%;height:100%;border-radius:2px;background:#FFC531;transform-origin:top"></span></span><span style="position:absolute;left:-.06em;top:.2em;width:max(3px,.11em);height:.35em;transform-origin:50% 0;transform:rotate(-176deg) translateY(.2em)"><span data-bar="{{ s.k }}" style="display:block;width:100%;height:100%;border-radius:2px;background:#FFC531;transform-origin:top"></span></span></span></sc-if>
+                        </span>
+                        <span style="font-size:13px;line-height:1.4;color:#8A8A8A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ s.thName }}</span>
+                      </span>
+                      <button onClick="{{ s.toggle }}" aria-pressed="{{ s.onS }}" style="flex:none;min-width:76px;height:34px;padding:0 14px;border-radius:99px;border:0;background:{{ s.btnBg }};color:{{ s.btnFg }};font:500 13px 'Inter',system-ui,sans-serif;cursor:pointer;transition:background-color .3s ease,color .3s ease">{{ s.btnTx }}</button>
+                      <span aria-hidden="true" style="flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#232323;color:#EDEDED"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="transform:{{ s.plusR }};transition:transform .55s cubic-bezier(.34,1.36,.64,1)"><path d="M8 2.5v11M2.5 8h11"></path></svg></span>
+                    </div>
+                    <div style="display:grid;grid-template-rows:{{ s.rows }};transition:grid-template-rows .55s cubic-bezier(.22,1,.36,1)">
+                      <div style="min-height:0;overflow:hidden">
+                        <div style="display:flex;flex-direction:column;gap:12px;padding:0 0 22px;opacity:{{ s.bodyOp }};transform:translateY({{ s.bodyY }});transition:opacity .4s ease,transform .55s cubic-bezier(.22,1,.36,1)">
+                          <span style="font-size:13px;color:#8A8A8A">{{ s.desc }}</span>
+                          <div data-pp-car="" style="display:flex;gap:14px;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain">
+                            <sc-for list="{{ s.arts }}" as="a" hint-placeholder-count="0">
+                              <a href="{{ a.link }}" target="_blank" rel="noopener" style="flex:none;scroll-snap-align:start;width:clamp(200px,calc((100% - 28px) / 3),260px);display:flex;flex-direction:column;gap:10px;color:#EDEDED">
+                                <span style="position:relative;display:block;width:100%;aspect-ratio:16 / 10;border-radius:10px;overflow:hidden;background:#1E1E1E"><sc-if value="{{ a.hasImg }}"><img src="{{ a.img }}" alt="" loading="lazy" onError="{{ a.imgErr }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></img></sc-if></span>
+                                <span style="font-size:12px;color:#8A8A8A">{{ a.when }}</span>
+                                <span style="font-family:'Inter',system-ui,sans-serif;font-size:18px;line-height:1.25;color:#EDEDED;text-wrap:pretty;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;letter-spacing:-0.02em">{{ a.t }}</span>
+                              </a>
+                            </sc-for>
+                            <sc-for list="{{ s.skel }}" as="k" hint-placeholder-count="0">
+                              <div style="flex:none;width:clamp(200px,calc((100% - 28px) / 3),260px);display:flex;flex-direction:column;gap:10px;animation:ppPulse 1.5s ease-in-out infinite"><span style="display:block;width:100%;aspect-ratio:16 / 10;border-radius:10px;background:#1E1E1E"></span><span style="display:block;height:10px;width:40%;border-radius:5px;background:#1E1E1E"></span><span style="display:block;height:16px;width:90%;border-radius:8px;background:#1E1E1E"></span></div>
+                            </sc-for>
+                          </div>
+                          <sc-if value="{{ s.none }}"><span style="font-size:14px;color:#8A8A8A">Rien de lisible dans ce flux pour l’instant.</span></sc-if>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </sc-for>
+              </div>
+              <sc-if value="{{ noRes }}"><p style="margin:20px 0 0;font-family:'Inter',system-ui,sans-serif;font-size:20px;color:#8A8A8A;letter-spacing:-0.04em">Personne ne répond à ce nom.</p></sc-if>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ noQ }}" hint-placeholder-val="{{ true }}">
+            <div data-in="1" style="display:flex;flex-direction:column;padding-top:{{ g.secPt }}px;padding-bottom:14px">
+              <h2 style="margin:0;font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:{{ g.lead }}px;line-height:1.22;letter-spacing:-0.05em">Par thème</h2>
+              <span style="font-family:'Inter',system-ui,sans-serif;font-size:{{ g.lead }}px;line-height:1.22;color:#8A8A8A;letter-spacing:-0.05em">{{ thSub }}</span>
+            </div>
+            <div data-in="1" style="display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.1)">
+              <sc-for list="{{ themes }}" as="t" hint-placeholder-count="8">
+                <div style="display:flex;flex-direction:column;border-bottom:1px solid rgba(255,255,255,.065)">
+                  <div onClick="{{ t.tap }}" role="button" tabIndex="0" aria-expanded="{{ t.openS }}" style="display:grid;grid-template-columns:{{ g.numW }}px minmax(0,1fr) auto;align-items:center;column-gap:10px;padding:{{ g.thPad }}px 0;cursor:pointer;-webkit-tap-highlight-color:transparent">
+                    <span style="align-self:start;padding-top:.45em;font-size:13px;color:#8A8A8A;font-variant-numeric:tabular-nums">{{ t.num }}</span>
+                    <span style="display:flex;flex-direction:column;gap:4px;min-width:0">
+                      <span style="font-family:'Inter',system-ui,sans-serif;font-size:{{ g.thFs }}px;line-height:1.15;letter-spacing:-0.05em;color:{{ t.c }};text-wrap:pretty;transition:color .3s;font-weight:600">{{ t.name }}</span>
+                      <span style="font-size:13px;line-height:1.4;color:#8A8A8A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ t.desc }}</span>
+                    </span>
+                    <span style="display:flex;align-items:center;gap:10px">
+                      <sc-if value="{{ t.hasSel }}"><span data-live="{{ t.selTx }}" style="font-size:13px;color:#FFC531;white-space:nowrap">{{ t.selTx }}</span></sc-if>
+                      <span style="font-size:13px;color:#8A8A8A;font-variant-numeric:tabular-nums">{{ t.count }}</span>
+                      <span aria-hidden="true" style="flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:{{ t.plusBg }};color:{{ t.plusFg }};transition:background-color .3s,color .3s"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="transform:{{ t.plusR }};transition:transform .55s cubic-bezier(.34,1.36,.64,1)"><path d="M8 2.5v11M2.5 8h11"></path></svg></span>
+                    </span>
+                  </div>
+                  <sc-if value="{{ t.rendered }}">
+                    <div style="display:grid;grid-template-rows:{{ t.rows }};transition:{{ t.tr }}">
+                      <div style="min-height:0;overflow:hidden">
+                        <div style="display:flex;flex-direction:column;padding:0 0 20px {{ g.ind }}px;opacity:{{ t.bodyOp }};transition:opacity .3s ease">
+                          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 0 10px">
+                            <span style="font-size:13px;color:#8A8A8A">Les plus lus d’abord</span>
+                            <button onClick="{{ t.fAll }}" style="height:28px;padding:0 12px;border-radius:99px;border:0;background:#232323;color:#EDEDED;font:500 12px 'Inter',system-ui,sans-serif;cursor:pointer" style-hover="background:#2F2F2F">{{ t.allTx }}</button>
+                          </div>
+                          <div style="display:flex;flex-direction:column">
+                            <sc-for list="{{ t.srcs }}" as="s" hint-placeholder-count="4">
+                              <div data-rw="{{ t.id }}" style="position:relative;display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.065)">
+                                <div onClick="{{ s.tapRow }}" role="button" tabIndex="0" aria-expanded="{{ s.openS }}" aria-label="{{ s.name }}" style="display:flex;align-items:center;gap:12px;padding:{{ g.srcPad }}px 0;cursor:pointer;-webkit-tap-highlight-color:transparent">
+                                  <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
+                                    <span style="display:flex;align-items:center;gap:10px;min-width:0">
+                                      <span style="flex:none;width:20px;height:20px;border-radius:5px;background:{{ s.logo }}"></span>
+                                      <span style="min-width:0;font-family:'Inter',system-ui,sans-serif;font-size:{{ g.srcFs }}px;line-height:1.12;letter-spacing:-0.04em;color:{{ s.nameC }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s">{{ s.name }}</span>
+                                      <sc-if value="{{ s.on }}"><span aria-hidden="true" style="flex:none;align-self:flex-start;position:relative;display:inline-block;width:0;height:0;font-size:{{ g.srcFs }}px;margin-left:.1em;letter-spacing:-0.04em"><span style="position:absolute;left:-.06em;top:.2em;width:max(3px,.11em);height:.35em;transform-origin:50% 0;transform:rotate(-100deg) translateY(.2em)"><span data-bar="{{ s.k }}" style="display:block;width:100%;height:100%;border-radius:2px;background:#FFC531;transform-origin:top"></span></span><span style="position:absolute;left:-.06em;top:.2em;width:max(3px,.11em);height:.5em;transform-origin:50% 0;transform:rotate(-138deg) translateY(.2em)"><span data-bar="{{ s.k }}" style="display:block;width:100%;height:100%;border-radius:2px;background:#FFC531;transform-origin:top"></span></span><span style="position:absolute;left:-.06em;top:.2em;width:max(3px,.11em);height:.35em;transform-origin:50% 0;transform:rotate(-176deg) translateY(.2em)"><span data-bar="{{ s.k }}" style="display:block;width:100%;height:100%;border-radius:2px;background:#FFC531;transform-origin:top"></span></span></span></sc-if>
+                                    </span>
+                                    <span style="font-size:13px;line-height:1.4;color:#8A8A8A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ s.desc }}</span>
+                                  </span>
+                                  <button onClick="{{ s.toggle }}" aria-pressed="{{ s.onS }}" style="flex:none;min-width:76px;height:34px;padding:0 14px;border-radius:99px;border:0;background:{{ s.btnBg }};color:{{ s.btnFg }};font:500 13px 'Inter',system-ui,sans-serif;cursor:pointer;transition:background-color .3s ease,color .3s ease">{{ s.btnTx }}</button>
+                                  <span aria-hidden="true" style="flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#232323;color:#EDEDED"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="transform:{{ s.plusR }};transition:transform .55s cubic-bezier(.34,1.36,.64,1)"><path d="M8 2.5v11M2.5 8h11"></path></svg></span>
+                                </div>
+                                <div style="display:grid;grid-template-rows:{{ s.rows }};transition:grid-template-rows .55s cubic-bezier(.22,1,.36,1)">
+                                  <div style="min-height:0;overflow:hidden">
+                                    <div style="display:flex;flex-direction:column;gap:12px;padding:0 0 22px;opacity:{{ s.bodyOp }};transform:translateY({{ s.bodyY }});transition:opacity .4s ease,transform .55s cubic-bezier(.22,1,.36,1)">
+                                      <span style="font-size:13px;color:#8A8A8A">Ses derniers articles</span>
+                                      <div data-pp-car="" style="display:flex;gap:14px;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain">
+                                        <sc-for list="{{ s.arts }}" as="a" hint-placeholder-count="0">
+                                          <a href="{{ a.link }}" target="_blank" rel="noopener" style="flex:none;scroll-snap-align:start;width:clamp(200px,calc((100% - 28px) / 3),260px);display:flex;flex-direction:column;gap:10px;color:#EDEDED">
+                                            <span style="position:relative;display:block;width:100%;aspect-ratio:16 / 10;border-radius:10px;overflow:hidden;background:#1E1E1E"><sc-if value="{{ a.hasImg }}"><img src="{{ a.img }}" alt="" loading="lazy" onError="{{ a.imgErr }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></img></sc-if></span>
+                                            <span style="font-size:12px;color:#8A8A8A">{{ a.when }}</span>
+                                            <span style="font-family:'Inter',system-ui,sans-serif;font-size:18px;line-height:1.25;color:#EDEDED;text-wrap:pretty;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-weight:600;letter-spacing:-0.02em">{{ a.t }}</span>
+                                          </a>
+                                        </sc-for>
+                                        <sc-for list="{{ s.skel }}" as="k" hint-placeholder-count="0">
+                                          <div style="flex:none;width:clamp(200px,calc((100% - 28px) / 3),260px);display:flex;flex-direction:column;gap:10px;animation:ppPulse 1.5s ease-in-out infinite"><span style="display:block;width:100%;aspect-ratio:16 / 10;border-radius:10px;background:#1E1E1E"></span><span style="display:block;height:10px;width:40%;border-radius:5px;background:#1E1E1E"></span><span style="display:block;height:16px;width:90%;border-radius:8px;background:#1E1E1E"></span></div>
+                                        </sc-for>
+                                      </div>
+                                      <sc-if value="{{ s.none }}"><span style="font-size:14px;color:#8A8A8A">Rien de lisible dans ce flux pour l’instant.</span></sc-if>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </sc-for>
+                          </div>
+                          <sc-if value="{{ t.hasMore }}"><button onClick="{{ t.showMore }}" style="align-self:flex-start;margin-top:12px;height:30px;padding:0 13px;border-radius:99px;border:0;background:#232323;color:#EDEDED;font:500 12px 'Inter',system-ui,sans-serif;cursor:pointer" style-hover="background:#2F2F2F">{{ t.moreTx }}</button></sc-if>
+                        </div>
+                      </div>
+                    </div>
+                  </sc-if>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </sc-if>
+
+        <sc-if value="{{ isS2 }}" hint-placeholder-val="{{ false }}">
+          <h1 data-in="1" style="margin:0;padding-top:{{ g.h1Pt }}px;font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:{{ g.h1 }}px;line-height:{{ g.h1Lh }};letter-spacing:{{ g.h1Ls }};letter-spacing:-0.05em">Et tu ranges comment ?</h1>
+          <p data-in="1" style="margin:0;padding-top:{{ g.leadPt }}px;max-width:30em;font-family:'Inter',system-ui,sans-serif;font-size:{{ g.lead }}px;line-height:1.3;color:#8A8A8A;text-wrap:pretty;letter-spacing:-0.05em">Un seul fil, un dossier par thème, ou tes propres dossiers. <span style="color:#EDEDED">Ça se change quand tu veux.</span></p>
+          <div data-in="1" role="radiogroup" aria-label="Rangement" style="display:flex;flex-direction:column;margin-top:28px;border-top:1px solid rgba(255,255,255,.1)">
+            <sc-for list="{{ opts }}" as="o" hint-placeholder-count="2">
+              <button onClick="{{ o.go }}" role="radio" aria-checked="{{ o.onS }}" style="width:100%;display:grid;grid-template-columns:{{ g.numW }}px minmax(0,1fr) auto;align-items:center;column-gap:10px;padding:{{ g.thPad }}px 0;border:0;border-bottom:1px solid rgba(255,255,255,.065);background:rgba(0,0,0,0);color:#EDEDED;text-align:left;cursor:pointer;font-family:inherit">
+                <span style="align-self:start;padding-top:.45em;font-size:13px;color:#8A8A8A;font-variant-numeric:tabular-nums">{{ o.n }}</span>
+                <span style="display:flex;flex-direction:column;gap:4px;min-width:0">
+                  <span style="font-family:'Inter',system-ui,sans-serif;font-size:{{ g.thFs }}px;line-height:1.15;letter-spacing:-0.05em;color:{{ o.c }};transition:color .3s;font-weight:600">{{ o.t }}</span>
+                  <span style="font-size:13px;line-height:1.45;color:#8A8A8A;text-wrap:pretty">{{ o.d }}</span>
+                </span>
+                <span aria-hidden="true" style="flex:none;width:22px;height:22px;border-radius:50%;box-sizing:border-box;border:1.5px solid {{ o.ring }};display:grid;place-items:center;transition:border-color .3s"><span style="width:10px;height:10px;border-radius:50%;background:#FFC531;transform:scale({{ o.dotS }});transition:transform .45s cubic-bezier(.34,1.56,.64,1)"></span></span>
+              </button>
+            </sc-for>
+          </div>
+
+          <sc-if value="{{ isTheme }}" hint-placeholder-val="{{ false }}">
+            <div data-ap="1" style="display:flex;flex-direction:column;padding-top:{{ g.secPt }}px">
+              <div style="display:flex;flex-direction:column;padding-bottom:14px">
+                <h2 style="margin:0;font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:{{ g.lead }}px;line-height:1.22;letter-spacing:-0.05em">Tes dossiers</h2>
+                <span style="font-family:'Inter',system-ui,sans-serif;font-size:{{ g.lead }}px;line-height:1.22;color:#8A8A8A;letter-spacing:-0.05em">Touche un nom pour le changer.</span>
+              </div>
+              <div style="display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.1)">
+                <sc-for list="{{ fold }}" as="f" hint-placeholder-count="3">
+                  <div data-ap="1" style="display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.065)">
+                    <input value="{{ f.name }}" onChange="{{ f.rename }}" aria-label="Nom du dossier" maxLength="40" style="min-width:0;width:100%;height:{{ f.inH }}px;padding:0;border:0;border-bottom:1px solid rgba(255,255,255,0);background:rgba(0,0,0,0);font-family:'Inter',system-ui,sans-serif;font-size:{{ g.thFs }}px;letter-spacing:-0.05em;color:#EDEDED;outline:none;transition:border-color .2s;font-weight:600" style-focus="border-bottom-color:rgba(255,255,255,.4)"></input>
+                    <span style="display:flex;align-items:center;gap:10px"><span style="font-size:13px;color:#8A8A8A;white-space:nowrap">{{ f.count }}</span><button onClick="{{ f.drop }}" aria-label="{{ f.dropL }}" style="flex:none;width:30px;height:30px;border-radius:50%;border:0;background:#232323;color:#EDEDED;cursor:pointer;display:grid;place-items:center" style-hover="background:#2F2F2F"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"></path></svg></button></span>
+                    <span style="grid-column:1 / -1;font-size:13px;line-height:1.45;color:#8A8A8A;text-wrap:pretty">{{ f.list }}</span>
+                  </div>
+                </sc-for>
+                <sc-if value="{{ hasLoose }}" hint-placeholder-val="{{ false }}">
+                  <div data-ap="1" style="display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.065)">
+                    <span style="font-family:'Inter',system-ui,sans-serif;font-size:{{ g.thFs }}px;line-height:1.2;color:#8A8A8A;letter-spacing:-0.05em">Non rangés</span>
+                    <button onClick="{{ undrop }}" style="height:28px;padding:0 12px;border-radius:99px;border:0;background:#232323;color:#EDEDED;font:500 12px 'Inter',system-ui,sans-serif;cursor:pointer" style-hover="background:#2F2F2F">Tout remettre</button>
+                    <span style="grid-column:1 / -1;font-size:13px;line-height:1.45;color:#8A8A8A;text-wrap:pretty">{{ looseList }}</span>
+                  </div>
+                </sc-if>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isMine }}" hint-placeholder-val="{{ false }}">
+            <div data-ap="1" style="display:flex;flex-direction:column;padding-top:{{ g.secPt }}px">
+              <div style="display:flex;flex-direction:column;padding-bottom:14px">
+                <h2 style="margin:0;font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:{{ g.lead }}px;line-height:1.22;letter-spacing:-0.05em">Tes dossiers</h2>
+                <span style="font-family:'Inter',system-ui,sans-serif;font-size:{{ g.lead }}px;line-height:1.22;color:#8A8A8A;text-wrap:pretty;letter-spacing:-0.05em">{{ mineSub }}</span>
+              </div>
+              <div style="display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.1)">
+                <sc-for list="{{ mf }}" as="f" hint-placeholder-count="0">
+                  <div data-ap="1" style="display:flex;flex-direction:column;border-bottom:1px solid rgba(255,255,255,.065)">
+                    <div onClick="{{ f.tap }}" role="button" tabIndex="0" aria-expanded="{{ f.openS }}" style="display:grid;grid-template-columns:{{ g.numW }}px minmax(0,1fr) auto;align-items:center;column-gap:10px;padding:{{ g.thPad }}px 0;cursor:pointer;-webkit-tap-highlight-color:transparent">
+                      <span style="align-self:start;padding-top:.45em;font-size:13px;color:#8A8A8A;font-variant-numeric:tabular-nums">{{ f.num }}</span>
+                      <span style="display:flex;flex-direction:column;gap:4px;min-width:0">
+                        <input value="{{ f.name }}" onChange="{{ f.rename }}" onClick="{{ f.stop }}" placeholder="Sans nom" aria-label="Nom du dossier" maxLength="40" style="min-width:0;width:100%;height:{{ inH }}px;padding:0;border:0;border-bottom:1px solid rgba(255,255,255,0);background:rgba(0,0,0,0);font-family:'Inter',system-ui,sans-serif;font-size:{{ g.thFs }}px;letter-spacing:-0.05em;color:#EDEDED;outline:none;cursor:text;transition:border-color .2s;font-weight:600" style-focus="border-bottom-color:rgba(255,255,255,.4)"></input>
+                        <span style="font-size:13px;line-height:1.4;color:{{ f.listC }};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ f.list }}</span>
+                      </span>
+                      <span style="display:flex;align-items:center;gap:8px">
+                        <span data-live="{{ f.count }}" style="font-size:13px;color:#8A8A8A;font-variant-numeric:tabular-nums">{{ f.count }}</span>
+                        <button onClick="{{ f.del }}" aria-label="{{ f.delL }}" style="flex:none;width:30px;height:30px;border-radius:50%;border:0;background:#232323;color:#8A8A8A;cursor:pointer;display:grid;place-items:center;transition:color .2s,background-color .2s" style-hover="background:#2F2F2F;color:#EDEDED"><svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"></path></svg></button>
+                        <span aria-hidden="true" style="flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:{{ f.plusBg }};color:{{ f.plusFg }};transition:background-color .3s,color .3s"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="transform:{{ f.plusR }};transition:transform .55s cubic-bezier(.34,1.36,.64,1)"><path d="M8 2.5v11M2.5 8h11"></path></svg></span>
+                      </span>
+                    </div>
+                    <div style="display:grid;grid-template-rows:{{ f.rows }};transition:grid-template-rows .55s cubic-bezier(.22,1,.36,1)">
+                      <div style="min-height:0;overflow:hidden">
+                        <div style="display:flex;flex-direction:column;gap:12px;padding:0 0 20px {{ g.ind }}px;opacity:{{ f.bodyOp }};transition:opacity .35s ease">
+                          <span style="font-size:13px;color:#8A8A8A">{{ f.pillHint }}</span>
+                          <div style="display:flex;flex-wrap:wrap;gap:8px">
+                            <sc-for list="{{ f.pills }}" as="p" hint-placeholder-count="0">
+                              <button data-fw="{{ f.id }}" onClick="{{ p.go }}" aria-pressed="{{ p.onS }}" style="flex:none;display:flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 6px;border-radius:99px;border:0;background:{{ p.bg }};color:{{ p.fg }};font:500 14px 'Inter',system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:background-color .3s ease,color .3s ease"><span style="flex:none;width:24px;height:24px;border-radius:50%;background:{{ p.logo }}"></span>{{ p.name }}<sc-if value="{{ p.hasAlso }}"><span style="font-size:12px;color:{{ p.alsoC }}">{{ p.also }}</span></sc-if></button>
+                            </sc-for>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </sc-for>
+                <div style="display:grid;grid-template-columns:{{ g.numW }}px minmax(0,1fr) auto;align-items:center;column-gap:10px;padding:{{ g.thPad }}px 0;border-bottom:1px solid rgba(255,255,255,.065)">
+                  <span style="align-self:start;padding-top:.45em;font-size:13px;color:#FFC531;font-variant-numeric:tabular-nums">{{ newNum }}</span>
+                  <input value="{{ draft }}" onChange="{{ setDraft }}" onKeyDown="{{ draftKey }}" placeholder="{{ draftPh }}" aria-label="Nom du nouveau dossier" maxLength="40" style="min-width:0;width:100%;height:{{ inH }}px;padding:0;border:0;border-bottom:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,0);font-family:'Inter',system-ui,sans-serif;font-size:{{ g.thFs }}px;letter-spacing:-0.05em;color:#EDEDED;outline:none;transition:border-color .2s;font-weight:600" style-focus="border-bottom-color:#FFC531"></input>
+                  <button onClick="{{ create }}" disabled="{{ createDis }}" style="flex:none;height:34px;padding:0 16px;border-radius:99px;border:0;background:{{ createBg }};color:{{ createFg }};font:500 13px 'Inter',system-ui,sans-serif;cursor:pointer;transition:background-color .25s,color .25s">Créer</button>
+                </div>
+              </div>
+              <sc-if value="{{ hasSugg }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:14px">
+                  <span style="font-size:13px;color:#8A8A8A;padding-right:4px">Idées</span>
+                  <sc-for list="{{ sugg }}" as="sg" hint-placeholder-count="0"><button onClick="{{ sg.go }}" style="display:flex;align-items:center;gap:6px;height:32px;padding:0 13px;border-radius:99px;border:0;background:#232323;color:#EDEDED;font:500 13px 'Inter',system-ui,sans-serif;cursor:pointer" style-hover="background:#2F2F2F">{{ sg.name }}<sc-if value="{{ sg.hasN }}"><span style="color:#8A8A8A">{{ sg.n }}</span></sc-if></button></sc-for>
+                </div>
+              </sc-if>
+              <sc-if value="{{ hasMLoose }}" hint-placeholder-val="{{ false }}">
+                <div style="display:flex;flex-direction:column;gap:4px;margin-top:{{ g.secPt }}px;padding:14px 0;border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.065)">
+                  <span style="display:flex;align-items:baseline;justify-content:space-between;gap:12px"><span style="font-family:'Inter',system-ui,sans-serif;font-size:{{ g.thFs }}px;line-height:1.2;color:#8A8A8A;letter-spacing:-0.05em">Pas encore rangées</span><span data-live="{{ mLooseN }}" style="font-size:13px;color:#FFC531;white-space:nowrap">{{ mLooseN }}</span></span>
+                  <span style="font-size:13px;line-height:1.45;color:#B5B5B5;text-wrap:pretty">{{ mLooseList }}</span>
+                  <span style="font-size:13px;line-height:1.45;color:#8A8A8A;text-wrap:pretty">{{ mLooseHint }}</span>
+                </div>
+              </sc-if>
+              <sc-if value="{{ mAllFiled }}" hint-placeholder-val="{{ false }}">
+                <p data-ap="1" style="margin:0;padding-top:{{ g.secPt }}px;font-family:'Inter',system-ui,sans-serif;font-size:{{ g.lead }}px;line-height:1.3;color:#EDEDED;letter-spacing:-0.05em">Tout est rangé.</p>
+              </sc-if>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{ isOne }}" hint-placeholder-val="{{ false }}">
+            <div data-ap="1" style="display:flex;flex-direction:column;padding-top:{{ g.secPt }}px">
+              <div style="display:flex;flex-direction:column;padding-bottom:16px">
+                <h2 style="margin:0;font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:{{ g.lead }}px;line-height:1.22;letter-spacing:-0.05em">Mes flux</h2>
+                <span style="font-family:'Inter',system-ui,sans-serif;font-size:{{ g.lead }}px;line-height:1.22;color:#8A8A8A;letter-spacing:-0.05em">{{ oneSub }}</span>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px">
+                <sc-for list="{{ oneList }}" as="m" hint-placeholder-count="4"><span style="display:flex;align-items:center;gap:8px;height:34px;padding:0 14px 0 6px;border-radius:99px;background:#232323;font-size:14px;font-weight:500;white-space:nowrap"><span style="flex:none;width:22px;height:22px;border-radius:50%;background:{{ m.logo }}"></span>{{ m.name }}</span></sc-for>
+              </div>
+            </div>
+          </sc-if>
+        </sc-if>
+
+        <sc-if value="{{ isS3 }}" hint-placeholder-val="{{ false }}">
+          <div style="flex:1;min-height:440px;display:flex;flex-direction:column;justify-content:center;padding:48px 0 24px">
+            <h2 data-in="1" style="margin:0;font-family:'Inter',system-ui,sans-serif;font-weight:600;font-size:{{ g.finFs }}px;line-height:1.02;letter-spacing:-0.05em">C’est parti.<span aria-hidden="true" style="position:relative;display:inline-block;width:0;height:0;vertical-align:top;margin-left:.2em"><span style="position:absolute;left:-.06em;top:.18em;width:max(3px,.07em);height:.3em;transform-origin:50% 0;transform:rotate(-100deg) translateY(.16em)"><span data-bar="f" style="display:block;width:100%;height:100%;border-radius:3px;background:#FFC531;transform-origin:top"></span></span><span style="position:absolute;left:-.06em;top:.18em;width:max(3px,.07em);height:.42em;transform-origin:50% 0;transform:rotate(-138deg) translateY(.16em)"><span data-bar="f" style="display:block;width:100%;height:100%;border-radius:3px;background:#FFC531;transform-origin:top"></span></span><span style="position:absolute;left:-.06em;top:.18em;width:max(3px,.07em);height:.3em;transform-origin:50% 0;transform:rotate(-176deg) translateY(.16em)"><span data-bar="f" style="display:block;width:100%;height:100%;border-radius:3px;background:#FFC531;transform-origin:top"></span></span></span></h2>
+            <p data-in="1" style="margin:0;padding-top:18px;max-width:26em;font-family:'Inter',system-ui,sans-serif;font-size:{{ g.lead }}px;line-height:1.3;color:#8A8A8A;text-wrap:pretty;letter-spacing:-0.05em">{{ finA }} <span style="color:#EDEDED">Ta page Carnet arrive.</span></p>
+            <div data-in="1" style="display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding-top:32px">
+              <sc-if value="{{ hasDone }}" hint-placeholder-val="{{ false }}">
+                <button onClick="{{ done }}" style="height:46px;padding:0 22px;border-radius:99px;border:0;background:#EDEDED;color:#141414;font:600 14px 'Inter',system-ui,sans-serif;cursor:pointer" style-hover="background:#FFFFFF">Ouvrir mon Carnet</button>
+                <span style="display:block;width:180px;height:2px;border-radius:2px;background:#2A2A2A;overflow:hidden"><span data-auto="1" style="display:block;height:100%;background:#FFC531;transform-origin:left center;transform:scaleX(0)"></span></span>
+              </sc-if>
+              <sc-if value="{{ noDone }}" hint-placeholder-val="{{ true }}">
+                <button onClick="{{ restart }}" style="height:40px;padding:0 18px;border-radius:99px;border:0;background:#232323;color:#EDEDED;font:500 13px 'Inter',system-ui,sans-serif;cursor:pointer" style-hover="background:#2F2F2F">Recommencer la démo</button>
+              </sc-if>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+
+      <sc-if value="{{ hasBar }}" hint-placeholder-val="{{ true }}">
+        <div style="position:sticky;bottom:0;z-index:4;background:rgba(20,20,20,.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid rgba(255,255,255,.08)">
+          <div style="width:100%;max-width:{{ g.colW }}px;margin:0 auto;padding:12px {{ g.px }}px 14px;box-sizing:border-box;display:flex;align-items:center;gap:14px">
+            <sc-if value="{{ isFeuille }}" hint-placeholder-val="{{ true }}">
+              <div style="flex:1;min-width:0;display:flex;align-items:center;gap:12px">
+                <sc-if value="{{ hasPeek }}"><span style="flex:none;display:flex;align-items:center;padding-left:6px"><sc-for list="{{ peek }}" as="l" hint-placeholder-count="0"><span style="width:26px;height:26px;margin-left:-6px;border-radius:50%;background:{{ l.bg }};box-shadow:0 0 0 2px #141414"></span></sc-for></span></sc-if>
+                <span style="min-width:0;display:flex;flex-direction:column;gap:2px"><span data-live="{{ stat1 }}" style="font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ stat1 }}</span><span style="font-size:13px;color:#8A8A8A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ stat2 }}</span></span>
+              </div>
+            </sc-if>
+            <sc-if value="{{ isGrand }}" hint-placeholder-val="{{ false }}">
+              <div style="flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)">
+                <sc-if value="{{ meEmpty }}"><span style="font-family:'Inter',system-ui,sans-serif;font-size:18px;color:#8A8A8A;white-space:nowrap">Ton carnet est vide, pour l’instant.</span></sc-if>
+                <div data-mq="me" data-mqk="{{ meKey }}" style="display:flex;width:max-content">
+                  <div style="display:flex;align-items:center;gap:18px;padding-right:18px">
+                    <sc-for list="{{ me }}" as="m" hint-placeholder-count="0"><span style="flex:none;display:flex;align-items:center;gap:8px;white-space:nowrap"><span style="flex:none;width:20px;height:20px;border-radius:5px;background:{{ m.logo }}"></span><span style="font-family:'Inter',system-ui,sans-serif;font-size:19px;color:#EDEDED">{{ m.name }}</span></span></sc-for>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:18px;padding-right:18px">
+                    <sc-for list="{{ me2 }}" as="m" hint-placeholder-count="0"><span style="flex:none;display:flex;align-items:center;gap:8px;white-space:nowrap"><span style="flex:none;width:20px;height:20px;border-radius:5px;background:{{ m.logo }}"></span><span style="font-family:'Inter',system-ui,sans-serif;font-size:19px;color:#EDEDED">{{ m.name }}</span></span></sc-for>
+                  </div>
+                </div>
+              </div>
+            </sc-if>
+            <sc-if value="{{ hasBack }}" hint-placeholder-val="{{ false }}"><button onClick="{{ back }}" style="flex:none;height:44px;padding:0 16px;border-radius:99px;border:0;background:#232323;color:#EDEDED;font:500 14px 'Inter',system-ui,sans-serif;cursor:pointer" style-hover="background:#2F2F2F">Retour</button></sc-if>
+            <button onClick="{{ next }}" disabled="{{ nextDis }}" style="flex:none;height:44px;padding:0 22px;border-radius:99px;border:0;background:#EDEDED;color:#141414;opacity:{{ nextOp }};font:600 14px 'Inter',system-ui,sans-serif;cursor:pointer;transition:opacity .25s ease" style-hover="background:#FFFFFF">{{ nextTx }}</button>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:390,&quot;height&quot;:800},&quot;variant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Feuille&quot;,&quot;Grand&quot;],&quot;default&quot;:&quot;Feuille&quot;,&quot;tsType&quot;:&quot;'Feuille'|'Grand'&quot;},&quot;plein&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;onDone&quot;:{&quot;editor&quot;:null,&quot;tsType&quot;:&quot;(r: {urls: string[], folders: {name: string, urls: string[]}[]}) =&gt; void&quot;}}">
+const EO = 'cubic-bezier(.22,1,.36,1)';
+const pl = (n, w) => n + ' ' + w + (n > 1 && !/[sxz]$/.test(w) ? 's' : '');
+const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const logo = (d) => { const E = window.CarnetEngine, u = E && E.logo ? E.logo(d) : 'https://www.google.com/s2/favicons?domain=' + d + '&sz=128'; return /^data:/.test(u) ? 'center / cover no-repeat url("' + u + '")' : 'center / 64% no-repeat url("' + u + '"), #FFFFFF'; };
+const BG = (u) => u ? 'center / cover no-repeat url("' + String(u).replace(/"/g, '%22') + '")' : 'none';
+const S0 = () => ({ step: 1, sel: {}, open: null, anim: false, closing: null, srcOpen: null, more: {}, q: '', mode: null, names: {}, drop: {}, folders: [], draft: '', mOpen: null });
+
+class Component extends DCLogic {
+  state = { ...S0(), w: 390, over: {}, bk: [{ u: '', op: 0 }, { u: '', op: 0 }], bi: 0 };
+  rootRef = React.createRef();
+  scRef = React.createRef();
+  feeds = {}; fErr = {}; fReq = {}; badImg = {}; _seen = new WeakSet();
+  variant() { return this.props.variant === 'Grand' ? 'Grand' : 'Feuille'; }
+  componentDidMount() {
+    this._trL = () => { const T = window.CarnetTraduction; if (!T || this._dead) return; let ch = false; Object.values(this.feeds).forEach(a => (a || []).forEach(x => { if (T.apply(x)) ch = true; })); if (ch) this.forceUpdate(); };
+    window.addEventListener('carnet-traduit', this._trL);
+    const el = this.rootRef.current;
+    if (el && window.ResizeObserver) { this._ro = new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w && w !== this.state.w) this.setState({ w }); }); this._ro.observe(el); }
+    if (!window.CARNET_CATALOG) this._poll = setInterval(() => { if (window.CARNET_CATALOG) { clearInterval(this._poll); this.forceUpdate(); } }, 100);
+    this.fx();
+  }
+  componentDidUpdate() { this.fx(); }
+  componentWillUnmount() { this._dead = true; window.removeEventListener('carnet-traduit', this._trL); if (this._ro) this._ro.disconnect(); clearInterval(this._poll); clearTimeout(this._ct); clearTimeout(this._lt); if (this._auto) this._auto.cancel(); }
+  data() {
+    if (this._D) return this._D;
+    const TH = window.CARNET_THEMES, CAT = window.CARNET_CATALOG, POP = window.CARNET_POP || {};
+    if (!TH || !CAT) return null;
+    const all = CAT.map((s, i) => ({ k: 's' + i, n: s.n, d: s.d, x: s.x || s.s || '', t: s.t, s: s.s, u: s.u }));
+    const by = {}; all.forEach(s => (by[s.t] = by[s.t] || []).push(s));
+    const rank = (s) => { const l = POP[s.t] || [], i = l.indexOf(s.n); return i < 0 ? 999 : i; };
+    const themes = TH.filter(t => by[t.id]).map(t => ({ id: t.id, name: t.name, desc: t.desc || '', ks: by[t.id].slice().sort((a, b) => rank(a) - rank(b)) }));
+    const map = Object.fromEntries(all.map(s => [s.k, s])), thName = Object.fromEntries(themes.map(t => [t.id, t.name]));
+    return (this._D = { all, themes, map, thName });
+  }
+  geo() {
+    const G = this.variant() === 'Grand', cw = this.state.w || 390, wide = cw >= 900, maxW = G ? 860 : 720, sheet = wide && this.props.plein === false;
+    const w = wide ? maxW : cw, mob = w < 560, px = mob ? 20 : 40, iw = w - 2 * px;
+    const cl = (a, v, b) => Math.round(Math.min(b, Math.max(a, v)));
+    return { wide: sheet, colW: wide ? maxW : 100000, sheetW: sheet ? maxW : 100000, sheetM: sheet ? '40px auto' : '0', sheetMinH: sheet ? 'calc(100% - 80px)' : '100%', sheetSh: sheet ? '0 40px 120px -30px rgba(0,0,0,.75)' : 'none',
+      padT: wide ? 30 : 18, px, ind: G ? 44 : 38, numW: G ? 34 : 28,
+      h1: G ? cl(42, iw * 0.115, 84) : (mob ? 24 : 28), h1Lh: G ? '1' : '1.22', h1Ls: G ? '-.03em' : '-.005em', h1Pt: G ? 40 : 30,
+      lead: G ? (mob ? 21 : 24) : (mob ? 24 : 28), leadPt: G ? 16 : 0,
+      thFs: G ? cl(28, iw * 0.072, 46) : (mob ? 22 : 24), srcFs: G ? cl(24, iw * 0.06, 38) : (mob ? 21 : 23),
+      thPad: G ? 20 : 15, srcPad: G ? 16 : 12, finFs: G ? cl(76, iw * 0.21, 172) : cl(52, iw * 0.15, 96), secPt: G ? 48 : 36 };
+  }
+  loadF(s, back) {
+    if (back) this._wantBack = s.k;
+    if (this.feeds[s.k]) { if (back) this.backFrom(s.k); return; }
+    if (this.fReq[s.k] || !s.u) return; const E = window.CarnetEngine; if (!E || !E.loadFeed) { this.fErr[s.k] = 1; return; }
+    this.fReq[s.k] = 1;
+    E.loadFeed(s.u, { max: 8 }).then(r => { if (this._dead) return; this.feeds[s.k] = (r && r.items) || []; if (this._wantBack === s.k) this.backFrom(s.k); this.forceUpdate(); })
+      .catch(() => { if (this._dead) return; this.fErr[s.k] = 1; this.forceUpdate(); });
+  }
+  backFrom(k) { const it = (this.feeds[k] || []).find(x => x.img && !this.badImg[x.img]); if (it) this.setBack(it.img); }
+  setBack(u) {
+    if (!this._wide) return; const st = this.state; if (st.bk[st.bi].u === u) return;
+    const img = new Image();
+    img.onload = () => { if (this._dead) return; const ni = 1 - this.state.bi;
+      this.setState(s => ({ bk: s.bk.map((x, i) => i === ni ? { u, op: 0 } : x) }), () => requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (!this._dead) this.setState(s => ({ bi: ni, bk: s.bk.map((x, i) => ({ ...x, op: i === ni ? 1 : 0 })) })); }))); };
+    img.src = u;
+  }
+  burst(bars, d0, pulse) {
+    bars.forEach(b => b.getAnimations().forEach(a => a.cancel()));
+    bars.forEach((b, i) => {
+      b.animate([{ scale: '1 0' }, { scale: '1 1.25', offset: .6 }, { scale: '1 1' }], { duration: 560, delay: d0 + (i % 3) * 70, easing: EO, fill: 'backwards' });
+      if (pulse) b.animate([{ scale: '1 1' }, { scale: '1 .68' }, { scale: '1 1' }], { duration: 2400, delay: d0 + 1500 + (i % 3) * 200, iterations: Infinity, easing: 'ease-in-out' });
+    });
+  }
+  intro() {
+    const sc = this.scRef.current; if (!sc) return; this._introAt = Date.now(); sc.scrollTop = 0;
+    sc.querySelectorAll('[data-in]').forEach((el, i) => { el.getAnimations().forEach(a => a.cancel());
+      el.animate([{ opacity: 0, transform: 'translateY(18px)', filter: 'blur(8px)' }, { opacity: 1, transform: 'none', filter: 'blur(0px)' }], { duration: 820, delay: 60 + i * 80, easing: EO, fill: 'backwards' }); });
+    sc.querySelectorAll('[data-ap]').forEach(el => this._seen.add(el));
+    this.burst(sc.querySelectorAll('[data-bar="h"]'), 640, true);
+    if (this.state.step === 3) { this.burst(sc.querySelectorAll('[data-bar="f"]'), 520, true); this.autoGo(); }
+  }
+  autoGo() {
+    const el = this.scRef.current && this.scRef.current.querySelector('[data-auto]'); if (!el || typeof this.props.onDone !== 'function') return;
+    if (this._auto) this._auto.cancel();
+    this._auto = el.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 3600, delay: 1000, easing: 'linear', fill: 'forwards' });
+    this._auto.onfinish = () => { if (!this._dead && this.state.step === 3) this.done(); };
+  }
+  fx() {
+    const sc = this.scRef.current, D = this.data(); if (!sc || !D) return;
+    const st = this.state;
+    if (this._wide && !this._boot) { this._boot = true; const t = D.themes[0]; if (t && t.ks[0]) this.loadF(t.ks[0], true); }
+    if (this._inStep !== st.step) { this._inStep = st.step; this.intro(); }
+    const prev = this._ps || {};
+    Object.keys(st.sel).forEach(k => { if (st.sel[k] && !prev[k]) this.burst(sc.querySelectorAll('[data-bar="' + k + '"]'), 0, false); });
+    this._ps = st.sel;
+    sc.querySelectorAll('[data-ap]').forEach(el => { if (this._seen.has(el)) return; this._seen.add(el);
+      el.animate([{ opacity: 0, transform: 'translateY(16px)', filter: 'blur(6px)' }, { opacity: 1, transform: 'none', filter: 'blur(0px)' }], { duration: 640, easing: EO, fill: 'backwards' }); });
+    sc.querySelectorAll('[data-live]').forEach(el => { const v = el.getAttribute('data-live'); if (el.__lv === undefined) { el.__lv = v; return; } if (el.__lv === v) return; el.__lv = v;
+      el.animate([{ opacity: 0, transform: 'translateY(-7px)' }, { opacity: 1, transform: 'none' }], { duration: 460, easing: EO }); });
+    sc.querySelectorAll('[data-mq]').forEach(tr => {
+      const id = tr.getAttribute('data-mq'), a = tr.firstElementChild, box = tr.parentElement; if (!a || !box) return;
+      const all = tr.hasAttribute('data-mqall'), over = all || a.offsetWidth > box.clientWidth - 4;
+      if (!all && !!st.over[id] !== over) { this.setState(s => ({ over: { ...s.over, [id]: over } })); return; }
+      const k = tr.getAttribute('data-mqk') + '|' + over + '|' + a.offsetWidth;
+      if (tr.__k === k) return; tr.__k = k; tr.getAnimations().forEach(x => x.cancel()); if (!over || !a.offsetWidth) return;
+      const W = a.offsetWidth, fr = [{ transform: 'translateX(0px)' }, { transform: 'translateX(' + (-W) + 'px)' }];
+      const an = tr.animate(tr.getAttribute('data-mqd') === '-1' ? fr.reverse() : fr, { duration: W / 34 * 1000, iterations: Infinity });
+      tr.onpointerenter = () => an.pause(); tr.onpointerleave = () => an.play();
+    });
+  }
+  goStep(n) {
+    const sc = this.scRef.current; if (this._leaving) return;
+    if (!sc) { this.setState({ step: n }); return; }
+    this._leaving = true;
+    const els = [...sc.querySelectorAll('[data-in],[data-ap]')].filter(el => el.getBoundingClientRect().top < sc.getBoundingClientRect().bottom).slice(0, 7);
+    els.forEach((el, i) => el.animate([{ opacity: 1, transform: 'none', filter: 'blur(0px)' }, { opacity: 0, transform: 'translateY(-16px)', filter: 'blur(6px)' }], { duration: 300, delay: i * 30, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' }));
+    this._lt = setTimeout(() => { this._leaving = false; if (this._dead) return; this.setState({ step: n, open: null, closing: null, srcOpen: null, q: '' }); }, 300 + els.length * 30);
+  }
+  tog(s, e) {
+    if (e && e.stopPropagation) e.stopPropagation();
+    const on = !this.state.sel[s.k]; this.setState(x => ({ sel: { ...x.sel, [s.k]: on } }));
+    const b = e && e.currentTarget; if (b && b.animate) b.animate([{ transform: 'scale(1)' }, { transform: 'scale(.9)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 420, easing: EO });
+    if (on && this._wide) this.loadF(s, true);
+  }
+  tapTh(id, el) {
+    const st = this.state, sc = this.scRef.current;
+    clearTimeout(this._ct);
+    if (st.open === id) { this.setState({ open: null, closing: id, srcOpen: null }); this._ct = setTimeout(() => this.setState({ closing: null }), 560); return; }
+    const before = el ? el.getBoundingClientRect().top : 0;
+    this.setState({ open: id, anim: false, closing: null, srcOpen: null }, () => {
+      if (el && sc) sc.scrollTop += el.getBoundingClientRect().top - before;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        this.setState({ anim: true });
+        if (!sc) return;
+        sc.querySelectorAll('[data-rw="' + id + '"]').forEach((r, i) => r.animate([{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: 60 + i * 45, easing: EO, fill: 'backwards' }));
+        if (!el) return;
+        const r = el.getBoundingClientRect(), s = sc.getBoundingClientRect(), rel = r.top - s.top;
+        if (rel < 0 || rel > s.height * 0.4) sc.scrollTo({ top: sc.scrollTop + rel - 12, behavior: 'smooth' });
+      }));
+    });
+  }
+  mkF(name, ks) { const id = 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+    this.setState(s => ({ folders: [...s.folders, { id, name, ks: ks || [] }], draft: '', mOpen: id }), () => this.popF(id)); }
+  popF(id) { requestAnimationFrame(() => { const sc = this.scRef.current; if (!sc) return;
+    sc.querySelectorAll('[data-fw="' + id + '"]').forEach((b, i) => b.animate([{ opacity: 0, transform: 'translateY(10px) scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 480, delay: 80 + i * 35, easing: EO, fill: 'backwards' })); }); }
+  byTheme() { const D = this.data(), st = this.state; return D.themes.map(t => ({ id: t.id, name: t.name, ks: t.ks.filter(s => st.sel[s.k]) })).filter(t => t.ks.length); }
+  modeOf() { return this.state.mode || (this.byTheme().length > 1 ? 'theme' : 'one'); }
+  done() {
+    const D = this.data(); if (!D || typeof this.props.onDone !== 'function' || this._did) return; this._did = true;
+    const st = this.state, mode = this.modeOf();
+    const folders = mode === 'one' ? [] : mode === 'mine' ? st.folders.map(f => ({ name: String(f.name || '').trim() || 'Sans nom', urls: f.ks.filter(k => st.sel[k] && D.map[k]).map(k => D.map[k].u).filter(Boolean) })) : this.byTheme().filter(t => !st.drop[t.id]).map(t => ({ name: String(st.names[t.id] ?? t.name).trim() || t.name, urls: t.ks.map(s => s.u).filter(Boolean) }));
+    this.props.onDone({ urls: D.all.filter(x => st.sel[x.k]).map(x => x.u).filter(Boolean), folders });
+  }
+  renderVals() {
+    const D = this.data(), st = this.state, G = this.variant() === 'Grand', g = this.geo(); this._wide = g.wide;
+    const hasDone = typeof this.props.onDone === 'function', hr = new Date().getHours();
+    const hello = hr >= 5 && hr < 12 ? 'Bonjour.' : hr >= 12 && hr < 18 ? 'Bon après-midi.' : 'Bonsoir.';
+    const restart = () => { if (this._auto) this._auto.cancel(); this._did = false; this.setState(S0()); };
+    const base = { rootRef: this.rootRef, scRef: this.scRef, g, hello, isFeuille: !G, isGrand: G, hasDone, noDone: !hasDone, done: () => this.done(), restart,
+      backs: st.bk.map(x => ({ bg: BG(x.u), op: String(x.op) })) };
+    if (!D) return { ...base, notReady: true, isS1: false, isS2: false, isS3: false, hasBar: false, canSkip: false, stepL: '', p1: '0%', p2: '0%' };
+    const sel = st.sel, selK = D.all.filter(s => sel[s.k]), nSel = selK.length, step = st.step, nTh = new Set(selK.map(s => s.t)).size;
+    const order = Object.keys(sel).filter(k => sel[k] && D.map[k]);
+    const rel = (d) => { const m = Math.round((Date.now() - d) / 60e3); if (!(m >= 0)) return ''; if (m < 60) return 'il y a ' + Math.max(1, m) + ' min'; const h = Math.round(m / 60); if (h < 24) return 'il y a ' + h + ' h'; const j = Math.round(h / 24); return j < 2 ? 'hier' : 'il y a ' + j + ' j'; };
+    const row = (s) => { const open = st.srcOpen === s.k, f = this.feeds[s.k], err = !!this.fErr[s.k], wait = open && !f && !err, its = (f || []).slice(0, 3);
+      return { openS: String(open), rows: open ? '1fr' : '0fr', bodyOp: open ? '1' : '0', bodyY: open ? '0px' : '-10px', plusR: open ? 'rotate(45deg)' : 'none', skel: wait ? [0, 1, 2] : [], none: open && !wait && !its.length,
+        arts: open ? its.map(it => { const u = it.img && !this.badImg[it.img] ? it.img : ''; return { t: it.t, link: it.link || '#', img: u, hasImg: !!u, when: [s.n, rel(it.date)].filter(Boolean).join(' · '), imgErr: () => { this.badImg[u] = 1; this.forceUpdate(); } }; }) : [],
+        tapRow: () => { const was = this.state.srcOpen === s.k; if (!was) this.loadF(s, true); this.setState({ srcOpen: was ? null : s.k }); } }; };
+    const src = (s) => { const on = !!sel[s.k];
+      return { k: s.k, name: s.n, desc: s.x || D.thName[s.t] || '', thName: D.thName[s.t] || '', logo: logo(s.d), on, onS: String(on), nameC: on ? '#FFFFFF' : '#EDEDED',
+        btnTx: on ? 'Suivi' : 'Suivre', btnBg: on ? '#EDEDED' : '#232323', btnFg: on ? '#141414' : '#EDEDED', toggle: (e) => this.tog(s, e), ...row(s) }; };
+    const stepL = step === 1 ? '1 sur 2 · Tes sources' : step === 2 ? '2 sur 2 · Le rangement' : 'C’est prêt';
+    const out = { ...base, notReady: false, isS1: step === 1, isS2: step === 2, isS3: step === 3, hasBar: step < 3, stepL,
+      p1: step === 1 ? (nSel ? '55%' : '14%') : '100%', p2: step === 2 ? '50%' : step === 3 ? '100%' : '0%',
+      canSkip: step === 2, skip: () => { this.setState({ mode: 'one' }); this.goStep(3); }, hasBack: step === 2, back: () => this.goStep(1),
+      peek: order.slice(-4).map(k => ({ bg: logo(D.map[k].d) })), hasPeek: nSel > 0,
+      me: order.map(k => ({ name: D.map[k].n, logo: logo(D.map[k].d) })), meKey: order.join(','), meEmpty: !nSel };
+    out.me2 = st.over.me ? out.me : [];
+    if (step === 1) {
+      const q = norm(st.q).trim(), matches = q ? D.all.filter(s => norm(s.n + ' ' + s.x + ' ' + (s.s || '') + ' ' + (D.thName[s.t] || '')).includes(q)) : [];
+      const pick = []; D.themes.forEach(t => t.ks.slice(0, 2).forEach(s => pick.push(s)));
+      const chip = (s) => { const on = !!sel[s.k]; return { name: s.n, logo: logo(s.d), onS: String(on), bg: on ? '#EDEDED' : '#232323', fg: on ? '#141414' : '#EDEDED', dot: on ? '#C98F00' : '#4A4A4A', go: (e) => this.tog(s, e) }; };
+      const themes = D.themes.map((t, i) => {
+        const n = t.ks.length, nS = t.ks.filter(s => sel[s.k]).length, allOn = nS === n, open = st.open === t.id, closing = st.closing === t.id, lim = st.more[t.id] ? n : 8;
+        return { id: t.id, num: String(i + 1).padStart(2, '0'), name: t.name, desc: t.desc, count: String(n), hasSel: nS > 0, selTx: nS + (nS > 1 ? ' suivies' : ' suivie'),
+          openS: String(open), rendered: open || closing, rows: open && st.anim ? '1fr' : '0fr', bodyOp: open && st.anim ? '1' : '0', tr: open || closing ? 'grid-template-rows .55s ' + EO : 'none',
+          c: open ? '#FFFFFF' : '#EDEDED', plusR: open ? 'rotate(45deg)' : 'none', plusBg: open ? '#EDEDED' : '#232323', plusFg: open ? '#141414' : '#EDEDED',
+          tap: (e) => this.tapTh(t.id, e.currentTarget), srcs: open || closing ? t.ks.slice(0, lim).map(src) : [],
+          hasMore: n > lim, moreTx: 'Les ' + (n - lim) + ' autres', showMore: () => this.setState(s => ({ more: { ...s.more, [t.id]: true } })),
+          allTx: allOn ? 'Tout retirer' : 'Tout suivre', fAll: (e) => { if (e && e.stopPropagation) e.stopPropagation(); this.setState(s => ({ sel: { ...s.sel, ...Object.fromEntries(t.ks.map(x => [x.k, !allOn])) } })); } };
+      });
+      Object.assign(out, { cat1: pick.filter((_, i) => i % 2 === 0).map(chip), cat2: pick.filter((_, i) => i % 2 === 1).map(chip),
+        q: st.q, hasQ: !!q, noQ: !q, setQ: (e) => this.setState({ q: e.target.value, srcOpen: null }), clearQ: () => this.setState({ q: '', srcOpen: null }),
+        results: matches.slice(0, 30).map(src), noRes: !!q && !matches.length, resMeta: matches.length ? pl(matches.length, 'source') + (matches.length > 30 ? ', les 30 premières.' : '.') : 'Aucune.',
+        thSub: D.themes.length + ' thèmes, ' + D.all.length + ' sources.', themes,
+        stat1: nSel ? pl(nSel, 'source') + ' · ' + pl(nTh, 'thème') : 'Rien de suivi pour l’instant.', stat2: nSel ? 'Continue quand tu veux.' : 'Suis au moins une source.',
+        nextTx: 'Continuer', next: () => { if (nSel) this.goStep(2); }, nextDis: !nSel, nextOp: nSel ? '1' : '0.35' });
+      return out;
+    }
+    const bt = this.byTheme(), mode = this.modeOf(), kept = bt.filter(t => !st.drop[t.id]), loose = bt.filter(t => st.drop[t.id]);
+    const nm = (t) => st.names[t.id] ?? t.name;
+    if (step === 2) {
+      const opt = (id, n, t, d) => { const on = mode === id; return { n, t, d, onS: String(on), c: on ? '#FFFFFF' : '#B5B5B5', ring: on ? '#FFC531' : '#4A4A4A', dotS: on ? '1' : '0', go: () => this.setState({ mode: id }) }; };
+      Object.assign(out, {
+        opts: [opt('one', '01', 'Tout ensemble', 'Un seul fil, du plus récent au plus ancien.'),
+          opt('theme', '02', 'Par thème', bt.length > 1 ? pl(bt.length, 'dossier') + ' tout prêts : ' + bt.slice(0, 3).map(nm).join(', ') + (bt.length > 3 ? '…' : '.') : 'Un dossier par thème. Tu n’en suis qu’un pour l’instant.'),
+          opt('mine', '03', 'Mes dossiers', 'Tu les crées, tu les nommes, tu choisis ce qui va dedans.')],
+        isTheme: mode === 'theme', isOne: mode === 'one', isMine: mode === 'mine',
+        fold: kept.map(t => ({ name: nm(t), inH: Math.round(g.thFs * 1.3), count: pl(t.ks.length, 'source'), list: t.ks.map(s => s.n).join(', '), dropL: 'Ne pas ranger « ' + nm(t) + ' »',
+          rename: (e) => { const v = e.target.value; this.setState(s => ({ names: { ...s.names, [t.id]: v } })); },
+          drop: () => this.setState(s => ({ drop: { ...s.drop, [t.id]: true } })) })),
+        hasLoose: loose.length > 0, looseList: loose.flatMap(t => t.ks.map(s => s.n)).join(', '), undrop: () => this.setState({ drop: {} }),
+        oneSub: pl(nSel, 'source') + ', du plus récent au plus ancien.', oneList: selK.map(s => ({ name: s.n, logo: logo(s.d) })),
+        stat1: mode === 'one' || !kept.length ? 'Tout ensemble' : pl(kept.length, 'dossier'), stat2: pl(nSel, 'source') + (mode === 'theme' && loose.length ? ' · ' + loose.reduce((a, t) => a + t.ks.length, 0) + ' hors dossier' : ''),
+        nextTx: 'C’est parti', next: () => this.goStep(3), nextDis: false, nextOp: '1' });
+      if (mode === 'mine') {
+        const fs = st.folders, inF = (k) => fs.some(f => f.ks.includes(k)), mLoose = selK.filter(s => !inF(s.k)), inH = Math.round(g.thFs * 1.3);
+        const names = new Set(fs.map(f => norm(f.name).trim()));
+        const thS = [...new Set(mLoose.map(s => s.t))].map(id => ({ name: D.thName[id], ks: mLoose.filter(s => s.t === id).map(s => s.k) })).filter(x => x.name && !names.has(norm(x.name)));
+        const gen = ['Le matin', 'À creuser', 'Le week-end', 'Pour le travail'].filter(n => !names.has(norm(n))).map(name => ({ name, ks: [] }));
+        const dn = st.draft.trim(), create = () => { if (dn) this.mkF(dn, []); };
+        const sugg = [...thS.slice(0, 3), ...gen].slice(0, 5).map(x => ({ name: x.name, n: String(x.ks.length), hasN: x.ks.length > 0, go: () => this.mkF(x.name, x.ks) }));
+        const bump = (b) => { if (b && b.animate) b.animate([{ transform: 'scale(1)' }, { transform: 'scale(.9)' }, { transform: 'scale(1.06)' }, { transform: 'scale(1)' }], { duration: 420, easing: EO }); };
+        Object.assign(out, { inH, newNum: String(fs.length + 1).padStart(2, '0'), draft: st.draft, draftPh: fs.length ? 'Un autre dossier…' : 'Nomme ton premier dossier…',
+          setDraft: (e) => this.setState({ draft: e.target.value }), draftKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); create(); } },
+          create, createDis: !dn, createBg: dn ? '#EDEDED' : '#232323', createFg: dn ? '#141414' : '#6B6B6B',
+          mineSub: fs.length ? 'Touche un dossier pour y mettre tes sources.' : 'Donne-leur un nom, puis remplis-les.',
+          sugg, hasSugg: sugg.length > 0,
+          mf: fs.map((f, i) => { const open = st.mOpen === f.id, ks = f.ks.filter(k => sel[k] && D.map[k]);
+            return { id: f.id, num: String(i + 1).padStart(2, '0'), name: f.name, count: String(ks.length), openS: String(open),
+              list: ks.length ? ks.map(k => D.map[k].n).join(', ') : open ? 'Touche des sources ci-dessous.' : 'Vide. Touche-le pour le remplir.', listC: ks.length ? '#8A8A8A' : '#FFC531',
+              rows: open ? '1fr' : '0fr', bodyOp: open ? '1' : '0', plusR: open ? 'rotate(45deg)' : 'none', plusBg: open ? '#EDEDED' : '#232323', plusFg: open ? '#141414' : '#EDEDED',
+              tap: () => { const o = this.state.mOpen === f.id; this.setState({ mOpen: o ? null : f.id }, () => { if (!o) this.popF(f.id); }); },
+              stop: (e) => e.stopPropagation(), delL: 'Supprimer « ' + (f.name || 'Sans nom') + ' »',
+              rename: (e) => { const v = e.target.value; this.setState(s => ({ folders: s.folders.map(x => x.id === f.id ? { ...x, name: v } : x) })); },
+              del: (e) => { e.stopPropagation(); this.setState(s => ({ folders: s.folders.filter(x => x.id !== f.id), mOpen: s.mOpen === f.id ? null : s.mOpen })); },
+              pillHint: selK.some(s => f.ks.includes(s.k) || !inF(s.k)) ? 'Touche une source pour la ranger ici' : 'Toutes tes sources sont déjà rangées.',
+              pills: selK.filter(s => f.ks.includes(s.k) || !inF(s.k)).map(s => { const on = f.ks.includes(s.k), oth = [];
+                return { name: s.n, logo: logo(s.d), onS: String(on), bg: on ? '#EDEDED' : '#232323', fg: on ? '#141414' : '#EDEDED', hasAlso: oth.length > 0, also: oth.join(', '), alsoC: on ? '#5A5A5A' : '#8A8A8A',
+                  go: (e) => { bump(e && e.currentTarget); this.setState(x => ({ folders: x.folders.map(y => y.id === f.id ? { ...y, ks: y.ks.includes(s.k) ? y.ks.filter(z => z !== s.k) : [...y.ks, s.k] } : y) })); } }; }) }; }),
+          hasMLoose: fs.length > 0 && mLoose.length > 0, mAllFiled: fs.length > 0 && !mLoose.length, mLooseN: pl(mLoose.length, 'source'),
+          mLooseList: mLoose.map(s => s.n).join(', '), mLooseHint: 'Elles iront dans « Non rangés ».',
+          stat1: fs.length ? pl(fs.length, 'dossier') : 'Aucun dossier pour l’instant', stat2: pl(nSel, 'source') + (fs.length && mLoose.length ? ' · ' + mLoose.length + ' à ranger' : '') });
+      }
+      return out;
+    }
+    const nF = mode === 'mine' ? st.folders.length : mode === 'one' ? 0 : kept.length;
+    out.finA = pl(nSel, 'source') + ', ' + (!nF ? 'un seul fil' : pl(nF, 'dossier')) + '. Je les lis pour toi, et dès ton prochain passage je saurai ce que tu as déjà vu.';
+    return out;
+  }
+}
+</script>
+</body>
+</html>

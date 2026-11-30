@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,200..500,0..1,-50..200&display=block" rel="stylesheet">
+<style>body{margin:0}[data-pc-solo="1"]{--acc:#1F3A68;--frame:#E8E8ED;--bg:#F5F5F7;--surface:#FFFFFF;--ink:#1D1D1F;--panel:#FFFFFF;--panel-2:#FAFAFC;--panel-3:#E8E8ED;--stripe-a:#E8E8ED;--stripe-b:#EFEFF2;--hl:color-mix(in oklch,var(--acc) 10%,#FFFFFF);--line:#D2D2D7;--line-soft:#E8E8ED;--line-2:#D2D2D7;--line-3:color-mix(in oklch,var(--acc) 28%,#FFFFFF);--line-4:#C7C7CC;--line-5:#AEAEB2;--t-faint:#A1A1A6;--t2:#333336;--t3:#424245;--t4:#6E6E73;--t5:#6E6E73;--t6:#6E6E73;--t7:#86868B;--err:#9B2C2C;--ok:#2F6149;--hdr:rgba(245,245,247,0.8);--scrim:rgba(18,18,18,0.35);--sh-lg:rgba(18,18,18,0.22);--sh-md:rgba(18,18,18,0.10);--sh-sm:rgba(18,18,18,0.05);--glass:rgba(255,255,255,0.55);--glass-2:rgba(255,255,255,0.85);color-scheme:light;--hov:rgba(18,18,18,0.05);--paddle:rgba(18,18,18,0.07);--paddle-h:rgba(18,18,18,0.12);--paddle-fg:rgba(18,18,18,0.64);--acc:#1F3A68;--ui:'Inter',system-ui,sans-serif}:root[data-theme="dark"] [data-pc-solo="1"]{--frame:#1C1C1E;--bg:#000000;--surface:#1C1C1E;--ink:#F5F5F7;--panel:#1C1C1E;--panel-2:#2C2C2E;--panel-3:#3A3A3C;--stripe-a:#1d1d1f;--stripe-b:#242426;--hl:color-mix(in oklch,var(--acc) 18%,#1d1d1f);--line:#38383A;--line-soft:#2C2C2E;--line-2:#424245;--line-3:#48484a;--line-4:#6e6e73;--line-5:#86868b;--t-faint:#6e6e73;--t2:#e8e8ed;--t3:#d2d2d7;--t4:#a1a1a6;--t5:#a1a1a6;--t6:#86868b;--t7:#86868b;--err:#ff6961;--ok:#30d158;--hdr:rgba(0,0,0,0.72);--scrim:rgba(0,0,0,0.6);--sh-lg:rgba(0,0,0,0.6);--sh-md:rgba(0,0,0,0.5);--sh-sm:rgba(0,0,0,0.4);--glass:rgba(255,255,255,0.1);--glass-2:rgba(255,255,255,0.2);color-scheme:dark;--hov:rgba(255,255,255,0.07);--paddle:rgba(255,255,255,0.1);--paddle-h:rgba(255,255,255,0.16);--paddle-fg:rgba(255,255,255,0.76);--acc:#9DB5DE}[data-pc-solo="1"]{--band:#EEF4FA}:root[data-theme="dark"] [data-pc-solo="1"]{--band:#161617}[data-podcast-root]{--pc-acc:var(--acc)}[data-podcast-root] a{color:var(--ink);text-decoration:none}[data-podcast-root] a:hover{color:var(--acc)}[data-podcast-root] ::-webkit-scrollbar{height:0}[data-podcast-root] button,[data-podcast-root] input{font-family:inherit}@keyframes pcShimmer{0%{background-position:150% 0}100%{background-position:-50% 0}}</style>
+</helmet>
+
+<div ref="{{ rootRef }}" data-podcast-root="" data-pc-solo="{{ solo }}" style="-webkit-font-smoothing:antialiased;min-height:100vh;background:var(--bg);color:var(--ink);font-family:var(--ui);transition:background .3s ease, color .3s ease;padding-bottom:{{ bottomPad }}">
+
+  <header data-screen-label="Barre Podcasts" style="position:{{ hdrPos }};top:0;z-index:30;background:{{ hdrBg }};backdrop-filter:{{ hdrBlur }};-webkit-backdrop-filter:{{ hdrBlur }};border-bottom:1px solid {{ hdrBd }}">
+    <div style="max-width:1280px;margin:0 auto;padding:{{ L.pad }};height:{{ L.hdrH }};box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px">
+      <div style="flex:1;min-width:0;display:flex;align-items:center;gap:16px">
+        <sc-if value="{{ solo1 }}"><a href="#" onClick="{{ goHome }}" style="display:{{ L.markD }};align-items:baseline;gap:10px;color:var(--ink)" style-hover="color:var(--ink)"><span style="font-family:'Inter',system-ui,sans-serif;font-size:23px;line-height:1;font-weight:600;letter-spacing:-0.04em">Carnet</span><span style="display:{{ L.kickD }};font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--t6)">Podcasts</span></a></sc-if>
+        <nav role="tablist" aria-label="Espace podcasts" style="flex:none;display:flex;gap:2px;padding:3px;border-radius:14px;background:var(--panel-3)">
+          <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2">
+            <button role="tab" aria-selected="{{ t.on }}" onClick="{{ t.go }}" style="height:32px;padding:{{ L.segPad }};border-radius:11px;border:0;background:{{ t.bg }};box-shadow:{{ t.sh }};color:{{ t.fg }};font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .2s ease, color .2s ease">{{ t.label }}</button>
+          </sc-for>
+        </nav>
+      </div>
+      <div style="flex:none;display:flex;align-items:center;gap:8px">
+        <div style="position:relative;height:36px;flex:none;display:flex">
+          <sc-if value="{{ langOpen }}"><div onClick="{{ langClose }}" style="position:fixed;inset:0;z-index:0"></div></sc-if>
+          <button onClick="{{ toggleLang }}" aria-expanded="{{ langOpen }}" aria-label="Pays des classements" style="position:relative;z-index:2;height:36px;box-sizing:border-box;display:flex;align-items:center;gap:8px;padding:0 10px 0 7px;border:1px solid {{ langBtnBd }};border-radius:18px;background:var(--surface);cursor:pointer;white-space:nowrap">
+            <span style="display:flex;align-items:center"><sc-for list="{{ langCur.flags }}" as="fl" hint-placeholder-count="1"><span style="width:20px;height:20px;margin-left:{{ fl.ml }};border-radius:10px;background:{{ fl.bg }};border:1.5px solid var(--surface);box-shadow:0 0 0 0.5px var(--line);box-sizing:border-box"></span></sc-for></span>
+            <span style="display:{{ L.addLabel }};font-size:13.5px;font-weight:600;color:var(--ink)">{{ langCur.label }}</span>
+            <span style="display:flex;color:var(--t4);transform:{{ langChev }};transition:transform .3s ease"><span style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:18px;font-variation-settings:'wght' 400,'opsz' 20">expand_more</span></span>
+          </button>
+          <div style="position:absolute;top:0;right:0;z-index:1;min-width:max(100%,220px);box-sizing:border-box;padding-top:40px;display:flex;flex-direction:column;background:var(--surface);border-radius:18px;box-shadow:0 0 0 0.5px var(--line),0 16px 40px var(--sh-md);overflow:hidden;max-height:{{ langMax }};opacity:{{ langOp }};pointer-events:{{ langPe }};transition:max-height .35s cubic-bezier(.2,.8,.2,1), opacity .25s ease">
+            <span style="padding:0 14px 8px;font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;font-size:10.5px;color:var(--t6)">Classements</span>
+            <sc-for list="{{ langOthers }}" as="o" hint-placeholder-count="6">
+              <button onClick="{{ o.pick }}" style="height:44px;display:flex;align-items:center;gap:10px;padding:0 14px 0 10px;border:0;border-top:1px solid var(--line-soft);background:none;cursor:pointer;white-space:nowrap;text-align:left;transition:background .15s" style-hover="background:var(--hov)">
+                <span style="display:flex;align-items:center"><sc-for list="{{ o.flags }}" as="fl" hint-placeholder-count="1"><span style="width:20px;height:20px;margin-left:{{ fl.ml }};border-radius:10px;background:{{ fl.bg }};border:1.5px solid var(--surface);box-shadow:0 0 0 0.5px var(--line);box-sizing:border-box"></span></sc-for></span>
+                <span style="flex:1;font-size:14px;color:var(--ink)">{{ o.label }}</span>
+                <span style="width:14px;font-size:13px;color:var(--acc)">{{ o.check }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+        <button onClick="{{ openAdd }}" aria-label="Ajouter un podcast" style="height:36px;min-width:36px;padding:{{ L.addPad }};border-radius:18px;border:0;background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;transition:background .2s ease, transform .15s ease" style-hover="background:var(--acc)" style-active="transform:scale(0.97)"><span style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:20px;font-variation-settings:'wght' 500,'opsz' 20">add</span><span style="display:{{ L.addLabel }}">Ajouter</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main style="max-width:1280px;margin:0 auto;padding:{{ L.pad }};box-sizing:border-box">
+
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+      <div data-screen-label="Découvrir">
+        <div style="padding:{{ L.openPt }} 0 {{ L.openPb }};display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px"><span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;font-size:12px;letter-spacing:0.8px;color:var(--t6)">{{ homeEy }}</span><h1 style="margin:0;max-width:14ch;font-size:{{ L.h1 }};line-height:0.98;font-weight:600;letter-spacing:-0.05em;text-wrap:balance">À écouter.</h1><p style="margin:0;max-width:620px;font-size:{{ L.lead }};line-height:1.45;color:var(--t4);text-wrap:balance">{{ homeLead }}</p><div style="align-self:stretch;margin-left:{{ L.gM }};margin-right:{{ L.gM }};padding:{{ L.chipP }};display:flex;gap:8px;flex-wrap:{{ L.chipWrap }};justify-content:{{ L.chipJust }};overflow-x:{{ L.chipOv }};scrollbar-width:none"><sc-for list="{{ cats }}" as="c" hint-placeholder-count="8"><button onClick="{{ c.pick }}" style="flex:none;height:36px;padding:0 16px;border-radius:18px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:13.5px;font-weight:600;white-space:nowrap;cursor:pointer;display:flex;align-items:center;gap:6px;transition:background-color .2s ease, color .2s ease, border-color .2s ease" style-active="transform:scale(0.96)"><span>{{ c.label }}</span><sc-if value="{{ c.n }}"><span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:{{ c.cnt }}">{{ c.n }}</span></sc-if></button></sc-for></div></div>
+
+        <section data-screen-label="À la une" style="display:flex;flex-direction:{{ L.heroDir }};gap:{{ L.heroGap }};align-items:center">
+          <div onClick="{{ playHero }}" style="position:relative;flex:none;width:{{ L.heroArt }};max-width:440px;aspect-ratio:1;border-radius:24px;overflow:hidden;background:{{ heroEpBg }};box-shadow:0 0 0 0.5px var(--line),0 24px 60px var(--sh-md);cursor:pointer">
+            <span style="position:absolute;left:18px;bottom:18px;width:60px;height:60px;border-radius:30px;background:rgba(255,255,255,0.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 6px 18px rgba(0,0,0,0.18);display:flex;align-items:center;justify-content:center;transition:transform .15s ease" style-hover="transform:scale(1.06)" style-active="transform:scale(0.94)">
+              <sc-if value="{{ heroOn }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="#1d1d1f"><path d="M6 5h4v14H6zM14 5h4v14h-4z"></path></svg></sc-if>
+              <sc-if value="{{ heroOff }}" hint-placeholder-val="{{ true }}"><svg width="26" height="26" viewBox="0 0 24 24" fill="#1d1d1f" style="margin-left:2px"><path d="M8 5v14l11-7z"></path></svg></sc-if>
+            </span>
+          </div>
+          <div style="flex:1;min-width:0;width:100%;display:flex;flex-direction:column;gap:16px">
+            <span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--acc)">Épisode à la une · {{ heroPod }}</span>
+            <h2 style="margin:0;max-width:18ch;font-size:{{ L.heroT }};line-height:1.06;font-weight:600;letter-spacing:-0.05em;text-wrap:balance">{{ heroTitle }}</h2>
+            <p style="margin:0;max-width:600px;font-size:17px;line-height:1.5;color:var(--t4);text-wrap:pretty;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden">{{ heroDesc }}</p>
+            <div style="margin-top:6px;display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap">
+              <button onClick="{{ playHero }}" style="height:44px;padding:0 22px;border-radius:22px;border:0;background:var(--ink);color:var(--bg);font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:background .2s ease, transform .15s ease" style-hover="background:var(--acc)" style-active="transform:scale(0.97)">{{ heroLabel }}</button>
+              <a href="#" onClick="{{ heroOpen }}" style="flex:none;display:flex;align-items:center;gap:2px;font-size:15px;font-weight:600;color:var(--acc);white-space:nowrap" style-hover="color:var(--ink)">Voir l’émission<span style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:20px;font-variation-settings:'wght' 400,'opsz' 20">chevron_right</span></a>
+            </div>
+            <span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--t6)">{{ heroMeta }}</span>
+          </div>
+        </section>
+
+        <sc-if value="{{ hasLib }}" hint-placeholder-val="{{ true }}">
+          <section data-screen-label="Vos podcasts" style="padding-top:{{ L.secMt }}">
+            <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px 20px;flex-wrap:wrap"><div style="display:flex;flex-direction:column;gap:14px;min-width:0"><h2 style="margin:0;font-size:{{ L.h2 }};line-height:1;font-weight:600;letter-spacing:-0.05em;text-wrap:balance">Vos podcasts.</h2><span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--t6)">{{ libCount }}</span></div><a href="#" onClick="{{ goLibrary }}" style="flex:none;display:flex;align-items:center;gap:2px;font-size:15px;font-weight:600;color:var(--acc);white-space:nowrap" style-hover="color:var(--ink)">Bibliothèque<span style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:20px;font-variation-settings:'wght' 400,'opsz' 20">chevron_right</span></a></div>
+            <div style="margin-top:28px;display:grid;grid-template-columns:{{ L.gCols }};grid-auto-flow:{{ L.gFlow }};grid-auto-columns:{{ L.gAuto }};gap:{{ L.gGap }};overflow-x:{{ L.gOv }};scroll-snap-type:{{ L.gSnap }};scroll-padding:{{ L.gSp }};scrollbar-width:none;margin-left:{{ L.gM }};margin-right:{{ L.gM }};padding:{{ L.gP }}"><sc-for list="{{ libPreview }}" as="c" hint-placeholder-count="6"><div onClick="{{ c.open }}" style="min-width:0;scroll-snap-align:start;cursor:pointer;display:flex;flex-direction:column;gap:12px"><div style="position:relative;overflow:hidden;aspect-ratio:1;border-radius:14px;background:var(--panel-3);box-shadow:0 0 0 0.5px var(--line);display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.22,1,.36,1)" style-hover="transform:scale(1.025)"><div style="position:absolute;inset:0;background:{{ c.img }};opacity:{{ c.imgOp }};transition:opacity .5s ease"></div><sc-if value="{{ c.loading }}"><div style="position:absolute;inset:0;background:linear-gradient(100deg, transparent 30%, var(--glass-2) 50%, transparent 70%);background-size:200% 100%;animation:pcShimmer 1.8s ease-in-out infinite"></div></sc-if><sc-if value="{{ c.noImg }}"><span style="position:relative;font-family:'Inter',system-ui,sans-serif;font-size:48px;font-weight:600;color:var(--t6);letter-spacing:-0.05em">{{ c.initial }}</span></sc-if></div><div style="display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-size:15px;line-height:1.3;font-weight:600;letter-spacing:-0.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ c.t }}</span><span style="font-size:13px;color:var(--t4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.a }}</span></div></div></sc-for></div>
+          </section>
+        </sc-if>
+
+        <sc-for list="{{ sections }}" as="s" hint-placeholder-count="4">
+          <section style="margin-top:{{ s.mt }};padding:{{ s.pt }} 0 {{ s.pb }};background:{{ s.bg }};box-shadow:{{ s.sh }};clip-path:{{ s.cp }}">
+            <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px 20px;flex-wrap:wrap"><div style="display:flex;flex-direction:column;gap:14px;min-width:0"><h2 style="margin:0;font-size:{{ L.h2 }};line-height:1;font-weight:600;letter-spacing:-0.05em;text-wrap:balance">{{ s.title }}</h2><span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--t6)">{{ s.meta }}</span></div><a href="#" onClick="{{ s.seeAll }}" style="flex:none;display:flex;align-items:center;gap:2px;font-size:15px;font-weight:600;color:var(--acc);white-space:nowrap" style-hover="color:var(--ink)">Tout voir<span style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:20px;font-variation-settings:'wght' 400,'opsz' 20">chevron_right</span></a></div>
+            <sc-if value="{{ s.hook }}"><p style="margin:18px 0 0;max-width:620px;font-size:17px;line-height:1.5;color:var(--t4);text-wrap:pretty">{{ s.hook }}</p></sc-if>
+            <sc-if value="{{ s.isRanked }}" hint-placeholder-val="{{ true }}">
+              <div style="margin-top:28px;display:grid;grid-template-columns:{{ L.rCols }};column-gap:{{ L.rGap }}">
+                <sc-for list="{{ s.items }}" as="c" hint-placeholder-count="6">
+                  <div onClick="{{ c.open }}" style="min-width:0;display:grid;grid-template-columns:26px 56px minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line);cursor:pointer">
+                    <span style="font-family:'Inter',system-ui,sans-serif;font-size:13px;color:var(--acc)">{{ c.numP }}</span>
+                    <div style="width:56px"><div style="position:relative;overflow:hidden;aspect-ratio:1;border-radius:10px;background:var(--panel-3);box-shadow:0 0 0 0.5px var(--line);display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.22,1,.36,1)" style-hover="transform:scale(1.025)"><div style="position:absolute;inset:0;background:{{ c.img }};opacity:{{ c.imgOp }};transition:opacity .5s ease"></div><sc-if value="{{ c.loading }}"><div style="position:absolute;inset:0;background:linear-gradient(100deg, transparent 30%, var(--glass-2) 50%, transparent 70%);background-size:200% 100%;animation:pcShimmer 1.8s ease-in-out infinite"></div></sc-if><sc-if value="{{ c.noImg }}"><span style="position:relative;font-family:'Inter',system-ui,sans-serif;font-size:22px;font-weight:600;color:var(--t6);letter-spacing:-0.04em">{{ c.initial }}</span></sc-if></div></div>
+                    <div style="min-width:0;display:flex;flex-direction:column;gap:2px">
+                      <span style="font-size:16px;line-height:1.3;font-weight:600;letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.t }}</span>
+                      <span style="font-size:13px;color:var(--t4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.a }}</span>
+                    </div>
+                    <sc-if value="{{ c.isFollowed }}"><span title="Dans votre bibliothèque" style="display:flex;color:var(--acc)"><span style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:18px;font-variation-settings:'wght' 500,'opsz' 20">check</span></span></sc-if>
+                  </div>
+                </sc-for>
+              </div>
+              <sc-if value="{{ s.hasMore }}"><button onClick="{{ s.seeAll }}" style="margin-top:20px;padding:0;border:0;background:none;cursor:pointer;font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--t6)" style-hover="color:var(--ink)">{{ s.more }}</button></sc-if>
+            </sc-if>
+            <sc-if value="{{ s.isGrid }}"><div style="margin-top:28px;display:grid;grid-template-columns:{{ L.gCols }};grid-auto-flow:{{ L.gFlow }};grid-auto-columns:{{ L.gAuto }};gap:{{ L.gGap }};overflow-x:{{ L.gOv }};scroll-snap-type:{{ L.gSnap }};scroll-padding:{{ L.gSp }};scrollbar-width:none;margin-left:{{ L.gM }};margin-right:{{ L.gM }};padding:{{ L.gP }}"><sc-for list="{{ s.items }}" as="c" hint-placeholder-count="6"><div onClick="{{ c.open }}" style="min-width:0;scroll-snap-align:start;cursor:pointer;display:flex;flex-direction:column;gap:12px"><div style="position:relative;overflow:hidden;aspect-ratio:1;border-radius:14px;background:var(--panel-3);box-shadow:0 0 0 0.5px var(--line);display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.22,1,.36,1)" style-hover="transform:scale(1.025)"><div style="position:absolute;inset:0;background:{{ c.img }};opacity:{{ c.imgOp }};transition:opacity .5s ease"></div><sc-if value="{{ c.loading }}"><div style="position:absolute;inset:0;background:linear-gradient(100deg, transparent 30%, var(--glass-2) 50%, transparent 70%);background-size:200% 100%;animation:pcShimmer 1.8s ease-in-out infinite"></div></sc-if><sc-if value="{{ c.noImg }}"><span style="position:relative;font-family:'Inter',system-ui,sans-serif;font-size:48px;font-weight:600;color:var(--t6);letter-spacing:-0.05em">{{ c.initial }}</span></sc-if><sc-if value="{{ c.isFollowed }}"><span style="position:absolute;top:8px;right:8px;height:24px;padding:0 9px 0 6px;border-radius:12px;background:var(--surface);box-shadow:0 0 0 0.5px var(--line);font-size:12px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:3px"><span style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:15px;font-variation-settings:'wght' 500,'opsz' 20">check</span>Suivi</span></sc-if><sc-if value="{{ c.isNew }}"><span style="position:absolute;left:8px;bottom:8px;height:22px;padding:0 8px;border-radius:6px;background:var(--acc);color:var(--bg);font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;font-size:10px;line-height:22px;white-space:nowrap">Nouveau</span></sc-if></div><div style="display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-size:15px;line-height:1.3;font-weight:600;letter-spacing:-0.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ c.t }}</span><span style="font-size:13px;color:var(--t4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.a }}</span></div></div></sc-for></div></sc-if>
+          </section>
+        </sc-for>
+
+        <sc-if value="{{ featShow }}" hint-placeholder-val="{{ true }}">
+          <section data-screen-label="À découvrir" onClick="{{ feat.open }}" style="margin-top:{{ L.secMt }};padding:{{ L.secPy }} 0;background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);display:flex;flex-direction:{{ L.heroDir }};gap:{{ L.heroGap }};align-items:center;cursor:pointer">
+            <div style="flex:none;width:{{ L.featArt }}"><div style="position:relative;overflow:hidden;aspect-ratio:1;border-radius:20px;background:var(--panel-3);box-shadow:0 0 0 0.5px var(--line);display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.22,1,.36,1)" style-hover="transform:scale(1.025)"><div style="position:absolute;inset:0;background:{{ feat.img }};opacity:{{ feat.imgOp }};transition:opacity .5s ease"></div><sc-if value="{{ feat.loading }}"><div style="position:absolute;inset:0;background:linear-gradient(100deg, transparent 30%, var(--glass-2) 50%, transparent 70%);background-size:200% 100%;animation:pcShimmer 1.8s ease-in-out infinite"></div></sc-if><sc-if value="{{ feat.noImg }}"><span style="position:relative;font-family:'Inter',system-ui,sans-serif;font-size:88px;font-weight:600;color:var(--t6);letter-spacing:-0.05em">{{ feat.initial }}</span></sc-if></div></div>
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:16px">
+              <span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--acc)">À découvrir · {{ feat.a }}</span>
+              <h2 style="margin:0;font-size:{{ L.h2 }};line-height:1;font-weight:600;letter-spacing:-0.05em;text-wrap:balance">{{ feat.t }}</h2>
+              <p style="margin:0;max-width:640px;font-family:'Inter',system-ui,sans-serif;font-size:21px;line-height:1.45;color:var(--t2);text-wrap:pretty;letter-spacing:-0.04em">{{ feat.desc }}</p>
+              <span style="display:flex"><a href="#" onClick="{{ feat.open }}" style="flex:none;display:flex;align-items:center;gap:2px;font-size:15px;font-weight:600;color:var(--acc);white-space:nowrap" style-hover="color:var(--ink)">Écouter l’émission<span style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:20px;font-variation-settings:'wght' 400,'opsz' 20">chevron_right</span></a></span>
+            </div>
+          </section>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isList }}">
+      <div data-screen-label="Liste">
+        <button onClick="{{ goHome }}" style="margin:24px 0 0;padding:0;height:36px;display:flex;align-items:center;gap:2px;background:none;border:0;color:var(--t4);font-size:15px;font-weight:600;cursor:pointer;transition:color .2s" style-hover="color:var(--ink)"><span style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:22px;font-variation-settings:'wght' 400,'opsz' 20">chevron_left</span>Découvrir</button>
+        <div style="padding:{{ L.openPt }} 0 {{ L.openPb }};display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px"><span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;font-size:12px;letter-spacing:0.8px;color:var(--t6)">{{ listCount }}</span><h1 style="margin:0;max-width:14ch;font-size:{{ L.h1 }};line-height:0.98;font-weight:600;letter-spacing:-0.05em;text-wrap:balance">{{ listTitle }}</h1></div>
+        <div style="margin-top:28px;display:grid;grid-template-columns:{{ L.cols }};gap:{{ L.wGap }}"><sc-for list="{{ listItems }}" as="c" hint-placeholder-count="12"><div onClick="{{ c.open }}" style="min-width:0;scroll-snap-align:start;cursor:pointer;display:flex;flex-direction:column;gap:12px"><div style="position:relative;overflow:hidden;aspect-ratio:1;border-radius:14px;background:var(--panel-3);box-shadow:0 0 0 0.5px var(--line);display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.22,1,.36,1)" style-hover="transform:scale(1.025)"><div style="position:absolute;inset:0;background:{{ c.img }};opacity:{{ c.imgOp }};transition:opacity .5s ease"></div><sc-if value="{{ c.loading }}"><div style="position:absolute;inset:0;background:linear-gradient(100deg, transparent 30%, var(--glass-2) 50%, transparent 70%);background-size:200% 100%;animation:pcShimmer 1.8s ease-in-out infinite"></div></sc-if><sc-if value="{{ c.noImg }}"><span style="position:relative;font-family:'Inter',system-ui,sans-serif;font-size:48px;font-weight:600;color:var(--t6);letter-spacing:-0.05em">{{ c.initial }}</span></sc-if><sc-if value="{{ c.isFollowed }}"><span style="position:absolute;top:8px;right:8px;height:24px;padding:0 9px 0 6px;border-radius:12px;background:var(--surface);box-shadow:0 0 0 0.5px var(--line);font-size:12px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:3px"><span style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:15px;font-variation-settings:'wght' 500,'opsz' 20">check</span>Suivi</span></sc-if><sc-if value="{{ c.isNew }}"><span style="position:absolute;left:8px;bottom:8px;height:22px;padding:0 8px;border-radius:6px;background:var(--acc);color:var(--bg);font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;font-size:10px;line-height:22px;white-space:nowrap">Nouveau</span></sc-if></div><div style="display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-size:15px;line-height:1.3;font-weight:600;letter-spacing:-0.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ c.t }}</span><span style="font-size:13px;color:var(--t4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.a }}</span></div></div></sc-for></div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isCat }}">
+      <div data-screen-label="Catégorie">
+        <div style="padding:{{ L.openPt }} 0 {{ L.openPb }};display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px"><span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;font-size:12px;letter-spacing:0.8px;color:var(--t6)">Univers · {{ catCount }}</span><h1 style="margin:0;max-width:14ch;font-size:{{ L.h1 }};line-height:0.98;font-weight:600;letter-spacing:-0.05em;text-wrap:balance">{{ catTitle }}</h1><div style="align-self:stretch;margin-left:{{ L.gM }};margin-right:{{ L.gM }};padding:{{ L.chipP }};display:flex;gap:8px;flex-wrap:{{ L.chipWrap }};justify-content:{{ L.chipJust }};overflow-x:{{ L.chipOv }};scrollbar-width:none"><sc-for list="{{ cats }}" as="c" hint-placeholder-count="8"><button onClick="{{ c.pick }}" style="flex:none;height:36px;padding:0 16px;border-radius:18px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:13.5px;font-weight:600;white-space:nowrap;cursor:pointer;display:flex;align-items:center;gap:6px;transition:background-color .2s ease, color .2s ease, border-color .2s ease" style-active="transform:scale(0.96)"><span>{{ c.label }}</span><sc-if value="{{ c.n }}"><span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:{{ c.cnt }}">{{ c.n }}</span></sc-if></button></sc-for></div><div style="align-self:stretch;margin-left:{{ L.gM }};margin-right:{{ L.gM }};padding:{{ L.chipP }};display:flex;gap:8px;flex-wrap:{{ L.chipWrap }};justify-content:{{ L.chipJust }};overflow-x:{{ L.chipOv }};scrollbar-width:none"><sc-for list="{{ subChips }}" as="c" hint-placeholder-count="6"><button onClick="{{ c.pick }}" style="flex:none;height:36px;padding:0 16px;border-radius:18px;border:1px solid {{ c.bd }};background:{{ c.bg }};color:{{ c.fg }};font-size:13.5px;font-weight:600;white-space:nowrap;cursor:pointer;display:flex;align-items:center;gap:6px;transition:background-color .2s ease, color .2s ease, border-color .2s ease" style-active="transform:scale(0.96)"><span>{{ c.label }}</span><sc-if value="{{ c.n }}"><span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:{{ c.cnt }}">{{ c.n }}</span></sc-if></button></sc-for></div></div>
+        <sc-for list="{{ catSections }}" as="s" hint-placeholder-count="3">
+          <section style="padding-top:{{ L.secMt }}">
+            <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px 20px;flex-wrap:wrap"><div style="display:flex;flex-direction:column;gap:14px;min-width:0"><h2 style="margin:0;font-size:{{ L.h2 }};line-height:1;font-weight:600;letter-spacing:-0.05em;text-wrap:balance">{{ s.title }}</h2><span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--t6)">{{ s.count }}</span></div><sc-if value="{{ s.hasAll }}"><a href="#" onClick="{{ s.seeAll }}" style="flex:none;display:flex;align-items:center;gap:2px;font-size:15px;font-weight:600;color:var(--acc);white-space:nowrap" style-hover="color:var(--ink)">Tout voir<span style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:20px;font-variation-settings:'wght' 400,'opsz' 20">chevron_right</span></a></sc-if></div>
+            <sc-if value="{{ s.rail }}" hint-placeholder-val="{{ true }}"><div style="margin-top:28px;display:grid;grid-template-columns:{{ L.gCols }};grid-auto-flow:{{ L.gFlow }};grid-auto-columns:{{ L.gAuto }};gap:{{ L.gGap }};overflow-x:{{ L.gOv }};scroll-snap-type:{{ L.gSnap }};scroll-padding:{{ L.gSp }};scrollbar-width:none;margin-left:{{ L.gM }};margin-right:{{ L.gM }};padding:{{ L.gP }}"><sc-for list="{{ s.items }}" as="c" hint-placeholder-count="6"><div onClick="{{ c.open }}" style="min-width:0;scroll-snap-align:start;cursor:pointer;display:flex;flex-direction:column;gap:12px"><div style="position:relative;overflow:hidden;aspect-ratio:1;border-radius:14px;background:var(--panel-3);box-shadow:0 0 0 0.5px var(--line);display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.22,1,.36,1)" style-hover="transform:scale(1.025)"><div style="position:absolute;inset:0;background:{{ c.img }};opacity:{{ c.imgOp }};transition:opacity .5s ease"></div><sc-if value="{{ c.loading }}"><div style="position:absolute;inset:0;background:linear-gradient(100deg, transparent 30%, var(--glass-2) 50%, transparent 70%);background-size:200% 100%;animation:pcShimmer 1.8s ease-in-out infinite"></div></sc-if><sc-if value="{{ c.noImg }}"><span style="position:relative;font-family:'Inter',system-ui,sans-serif;font-size:48px;font-weight:600;color:var(--t6);letter-spacing:-0.05em">{{ c.initial }}</span></sc-if><sc-if value="{{ c.isFollowed }}"><span style="position:absolute;top:8px;right:8px;height:24px;padding:0 9px 0 6px;border-radius:12px;background:var(--surface);box-shadow:0 0 0 0.5px var(--line);font-size:12px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:3px"><span style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:15px;font-variation-settings:'wght' 500,'opsz' 20">check</span>Suivi</span></sc-if><sc-if value="{{ c.isNew }}"><span style="position:absolute;left:8px;bottom:8px;height:22px;padding:0 8px;border-radius:6px;background:var(--acc);color:var(--bg);font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;font-size:10px;line-height:22px;white-space:nowrap">Nouveau</span></sc-if></div><div style="display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-size:15px;line-height:1.3;font-weight:600;letter-spacing:-0.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ c.t }}</span><span style="font-size:13px;color:var(--t4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.a }}</span></div></div></sc-for></div></sc-if>
+            <sc-if value="{{ s.wrapG }}"><div style="margin-top:28px;display:grid;grid-template-columns:{{ L.cols }};gap:{{ L.wGap }}"><sc-for list="{{ s.items }}" as="c" hint-placeholder-count="12"><div onClick="{{ c.open }}" style="min-width:0;scroll-snap-align:start;cursor:pointer;display:flex;flex-direction:column;gap:12px"><div style="position:relative;overflow:hidden;aspect-ratio:1;border-radius:14px;background:var(--panel-3);box-shadow:0 0 0 0.5px var(--line);display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.22,1,.36,1)" style-hover="transform:scale(1.025)"><div style="position:absolute;inset:0;background:{{ c.img }};opacity:{{ c.imgOp }};transition:opacity .5s ease"></div><sc-if value="{{ c.loading }}"><div style="position:absolute;inset:0;background:linear-gradient(100deg, transparent 30%, var(--glass-2) 50%, transparent 70%);background-size:200% 100%;animation:pcShimmer 1.8s ease-in-out infinite"></div></sc-if><sc-if value="{{ c.noImg }}"><span style="position:relative;font-family:'Inter',system-ui,sans-serif;font-size:48px;font-weight:600;color:var(--t6);letter-spacing:-0.05em">{{ c.initial }}</span></sc-if><sc-if value="{{ c.isFollowed }}"><span style="position:absolute;top:8px;right:8px;height:24px;padding:0 9px 0 6px;border-radius:12px;background:var(--surface);box-shadow:0 0 0 0.5px var(--line);font-size:12px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:3px"><span style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:15px;font-variation-settings:'wght' 500,'opsz' 20">check</span>Suivi</span></sc-if><sc-if value="{{ c.isNew }}"><span style="position:absolute;left:8px;bottom:8px;height:22px;padding:0 8px;border-radius:6px;background:var(--acc);color:var(--bg);font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;font-size:10px;line-height:22px;white-space:nowrap">Nouveau</span></sc-if></div><div style="display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-size:15px;line-height:1.3;font-weight:600;letter-spacing:-0.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ c.t }}</span><span style="font-size:13px;color:var(--t4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.a }}</span></div></div></sc-for></div></sc-if>
+          </section>
+        </sc-for>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isShow }}">
+      <div data-screen-label="Podcast">
+        <button onClick="{{ goBack }}" style="margin:24px 0 0;padding:0;height:36px;display:flex;align-items:center;gap:2px;background:none;border:0;color:var(--t4);font-size:15px;font-weight:600;cursor:pointer;transition:color .2s" style-hover="color:var(--ink)"><span style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:22px;font-variation-settings:'wght' 400,'opsz' 20">chevron_left</span>{{ backLabel }}</button>
+        <div style="margin-top:28px;display:flex;flex-direction:{{ L.showDir }};gap:{{ L.heroGap }};align-items:{{ L.showItems }}">
+          <div style="flex:none;width:{{ L.showArt }};aspect-ratio:1;border-radius:22px;background:{{ sh.big }};box-shadow:0 0 0 0.5px var(--line),0 24px 60px var(--sh-md);display:flex;align-items:center;justify-content:center">
+            <sc-if value="{{ sh.noImg }}"><span style="font-family:'Inter',system-ui,sans-serif;font-size:96px;font-weight:600;color:var(--t6);letter-spacing:-0.05em">{{ sh.initial }}</span></sc-if>
+          </div>
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:14px">
+            <span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--acc)">{{ sh.cat }}</span>
+            <h1 style="margin:0;font-size:{{ L.h1s }};line-height:1;font-weight:600;letter-spacing:-0.05em;text-wrap:balance">{{ sh.t }}</h1>
+            <span style="font-size:17px;font-weight:600;color:var(--t4);letter-spacing:-0.02em">{{ sh.a }}</span>
+            <sc-if value="{{ sh.hasDesc }}"><p style="margin:2px 0 0;max-width:640px;font-family:'Inter',system-ui,sans-serif;font-size:19px;line-height:1.5;color:var(--t2);text-wrap:pretty">{{ sh.desc }}</p></sc-if>
+            <div style="margin-top:8px;display:flex;flex-direction:{{ L.ctaDir }};align-items:{{ L.ctaAlign }};gap:10px">
+              <button onClick="{{ sh.playLatest }}" style="height:44px;padding:0 22px;border-radius:22px;border:0;background:var(--ink);color:var(--bg);font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:background .2s ease, transform .15s ease" style-hover="background:var(--acc)" style-active="transform:scale(0.97)">{{ sh.playLabel }}</button>
+              <button onClick="{{ sh.toggleFollow }}" style="height:44px;padding:0 20px;border-radius:22px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:border-color .2s ease, transform .15s ease" style-hover="border-color:var(--ink)" style-active="transform:scale(0.97)">{{ sh.followLabel }}</button>
+            </div>
+          </div>
+        </div>
+        <section style="padding-top:{{ L.secMt }}">
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px 20px;flex-wrap:wrap"><div style="display:flex;flex-direction:column;gap:14px;min-width:0"><h2 style="margin:0;font-size:{{ L.h2 }};line-height:1;font-weight:600;letter-spacing:-0.05em;text-wrap:balance">Épisodes.</h2><span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--t6)">{{ sh.count }} · {{ sh.src }}</span></div></div>
+          <div style="margin-top:28px;max-width:960px;display:flex;flex-direction:column;border-bottom:1px solid var(--line)"><sc-for list="{{ sh.eps }}" as="e" hint-placeholder-count="5"><div onClick="{{ e.play }}" style="display:grid;grid-template-columns:{{ L.epCols }};gap:8px 24px;align-items:start;padding:22px 0;border-top:1px solid var(--line);cursor:pointer"><span style="display:{{ L.epDateD }};padding-top:5px;font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--t6)">{{ e.date }}</span><div style="min-width:0;display:flex;flex-direction:column;gap:7px"><span style="display:{{ L.epDateM }};font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--t6)">{{ e.date }}</span><span style="font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-0.02em;color:{{ e.titleFg }};text-wrap:pretty;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ e.t }}</span><sc-if value="{{ e.hasDesc }}"><span style="font-size:15px;line-height:1.5;color:var(--t4);text-wrap:pretty;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ e.desc }}</span></sc-if><div style="margin-top:2px;display:flex;align-items:center;gap:12px"><span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--t6);white-space:nowrap">{{ e.meta }}</span><sc-if value="{{ e.hasProg }}"><span style="flex:1;max-width:160px;height:3px;border-radius:2px;background:var(--line)"><span style="display:block;height:3px;border-radius:2px;width:{{ e.progPct }};background:var(--acc)"></span></span></sc-if></div></div><button onClick="{{ e.play }}" aria-label="Lire" style="width:44px;height:44px;border-radius:22px;border:0;background:{{ e.circBg }};display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s ease" style-hover="transform:scale(1.06)" style-active="transform:scale(0.94)"><sc-if value="{{ e.playing }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="var(--bg)"><path d="M6 5h4v14H6zM14 5h4v14h-4z"></path></svg></sc-if><sc-if value="{{ e.notPlaying }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="var(--bg)" style="margin-left:2px"><path d="M8 5v14l11-7z"></path></svg></sc-if></button></div></sc-for></div>
+        </section>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isLibrary }}">
+      <div data-screen-label="Bibliothèque">
+        <div style="padding:{{ L.openPt }} 0 {{ L.openPb }};display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px"><span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;font-size:12px;letter-spacing:0.8px;color:var(--t6)">Bibliothèque</span><h1 style="margin:0;max-width:14ch;font-size:{{ L.h1 }};line-height:0.98;font-weight:600;letter-spacing:-0.05em;text-wrap:balance">Vos écoutes.</h1><p style="margin:0;max-width:620px;font-size:{{ L.lead }};line-height:1.45;color:var(--t4);text-wrap:balance">{{ libSub }}</p><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px"><button onClick="{{ openAdd }}" style="height:44px;padding:0 22px;border-radius:22px;border:0;background:var(--ink);color:var(--bg);font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:background .2s ease, transform .15s ease" style-hover="background:var(--acc)" style-active="transform:scale(0.97)"><span style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:20px;font-variation-settings:'wght' 500,'opsz' 20">add</span>Ajouter un podcast</button><button onClick="{{ newStation }}" style="height:44px;padding:0 20px;border-radius:22px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:border-color .2s ease, transform .15s ease" style-hover="border-color:var(--ink)" style-active="transform:scale(0.97)">Nouvelle station</button></div></div>
+        <sc-if value="{{ hasLib }}">
+          <section data-screen-label="Derniers épisodes" style="margin-top:0;padding:{{ L.secPy }} 0;background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax)">
+            <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px 20px;flex-wrap:wrap"><div style="display:flex;flex-direction:column;gap:14px;min-width:0"><h2 style="margin:0;font-size:{{ L.h2 }};line-height:1;font-weight:600;letter-spacing:-0.05em;text-wrap:balance">Derniers épisodes.</h2><span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--t6)">Un par podcast suivi</span></div></div>
+            <div style="margin-top:28px;max-width:960px;display:flex;flex-direction:column;border-bottom:1px solid var(--line)"><sc-for list="{{ recent }}" as="e" hint-placeholder-count="5"><div onClick="{{ e.play }}" style="display:grid;grid-template-columns:{{ L.epCols }};gap:8px 24px;align-items:start;padding:22px 0;border-top:1px solid var(--line);cursor:pointer"><span style="display:{{ L.epDateD }};padding-top:5px;font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--t6)">{{ e.date }}</span><div style="min-width:0;display:flex;flex-direction:column;gap:7px"><span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--acc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ e.pod }}</span><span style="display:{{ L.epDateM }};font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--t6)">{{ e.date }}</span><span style="font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-0.02em;color:{{ e.titleFg }};text-wrap:pretty;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ e.t }}</span><sc-if value="{{ e.hasDesc }}"><span style="font-size:15px;line-height:1.5;color:var(--t4);text-wrap:pretty;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ e.desc }}</span></sc-if><div style="margin-top:2px;display:flex;align-items:center;gap:12px"><span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--t6);white-space:nowrap">{{ e.meta }}</span><sc-if value="{{ e.hasProg }}"><span style="flex:1;max-width:160px;height:3px;border-radius:2px;background:var(--line)"><span style="display:block;height:3px;border-radius:2px;width:{{ e.progPct }};background:var(--acc)"></span></span></sc-if></div></div><button onClick="{{ e.play }}" aria-label="Lire" style="width:44px;height:44px;border-radius:22px;border:0;background:{{ e.circBg }};display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s ease" style-hover="transform:scale(1.06)" style-active="transform:scale(0.94)"><sc-if value="{{ e.playing }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="var(--bg)"><path d="M6 5h4v14H6zM14 5h4v14h-4z"></path></svg></sc-if><sc-if value="{{ e.notPlaying }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="var(--bg)" style="margin-left:2px"><path d="M8 5v14l11-7z"></path></svg></sc-if></button></div></sc-for></div>
+          </section>
+        </sc-if>
+        <section style="padding-top:{{ L.secMt }}">
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px 20px;flex-wrap:wrap"><div style="display:flex;flex-direction:column;gap:14px;min-width:0"><h2 style="margin:0;font-size:{{ L.h2 }};line-height:1;font-weight:600;letter-spacing:-0.05em;text-wrap:balance">Stations.</h2><span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--t6)">Des listes qui se remplissent seules</span></div><a href="#" onClick="{{ newStation }}" style="flex:none;display:flex;align-items:center;gap:4px;font-size:15px;font-weight:600;color:var(--acc);white-space:nowrap" style-hover="color:var(--ink)"><span style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:20px;font-variation-settings:'wght' 400,'opsz' 20">add</span>Nouvelle station</a></div>
+          <div style="margin-top:28px;display:grid;grid-template-columns:{{ L.cols }};gap:{{ L.wGap }}">
+            <sc-for list="{{ stationCards }}" as="s" hint-placeholder-count="1">
+              <div onClick="{{ s.open }}" style="min-width:0;cursor:pointer;display:flex;flex-direction:column;gap:12px">
+                <div style="aspect-ratio:1;border-radius:14px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line);box-shadow:0 0 0 0.5px var(--line);transition:transform .35s cubic-bezier(.22,1,.36,1)" style-hover="transform:scale(1.025)">
+                  <sc-for list="{{ s.tiles }}" as="t" hint-placeholder-count="4"><div style="background:{{ t.bg }}"></div></sc-for>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ s.name }}</span><span style="font-size:13px;color:var(--t4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ s.sub }}</span></div>
+              </div>
+            </sc-for>
+          </div>
+        </section>
+        <section style="padding-top:{{ L.secMt }}">
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px 20px;flex-wrap:wrap"><div style="display:flex;flex-direction:column;gap:14px;min-width:0"><h2 style="margin:0;font-size:{{ L.h2 }};line-height:1;font-weight:600;letter-spacing:-0.05em;text-wrap:balance">Podcasts.</h2><span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--t6)">{{ libCount }}</span></div><a href="#" onClick="{{ openAdd }}" style="flex:none;display:flex;align-items:center;gap:4px;font-size:15px;font-weight:600;color:var(--acc);white-space:nowrap" style-hover="color:var(--ink)"><span style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:20px;font-variation-settings:'wght' 400,'opsz' 20">add</span>Par lien RSS</a></div>
+          <div style="margin-top:28px;display:grid;grid-template-columns:{{ L.cols }};gap:{{ L.wGap }}"><div onClick="{{ openAdd }}" style="min-width:0;cursor:pointer;display:flex;flex-direction:column;gap:12px"><div style="aspect-ratio:1;border-radius:14px;border:1px dashed var(--line-4);box-sizing:border-box;display:flex;align-items:center;justify-content:center;color:var(--t4);transition:border-color .2s, color .2s" style-hover="border-color:var(--ink);color:var(--ink)"><span style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:40px;font-variation-settings:'wght' 300,'opsz' 20">add</span></div><div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:15px;font-weight:600">Ajouter un podcast</span><span style="font-size:13px;color:var(--t4)">Par lien RSS</span></div></div><sc-for list="{{ libItems }}" as="c" hint-placeholder-count="3"><div onClick="{{ c.open }}" style="min-width:0;scroll-snap-align:start;cursor:pointer;display:flex;flex-direction:column;gap:12px"><div style="position:relative;overflow:hidden;aspect-ratio:1;border-radius:14px;background:var(--panel-3);box-shadow:0 0 0 0.5px var(--line);display:flex;align-items:center;justify-content:center;transition:transform .35s cubic-bezier(.22,1,.36,1)" style-hover="transform:scale(1.025)"><div style="position:absolute;inset:0;background:{{ c.img }};opacity:{{ c.imgOp }};transition:opacity .5s ease"></div><sc-if value="{{ c.loading }}"><div style="position:absolute;inset:0;background:linear-gradient(100deg, transparent 30%, var(--glass-2) 50%, transparent 70%);background-size:200% 100%;animation:pcShimmer 1.8s ease-in-out infinite"></div></sc-if><sc-if value="{{ c.noImg }}"><span style="position:relative;font-family:'Inter',system-ui,sans-serif;font-size:48px;font-weight:600;color:var(--t6);letter-spacing:-0.05em">{{ c.initial }}</span></sc-if><sc-if value="{{ c.isFollowed }}"><span style="position:absolute;top:8px;right:8px;height:24px;padding:0 9px 0 6px;border-radius:12px;background:var(--surface);box-shadow:0 0 0 0.5px var(--line);font-size:12px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:3px"><span style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:15px;font-variation-settings:'wght' 500,'opsz' 20">check</span>Suivi</span></sc-if><sc-if value="{{ c.isNew }}"><span style="position:absolute;left:8px;bottom:8px;height:22px;padding:0 8px;border-radius:6px;background:var(--acc);color:var(--bg);font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;font-size:10px;line-height:22px;white-space:nowrap">Nouveau</span></sc-if></div><div style="display:flex;flex-direction:column;gap:3px;min-width:0"><span style="font-size:15px;line-height:1.3;font-weight:600;letter-spacing:-0.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ c.t }}</span><span style="font-size:13px;color:var(--t4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ c.a }}</span></div></div></sc-for></div>
+        </section>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isStation }}">
+      <div data-screen-label="Station">
+        <button onClick="{{ goLibrary }}" style="margin:24px 0 0;padding:0;height:36px;display:flex;align-items:center;gap:2px;background:none;border:0;color:var(--t4);font-size:15px;font-weight:600;cursor:pointer;transition:color .2s" style-hover="color:var(--ink)"><span style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:22px;font-variation-settings:'wght' 400,'opsz' 20">chevron_left</span>Bibliothèque</button>
+        <div style="margin-top:28px;display:flex;flex-direction:{{ L.showDir }};gap:{{ L.heroGap }};align-items:{{ L.showItems }}">
+          <div style="flex:none;width:{{ L.showArt }};aspect-ratio:1;border-radius:22px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line);box-shadow:0 0 0 0.5px var(--line),0 24px 60px var(--sh-md)">
+            <sc-for list="{{ stv.tiles }}" as="t" hint-placeholder-count="4"><div style="background:{{ t.bg }}"></div></sc-for>
+          </div>
+          <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:14px">
+            <span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--acc)">Station · {{ stv.rule }}</span>
+            <h1 style="margin:0;font-size:{{ L.h1s }};line-height:1;font-weight:600;letter-spacing:-0.05em;text-wrap:balance">{{ stv.name }}</h1>
+            <span style="font-size:17px;font-weight:600;color:var(--t4);letter-spacing:-0.02em">{{ stv.sub }}</span>
+            <div style="margin-top:8px;display:flex;flex-direction:{{ L.ctaDir }};align-items:{{ L.ctaAlign }};gap:10px">
+              <button onClick="{{ stv.playAll }}" style="height:44px;padding:0 22px;border-radius:22px;border:0;background:var(--ink);color:var(--bg);font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:background .2s ease, transform .15s ease" style-hover="background:var(--acc)" style-active="transform:scale(0.97)"><span style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:22px;font-variation-settings:'wght' 500,'opsz' 20">play_arrow</span>Tout lire</button>
+              <button onClick="{{ stv.edit }}" style="height:44px;padding:0 20px;border-radius:22px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:border-color .2s ease, transform .15s ease" style-hover="border-color:var(--ink)" style-active="transform:scale(0.97)">Modifier</button>
+            </div>
+          </div>
+        </div>
+        <section style="padding-top:{{ L.secMt }}">
+          <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px 20px;flex-wrap:wrap"><div style="display:flex;flex-direction:column;gap:14px;min-width:0"><h2 style="margin:0;font-size:{{ L.h2 }};line-height:1;font-weight:600;letter-spacing:-0.05em;text-wrap:balance">Épisodes.</h2></div></div>
+          <sc-if value="{{ stv.empty }}"><p style="margin:20px 0 0;max-width:560px;font-size:17px;line-height:1.5;color:var(--t4)">Aucun épisode pour l’instant. Suivez des podcasts ou modifiez les règles de la station.</p></sc-if>
+          <div style="margin-top:28px;max-width:960px;display:flex;flex-direction:column;border-bottom:1px solid var(--line)"><sc-for list="{{ stv.eps }}" as="e" hint-placeholder-count="5"><div onClick="{{ e.play }}" style="display:grid;grid-template-columns:{{ L.epCols }};gap:8px 24px;align-items:start;padding:22px 0;border-top:1px solid var(--line);cursor:pointer"><span style="display:{{ L.epDateD }};padding-top:5px;font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--t6)">{{ e.date }}</span><div style="min-width:0;display:flex;flex-direction:column;gap:7px"><span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--acc);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ e.pod }}</span><span style="display:{{ L.epDateM }};font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--t6)">{{ e.date }}</span><span style="font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-0.02em;color:{{ e.titleFg }};text-wrap:pretty;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ e.t }}</span><sc-if value="{{ e.hasDesc }}"><span style="font-size:15px;line-height:1.5;color:var(--t4);text-wrap:pretty;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ e.desc }}</span></sc-if><div style="margin-top:2px;display:flex;align-items:center;gap:12px"><span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--t6);white-space:nowrap">{{ e.meta }}</span><sc-if value="{{ e.hasProg }}"><span style="flex:1;max-width:160px;height:3px;border-radius:2px;background:var(--line)"><span style="display:block;height:3px;border-radius:2px;width:{{ e.progPct }};background:var(--acc)"></span></span></sc-if></div></div><button onClick="{{ e.play }}" aria-label="Lire" style="width:44px;height:44px;border-radius:22px;border:0;background:{{ e.circBg }};display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s ease" style-hover="transform:scale(1.06)" style-active="transform:scale(0.94)"><sc-if value="{{ e.playing }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="var(--bg)"><path d="M6 5h4v14H6zM14 5h4v14h-4z"></path></svg></sc-if><sc-if value="{{ e.notPlaying }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="var(--bg)" style="margin-left:2px"><path d="M8 5v14l11-7z"></path></svg></sc-if></button></div></sc-for></div>
+        </section>
+      </div>
+    </sc-if>
+  </main>
+
+  <sc-if value="{{ hasSm }}">
+    <div onClick="{{ smv.cancel }}" style="position:fixed;inset:0;z-index:50;background:var(--scrim);display:flex;align-items:center;justify-content:center;padding:16px">
+      <div onClick="{{ stop }}" role="dialog" aria-label="{{ smv.title }}" style="width:100%;max-width:540px;max-height:calc(100vh - 32px);overflow:auto;box-sizing:border-box;background:var(--surface);border-radius:24px;box-shadow:0 24px 80px var(--sh-lg);padding:{{ L.modalPad }};display:grid;align-content:start;gap:22px">
+        <h2 style="margin:0;font-size:28px;line-height:1.05;font-weight:600;letter-spacing:-0.05em">{{ smv.title }}</h2>
+        <input value="{{ smv.name }}" onChange="{{ smv.onName }}" autoFocus placeholder="Nom de la station" style="width:100%;box-sizing:border-box;height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:16px;color:var(--ink);outline:none;transition:border-color .2s" style-focus="border-color:var(--acc)">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--t6)">Podcasts</span>
+          <div style="border:1px solid var(--line);border-radius:14px;max-height:240px;overflow:auto">
+            <div onClick="{{ smv.toggleAll }}" style="display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer">
+              <span style="flex:none;width:22px;height:22px;border-radius:11px;border:1.5px solid {{ smv.allBd }};background:{{ smv.allBg }};box-sizing:border-box;display:flex;align-items:center;justify-content:center;color:var(--bg)"><sc-if value="{{ smv.allOn }}"><span style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:15px;font-variation-settings:'wght' 600,'opsz' 20">check</span></sc-if></span>
+              <span style="font-size:15px;font-weight:600">Tous mes podcasts</span>
+            </div>
+            <sc-for list="{{ smv.pods }}" as="p" hint-placeholder-count="3">
+              <div onClick="{{ p.toggle }}" style="display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--line-soft);cursor:pointer">
+                <span style="flex:none;width:22px;height:22px;border-radius:11px;border:1.5px solid {{ p.bxBd }};background:{{ p.bxBg }};box-sizing:border-box;display:flex;align-items:center;justify-content:center;color:var(--bg)"><sc-if value="{{ p.on }}"><span style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:15px;font-variation-settings:'wght' 600,'opsz' 20">check</span></sc-if></span>
+                <span style="flex:none;width:36px;height:36px;border-radius:8px;background:{{ p.bg }};box-shadow:0 0 0 0.5px var(--line)"></span>
+                <span style="flex:1;min-width:0;display:flex;flex-direction:column"><span style="font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.t }}</span><span style="font-size:12.5px;color:var(--t4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ p.a }}</span></span>
+              </div>
+            </sc-for>
+          </div>
+          <sc-if value="{{ smv.noLib }}"><span style="font-size:13px;color:var(--t4)">Suivez des podcasts pour les ajouter à une station.</span></sc-if>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--t6)">Ordre de lecture</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <sc-for list="{{ smv.orders }}" as="o" hint-placeholder-count="2"><button onClick="{{ o.pick }}" style="height:36px;padding:0 16px;border-radius:18px;border:1px solid var(--line);background:{{ o.bg }};color:{{ o.fg }};font-size:14px;font-weight:600;cursor:pointer">{{ o.label }}</button></sc-for>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--t6)">Épisodes par podcast</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <sc-for list="{{ smv.pers }}" as="o" hint-placeholder-count="5"><button onClick="{{ o.pick }}" style="height:36px;min-width:44px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:{{ o.bg }};color:{{ o.fg }};font-family:'Inter',system-ui,sans-serif;font-size:13px;cursor:pointer">{{ o.label }}</button></sc-for>
+          </div>
+        </div>
+        <sc-if value="{{ smv.err }}"><p style="margin:0;font-size:13.5px;color:var(--err)">{{ smv.err }}</p></sc-if>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <sc-if value="{{ smv.canDel }}"><button onClick="{{ smv.del }}" style="padding:0;border:0;background:none;color:var(--err);font-size:15px;font-weight:600;cursor:pointer">Supprimer</button></sc-if>
+          <div style="flex:1"></div>
+          <button onClick="{{ smv.cancel }}" style="height:44px;padding:0 20px;border-radius:22px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:border-color .2s ease, transform .15s ease" style-hover="border-color:var(--ink)" style-active="transform:scale(0.97)">Annuler</button>
+          <button onClick="{{ smv.save }}" style="height:44px;padding:0 22px;border-radius:22px;border:0;background:var(--ink);color:var(--bg);font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:background .2s ease, transform .15s ease" style-hover="background:var(--acc)" style-active="transform:scale(0.97)">Enregistrer</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ hasPlayer }}">
+    <div onClick="{{ pl.openNp }}" role="button" aria-label="Agrandir le lecteur" style="cursor:pointer;position:fixed;left:50%;bottom:{{ L.plB }};transform:translateX(-50%);z-index:40;width:calc(100% - {{ L.plInset }});max-width:760px;box-sizing:border-box;background:var(--surface);border-radius:22px;box-shadow:0 0 0 0.5px var(--line),0 14px 36px var(--sh-md);overflow:hidden">
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 10px 10px 10px">
+        <div style="flex:none;width:48px;height:48px;border-radius:10px;background:{{ pl.bg }};box-shadow:0 0 0 0.5px var(--line)"></div>
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
+          <span style="font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ pl.t }}</span>
+          <span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;font-size:10.5px;color:var(--t6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ pl.sub }}</span>
+        </div>
+        <div style="display:{{ L.timeD }};align-items:center;gap:2px;font-family:'Inter',system-ui,sans-serif;font-size:11.5px;color:var(--t4)">
+          <button onClick="{{ pl.back }}" aria-label="Reculer de 15 secondes" style="height:36px;padding:0 8px;border:0;background:none;color:var(--ink);font-family:inherit;font-size:12px;cursor:pointer;border-radius:18px" style-hover="background:var(--hov)">−15</button>
+          <span style="min-width:96px;text-align:center">{{ pl.time }}</span>
+          <button onClick="{{ pl.fwd }}" aria-label="Avancer de 30 secondes" style="height:36px;padding:0 8px;border:0;background:none;color:var(--ink);font-family:inherit;font-size:12px;cursor:pointer;border-radius:18px" style-hover="background:var(--hov)">+30</button>
+        </div>
+        <button onClick="{{ pl.toggle }}" aria-label="{{ pl.aria }}" style="flex:none;width:44px;height:44px;border-radius:22px;border:0;background:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s ease, transform .15s ease" style-hover="background:var(--acc)" style-active="transform:scale(0.97)">
+          <sc-if value="{{ pl.on }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="var(--bg)"><path d="M6 5h4v14H6zM14 5h4v14h-4z"></path></svg></sc-if>
+          <sc-if value="{{ pl.off }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="var(--bg)" style="margin-left:2px"><path d="M8 5v14l11-7z"></path></svg></sc-if>
+        </button>
+        <button onClick="{{ pl.close }}" aria-label="Fermer le lecteur" style="flex:none;width:36px;height:36px;border-radius:18px;border:0;background:transparent;color:var(--t4);cursor:pointer;display:flex;align-items:center;justify-content:center" style-hover="background:var(--hov);color:var(--ink)"><span style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:20px;font-variation-settings:'wght' 400,'opsz' 20">close</span></button>
+      </div>
+      <div style="height:3px;background:var(--line-soft)"><div style="height:3px;width:{{ pl.pct }};background:var(--acc);transition:width 1s linear"></div></div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ np }}">
+    <div role="dialog" aria-label="Lecture en cours" style="position:fixed;inset:0;z-index:70;background:var(--bg);overflow:auto;transform:translateY({{ npv.y }});transition:{{ npv.tr }};box-shadow:0 -10px 40px var(--sh-md)">
+      <div style="position:absolute;top:-160px;left:-160px;right:-160px;height:760px;background:{{ npv.art }};filter:blur(100px) saturate(1.3);opacity:0.28"></div>
+      <div style="position:absolute;top:0;left:0;right:0;height:760px;background:linear-gradient(to bottom, transparent 0%, var(--bg) 100%)"></div>
+      <div style="position:relative;max-width:1080px;margin:0 auto;padding:{{ L.pad }};padding-top:12px;padding-bottom:64px">
+        <div onPointerDown="{{ npv.dragDown }}" onPointerMove="{{ npv.dragMove }}" onPointerUp="{{ npv.dragUp }}" onPointerCancel="{{ npv.dragUp }}" style="touch-action:none;cursor:grab">
+          <div style="width:40px;height:5px;margin:0 auto 6px;border-radius:3px;background:var(--line-4)"></div>
+          <div style="height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <button onClick="{{ npv.close }}" aria-label="Réduire" style="width:44px;height:44px;border-radius:22px;border:0;background:var(--surface);box-shadow:0 0 0 0.5px var(--line);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center"><span style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:26px;font-variation-settings:'wght' 400,'opsz' 20">keyboard_arrow_down</span></button>
+            <span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--t6)">Lecture en cours</span>
+            <a href="#" onClick="{{ npv.openShow }}" style="flex:none;display:flex;align-items:center;gap:2px;font-size:15px;font-weight:600;color:var(--acc);white-space:nowrap" style-hover="color:var(--ink)">Émission<span style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:20px;font-variation-settings:'wght' 400,'opsz' 20">chevron_right</span></a>
+          </div>
+        </div>
+        <div style="margin-top:28px;display:flex;flex-direction:{{ L.npDir }};gap:{{ L.heroGap }};align-items:center">
+          <div onPointerDown="{{ npv.dragDown }}" onPointerMove="{{ npv.dragMove }}" onPointerUp="{{ npv.dragUp }}" onPointerCancel="{{ npv.dragUp }}" onDoubleClick="{{ npv.toggle }}" style="flex:none;width:{{ L.npArt }};aspect-ratio:1;border-radius:24px;background:{{ npv.art }};box-shadow:0 0 0 0.5px var(--line),0 30px 80px var(--sh-lg);touch-action:none;cursor:grab"></div>
+          <div style="flex:1;min-width:0;width:100%;display:flex;flex-direction:column;gap:12px">
+            <a href="#" onClick="{{ npv.openShow }}" style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--acc)">{{ npv.pod }}</a>
+            <h1 style="margin:0;font-size:{{ L.heroT }};line-height:1.06;font-weight:600;letter-spacing:-0.05em;text-wrap:balance">{{ npv.t }}</h1>
+            <span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--t6)">{{ npv.date }}</span>
+            <div onPointerDown="{{ npv.seekDown }}" onPointerMove="{{ npv.seekMove }}" onPointerUp="{{ npv.seekUp }}" onPointerCancel="{{ npv.seekUp }}" role="slider" aria-label="Position de lecture" style="margin-top:18px;padding:12px 0;cursor:pointer;touch-action:none">
+              <div style="position:relative;height:{{ npv.barH }};border-radius:4px;background:var(--line);transition:height .15s">
+                <div style="height:100%;border-radius:4px;width:{{ npv.pct }};background:var(--acc)"></div>
+                <div style="position:absolute;top:{{ npv.knobT }};left:{{ npv.pct }};width:{{ npv.knob }};height:{{ npv.knob }};margin-left:{{ npv.knobM }};border-radius:50%;background:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,0.25);transition:width .15s, height .15s, margin .15s, top .15s"></div>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-family:'Inter',system-ui,sans-serif;font-size:12px;color:var(--t4)"><span>{{ npv.cur }}</span><span>{{ npv.rem }}</span></div>
+            <div style="margin-top:12px;display:flex;align-items:center;justify-content:center;gap:{{ L.npGap }}">
+              <button onClick="{{ npv.cycleRate }}" aria-label="Vitesse" style="min-width:52px;height:36px;padding:0 10px;border-radius:18px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:12.5px;cursor:pointer">{{ npv.rate }}</button>
+              <button onClick="{{ npv.prev }}" aria-label="Épisode précédent" style="width:44px;height:44px;border:0;background:none;cursor:pointer;opacity:{{ npv.prevOp }};display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="var(--ink)"><path d="M6 5h2v14H6zM20 5v14L9 12z"></path></svg></button>
+              <button onClick="{{ npv.back }}" aria-label="Reculer de 15 secondes" style="width:48px;height:48px;border-radius:24px;border:0;background:none;color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:15px;cursor:pointer" style-hover="background:var(--hov)">−15</button>
+              <button onClick="{{ npv.toggle }}" aria-label="Lecture ou pause" style="flex:none;width:72px;height:72px;border-radius:36px;border:0;background:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 30px var(--sh-md);transition:background .2s ease, transform .15s ease" style-hover="background:var(--acc)" style-active="transform:scale(0.97)">
+                <sc-if value="{{ npv.on }}"><svg width="28" height="28" viewBox="0 0 24 24" fill="var(--bg)"><path d="M6 5h4v14H6zM14 5h4v14h-4z"></path></svg></sc-if>
+                <sc-if value="{{ npv.off }}"><svg width="30" height="30" viewBox="0 0 24 24" fill="var(--bg)" style="margin-left:2px"><path d="M8 5v14l11-7z"></path></svg></sc-if>
+              </button>
+              <button onClick="{{ npv.fwd }}" aria-label="Avancer de 30 secondes" style="width:48px;height:48px;border-radius:24px;border:0;background:none;color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:15px;cursor:pointer" style-hover="background:var(--hov)">+30</button>
+              <button onClick="{{ npv.nextEp }}" aria-label="Épisode suivant" style="width:44px;height:44px;border:0;background:none;cursor:pointer;opacity:{{ npv.nextOp }};display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="var(--ink)"><path d="M16 5h2v14h-2zM4 5v14l11-7z"></path></svg></button>
+              <span style="display:{{ L.bufD }};min-width:52px;font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;font-size:10px;color:var(--t6);text-align:center"><sc-if value="{{ npv.buf }}">Charge…</sc-if></span>
+            </div>
+            <sc-if value="{{ npv.hasDesc }}"><p style="margin:20px 0 0;font-family:'Inter',system-ui,sans-serif;font-size:18px;line-height:1.55;color:var(--t2);text-wrap:pretty">{{ npv.desc }}</p></sc-if>
+          </div>
+        </div>
+        <sc-if value="{{ npv.hasNext }}">
+          <section style="padding-top:{{ L.secMt }}">
+            <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:12px 20px;flex-wrap:wrap"><div style="display:flex;flex-direction:column;gap:14px;min-width:0"><h2 style="margin:0;font-size:{{ L.h2 }};line-height:1;font-weight:600;letter-spacing:-0.05em;text-wrap:balance">Épisodes précédents.</h2></div></div>
+            <div style="margin-top:28px;max-width:960px;display:flex;flex-direction:column;border-bottom:1px solid var(--line)"><sc-for list="{{ npv.next }}" as="e" hint-placeholder-count="5"><div onClick="{{ e.play }}" style="display:grid;grid-template-columns:{{ L.epCols }};gap:8px 24px;align-items:start;padding:22px 0;border-top:1px solid var(--line);cursor:pointer"><span style="display:{{ L.epDateD }};padding-top:5px;font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--t6)">{{ e.date }}</span><div style="min-width:0;display:flex;flex-direction:column;gap:7px"><span style="display:{{ L.epDateM }};font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--t6)">{{ e.date }}</span><span style="font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-0.02em;color:{{ e.titleFg }};text-wrap:pretty;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ e.t }}</span><sc-if value="{{ e.hasDesc }}"><span style="font-size:15px;line-height:1.5;color:var(--t4);text-wrap:pretty;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ e.desc }}</span></sc-if><div style="margin-top:2px;display:flex;align-items:center;gap:12px"><span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--t6);white-space:nowrap">{{ e.meta }}</span><sc-if value="{{ e.hasProg }}"><span style="flex:1;max-width:160px;height:3px;border-radius:2px;background:var(--line)"><span style="display:block;height:3px;border-radius:2px;width:{{ e.progPct }};background:var(--acc)"></span></span></sc-if></div></div><button onClick="{{ e.play }}" aria-label="Lire" style="width:44px;height:44px;border-radius:22px;border:0;background:{{ e.circBg }};display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s ease" style-hover="transform:scale(1.06)" style-active="transform:scale(0.94)"><sc-if value="{{ e.playing }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="var(--bg)"><path d="M6 5h4v14H6zM14 5h4v14h-4z"></path></svg></sc-if><sc-if value="{{ e.notPlaying }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="var(--bg)" style="margin-left:2px"><path d="M8 5v14l11-7z"></path></svg></sc-if></button></div></sc-for></div>
+          </section>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ toast }}">
+    <div role="status" style="position:fixed;top:72px;left:50%;transform:translateX(-50%);z-index:80;max-width:calc(100% - 32px);box-sizing:border-box;background:var(--ink);color:var(--bg);font-size:14px;font-weight:600;padding:11px 18px;border-radius:999px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 10px 30px var(--sh-md)">{{ toast }}</div>
+  </sc-if>
+
+  <sc-if value="{{ modal }}">
+    <div onClick="{{ closeAdd }}" style="position:fixed;inset:0;z-index:50;background:var(--scrim);display:flex;align-items:center;justify-content:center;padding:16px">
+      <div onClick="{{ stop }}" role="dialog" aria-label="Ajouter un podcast" style="width:100%;max-width:500px;box-sizing:border-box;background:var(--surface);border-radius:24px;box-shadow:0 24px 80px var(--sh-lg);padding:{{ L.modalPad }};display:flex;flex-direction:column;gap:14px">
+        <span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;text-transform:uppercase;color:var(--t6)">Bibliothèque · flux RSS</span>
+        <h2 style="margin:0;font-size:28px;line-height:1.05;font-weight:600;letter-spacing:-0.05em">Ajouter un podcast.</h2>
+        <p style="margin:0 0 6px;font-size:15.5px;line-height:1.5;color:var(--t4);text-wrap:pretty">Collez le lien du flux. Le podcast rejoint votre bibliothèque et ses nouveaux épisodes arrivent dans « Derniers épisodes ».</p>
+        <input value="{{ url }}" onChange="{{ onUrl }}" onKeyDown="{{ onKey }}" autoFocus placeholder="https://exemple.com/podcast/feed.xml" style="width:100%;box-sizing:border-box;height:48px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:16px;color:var(--ink);outline:none;transition:border-color .2s;border-color:{{ inputBorder }};font-family:'Inter',system-ui,sans-serif;font-size:14px" style-focus="border-color:var(--acc)">
+        <sc-if value="{{ err }}"><p style="margin:0;font-size:13.5px;color:var(--err)">{{ err }}</p></sc-if>
+        <div style="margin-top:10px;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap">
+          <button onClick="{{ closeAdd }}" style="height:44px;padding:0 20px;border-radius:22px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:border-color .2s ease, transform .15s ease" style-hover="border-color:var(--ink)" style-active="transform:scale(0.97)">Annuler</button>
+          <button onClick="{{ addFeed }}" style="height:44px;padding:0 22px;border-radius:22px;border:0;background:var(--ink);color:var(--bg);font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:background .2s ease, transform .15s ease" style-hover="background:var(--acc)" style-active="transform:scale(0.97)">Ajouter</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;theme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Auto&quot;,&quot;Clair&quot;,&quot;Sombre&quot;],&quot;default&quot;:&quot;Auto&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Style&quot;},&quot;showFeatured&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Découvrir&quot;},&quot;mobileTrends&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:4,&quot;min&quot;:2,&quot;max&quot;:12,&quot;step&quot;:1,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Découvrir&quot;},&quot;embedded&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Intégration&quot;}}">
+const UNIV = [['monde', 'Comprendre le monde'], ['apprendre', 'Apprendre'], ['construire', 'Construire'], ['creer', 'Créer'], ['divertir', 'Se divertir'], ['soin', 'Prendre soin de soi'], ['futur', 'Explorer le futur']];
+const SUBS = { actu: ['Actualité', 'monde'], geo: ['Géopolitique', 'monde'], eco: ['Économie', 'monde'], societe: ['Société', 'monde'], histoire: ['Histoire', 'apprendre'], science: ['Science', 'apprendre'], psycho: ['Psychologie & philo', 'apprendre'],
+  business: ['Business', 'construire'], startups: ['Startups', 'construire'], marketing: ['Marketing', 'construire'], design: ['Design', 'creer'], ecriture: ['Écriture & livres', 'creer'], medias: ['Médias', 'creer'],
+  culture: ['Culture', 'divertir'], humour: ['Humour', 'divertir'], cinema: ['Cinéma & séries', 'divertir'], truecrime: ['True crime', 'divertir'], enfants: ['Enfants', 'divertir'], fiction: ['Fiction audio', 'divertir'], jeux: ['Jeux & loisirs', 'divertir'], voyage: ['Voyage & aventure', 'divertir'],
+  sante: ['Santé', 'soin'], sport: ['Sport', 'soin'], bienetre: ['Bien-être', 'soin'], ia: ['IA', 'futur'], tech: ['Technologie', 'futur'], innovation: ['Innovation', 'futur'], espace: ['Espace & astronomie', 'futur'], cyber: ['Cybersécurité', 'futur'],
+  politique: ['Politique', 'monde'], climat: ['Environnement & climat', 'monde'], langues: ['Langues', 'apprendre'], spiritualite: ['Religion & spiritualité', 'apprendre'], finance: ['Argent & investissement', 'construire'], carriere: ['Carrière & management', 'construire'],
+  musique: ['Musique', 'creer'], art: ['Arts visuels', 'creer'], mode: ['Mode & beauté', 'creer'], nutrition: ['Cuisine & nutrition', 'soin'], parent: ['Parentalité', 'soin'], amour: ['Amour & sexualité', 'soin'] };
+const CATS = [['all', 'Toutes les catégories'], ...UNIV];
+const CATL = Object.fromEntries(CATS);
+const RAW = [
+  ['daily', 'The Daily', 'The New York Times', 'news', 0], ['resthist', 'The Rest Is History', 'Goalhanger', 'hist', 0], ['hondelatte', 'Hondelatte raconte', 'Europe 1', 'crime', 1], ['crime', 'Crime Junkie', 'audiochuck', 'crime', 0],
+  ['gt', 'Les Grosses Têtes', 'RTL', 'humor', 1], ['smartless', 'SmartLess', 'Jason Bateman, Sean Hayes, Will Arnett', 'humor', 0], ['affaires', 'Affaires sensibles', 'France Inter', 'hist', 1], ['sysk', 'Stuff You Should Know', 'iHeartPodcasts', 'sci', 0],
+  ['legend', 'LEGEND', 'Guillaume Pley', 'soc', 1], ['huberman', 'Huberman Lab', 'Scicomm Media', 'sci', 0], ['conan', "Conan O'Brien Needs A Friend", 'Team Coco', 'humor', 0], ['radiolab', 'Radiolab', 'WNYC Studios', 'sci', 0],
+  ['afterfoot', "L'After Foot", 'RMC', 'sport', 1], ['newheights', 'New Heights', 'Wave', 'sport', 0], ['restfoot', 'The Rest Is Football', 'Goalhanger', 'sport', 0], ['mcafee', 'The Pat McAfee Show', 'Pat McAfee', 'sport', 0], ['rothen', "Rothen s'enflamme", 'RMC', 'sport', 1], ['simmons', 'The Bill Simmons Podcast', 'The Ringer', 'sport', 0],
+  ['goodhang', 'Good Hang with Amy Poehler', 'Spotify Studios', 'humor', 0], ['restsci', 'The Rest Is Science', 'Goalhanger', 'sci', 0], ['mel', 'The Mel Robbins Podcast', 'Mel Robbins', 'soc', 0], ['meta', 'Métamorphose', 'Lili Barbery-Coulon', 'soc', 1], ['heurecrime', "L'Heure du crime", 'RTL', 'crime', 1], ['search', 'Search Engine', 'PJ Vogt', 'sci', 0],
+  ['pieds', 'Les pieds sur terre', 'France Culture', 'soc', 1], ['couilles', 'Les Couilles sur la table', 'Binge Audio', 'soc', 1], ['lsd', 'LSD, la série documentaire', 'France Culture', 'hist', 1], ['transfert', 'Transfert', 'Slate.fr', 'crime', 1], ['codechange', 'Le Code a changé', 'France Inter', 'sci', 1], ['zoomzen', 'Zoom Zoom Zen', 'France Inter', 'sci', 1],
+  ['rogan', 'The Joe Rogan Experience', 'Joe Rogan', 'soc', 0], ['mfm', 'My Favorite Murder', 'Exactly Right', 'crime', 0], ['callher', 'Call Her Daddy', 'Alex Cooper', 'soc', 0], ['office', 'Office Ladies', 'Earwolf', 'humor', 0], ['psa', 'Pod Save America', 'Crooked Media', 'news', 0], ['hdtgm', 'How Did This Get Made?', 'Earwolf', 'humor', 0],
+  ['tal', 'This American Life', 'This American Life', 'soc', 0], ['serial', 'Serial', 'Serial Productions', 'crime', 0], ['fresh', 'Fresh Air', 'NPR', 'news', 0], ['journal', 'The Journal.', 'The Wall Street Journal', 'news', 0], ['lemonde', "L'Heure du Monde", 'Le Monde', 'news', 1], ['franceinter', 'Le 7/10', 'France Inter', 'news', 1],
+  ['fea', "Faites entrer l'accusé", 'RMC Story', 'crime', 1], ['casefile', 'Casefile True Crime', 'Casefile Presents', 'crime', 0], ['changemavie', 'Change ma vie', 'Clotilde Dusoulier', 'soc', 1], ['emotions', 'Émotions', 'Louie Media', 'soc', 1], ['vlan', 'Vlan!', 'Grégory Pouy', 'soc', 1],
+  ['codesource', 'Code source', 'Le Parisien', 'news', 1], ['geopo', 'Géopolitique', 'France Inter', 'news', 1], ['dessous', 'Le Dessous des cartes', 'ARTE Radio', 'news', 1], ['enjeux', 'Les Enjeux internationaux', 'France Culture', 'news', 1]
+];
+const P = {};
+RAW.forEach(([id, t, a, cat, fr], i) => { P[id] = { id, t, a, cat, fr: !!fr, img: null }; });
+const HERO = 'resthist', FEAT = 'huberman';
+Object.assign(P.resthist, { ep0: 'Napoléon et la retraite de Russie', ep0min: 58, desc: "Tom Holland et Dominic Sandbrook racontent l'Histoire comme un feuilleton. Cette semaine : l'hiver 1812 et l'effondrement de la Grande Armée." });
+const OLD2SUB = { news: 'actu', hist: 'histoire', humor: 'humour', crime: 'truecrime', sport: 'sport', sci: 'science', soc: 'societe' };
+const OVR = { huberman: 'sante', emotions: 'psycho', vlan: 'marketing', codechange: 'tech', search: 'tech', journal: 'eco', mel: 'bienetre', meta: 'bienetre', changemavie: 'bienetre', geopo: 'geo', dessous: 'geo', enjeux: 'geo', hdtgm: 'cinema' };
+Object.values(P).forEach(p => { p.sub = OVR[p.id] || OLD2SUB[p.cat] || 'societe'; });
+const MORE = [
+"Les Matins|France Culture|actu|1",
+"Le Grand Face-à-face|France Inter|actu|1",
+"Un jour dans le monde|France Inter|actu|1",
+"Today, Explained|Vox|actu|0",
+"Up First|NPR|actu|0",
+"The Global Story|BBC World Service|actu|0",
+"Le Nouvel Esprit Public|Philippe Meyer|actu|1",
+"La Revue de presse|France Inter|actu|1",
+"Affaires étrangères|France Culture|geo|1",
+"The Rest Is Politics|Goalhanger|geo|0",
+"Global News Podcast|BBC World Service|geo|0",
+"The Intelligence from The Economist|The Economist|geo|0",
+"Le Collimateur|IRSEM|geo|1",
+"Planet Money|NPR|eco|0",
+"Freakonomics Radio|Freakonomics Radio|eco|0",
+"Odd Lots|Bloomberg|eco|0",
+"Entendez-vous l'éco ?|France Culture|eco|1",
+"Good Morning Business|BFM Business|eco|1",
+"The Indicator from Planet Money|NPR|eco|0",
+"La Martingale|Matthieu Stefani|eco|1",
+"Kiffe ta race|Binge Audio|societe|1",
+"Le Téléphone sonne|France Inter|societe|1",
+"Programme B|Binge Audio|societe|1",
+"La Poudre|Lauren Bastide|societe|1",
+"Au cœur de l'histoire|Europe 1|histoire|1",
+"Hardcore History|Dan Carlin|histoire|0",
+"Rendez-vous avec X|France Inter|histoire|1",
+"La Fabrique de l'histoire|France Culture|histoire|1",
+"Revolutions|Mike Duncan|histoire|0",
+"Le Cours de l'histoire|France Culture|histoire|1",
+"History Extra|Immediate Media|histoire|0",
+"La Méthode scientifique|France Culture|science|1",
+"La Terre au carré|France Inter|science|1",
+"Science Vs|Spotify Studios|science|0",
+"StarTalk Radio|Neil deGrasse Tyson|science|0",
+"Ologies|Alie Ward|science|0",
+"Choses à savoir sciences|Choses à Savoir|science|1",
+"Sur les épaules de Darwin|France Inter|science|1",
+"Hidden Brain|Hidden Brain Media|psycho|0",
+"Avec philosophie|France Culture|psycho|1",
+"Les Chemins de la philosophie|France Culture|psycho|1",
+"The Psychology Podcast|Scott Barry Kaufman|psycho|0",
+"Speaking of Psychology|American Psychological Association|psycho|0",
+"Sous le soleil de Platon|France Inter|psycho|1",
+"The Happiness Lab|Pushkin Industries|psycho|0",
+"Being Well|Forrest Hanson|psycho|0",
+"How I Built This|Wondery|business|0",
+"Génération Do It Yourself|Matthieu Stefani|business|1",
+"Acquired|Ben Gilbert & David Rosenthal|business|0",
+"Nouvelle École|Antoine BM|business|1",
+"The Diary of a CEO|Steven Bartlett|business|0",
+"Masters of Scale|WaitWhat|business|0",
+"Le Gratin|Pauline Laigneau|business|1",
+"Le Panier|Laurent Kretz|business|1",
+"20VC|Harry Stebbings|startups|0",
+"Lightcone|Y Combinator|startups|0",
+"My First Million|HubSpot|startups|0",
+"Silicon Carne|Carlos Diaz|startups|1",
+"Founders|David Senra|startups|0",
+"StartUp Podcast|Gimlet|startups|0",
+"Indie Hackers|Courtland Allen|startups|0",
+"Lenny's Podcast|Lenny Rachitsky|startups|0",
+"Marketing Mania|Stanislas Leloup|marketing|1",
+"Marketing School|Neil Patel & Eric Siu|marketing|0",
+"Everyone Hates Marketers|Louis Grenier|marketing|0",
+"Marketing Over Coffee|John Wall & Christopher Penn|marketing|0",
+"The Marketing Millennials|Daniel Murray|marketing|0",
+"Marketing Made Simple|J.J. Peterson|marketing|0",
+"99% Invisible|Radiotopia|design|0",
+"Design Matters|Debbie Millman|design|0",
+"Design Better|Design Better|design|0",
+"Dive Club|Michael Riddering|design|0",
+"Design Details|Spec|design|0",
+"Tais-toi et design|Tais-toi et design|design|1",
+"Mauvais Genres|France Culture|ecriture|1",
+"La Compagnie des auteurs|France Culture|ecriture|1",
+"Des Papous dans la tête|France Culture|ecriture|1",
+"The New Yorker: Fiction|The New Yorker|ecriture|0",
+"Writing Excuses|Brandon Sanderson|ecriture|0",
+"The Creative Penn|Joanna Penn|ecriture|0",
+"Book Riot|Book Riot|ecriture|0",
+"Le Book Club|Louie Media|ecriture|1",
+"L'Instant M|France Inter|medias|1",
+"The Media Show|BBC Radio 4|medias|0",
+"On the Media|WNYC Studios|medias|0",
+"The Town|The Ringer|medias|0",
+"Arrêt sur images|Arrêt sur images|medias|1",
+"Pivot|New York Magazine|medias|0",
+"Boomerang|France Inter|culture|1",
+"Totémic|France Inter|culture|1",
+"La Dispute|France Culture|culture|1",
+"Popcast|The New York Times|culture|0",
+"Switched on Pop|Vulture|culture|0",
+"Pop Culture Happy Hour|NPR|culture|0",
+"On va déguster|France Inter|culture|1",
+"Par Jupiter !|France Inter|humour|1",
+"Comedy Bang! Bang!|Earwolf|humour|0",
+"Bad Friends|Bobby Lee & Andrew Santino|humour|0",
+"Le Moment Meurice|France Inter|humour|1",
+"Le Masque et la Plume|France Inter|cinema|1",
+"Plan Large|France Culture|cinema|1",
+"The Big Picture|The Ringer|cinema|0",
+"Blank Check with Griffin & David|Blank Check|cinema|0",
+"You Must Remember This|Karina Longworth|cinema|0",
+"The Rewatchables|The Ringer|cinema|0",
+"Pop Corn|Le Monde|cinema|1",
+"Morbid|Morbid Network|truecrime|0",
+"Les Voix du crime|Europe 1|truecrime|1",
+"Dateline NBC|NBC News|truecrime|0",
+"Crimes : histoires vraies|Minuit|truecrime|1",
+"Les Odyssées|France Inter|enfants|1",
+"Une histoire et… Oli|France Inter|enfants|1",
+"Les Belles Histoires de Pomme d'Api|Bayard|enfants|1",
+"Encore une histoire|Encore une histoire|enfants|1",
+"Bestioles|France Inter|enfants|1",
+"Circle Round|WBUR|enfants|0",
+"Wow in the World|Tinkercast|enfants|0",
+"Welcome to Night Vale|Night Vale Presents|fiction|0",
+"The Magnus Archives|Rusty Quill|fiction|0",
+"Priorité santé|RFI|sante|1",
+"The Peter Attia Drive|Peter Attia|sante|0",
+"Feel Better, Live More|Rangan Chatterjee|sante|0",
+"ZOE Science & Nutrition|ZOE|sante|0",
+"The Doctor's Kitchen|Rupy Aujla|sante|0",
+"Allô Docteurs|France 5|sante|1",
+"Les Grandes Gueules du Sport|RMC|sport|1",
+"Super Moscato Show|RMC|sport|1",
+"The Lowe Post|ESPN|sport|0",
+"The Athletic Football Podcast|The Athletic|sport|0",
+"Grand bien vous fasse|France Inter|bienetre|1",
+"Petit BamBou|Petit BamBou|bienetre|1",
+"On Purpose with Jay Shetty|iHeartPodcasts|bienetre|0",
+"Ten Percent Happier|Ten Percent Happier|bienetre|0",
+"Transformations|Hélène Gateau|bienetre|1",
+"Hard Fork|The New York Times|ia|0",
+"Lex Fridman Podcast|Lex Fridman|ia|0",
+"The AI Podcast|NVIDIA|ia|0",
+"Last Week in AI|Skynet Today|ia|0",
+"Dwarkesh Podcast|Dwarkesh Patel|ia|0",
+"Latent Space|swyx & Alessio|ia|0",
+"Le Podcast IA|Frandroid|ia|1",
+"Monde numérique|Jérôme Colombain|tech|1",
+"Tech Café|Guillaume Poggiaspalla|tech|1",
+"Le Rendez-vous Tech|Patrick Beja|tech|1",
+"Decoder with Nilay Patel|The Verge|tech|0",
+"The Vergecast|The Verge|tech|0",
+"Underscore_|Micode|tech|1",
+"Smart Talks with IBM|Pushkin Industries|innovation|0",
+"a16z Podcast|Andreessen Horowitz|innovation|0",
+"TED Radio Hour|NPR|innovation|0",
+"Exponential View|Azeem Azhar|innovation|0",
+"Big Technology Podcast|Alex Kantrowitz|innovation|0",
+"Moonshots with Peter Diamandis|Peter H. Diamandis|innovation|0",
+"Demain la veille|Demain la veille|innovation|1",
+"C dans l'air|France 5|actu|1",
+"L'Invité de 8h20|France Inter|actu|1",
+"Le Journal de 18h|France Inter|actu|1",
+"The NPR Politics Podcast|NPR|actu|0",
+"Post Reports|The Washington Post|actu|0",
+"Le Grand Reportage|RFI|actu|1",
+"Cultures Monde|France Culture|geo|1",
+"Les Dessous de l'Infox|RFI|geo|1",
+"Ukraine: The Latest|The Telegraph|geo|0",
+"Foreign Affairs Interview|Foreign Affairs|geo|0",
+"Le Débat éco|France Culture|eco|1",
+"Money Talks|The Economist|eco|0",
+"Méta de choc|Élisabeth Feytit|societe|1",
+"Quouïr|Nouvelles Écoutes|societe|1",
+"Dans le genre de…|Radio France|societe|1",
+"Heavyweight|Gimlet|societe|0",
+"Modern Love|The New York Times|societe|0",
+"Timeline|Timeline|histoire|1",
+"Paroles d'histoire|André Loez|histoire|1",
+"The History of Rome|Mike Duncan|histoire|0",
+"Fall of Civilizations|Paul Cooper|histoire|0",
+"Our Fake History|Sebastian Major|histoire|0",
+"La Science, CQFD|France Culture|science|1",
+"Science friction|France Culture|science|1",
+"Short Wave|NPR|science|0",
+"Unexplainable|Vox|science|0",
+"Nature Podcast|Springer Nature|science|0",
+"Les Nouvelles Vagues|France Culture|psycho|1",
+"Philosophize This!|Stephen West|psycho|0",
+"Les Pieds dans le plat|Europe 1|psycho|1",
+"Invisibilia|NPR|psycho|0",
+"Business Wars|Wondery|business|0",
+"The Prof G Pod|Scott Galloway|business|0",
+"Le Podcast des entrepreneurs|BFM Business|business|1",
+"Worklife with Adam Grant|TED|business|0",
+"This Week in Startups|Jason Calacanis|startups|0",
+"Maddyness|Maddyness|startups|1",
+"The Marketing Podcast|Marketing Week|marketing|0",
+"Brand Story|Grégory Pouy|marketing|1",
+"Social Media Marketing Talk Show|Social Media Examiner|marketing|0",
+"The Futur|Chris Do|design|0",
+"Design Observer|Design Observer|design|0",
+"Bookworm|Mike Fishbein|ecriture|0",
+"La Grande Table|France Culture|ecriture|1",
+"The Book Review|The New York Times|ecriture|0",
+"L'Esprit critique|Mediapart|medias|1",
+"Song Exploder|Hrishikesh Hirway|culture|0",
+"Le Grand Atelier|France Inter|culture|1",
+"2 Bears 1 Cave|YMH Studios|humour|0",
+"Matt and Shane's Secret Podcast|Matt McCusker & Shane Gillis|humour|0",
+"Le Billet de François Morel|France Inter|humour|1",
+"The Watch|The Ringer|cinema|0",
+"Rotten Mango|Stephanie Soo|truecrime|0",
+"Anatomy of Murder|audiochuck|truecrime|0",
+"Les P'tites Histoires|Les P'tites Histoires|enfants|1",
+"Brains On!|American Public Media|enfants|0",
+"Tumble Science Podcast for Kids|Tumble Media|enfants|0",
+"Fictions / Théâtre et Cie|France Culture|fiction|1",
+"Rich Roll Podcast|Rich Roll|sante|0",
+"Found My Fitness|Rhonda Patrick|sante|0",
+"Pardon My Take|Barstool Sports|sport|0",
+"Men in Blazers|Men in Blazers Media Network|sport|0",
+"Intégrale Rugby|RMC|sport|1",
+"The Daily Meditation Podcast|Mary Meckley|bienetre|0",
+"Sleep With Me|Drew Ackerman|bienetre|0",
+"Nothing Much Happens|Kathryn Nicolai|bienetre|0",
+"Practical AI|Changelog Media|ia|0",
+"The TWIML AI Podcast|Sam Charrington|ia|0",
+"Eye on AI|Craig S. Smith|ia|0",
+"No Priors|Conviction|ia|0",
+"Darknet Diaries|Jack Rhysider|cyber|0",
+"Accidental Tech Podcast|Marco Arment, Casey Liss, John Siracusa|tech|0",
+"NoLimitSecu|NoLimitSecu|cyber|1",
+"FT Tech Tonic|Financial Times|innovation|0",
+"Possible|Reid Hoffman|innovation|0",
+"The Next Big Idea|Next Big Idea Club|innovation|0",
+];
+const slug = s => s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '').slice(0, 28);
+MORE.forEach((s, i) => { const [t, a, sub, fr] = s.split('|'), id = 'x' + slug(t); if (!P[id] && SUBS[sub]) P[id] = { id, t, a, sub, fr: fr === '1', img: null }; });
+const MORE2 = [
+"Questions politiques|France Inter|politique|fr",
+"C politique|France 5|politique|fr",
+"Les Grandes Gueules|RMC|politique|fr",
+"Le Club Le Figaro Politique|Le Figaro|politique|fr",
+"Les Informés|franceinfo|politique|fr",
+"The Ezra Klein Show|The New York Times|politique|us",
+"FiveThirtyEight Politics|ABC News|politique|us",
+"Political Gabfest|Slate|politique|us",
+"Left, Right & Center|KCRW|politique|us",
+"The Weeds|Vox|politique|us",
+"The News Agents|Global|politique|uk",
+"Political Currency|Goalhanger|politique|uk",
+"Electoral Dysfunction|Sky News|politique|uk",
+"Politics Weekly UK|The Guardian|politique|uk",
+"Oh God, What Now?|Podmasters|politique|uk",
+"Newscast|BBC News|politique|uk",
+"Chaleur humaine|Le Monde|climat|fr",
+"Présages|Alexia Soyeux|climat|fr",
+"Sismique|Julien Devaureix|climat|fr",
+"How to Save a Planet|Gimlet|climat|us",
+"Volts|David Roberts|climat|us",
+"Catalyst with Shayle Kann|Latitude Media|climat|us",
+"Outrage + Optimism|Global Optimism|climat|uk",
+"The Climate Question|BBC World Service|climat|uk",
+"Costing the Earth|BBC Radio 4|climat|uk",
+"Français Authentique|Johan Tekfak|langues|fr",
+"innerFrench|Hugo Cotton|langues|fr",
+"Journal en français facile|RFI|langues|fr",
+"Duolingo Spanish Podcast|Duolingo|langues|us",
+"Duolingo French Podcast|Duolingo|langues|us",
+"All Ears English|All Ears English|langues|us",
+"Lingthusiasm|Gretchen McCulloch & Lauren Gawne|langues|us",
+"6 Minute English|BBC Radio|langues|uk",
+"Coffee Break French|Coffee Break Languages|langues|uk",
+"The Allusionist|Helen Zaltzman|langues|uk",
+"Word of Mouth|BBC Radio 4|langues|uk",
+"Talmudiques|France Culture|spiritualite|fr",
+"Questions d'islam|France Culture|spiritualite|fr",
+"Orthodoxie|France Culture|spiritualite|fr",
+"On Being with Krista Tippett|The On Being Project|spiritualite|us",
+"The Bible in a Year (with Fr. Mike Schmitz)|Ascension|spiritualite|us",
+"Tara Brach|Tara Brach|spiritualite|us",
+"Everything Happens with Kate Bowler|Kate Bowler|spiritualite|us",
+"Pray as you go|Jesuit Media Initiatives|spiritualite|uk",
+"Beyond Belief|BBC Radio 4|spiritualite|uk",
+"Sunday|BBC Radio 4|spiritualite|uk",
+"Heu?reka|Gilles Mitteau|finance|fr",
+"Intégrale Placements|BFM Business|finance|fr",
+"Tout pour investir|BFM Business|finance|fr",
+"The Ramsey Show|Ramsey Network|finance|us",
+"Afford Anything|Paula Pant|finance|us",
+"ChooseFI|ChooseFI|finance|us",
+"The Money Guy Show|Brian Preston & Bo Hanson|finance|us",
+"Motley Fool Money|The Motley Fool|finance|us",
+"We Study Billionaires|The Investor's Podcast Network|finance|us",
+"Invest Like the Best|Colossus|finance|us",
+"The Martin Lewis Podcast|BBC Radio 5 Live|finance|uk",
+"Meaningful Money|Pete Matthew|finance|uk",
+"Money Box|BBC Radio 4|finance|uk",
+"The Rest Is Money|Goalhanger|finance|uk",
+"Génération XX|Siham Jibril|carriere|fr",
+"Travail (en cours)|Louie Media|carriere|fr",
+"HBR IdeaCast|Harvard Business Review|carriere|us",
+"The Tim Ferriss Show|Tim Ferriss|carriere|us",
+"Dare to Lead with Brené Brown|Brené Brown|carriere|us",
+"Coaching for Leaders|Dave Stachowiak|carriere|us",
+"Manager Tools|Manager Tools|carriere|us",
+"The Knowledge Project|Farnam Street|carriere|ca",
+"Squiggly Careers|Amazing If|carriere|uk",
+"How to Fail with Elizabeth Day|Elizabeth Day|carriere|uk",
+"Secret Leaders|Dan Murray-Serter|carriere|uk",
+"Very Good Trip|France Inter|musique|fr",
+"Juke Box|France Culture|musique|fr",
+"Popopop|France Inter|musique|fr",
+"Open Jazz|France Musique|musique|fr",
+"Musicopolis|France Musique|musique|fr",
+"Broken Record|Pushkin Industries|musique|us",
+"Dissect|Spotify Studios|musique|us",
+"Questlove Supreme|iHeartPodcasts|musique|us",
+"Strong Songs|Kirk Hamilton|musique|us",
+"Sound Opinions|WTTW|musique|us",
+"Disgraceland|Double Elvis|musique|us",
+"Desert Island Discs|BBC Radio 4|musique|uk",
+"Rockonteurs|Gary Kemp & Guy Pratt|musique|uk",
+"Sodajerker On Songwriting|Sodajerker|musique|uk",
+"Soul Music|BBC Radio 4|musique|uk",
+"Les Regardeurs|France Culture|art|fr",
+"L'Art est la matière|France Culture|art|fr",
+"The Lonely Palette|Tamar Avishai|art|us",
+"The Art Angle|Artnet News|art|us",
+"The Modern Art Notes Podcast|Tyler Green|art|us",
+"Talk Art|Russell Tovey & Robert Diament|art|uk",
+"The Great Women Artists|Katy Hessel|art|uk",
+"The Week in Art|The Art Newspaper|art|uk",
+"Dressed: The History of Fashion|iHeartPodcasts|mode|us",
+"Articles of Interest|Avery Trufelman|mode|us",
+"Gloss Angeles|Gloss Angeles|mode|us",
+"The Business of Fashion Podcast|The Business of Fashion|mode|uk",
+"Fashion Neurosis with Bella Freud|Bella Freud|mode|uk",
+"Wardrobe Crisis|Clare Press|mode|au",
+"Le Donjon de Naheulbeuk|Pen of Chaos|fiction|fr",
+"Les Maîtres du mystère|France Inter|fiction|fr",
+"Le Feuilleton|France Culture|fiction|fr",
+"Homecoming|Gimlet|fiction|us",
+"Limetown|Two-Up|fiction|us",
+"The Bright Sessions|Lauren Shippen|fiction|us",
+"Old Gods of Appalachia|DeepNerd Media|fiction|us",
+"Wolf 359|Kinda Evil Genius|fiction|us",
+"The NoSleep Podcast|David Cummings|fiction|ca",
+"The Archers|BBC Radio 4|fiction|uk",
+"Forest 404|BBC Radio 4|fiction|uk",
+"Sherlock & Co.|Goalhanger|fiction|uk",
+"Silence on joue !|Libération|jeux|fr",
+"Fin du game|Gautoz|jeux|fr",
+"Kinda Funny Gamescast|Kinda Funny|jeux|us",
+"Triple Click|Maximum Fun|jeux|us",
+"The Besties|The Besties|jeux|us",
+"Official Xbox Podcast|Xbox|jeux|us",
+"The Retro Hour|The Retro Hour|jeux|uk",
+"Les Baladeurs|Les Others|voyage|fr",
+"Travel with Rick Steves|Rick Steves|voyage|us",
+"Zero To Travel|Jason Moore|voyage|us",
+"Extra Pack of Peanuts|Travis Sherry|voyage|us",
+"Amateur Traveler|Chris Christensen|voyage|us",
+"The Travel Diaries|Holly Rubenstein|voyage|uk",
+"Armchair Explorer|Aaron Millar|voyage|uk",
+"Bouffons|Nouvelles Écoutes|nutrition|fr",
+"Le goût de M|Le Monde|nutrition|fr",
+"Home Cooking|Samin Nosrat & Hrishikesh Hirway|nutrition|us",
+"The Sporkful|Dan Pashman|nutrition|us",
+"Gastropod|Cynthia Graber & Nicola Twilley|nutrition|us",
+"Milk Street Radio|Christopher Kimball|nutrition|us",
+"The Splendid Table|American Public Media|nutrition|us",
+"Off Menu with Ed Gamble and James Acaster|Plosive|nutrition|uk",
+"The Food Programme|BBC Radio 4|nutrition|uk",
+"Table Manners with Jessie Ware|Jessie Ware|nutrition|uk",
+"La Matrescence|Clémentine Sarlat|parent|fr",
+"Bliss Stories|Clémentine Galey|parent|fr",
+"Good Inside with Dr. Becky|Dr. Becky Kennedy|parent|us",
+"Unruffled|Janet Lansbury|parent|us",
+"Raising Good Humans|Aliza Pressman|parent|us",
+"Your Parenting Mojo|Jen Lumanlan|parent|us",
+"Parenting Hell with Rob Beckett and Josh Widdicombe|Spotify Studios|parent|uk",
+"Happy Mum, Happy Baby|Giovanna Fletcher|parent|uk",
+"The Motherkind Podcast|Zoe Blaskey|parent|uk",
+"Le Cœur sur la table|Binge Audio|amour|fr",
+"Where Should We Begin? with Esther Perel|Esther Perel|amour|us",
+"Savage Lovecast|Dan Savage|amour|us",
+"Sex With Emily|Emily Morse|amour|us",
+"Multiamory|Multiamory|amour|us",
+"The Receipts Podcast|The Receipts|amour|uk",
+"Planetary Radio|The Planetary Society|espace|us",
+"Houston We Have a Podcast|NASA|espace|us",
+"Astronomy Cast|Fraser Cain & Pamela Gay|espace|us",
+"Space Boffins|Space Boffins|espace|uk",
+"Interplanetary Podcast|Interplanetary|espace|uk",
+"Supermassive|Royal Astronomical Society|espace|uk",
+"Le Comptoir Sécu|Le Comptoir Sécu|cyber|fr",
+"Security Now|TWiT|cyber|us",
+"CyberWire Daily|N2K Networks|cyber|us",
+"Malicious Life|Cybereason|cyber|us",
+"Risky Business|Patrick Gray|cyber|au",
+"Smashing Security|Graham Cluley & Carole Theriault|cyber|uk",
+"Today in Focus|The Guardian|actu|uk",
+"Sky News Daily|Sky News|actu|uk",
+"Stories of Our Times|The Times|actu|uk",
+"Americast|BBC News|actu|uk",
+"Unhedged|Financial Times|eco|uk",
+"Behind the Money|Financial Times|eco|uk",
+"Grounded with Louis Theroux|Spotify Studios|societe|uk",
+"You're Dead to Me|BBC Radio 4|histoire|uk",
+"In Our Time|BBC Radio 4|histoire|uk",
+"Empire|Goalhanger|histoire|uk",
+"Dan Snow's History Hit|History Hit|histoire|uk",
+"Nota Bene|Benjamin Brillaud|histoire|fr",
+"The Infinite Monkey Cage|BBC Radio 4|science|uk",
+"The Curious Cases of Rutherford & Fry|BBC Radio 4|science|uk",
+"CrowdScience|BBC World Service|science|uk",
+"The Naked Scientists|The Naked Scientists|science|uk",
+"Podcast Science|Podcast Science|science|fr",
+"Autour de la question|RFI|science|fr",
+"Philosophy Bites|Nigel Warburton|psycho|uk",
+"All in the Mind|BBC Radio 4|psycho|uk",
+"The Bottom Line|BBC Radio 4|business|uk",
+"Business Daily|BBC World Service|business|uk",
+"Sifted Podcast|Sifted|startups|uk",
+"Backlisted|Unbound|ecriture|uk",
+"Open Book|BBC Radio 4|ecriture|uk",
+"The Guardian Books podcast|The Guardian|ecriture|uk",
+"Media Confidential|Prospect|medias|uk",
+"Front Row|BBC Radio 4|culture|uk",
+"The Adam Buxton Podcast|Adam Buxton|humour|uk",
+"Taskmaster The Podcast|Taskmaster|humour|uk",
+"No Such Thing As A Fish|No Such Thing As A Fish|humour|uk",
+"RHLSTP with Richard Herring|Richard Herring|humour|uk",
+"My Dad Wrote A Porno|Jamie Morton|humour|uk",
+"Le Floodcast|Floodcast|humour|fr",
+"Le Grand Dimanche Soir|France Inter|humour|fr",
+"La Bande originale|France Inter|humour|fr",
+"Kermode & Mayo's Take|Kermode & Mayo|cinema|uk",
+"Screenshot|BBC Radio 4|cinema|uk",
+"Empire Film Podcast|Empire|cinema|uk",
+"RedHanded|Hannah Maguire & Suruthi Bala|truecrime|uk",
+"They Walk Among Us|Benjamin & Rosie Fitton|truecrime|uk",
+"Uncanny|BBC Radio 4|truecrime|uk",
+"Fun Kids Science Weekly|Fun Kids|enfants|uk",
+"The Week Junior Show|The Week Junior|enfants|uk",
+"Inside Health|BBC Radio 4|sante|uk",
+"The Totally Football Show|Muddy Knees Media|sport|uk",
+"Stick to Football|The Overlap|sport|uk",
+"Football Weekly|The Guardian|sport|uk",
+"Test Match Special|BBC Radio 5 Live|sport|uk",
+"F1: Beyond The Grid|Formula 1|sport|uk",
+"Happy Place|Fearne Cotton|bienetre|uk",
+"Google DeepMind: The Podcast|Google DeepMind|ia|uk",
+"Trench Tech|Trench Tech|ia|fr",
+"Tech Life|BBC World Service|tech|uk",
+"Les Pépites Tech|Les Pépites Tech|tech|fr",
+"Tech&Co|BFM Business|tech|fr"
+];
+MORE2.forEach(s => { const [t, a, sub, co] = s.split('|'), id = 'x' + slug(t); if (!P[id] && SUBS[sub]) P[id] = { id, t, a, sub, fr: co === 'fr', co0: co, img: null }; });
+Object.values(P).forEach(p => { p.cat = SUBS[p.sub][1]; });
+P.huberman.desc = 'Andrew Huberman, neuroscientifique à Stanford, décortique le sommeil, la concentration et la forme physique avec des outils concrets tirés de la recherche.';
+const SECTIONS = [
+  { key: 'live', title: 'Classement Apple Podcasts', hook: 'Le top du moment, mis à jour en direct.', kind: 'ranked', ids: [] },
+  { key: 'trends', title: 'Tendances', kind: 'ranked', ids: ['daily', 'resthist', 'hondelatte', 'crime', 'gt', 'smartless', 'affaires', 'sysk', 'legend', 'huberman', 'conan', 'radiolab'] },
+  { key: 'geo', title: 'Actu & géopolitique', hook: 'Comprendre le monde en vingt minutes, chaque matin.', kind: 'grid', ids: ['lemonde', 'codesource', 'geopo', 'dessous', 'enjeux', 'daily'] },
+  { key: 'techai', title: 'Tech, IA & cybersécurité', hook: 'Comprendre les machines qui changent nos vies, sans jargon.', kind: 'grid', ids: [] },
+  { key: 'politics', title: 'Politique', kind: 'grid', ids: [] },
+  { key: 'indie', title: 'Pépites à découvrir', hook: 'Moins exposés, déjà adoptés par les auditeurs.', kind: 'grid', ids: [] },
+  { key: 'new', title: 'Nouveautés', kind: 'grid', ids: ['goodhang', 'restsci', 'mel', 'meta', 'heurecrime', 'search'] },
+  { key: 'top', title: 'Les plus suivis ce mois-ci', kind: 'grid', ids: ['rogan', 'callher', 'mfm', 'gt', 'afterfoot', 'journal'] },
+  { key: 'sport', title: 'Talk-shows sport', kind: 'grid', ids: ['afterfoot', 'newheights', 'restfoot', 'mcafee', 'rothen', 'simmons'] },
+  { key: 'humour', title: 'Humour & comédie', kind: 'grid', ids: [] },
+  { key: 'screen', title: 'Cinéma & séries', kind: 'grid', ids: [] },
+  { key: 'money', title: 'Argent & carrière', kind: 'grid', ids: [] },
+  { key: 'fr', title: 'Populaires en France', kind: 'ranked', ids: ['pieds', 'couilles', 'lsd', 'transfert', 'codechange', 'zoomzen'] },
+  { key: 'crime', title: 'True crime & enquêtes', hook: 'Des affaires qui ont marqué, racontées sans voyeurisme.', kind: 'grid', ids: ['fea', 'heurecrime', 'hondelatte', 'transfert', 'casefile', 'serial'] },
+  { key: 'kids', title: 'Enfants & famille', kind: 'grid', ids: [] },
+  { key: 'savoirs', title: 'Histoire, sciences & espace', kind: 'grid', ids: [] },
+  { key: 'week', title: 'À découvrir cette semaine', kind: 'grid', ids: ['zoomzen', 'tal', 'office', 'codechange', 'fresh', 'rothen'] },
+  { key: 'fiction', title: 'Fictions audio', hook: 'Des séries sonores à écouter comme un film, casque sur les oreilles.', kind: 'grid', ids: [] },
+  { key: 'music', title: 'Musique & arts', kind: 'grid', ids: [] },
+  { key: 'food', title: 'Cuisine & voyage', kind: 'grid', ids: [] },
+  { key: 'learn', title: 'Apprendre une langue', kind: 'grid', ids: [] },
+  { key: 'play', title: 'Jeux & loisirs', kind: 'grid', ids: [] },
+  { key: 'love', title: 'Amour & relations', kind: 'grid', ids: [] },
+  { key: 'faith', title: 'Spiritualité', kind: 'grid', ids: [] },
+  { key: 'well', title: 'Bien-être & développement perso', hook: 'Mieux dormir, respirer, se retrouver : des voix qui font du bien.', kind: 'grid', ids: ['meta', 'changemavie', 'emotions', 'vlan', 'mel', 'huberman'] }
+];
+const EXTRA = ['rogan', 'mfm', 'callher', 'office', 'psa', 'hdtgm', 'tal', 'serial', 'fresh', 'journal', 'lemonde', 'franceinter'];
+const ART = 'podcasts-art-v2', CIDK = 'podcasts-cid-v2', PROGK = 'podcasts-prog-v1';
+const RATES = [1, 1.25, 1.5, 2, 0.75], LANGK = 'podcasts-lang-v1';
+const UKP = ['Goalhanger', 'BBC World Service', 'BBC Radio 4', 'The Economist', 'The Telegraph', 'Financial Times', 'Immediate Media', 'Steven Bartlett', 'Rangan Chatterjee', 'ZOE', 'Rupy Aujla', 'Paul Cooper', 'Rusty Quill', 'Harry Stebbings', 'Azeem Azhar', 'Joanna Penn', 'Marketing Week', 'The Athletic', 'Springer Nature'];
+const OTHERP = { 'Casefile Presents': 'au', 'Sebastian Major': 'ca', 'Louis Grenier': 'ie' };
+Object.values(P).forEach(p => { p.co = p.co0 || (p.fr ? 'fr' : OTHERP[p.a] || (UKP.includes(p.a) ? 'uk' : 'us')); });
+const DIARY = Object.keys(P).find(id => /diary of a ceo/i.test(P[id].t));
+if (DIARY) P[DIARY].desc = "Steven Bartlett reçoit entrepreneurs, sportifs et scientifiques pour des conversations longues et sans filtre sur la réussite, l'échec et la santé mentale.";
+P.daily.desc = "Chaque matin, Michael Barbaro et Natalie Kitroeff décryptent en vingt minutes l'actualité qui compte, avec les journalistes du New York Times.";
+const THEME = { geo: ['actu', 'geo', 'eco', 'politique'], sport: ['sport'], crime: ['truecrime'], well: ['bienetre', 'sante', 'psycho', 'spiritualite'], techai: ['ia', 'tech', 'innovation', 'cyber'], money: ['finance', 'carriere', 'business', 'startups'], savoirs: ['histoire', 'science', 'espace'], fiction: ['fiction'], music: ['musique', 'art', 'culture'], politics: ['politique'], humour: ['humour'], screen: ['cinema'], kids: ['enfants', 'parent'], food: ['nutrition', 'voyage'], learn: ['langues'], play: ['jeux'], faith: ['spiritualite'], love: ['amour'] };
+const HEROS = { fr: 'affaires', us: 'daily', uk: 'resthist', all: 'resthist' }, FEATS = { fr: 'meta', us: 'huberman', uk: DIARY || 'huberman', all: 'huberman' };
+const TITLES = { fr: { fr: 'Populaires en France', us: 'Populaires aux États-Unis', uk: 'Populaires au Royaume-Uni', ca: 'Populaires au Canada', bech: 'Populaires en Belgique et en Suisse', all: 'Populaires en France' } };
+P.affaires.desc = "Fabrice Drouelle raconte les grandes affaires qui ont secoué la France : scandales, crimes, drames et procès, du XXe siècle à aujourd'hui.";
+P.meta.desc = 'Lili Barbery-Coulon part à la rencontre de celles et ceux qui ont traversé une transformation profonde, pour explorer le bien-être sans injonctions.';
+const EPT = ['Le grand entretien', 'Retour sur la saison', 'Questions des auditeurs', 'Dans les coulisses', 'Hors-série', 'Le débat', 'Portrait', 'Épisode pilote'];
+const KEY = 'podcasts-lib-v1';
+
+const CC = { fr: 'fr', uk: 'gb', au: 'au', ca: 'ca', ie: 'ie', us: 'us', bech: 'be', be: 'be', ch: 'ch' };
+const LCC = { fr: ['fr'], us: ['us'], uk: ['gb'], ca: ['ca'], bech: ['be', 'ch'] }, CHK = 'podcasts-chart-v1-', CHTTL = 6 * 3600e3;
+const G2S = { 1489: 'actu', 1526: 'actu', 1527: 'politique', 1511: 'politique', 1490: 'eco', 1528: 'tech', 1529: 'sport', 1530: 'geo', 1531: 'culture', 1324: 'societe', 1543: 'societe', 1302: 'societe', 1443: 'psycho', 1320: 'voyage', 1544: 'amour',
+  1487: 'histoire', 1533: 'science', 1538: 'espace', 1304: 'science', 1501: 'science', 1499: 'science', 1498: 'langues', 1500: 'bienetre', 1321: 'business', 1410: 'carriere', 1491: 'carriere', 1412: 'finance', 1492: 'marketing', 1493: 'startups',
+  1301: 'culture', 1405: 'culture', 1482: 'ecriture', 1402: 'design', 1459: 'mode', 1306: 'nutrition', 1406: 'art', 1303: 'humour', 1495: 'humour', 1496: 'humour', 1497: 'humour', 1309: 'cinema', 1562: 'cinema', 1563: 'cinema', 1564: 'cinema', 1565: 'cinema', 1566: 'cinema',
+  1488: 'truecrime', 1305: 'enfants', 1519: 'enfants', 1520: 'enfants', 1521: 'parent', 1522: 'parent', 1512: 'sante', 1513: 'sante', 1514: 'sante', 1518: 'sante', 1517: 'psycho', 1515: 'nutrition', 1516: 'amour',
+  1314: 'spiritualite', 1438: 'spiritualite', 1439: 'spiritualite', 1440: 'spiritualite', 1441: 'spiritualite', 1463: 'spiritualite', 1532: 'spiritualite', 1534: 'spiritualite', 1310: 'musique', 1523: 'musique', 1524: 'musique', 1525: 'musique',
+  1483: 'fiction', 1484: 'fiction', 1485: 'fiction', 1486: 'fiction', 1545: 'sport', 1318: 'tech', 1502: 'jeux', 1503: 'jeux', 1504: 'jeux', 1505: 'jeux', 1506: 'jeux', 1507: 'jeux', 1508: 'jeux', 1509: 'jeux', 1510: 'jeux' };
+const GF = { actu: 1526, politique: 1527, eco: 1490, societe: 1324, histoire: 1487, science: 1533, espace: 1538, psycho: 1517, langues: 1498, spiritualite: 1314, business: 1321, carriere: 1410, finance: 1412, marketing: 1492, startups: 1493,
+  design: 1402, ecriture: 1482, culture: 1405, art: 1406, mode: 1459, musique: 1310, humour: 1303, cinema: 1309, truecrime: 1488, enfants: 1305, fiction: 1483, jeux: 1502, voyage: 1320, sante: 1512, sport: 1545, bienetre: 1500, nutrition: 1306, parent: 1521, amour: 1544, tech: 1318 };
+const nrm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').replace(/^the /, '').trim();
+const toks = s => nrm(s).split(' ').filter(w => w.length > 2);
+const artScore = (p, h) => { const a = nrm(p.t), b = nrm(h.collectionName || h.trackName); if (!a || !b) return 0;
+  let s = a === b ? 4 : (' ' + b + ' ').includes(' ' + a + ' ') ? 3 : (a.length > 5 && b.includes(a)) || (b.length > 5 && a.includes(b)) ? 2 : 0;
+  if (!s) { const ta = toks(p.t), tb = new Set(toks(h.collectionName)); if (ta.length && ta.filter(w => tb.has(w)).length / ta.length >= 0.75) s = 1; }
+  const au = toks(p.a), ar = nrm(h.artistName); if (s && au.length && au.some(w => ar.includes(w))) s += 1; return s; };
+const bestHit = (p, list) => { let best = null, bs = 1; (list || []).forEach(h => { if (!h.artworkUrl600 && !h.artworkUrl100) return; const sc = artScore(p, h); if (sc > bs) { bs = sc; best = h; } }); return best; };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const KNOWN = { 'The Daily': 1200361736, 'The Joe Rogan Experience': 360084272, 'Serial': 917918570, 'This American Life': 201671138, 'Radiolab': 152249110, 'Stuff You Should Know': 278981407, 'Crime Junkie': 1322200189, 'Huberman Lab': 1545953110, 'SmartLess': 1521578868, 'Call Her Daddy': 1418960261, 'My Favorite Murder': 1074507850, 'Fresh Air': 214089682, 'Pod Save America': 1192761536, 'Office Ladies': 1480311435, "Conan O'Brien Needs A Friend": 1438054347, 'The Journal.': 1469394914, 'Casefile True Crime': 998568017, 'Planet Money': 290783428, 'Freakonomics Radio': 354668519, '99% Invisible': 394775318, 'TED Radio Hour': 523121474, 'Hidden Brain': 1028908750, 'How I Built This': 1150510297, 'Lex Fridman Podcast': 1434243584, 'Hardcore History': 173001861, 'Up First': 1222114325, 'Today, Explained': 1346207297, 'Acquired': 1050462261, 'The Diary of a CEO': 1291423644, 'Morbid': 1379959217, 'Darknet Diaries': 1296350485, 'Hard Fork': 1528594034, 'Science Vs': 1051557000, 'StarTalk Radio': 325404506, 'Song Exploder': 788236947, 'Welcome to Night Vale': 536258179, 'The Rest Is History': 1537788786, 'Ologies': 1278815517, 'The Tim Ferriss Show': 863897795, 'The Ezra Klein Show': 1548604447, 'The Mel Robbins Podcast': 1646101002 };
+const TID = {}; Object.values(P).forEach(p => { if (!TID[p.t]) TID[p.t] = p.id; });
+const NT = {}; Object.values(P).forEach(p => { const k = nrm(p.t); if (!NT[k]) NT[k] = p.id; });
+const fmt = s => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = String(s % 60).padStart(2, '0'); return h ? h + ':' + String(m).padStart(2, '0') + ':' + x : m + ':' + x; };
+
+class Component extends DCLogic {
+  rootRef = React.createRef();
+  state = (() => { let sv = null; try { sv = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+    return { view: 'home', cat: 'all', listTitle: '', listIds: [], showId: null, back: 'home', lib: sv && sv.lib ? sv.lib : ['legend', 'resthist', 'affaires'], custom: sv && sv.custom ? sv.custom : {}, stations: sv && sv.stations ? sv.stations : [{ id: 's1', name: 'Trajet du matin', all: true, pods: [], order: 'new', per: 1 }], stationId: null, sm: null, queue: [],
+      player: null, modal: false, url: '', err: '', toast: '', w: 1200, dot: 0, art: (() => { try { return JSON.parse(localStorage.getItem(ART)) || {}; } catch (e) { return {}; } })(), cid: (() => { try { return JSON.parse(localStorage.getItem(CIDK)) || {}; } catch (e) { return {}; } })(), prog: (() => { try { return JSON.parse(localStorage.getItem(PROGK)) || {}; } catch (e) { return {}; } })(), epc: {}, epLoad: {}, epFail: {}, np: false, rate: 1, lang: (() => { try { const v = localStorage.getItem(LANGK); return v === 'en' ? 'us' : v || 'fr'; } catch (e) { return 'fr'; } })(), npY: 0, npDrag: false, scrub: null }; })();
+  syncTheme() { if (this.props.embedded) return; const f = this.props.theme || 'Auto'; let t = f === 'Sombre' ? 'dark' : f === 'Clair' ? 'light' : null;
+    if (!t) { try { t = localStorage.getItem('carnet-theme'); } catch (e) {} if (t !== 'dark' && t !== 'light') t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'; }
+    document.documentElement.dataset.theme = t; }
+  componentDidMount() {
+    if (this.props.embedded) window.__carnetPod = { can: () => !this._dead && (!!this.state.np || !!this.backTo()), back: () => { if (this._dead) return false; if (this.state.np) { this.closeNp(); return true; } const to = this.backTo(); if (!to) return false; this.goBackY(to); return true; } };
+    this.syncTheme(); this._thS = () => this.syncTheme(); window.addEventListener('storage', this._thS);
+    this.artM = { ...this.state.art }; this.cidM = { ...this.state.cid }; this._rs = {}; this._le = {}; this._try = {};
+    const au = this.audio = new Audio(); au.preload = 'metadata';
+    au.addEventListener('timeupdate', () => { const p = this.state.player; if (!p || !p.real) return; const dur = isFinite(au.duration) && au.duration > 0 ? au.duration : p.dur;
+      this.setState({ player: { ...p, pos: au.currentTime, dur } }); if (Date.now() - (this._ps || 0) > 5000) { this._ps = Date.now(); this.saveProg(p.pid, p.k, au.currentTime, dur); }
+      if (Date.now() - (this._lc || 0) > 30000) { const C = window.CarnetEngine && window.CarnetEngine.companion, pod = this.pod(p.pid); if (this._lc && C && pod && !au.paused) C.listen({ t: p.t || '', pod: pod.t, genre: CATL[pod.cat] || '' }, 30); this._lc = Date.now(); } });
+    au.addEventListener('play', () => { const p = this.state.player; p && this.setState({ player: { ...p, on: true } }); });
+    au.addEventListener('pause', () => { const p = this.state.player; p && this.setState({ player: { ...p, on: false } }); });
+    au.addEventListener('waiting', () => { const p = this.state.player; p && this.setState({ player: { ...p, buf: true } }); });
+    au.addEventListener('playing', () => { const p = this.state.player; p && this.setState({ player: { ...p, buf: false } }); });
+    au.addEventListener('ended', () => this.advance());
+    au.addEventListener('error', () => { const p = this.state.player; if (p && p.real) { this.setState({ player: { ...p, on: false, buf: false } }); this.flash('Lecture impossible pour cet épisode'); } });
+    this.loadEps(this.heroId()).catch(() => {});
+    this._key = e => { const st = this.state, tag = (e.target && e.target.tagName) || ''; if (/INPUT|TEXTAREA|SELECT/.test(tag) || !st.player) return;
+      if (e.key === 'Escape' && st.np) { this.closeNp(); e.preventDefault(); }
+      else if (e.key === ' ' || e.code === 'Space') { this.play(st.player.pid, st.player.k); e.preventDefault(); }
+      else if (e.key === 'ArrowLeft') { this.skip(-15); e.preventDefault(); } else if (e.key === 'ArrowRight') { this.skip(30); e.preventDefault(); } };
+    window.addEventListener('keydown', this._key);
+    const el = this.rootRef.current;
+    if (el && window.ResizeObserver) { this._ro = new ResizeObserver(() => this.setState({ w: el.clientWidth })); this._ro.observe(el); }
+    this._t = setInterval(() => { const p = this.state.player; if (p && p.on && !p.real) { if (p.pos + 1 >= p.dur) this.advance(); else this.setState({ player: { ...p, pos: p.pos + 1 } }); } }, 1000);
+    this.loadCharts(this.state.lang).catch(() => {});
+    this.batchKnown().catch(() => {}).then(() => this.fetchArt());
+  }
+  jsonp(url) { return new Promise(res => { const cb = '__pj' + (this._jn = (this._jn || 0) + 1) + '_' + Date.now(), s = document.createElement('script'); let fin = false;
+    const done = r => { if (fin) return; fin = true; clearTimeout(to); window[cb] = () => {}; s.remove(); res(r || null); }, to = setTimeout(() => done(null), 6000);
+    window[cb] = r => done(r); s.onerror = () => done(null); s.onload = () => setTimeout(() => done(null), 0); s.src = url + '&callback=' + cb; document.head.appendChild(s); }); }
+  persistArt() { try { localStorage.setItem(ART, JSON.stringify(this.artM)); localStorage.setItem(CIDK, JSON.stringify(this.cidM)); } catch (e) {}
+    if (!this._dead) this.setState({ art: { ...this.artM }, cid: { ...this.cidM } }); }
+  async batchKnown() { const list = Object.keys(KNOWN).map(t => [TID[t], KNOWN[t]]).filter(([id]) => id && this.cidM[id] === undefined); if (!list.length) return;
+    const r = await this.jsonp('https://itunes.apple.com/lookup?entity=podcast&id=' + list.map(x => x[1]).join(',')); if (!r) return;
+    const by = {}; (r.results || []).forEach(h => { by[h.collectionId] = h; });
+    list.forEach(([id, cid]) => { const h = by[cid]; if (h && artScore(P[id], h) >= 2) { this.artM[id] = h.artworkUrl600 || h.artworkUrl100; this.cidM[id] = cid; } }); this.persistArt(); }
+  async resolve(id) { if (this.cidM[id]) return this.cidM[id]; if (this.cidM[id] === 0) return null; const p = P[id]; if (!p) return null;
+    if (!this._rs[id]) { const base = 'https://itunes.apple.com/search?media=podcast&entity=podcast&limit=10&country=' + (CC[p.co] || 'us') + '&term=';
+      this._rs[id] = (async () => {
+        const r = await this.jsonp(base + encodeURIComponent(p.t));
+        if (!r) { delete this._rs[id]; this._pauseUntil = Date.now() + 60000; return null; }
+        let hit = bestHit(p, r.results);
+        if (!hit && p.a && p.a !== p.t) { await sleep(900); const r2 = await this.jsonp(base + encodeURIComponent(p.t + ' ' + p.a)); if (r2) hit = bestHit(p, r2.results); }
+        if (hit) { this.artM[id] = hit.artworkUrl600 || hit.artworkUrl100; this.cidM[id] = hit.collectionId; } else this.cidM[id] = 0;
+        this.persistArt(); return hit ? hit.collectionId : null; })(); }
+    return this._rs[id]; }
+  nextArtId() { const ok = id => P[id] && this.cidM[id] === undefined && !this._rs[id];
+    return [...(this._wantFirst || []), ...(this._want || [])].find(ok) || Object.keys(P).find(ok); }
+  fetchArt() { const next = async () => { while (!this._dead) {
+      while (!this._dead && (Date.now() < (this._pauseUntil || 0) || this._busy > 0)) await sleep(1500);
+      const id = this.nextArtId(); if (!id) { await sleep(3000); continue; }
+      await this.resolve(id); await sleep(2000); } };
+    next().catch(() => {}); next().catch(() => {}); }
+  async loadEps(id) { if (!P[id] || this._le[id] || Array.isArray(this.state.epc[id])) return; this._le[id] = true; this._busy = (this._busy || 0) + 1; this.setState(s => ({ epLoad: { ...s.epLoad, [id]: true }, epFail: { ...s.epFail, [id]: false } }));
+    let list = [], failed = false, r = null, cid = null;
+    try { cid = await this.resolve(id); failed = !cid && this.cidM[id] !== 0;
+    if (cid) { r = await this.jsonp('https://itunes.apple.com/lookup?id=' + cid + '&entity=podcastEpisode&limit=40&country=' + ({ fr: 'fr', uk: 'gb', au: 'au', ca: 'ca', ie: 'ie' }[P[id].co] || 'us')); const now = Date.now(), yr = new Date().getFullYear();
+      list = (r && r.results || []).filter(x => x.wrapperType === 'podcastEpisode' && x.episodeUrl).sort((x, y) => new Date(y.releaseDate) - new Date(x.releaseDate)).map((x, k) => {
+        const d = new Date(x.releaseDate), ms = x.trackTimeMillis || 0, min = ms ? Math.max(1, Math.round(ms / 60000)) : 0;
+        return { k, t: x.trackName, date: d.toLocaleDateString('fr-FR', d.getFullYear() === yr ? { day: 'numeric', month: 'short' } : { day: 'numeric', month: 'short', year: 'numeric' }), min, dur: ms ? Math.round(ms / 1000) : 1800, ago: Math.round((now - d) / 864e5),
+          url: x.episodeUrl, img: x.artworkUrl600 || x.artworkUrl160 || '', desc: (x.shortDescription || x.description || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 320) }; }); }
+    if (cid && !r) failed = true; } catch (err) { failed = true; }
+    this._busy--; this._le[id] = false; if (this._dead) return;
+    this.setState(s => ({ epc: list.length ? { ...s.epc, [id]: list } : s.epc, epLoad: { ...s.epLoad, [id]: false }, epFail: { ...s.epFail, [id]: failed } }));
+    if (failed) { const n = (this._try[id] || 0); if (n < 3) { this._try[id] = n + 1; setTimeout(() => this.loadEps(id), [3000, 8000, 20000][n]); } } }
+  ensureEps() { const st = this.state, sig = st.view + '|' + st.showId + '|' + st.stationId + '|' + st.lib.length; if (sig === this._sig) return; this._sig = sig;
+    if (st.view === 'show' && st.showId) this.loadEps(st.showId);
+    if (st.view === 'library') st.lib.forEach(id => this.loadEps(id));
+    if (st.view === 'station') { const s = st.stations.find(x => x.id === st.stationId); (s ? (s.all ? st.lib : s.pods) : []).forEach(id => this.loadEps(id)); } }
+  componentDidUpdate(pp) { this.ensureEps(); if (pp && (pp.theme !== this.props.theme || pp.embedded !== this.props.embedded)) this.syncTheme(); }
+  saveProg(pid, k, pos, dur) { const key = pid + ':' + k, prog = { ...this.state.prog, [key]: pos >= dur - 20 ? -1 : Math.floor(pos) }; this.setState({ prog });
+    try { localStorage.setItem(PROGK, JSON.stringify(prog)); } catch (e) {} }
+  skip(d) { const p = this.state.player; if (!p) return; if (p.real) { this.audio.currentTime = Math.max(0, Math.min((this.audio.duration || p.dur), this.audio.currentTime + d)); }
+    else this.setState({ player: { ...p, pos: Math.max(0, Math.min(p.dur, p.pos + d)) } }); }
+  seek(frac) { const p = this.state.player; if (!p) return; const t = Math.max(0, Math.min(1, frac)) * p.dur; if (p.real) this.audio.currentTime = t; else this.setState({ player: { ...p, pos: t } }); }
+  stopPlayer() { const p = this.state.player; if (p) this.saveProg(p.pid, p.k, p.pos, p.dur); this.audio && this.audio.pause(); this.setState({ player: null, np: false }); }
+  heroId() { const l = this.state.lang, c = this.chartTop(l); return HEROS[l] || c[0] || HEROS.all; }
+  featId() { const l = this.state.lang, c = this.chartTop(l); return FEATS[l] || c[1] || FEATS.all; }
+  inLang(id) { const l = this.state.lang, p = P[id]; if (!p) return false; if (this.state.cid[id] === 0 && !this.state.art[id] && !p.img) return false; return l === 'all' ? true : (p.cos || [p.co]).includes(l); }
+  setLang(l) { try { localStorage.setItem(LANGK, l); } catch (e) {} this.setState({ lang: l, langOpen: false }); this.loadCharts(l); const h = HEROS[l] || this.chartTop(l)[0]; h && this.loadEps(h); }
+  chartTop(l) { const ch = this.charts || {}; if (l !== 'all') return ch[l] || []; const a = [ch.fr || [], ch.us || [], ch.uk || []], out = [], seen = new Set();
+    for (let i = 0; i < 200; i++) a.forEach(x => { const id = x[i]; if (id && !seen.has(id)) { seen.add(id); out.push(id); } }); return out; }
+  async getJSON(url) { const ac = window.AbortController ? new AbortController() : null, to = setTimeout(() => ac && ac.abort(), 9000);
+    try { const r = await fetch(url, ac ? { signal: ac.signal } : {}); return r.ok ? await r.json() : null; } catch (e) { return null; } finally { clearTimeout(to); } }
+  parseChart(j) { const es = j && j.feed && j.feed.entry; return (Array.isArray(es) ? es : es ? [es] : []).map(e => { const im = e['im:image'] || [], raw = im.length ? im[im.length - 1].label : '';
+    return { cid: +(e.id && e.id.attributes && e.id.attributes['im:id']), t: (e['im:name'] || {}).label || '', a: (e['im:artist'] || {}).label || '', g: +(e.category && e.category.attributes && e.category.attributes['im:id']),
+      img: raw.replace(/\/\d+x\d+[a-z]*\.(png|jpe?g|webp)$/i, '/600x600bb.jpg'), desc: ((e.summary || {}).label || '').replace(/\s+/g, ' ').trim().slice(0, 260) }; }).filter(x => x.cid && x.t && x.img); }
+  async chartFor(cc) { let c = null; try { c = JSON.parse(localStorage.getItem(CHK + cc)); } catch (e) {} if (c && Date.now() - c.ts < CHTTL) return c;
+    const base = 'https://itunes.apple.com/' + cc + '/rss/toppodcasts/';
+    const top = this.parseChart(await this.getJSON(base + 'limit=200/json')); if (!top.length) return c;
+    const gen = {}, subs = Object.keys(GF); let i = 0;
+    const work = async () => { while (i < subs.length && !this._dead) { const k = subs[i++]; gen[k] = this.parseChart(await this.getJSON(base + 'limit=15/genre=' + GF[k] + '/json')); } };
+    await Promise.all([work(), work(), work(), work()]);
+    c = { ts: Date.now(), top, gen }; try { localStorage.setItem(CHK + cc, JSON.stringify(c)); } catch (e) {} return c; }
+  addLive(x, lg, sub, rank) { const k = nrm(x.t); let id = NT[k];
+    if (id && P[id]) { if (!this.artM[id]) this.artM[id] = x.img; if (!this.cidM[id]) this.cidM[id] = x.cid; if (!P[id].desc && x.desc) P[id].desc = x.desc; }
+    else { id = 'a' + x.cid; if (!P[id]) { if (!SUBS[sub]) sub = 'societe'; P[id] = { id, t: x.t, a: x.a, sub, cat: SUBS[sub][1], co: lg, img: x.img, desc: x.desc, rank, live: true }; NT[k] = id; } this.cidM[id] = x.cid; }
+    const p = P[id]; p.cos = p.cos || [p.co]; if (!p.cos.includes(lg)) p.cos.push(lg); return id; }
+  async loadCharts(l) { this._ch = this._ch || {}; this.charts = this.charts || {};
+    for (const lg of (l === 'all' ? ['fr', 'us', 'uk'] : [l])) { if (this._ch[lg] || !LCC[lg]) continue; this._ch[lg] = true;
+      const res = await Promise.all(LCC[lg].map(cc => this.chartFor(cc))); if (this._dead) return;
+      const top = [], seen = new Set(), push = id => { if (!seen.has(id)) { seen.add(id); top.push(id); } };
+      const tops = res.map(c => (c && c.top || []).map((x, i) => this.addLive(x, lg, G2S[x.g] || 'societe', i + 1)));
+      for (let i = 0; i < 200; i++) tops.forEach(t => t[i] && push(t[i]));
+      res.forEach(c => c && Object.keys(c.gen || {}).forEach(k => (c.gen[k] || []).forEach((x, i) => this.addLive(x, lg, k, 300 + i))));
+      if (!top.length) { this._ch[lg] = false; continue; }
+      this.charts[lg] = top; this.persistArt(); if (this.state.lang === lg || l === 'all') { const h = this.heroId(); h && this.loadEps(h); } } }
+  secIds() { const l = this.state.lang, used = new Set(), out = {};
+    const ct = this.chartTop(l).filter(id => this.inLang(id));
+    SECTIONS.forEach(s => { const th = THEME[s.key], cap = s.ids.length || 12;
+      if (s.key === 'live') { out.live = ct; return; }
+      if (s.key === 'indie') { const pool = ct.slice(Math.min(90, Math.floor(ct.length / 2))).filter(id => !used.has(id)); out.indie = pool; pool.slice(0, 12).forEach(id => used.add(id)); return; }
+      if (l === 'all' && s.ids.length) { out[s.key] = s.ids; s.ids.forEach(id => used.add(id)); return; }
+      const ids = s.ids.filter(id => this.inLang(id));
+      Object.keys(P).forEach(id => { if (ids.length >= cap) return; if (ids.includes(id) || !this.inLang(id) || (!th && used.has(id)) || (th && !th.includes(P[id].sub))) return; ids.push(id); });
+      ids.forEach(id => used.add(id)); out[s.key] = ids; });
+    return out; }
+  openNp() { const h = window.innerHeight || 800; this.setState({ np: true, npY: h, npDrag: false }); requestAnimationFrame(() => requestAnimationFrame(() => !this._dead && this.setState({ npY: 0 }))); }
+  closeNp() { const h = window.innerHeight || 800; this.setState({ npY: h, npDrag: false }); clearTimeout(this._npT); this._npT = setTimeout(() => !this._dead && this.setState({ np: false, npY: 0 }), 320); }
+  stepEp(d) { const p = this.state.player; if (!p) return; if (d < 0 && p.pos > 5) { this.seek(0); return; } const n = this.eps(p.pid)[p.k + (d > 0 ? 1 : -1)]; if (n) this.play(p.pid, n.k); else if (d < 0) this.seek(0); }
+  cycleRate() { const r = RATES[(RATES.indexOf(this.state.rate) + 1) % RATES.length]; if (this.audio) this.audio.playbackRate = r; this.setState({ rate: r }); }
+  componentWillUnmount() { this._dead = true; if (window.__carnetPod) window.__carnetPod = null; window.removeEventListener('storage', this._thS); window.removeEventListener('keydown', this._key); this.audio && this.audio.pause(); this._ro && this._ro.disconnect(); clearInterval(this._t); clearTimeout(this._tt); }
+  pod(id) { return this.state.custom[id] || P[id]; }
+  eps(id) { const c = this.state.epc[id]; return Array.isArray(c) ? c : this.fakeEps(id); }
+  fakeEps(id) { const p = this.pod(id); let s = 0; for (const ch of id) s = (s * 31 + ch.charCodeAt(0)) % 997;
+    return EPT.map((t, k) => { const d = new Date(2026, 8, 22 - k * 7 - (s % 4)); const min = k === 0 && p.ep0min ? p.ep0min : 18 + (s * 7 + k * 13) % 47;
+      return { k, t: k === 0 && p.ep0 ? p.ep0 : t, date: d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }), min, dur: min * 60, ago: k * 7 + (s % 4) }; }); }
+  save(lib, custom, stations) { try { localStorage.setItem(KEY, JSON.stringify({ lib, custom, stations: stations || this.state.stations })); } catch (e) {} }
+  advance() { const p = this.state.player, q = this.state.queue || [], i = q.findIndex(x => x.pid === p.pid && x.k === p.k);
+    if (i >= 0 && i < q.length - 1) { const n = q[i + 1]; this.setState({ player: { pid: n.pid, k: n.k, pos: 0, dur: this.eps(n.pid)[n.k].dur, on: true } }); }
+    else this.setState({ player: { ...p, pos: p.dur, on: false } }); }
+  stationEps(s) { const lib = this.state.lib.filter(id => this.pod(id)), ids = s.all ? lib : s.pods.filter(id => this.pod(id));
+    const list = ids.flatMap(id => this.eps(id).slice(0, s.per || 8).map(e => ({ pid: id, e })));
+    return list.sort((x, y) => s.order === 'old' ? y.e.ago - x.e.ago : x.e.ago - y.e.ago); }
+  saveStation() { const sm = this.state.sm; if (!sm.name.trim()) { this.setState({ sm: { ...sm, err: 'Donnez un nom à la station.' } }); return; }
+    if (!sm.all && !sm.pods.length) { this.setState({ sm: { ...sm, err: 'Choisissez au moins un podcast.' } }); return; }
+    const s = { id: sm.id || 's' + Date.now(), name: sm.name.trim(), all: sm.all, pods: sm.pods, order: sm.order, per: sm.per };
+    const stations = sm.id ? this.state.stations.map(x => x.id === s.id ? s : x) : [...this.state.stations, s];
+    this.setState({ stations, sm: null }); this.save(this.state.lib, this.state.custom, stations);
+    this.flash(sm.id ? 'Station mise à jour' : '« ' + s.name + ' » créée'); if (!sm.id) this.go('station', { stationId: s.id }); }
+  delStation(id) { const stations = this.state.stations.filter(x => x.id !== id);
+    this.setState({ stations, sm: null }); this.save(this.state.lib, this.state.custom, stations); this.flash('Station supprimée'); this.go('library'); }
+  pk(s) { return s.view + ':' + (s.view === 'cat' ? s.cat : '') + ':' + (s.view === 'station' ? s.stationId : ''); }
+  go(view, extra) { (this._ym || (this._ym = {}))[this.pk(this.state)] = window.scrollY || 0; this.setState({ view, ...(extra || {}) }); window.scrollTo(0, 0); }
+  // Retour : la page d'origine reprend exactement sa position
+  goBackY(to) { this.setState({ view: to }, () => { const y = (this._ym || {})[this.pk(this.state)] || 0, put = () => { if (Math.abs((window.scrollY || 0) - y) > 1) window.scrollTo(0, y); }; put(); requestAnimationFrame(() => { put(); requestAnimationFrame(put); }); setTimeout(put, 140); }); }
+  backTo() { const v = this.state.view; return v === 'show' ? (this.state.back || 'home') : v === 'list' || v === 'cat' ? 'home' : v === 'station' ? 'library' : null; }
+  flash(msg) { clearTimeout(this._tt); this.setState({ toast: msg }); this._tt = setTimeout(() => this.setState({ toast: '' }), 2600); }
+  toggleFollow(id) { const st = this.state, on = st.lib.includes(id), lib = on ? st.lib.filter(x => x !== id) : [id, ...st.lib];
+    this.setState({ lib }); this.save(lib, st.custom); this.flash(on ? 'Retiré de votre bibliothèque' : '« ' + this.pod(id).t + ' » ajouté à votre bibliothèque'); }
+  play(pid, k) { const p = this.state.player, au = this.audio;
+    if (p && p.pid === pid && p.k === k) { if (p.real) { if (au.paused) { if (p.pos >= p.dur - 1) au.currentTime = 0; au.play().catch(() => {}); } else au.pause(); }
+      else this.setState({ player: { ...p, on: !p.on, pos: p.pos >= p.dur ? 0 : p.pos } }); return; }
+    if (p) this.saveProg(p.pid, p.k, p.pos, p.dur);
+    const e = this.eps(pid)[k]; if (!e) return; const sv = this.state.prog[pid + ':' + k], start = sv > 0 ? sv : 0;
+    if (e.url) { au.src = e.url; au.playbackRate = this.state.rate; const onMeta = () => { au.removeEventListener('loadedmetadata', onMeta); if (start) au.currentTime = start; au.playbackRate = this.state.rate; };
+      au.addEventListener('loadedmetadata', onMeta); au.play().catch(() => {}); this.setState({ player: { pid, k, t: e.t, img: e.img, pos: start, dur: e.dur, on: true, real: true, buf: true } }); }
+    else { au.pause(); this.setState({ player: { pid, k, t: e.t, pos: start, dur: e.dur, on: true, real: false } }); } }
+  advance() { const p = this.state.player; if (!p) return; this.saveProg(p.pid, p.k, p.dur, p.dur);
+    const q = this.state.queue || [], i = q.findIndex(x => x.pid === p.pid && x.k === p.k);
+    if (i >= 0 && i < q.length - 1) { this.play(q[i + 1].pid, q[i + 1].k); return; }
+    if (i < 0 && this.eps(p.pid)[p.k + 1]) { this.play(p.pid, p.k + 1); this.flash('Lecture de l’épisode précédent'); return; }
+    this.setState({ player: { ...p, pos: p.dur, on: false } }); }
+  addFeed = () => {
+    const raw = this.state.url.trim();
+    if (!/^(https?:\/\/)?[\w-]+(\.[\w-]+)+(\/\S*)?$/i.test(raw)) { this.setState({ err: 'Ce lien ne ressemble pas à une adresse de flux. Exemple : https://exemple.com/feed.xml' }); return; }
+    const noProto = raw.replace(/^https?:\/\//i, ''), parts = noProto.split('/'), host = parts[0].replace(/^www\./i, '');
+    const seg = parts.slice(1).map(x => x.replace(/\.(xml|rss)$/i, '')).filter(x => x && !/^(rss|feed|feeds|podcast|podcasts|index)$/i.test(x)).pop();
+    const base = (seg || host.split('.')[0]).replace(/[-_]+/g, ' ');
+    const t = base.charAt(0).toUpperCase() + base.slice(1);
+    const id = 'u' + Date.now(), pod = { id, t, a: host, img: null, cat: 'Ajouté par vous', feed: raw, desc: 'Flux : ' + raw };
+    const custom = { ...this.state.custom, [id]: pod }, lib = [id, ...this.state.lib];
+    this.setState({ custom, lib, modal: false, url: '', err: '' }); this.save(lib, custom);
+    this.flash('« ' + t + ' » ajouté à votre bibliothèque');
+    this.go('show', { showId: id, back: this.state.view === 'show' ? 'library' : this.state.view });
+  };
+  renderVals() {
+    const st = this.state, w = st.w, xs = w <= 420, mob = w <= 640, tab = w <= 1024, px = xs ? 16 : mob ? 20 : tab ? 32 : 48, n = w > 1400 ? 6 : w > 1100 ? 5 : w > 820 ? 4 : w > 560 ? 3 : 2, cw = (lo, k, hi) => Math.round(Math.max(lo, Math.min(hi, w * k))) + 'px';
+    const showFeat = this.props.showFeatured ?? true, mTrends = this.props.mobileTrends ?? 4;
+    const L = { pad: '0 ' + px + 'px', cols: 'repeat(' + n + ',minmax(0,1fr))', rCols: mob ? 'minmax(0,1fr)' : tab ? 'repeat(2,minmax(0,1fr))' : 'repeat(3,minmax(0,1fr))', rGap: tab ? '28px' : '40px',
+      h1: cw(40, 0.068, 92), h1s: cw(34, 0.05, 64), h2: cw(30, 0.036, 46), heroT: cw(28, 0.034, 46), lead: mob ? '17px' : '20px', openPt: cw(40, 0.075, 120), openPb: cw(36, 0.05, 72), secMt: cw(56, 0.07, 112), secPy: cw(56, 0.075, 120),
+      heroDir: mob ? 'column' : 'row', heroArt: mob ? '100%' : tab ? '300px' : '400px', heroGap: mob ? '24px' : tab ? '36px' : '56px', featArt: mob ? 'min(100%,320px)' : tab ? '240px' : '300px',
+      gCols: mob ? 'none' : 'repeat(' + n + ',minmax(0,1fr))', gFlow: mob ? 'column' : 'row', gAuto: mob ? (xs ? '64%' : '42%') : 'auto', gOv: mob ? 'auto' : 'visible', gSnap: mob ? 'x mandatory' : 'none', gM: mob ? '-' + px + 'px' : '0', gP: mob ? '0 ' + px + 'px 4px' : '0', gSp: '0 ' + px + 'px', gGap: mob ? '14px' : '20px', wGap: mob ? '28px 14px' : '40px 20px',
+      chipWrap: mob ? 'nowrap' : 'wrap', chipJust: mob ? 'flex-start' : 'center', chipOv: mob ? 'auto' : 'visible', chipP: mob ? '0 ' + px + 'px' : '0',
+      epCols: mob ? 'minmax(0,1fr) 44px' : '96px minmax(0,1fr) 44px', epDateD: mob ? 'none' : 'block', epDateM: mob ? 'block' : 'none',
+      showDir: mob ? 'column' : 'row', showItems: mob ? 'flex-start' : 'flex-end', showArt: mob ? 'min(100%,300px)' : tab ? '240px' : '300px', ctaDir: xs ? 'column' : 'row', ctaAlign: xs ? 'stretch' : 'center',
+      npDir: tab ? 'column' : 'row', npArt: tab ? 'min(100%,380px)' : '440px', npGap: xs ? '4px' : mob ? '12px' : '24px', bufD: xs ? 'none' : 'inline',
+      hdrH: mob ? '56px' : '64px', segPad: xs ? '0 11px' : '0 16px', markD: xs ? 'none' : 'flex', kickD: tab ? 'none' : 'inline', addLabel: mob ? 'none' : 'inline', addPad: mob ? '0' : '0 14px 0 10px', timeD: mob ? 'none' : 'flex', plInset: mob ? '20px' : '32px', plB: mob ? '10px' : '16px', modalPad: mob ? '22px' : '32px' };
+    const pl = st.player, lib = st.lib.filter(id => this.pod(id));
+    const bgOf = p => (st.art[p.id] || p.img) ? "center / cover no-repeat url('" + (st.art[p.id] || p.img) + "'), var(--surface)" : 'var(--surface)'; const _old = p => p.img ? "center / cover no-repeat url('" + p.img + "'), var(--surface)" : 'var(--surface)';
+    const want = []; const card = (id, i) => { want.push(id); const p = this.pod(id); return { id, t: p.t, a: p.a, ...(() => { const u = st.art[id] || p.img, ld = !u && !!P[id] && st.cid[id] === undefined; return { bg: 'var(--surface)', img: u ? "center / cover no-repeat url('" + u + "')" : 'none', imgOp: u ? '1' : '0', loading: ld, noImg: !u && !ld }; })(), initial: p.t.charAt(0).toUpperCase(), num: i + 1, numP: String(i + 1).padStart(2, '0'), isFollowed: lib.includes(id), isNew: this.eps(id)[0].ago <= 1, open: () => this.go('show', { showId: id, back: st.view === 'show' ? st.back : st.view }) }; };
+    const artOf = (pid, e) => { const p = this.pod(pid), u = (e && e.img) || st.art[pid] || (p && p.img); return u ? "center / cover no-repeat url('" + u + "'), var(--surface)" : 'var(--surface)'; };
+    const epRow = (pid, e) => { const cur = pl && pl.pid === pid && pl.k === e.k, playing = !!(cur && pl.on), sv = st.prog[pid + ':' + e.k], done = sv === -1 && !cur,
+        pos = cur ? pl.pos : sv > 0 ? sv : 0, dur = cur ? pl.dur : e.dur, left = Math.max(1, Math.ceil((dur - pos) / 60));
+      const pp = this.pod(pid) || {}, dsc = e.desc || pp.desc || ('Un épisode de ' + pp.t + (pp.a && pp.a !== pp.t ? ', par ' + pp.a : '') + '.');
+      return { ...e, isCur: cur, titleFg: cur ? 'var(--pc-acc)' : 'var(--ink)', desc: dsc, hasDesc: !!dsc, epBg: artOf(pid, e),
+        meta: done ? '✓ Écouté' : pos > 0 ? 'Reste ' + left + ' min' : e.min ? e.min + ' min' : '', hasProg: pos > 0 && !done, progPct: Math.min(100, pos / dur * 100).toFixed(1) + '%',
+        playing, notPlaying: !playing, circBg: cur ? 'var(--pc-acc)' : 'var(--ink)',
+        btnLabel: playing ? 'Pause' : cur ? 'Reprendre' : '▶ Écouter', btnBg: cur ? 'var(--pc-acc)' : 'var(--surface)', btnFg: cur ? 'var(--bg)' : 'var(--pc-acc)',
+        play: (ev) => { ev && ev.stopPropagation && ev.stopPropagation(); this.play(pid, e.k); } }; };
+    const HERO = this.heroId(), FEAT = this.featId(), SID = this.secIds();
+    const LN = { fr: 'France', us: 'États-Unis', uk: 'Royaume-Uni', ca: 'Canada', bech: 'Belgique · Suisse', all: 'Monde' }[st.lang] || '', LA = { fr: 'français', us: 'américain', uk: 'britannique', ca: 'canadien', bech: 'belge et suisse', all: 'mondial' }[st.lang] || '';
+    const dot = t => /[.?!…]$/.test(t) ? t : t + '.'; let prevBand = false;
+    const sections = SECTIONS.map(s => { const all = SID[s.key], ranked = s.kind === 'ranked', cut = ranked ? all.slice(0, mob && (s.key === 'trends' || s.key === 'live') ? mTrends : mob ? 6 : 12) : all.slice(0, mob ? 8 : n), rest = all.length - cut.length;
+      const ttl = s.key === 'live' ? 'Le classement' : (TITLES[s.key] && TITLES[s.key][st.lang]) || s.title;
+      return { key: s.key, title: dot(ttl), hook: s.key === 'live' ? '' : s.hook || '', meta: s.key === 'live' ? 'Top ' + all.length + ' · ' + LN + ' · en direct' : all.length + ' podcasts', isRanked: ranked, isGrid: !ranked, items: cut.map(card), hasMore: ranked && rest > 0, more: '+ ' + rest + ' autres',
+        seeAll: (e) => { e && e.preventDefault(); this.go('list', { cat: 'all', listTitle: s.title, listIds: s.key === 'live' || s.key === 'indie' ? all : THEME[s.key] ? Object.keys(P).filter(id => THEME[s.key].includes(P[id].sub) && this.inLang(id)) : ranked ? all : [...all, ...EXTRA.filter(id => this.inLang(id) && !all.includes(id))] }); } }; }).filter(s => s.items.length).map(s => { const band = s.isRanked && !prevBand; prevBand = band; return { ...s, bg: band ? 'var(--band)' : 'transparent', sh: band ? '0 0 0 100vmax var(--band)' : 'none', cp: band ? 'inset(0 -100vmax)' : 'none', pt: band ? L.secPy : L.secMt, pb: band ? L.secPy : '0', mt: band ? L.secMt : '0' }; });
+    const carouselIds = SID.trends.slice(0, 6);
+    const hp = pl && pl.pid === HERO && pl.k === 0;
+    let sh = {};
+    if (st.view === 'show' && st.showId && this.pod(st.showId)) { const p = this.pod(st.showId), id = p.id, list = this.eps(id), on = lib.includes(id), cur0 = pl && pl.pid === id && pl.k === 0;
+      sh = { t: p.t, a: p.a, cat: p.sub && SUBS[p.sub] ? CATL[p.cat] + ' · ' + SUBS[p.sub][0] : p.cat, desc: p.desc || '', hasDesc: !!p.desc, bg: bgOf(p), noImg: !(st.art[id] || p.img), initial: p.t.charAt(0).toUpperCase(), count: list.length + ' épisodes',
+        eps: list.map(e => epRow(id, e)), playLabel: cur0 && pl.on ? 'Pause' : cur0 ? 'Reprendre' : '▶ Dernier épisode', playLatest: () => this.play(id, 0), big: artOf(id), loading: !!st.epLoad[id], latest: list[0] ? list[0].t : '', isReal: Array.isArray(st.epc[id]), src: Array.isArray(st.epc[id]) ? 'Épisodes réels · Apple Podcasts' : st.epLoad[id] ? 'Chargement des épisodes…' : st.epFail[id] ? 'Épisodes réels indisponibles pour le moment — nouvel essai…' : 'Aperçu',
+        followLabel: on ? '✓ Suivi' : '+ Suivre', toggleFollow: () => this.toggleFollow(id) }; }
+    const curStation = st.stations.find(x => x.id === st.stationId);
+    const backLabels = { cat: CATL[st.cat] || 'Catégorie', home: 'Découvrir', list: st.listTitle || 'Retour', library: 'Bibliothèque', station: curStation ? curStation.name : 'Station' };
+    const tiles = items => { const ids = [...new Set(items.map(x => x.pid))].slice(0, 4); return [0, 1, 2, 3].map(i => ({ bg: ids[i] ? bgOf(this.pod(ids[i])) : 'var(--line)' })); };
+    const stSub = (s, items) => items.length + ' épisode' + (items.length > 1 ? 's' : '') + ' · ' + (s.all ? 'Tous vos podcasts' : s.pods.length + ' podcast' + (s.pods.length > 1 ? 's' : ''));
+    const stationCards = st.stations.map(s => { const items = this.stationEps(s); return { name: s.name, sub: stSub(s, items), tiles: tiles(items), open: () => this.go('station', { stationId: s.id }) }; });
+    let stv = {};
+    if (curStation) { const s = curStation, items = this.stationEps(s);
+      stv = { name: s.name, sub: stSub(s, items), rule: (s.order === 'old' ? 'Plus anciens d’abord' : 'Plus récents d’abord') + ' · ' + (s.per ? s.per + ' par podcast' : 'Tous les épisodes'), tiles: tiles(items), empty: !items.length, hasEps: items.length > 0,
+        eps: items.map(({ pid, e }) => { const p = this.pod(pid); return { ...epRow(pid, e), pod: p.t, bg: bgOf(p), open: card(pid).open }; }),
+        playAll: () => { if (!items.length) return; const q = items.map(x => ({ pid: x.pid, k: x.e.k })); this.setState({ queue: q, player: { pid: q[0].pid, k: q[0].k, pos: 0, dur: items[0].e.dur, on: true } }); },
+        edit: () => this.setState({ sm: { ...s, err: '' } }) }; }
+    const sm = st.sm; let smv = {};
+    if (sm) { const setSm = o => this.setState({ sm: { ...this.state.sm, ...o, err: '' } });
+      smv = { title: sm.id ? 'Modifier la station' : 'Nouvelle station', name: sm.name, err: sm.err, onName: e => setSm({ name: e.target.value }),
+        allOn: sm.all, allOff: !sm.all, allBg: sm.all ? 'var(--pc-acc)' : 'transparent', allBd: sm.all ? 'var(--pc-acc)' : 'var(--line)', toggleAll: () => setSm({ all: !sm.all, pods: sm.all ? [] : sm.pods }),
+        pods: lib.map(id => { const p = this.pod(id), on = sm.all || sm.pods.includes(id); return { t: p.t, a: p.a, bg: bgOf(p), on, bxBg: on ? 'var(--pc-acc)' : 'transparent', bxBd: on ? 'var(--pc-acc)' : 'var(--line)',
+          toggle: () => setSm(sm.all ? { all: false, pods: lib.filter(x => x !== id) } : { pods: on ? sm.pods.filter(x => x !== id) : [...sm.pods, id] }) }; }),
+        noLib: !lib.length,
+        orders: [['new', 'Plus récents'], ['old', 'Plus anciens']].map(([k, label]) => ({ label, bg: sm.order === k ? 'var(--ink)' : 'var(--surface)', fg: sm.order === k ? 'var(--bg)' : 'var(--ink)', pick: () => setSm({ order: k }) })),
+        pers: [[1, '1'], [2, '2'], [3, '3'], [5, '5'], [0, 'Tous']].map(([k, label]) => ({ label, bg: sm.per === k ? 'var(--ink)' : 'var(--surface)', fg: sm.per === k ? 'var(--bg)' : 'var(--ink)', pick: () => setSm({ per: k }) })),
+        canDel: !!sm.id, del: () => this.delStation(sm.id), save: () => this.saveStation(), cancel: () => this.setState({ sm: null }) }; }
+    const recent = lib.map(id => ({ id, e: this.eps(id)[0] })).sort((x, y) => x.e.ago - y.e.ago).map(({ id, e }) => { const p = this.pod(id); return { ...epRow(id, e), pod: p.t, bg: bgOf(p), open: card(id).open }; });
+    const sp = fn => e => { e && e.stopPropagation && e.stopPropagation(); fn(); };
+    let plv = {};
+    if (pl && this.pod(pl.pid)) { const p = this.pod(pl.pid), e = this.eps(pl.pid)[pl.k] || {};
+      plv = { t: pl.t || e.t, sub: p.t, bg: artOf(pl.pid, pl.img ? { img: pl.img } : e), buf: !!(pl.on && pl.buf), openNp: () => this.openNp(), on: pl.on, off: !pl.on, aria: pl.on ? 'Pause' : 'Lecture', time: fmt(pl.pos) + ' / ' + fmt(pl.dur), pct: (pl.pos / pl.dur * 100).toFixed(2) + '%',
+        toggle: sp(() => this.play(pl.pid, pl.k)), back: sp(() => this.skip(-15)), fwd: sp(() => this.skip(30)), close: sp(() => this.stopPlayer()),
+        open: () => this.go('show', { showId: pl.pid, back: st.view === 'show' ? st.back : st.view }) }; }
+    let npv = {};
+    if (pl && st.np && this.pod(pl.pid)) { const p = this.pod(pl.pid), all = this.eps(pl.pid), e = all[pl.k] || {}, art = artOf(pl.pid, pl.img ? { img: pl.img } : e);
+      const rest = all.filter(x => x.k > pl.k).slice(0, 15).map(x => epRow(pl.pid, x));
+      const sc = st.scrub, shown = sc != null ? sc * pl.dur : pl.pos, fr = ev => { const r = this._barEl.getBoundingClientRect(); return Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)); };
+      npv = { art, t: pl.t || e.t, pod: p.t, a: p.a, date: e.date || '', desc: e.desc || '', hasDesc: !!e.desc, cur: fmt(shown), rem: '−' + fmt(pl.dur - shown), pct: Math.min(100, shown / pl.dur * 100).toFixed(2) + '%',
+        y: st.npY + 'px', tr: st.npDrag ? 'none' : 'transform .32s cubic-bezier(.2,.8,.2,1)', knob: sc != null ? '20px' : '14px', knobM: sc != null ? '-10px' : '-7px', knobT: sc != null ? '-7px' : '-4px', barH: sc != null ? '8px' : '6px',
+        hasPrev: pl.k > 0 || pl.pos > 5, prevOp: pl.k > 0 || pl.pos > 5 ? '1' : '0.3', nextOp: all[pl.k + 1] ? '1' : '0.3', prev: () => this.stepEp(-1), nextEp: () => this.stepEp(1),
+        seekDown: ev => { this._barEl = ev.currentTarget; ev.currentTarget.setPointerCapture && ev.currentTarget.setPointerCapture(ev.pointerId); this.setState({ scrub: fr(ev) }); },
+        seekMove: ev => { if (this.state.scrub != null) this.setState({ scrub: fr(ev) }); },
+        seekUp: () => { const s2 = this.state.scrub; if (s2 != null) { this.seek(s2); this.setState({ scrub: null }); } },
+        dragDown: ev => { if (ev.target.closest && ev.target.closest('button,a')) return; this._dy = ev.clientY; this._dragEl = ev.currentTarget; ev.currentTarget.setPointerCapture && ev.currentTarget.setPointerCapture(ev.pointerId); this.setState({ npDrag: true }); },
+        dragMove: ev => { if (this._dy == null) return; this.setState({ npY: Math.max(0, ev.clientY - this._dy) }); },
+        dragUp: () => { if (this._dy == null) return; this._dy = null; if (this.state.npY > 120) this.closeNp(); else this.setState({ npY: 0, npDrag: false }); },
+        on: pl.on, off: !pl.on, buf: !!(pl.on && pl.buf), rate: String(st.rate).replace('.', ',') + '×', cycleRate: () => this.cycleRate(),
+        seek: ev => { const r = ev.currentTarget.getBoundingClientRect(); this.seek((ev.clientX - r.left) / r.width); },
+        toggle: () => this.play(pl.pid, pl.k), back: () => this.skip(-15), fwd: () => this.skip(30), close: () => this.closeNp(),
+        openShow: (ev) => { ev && ev.preventDefault && ev.preventDefault(); this.setState({ np: false, npY: 0 }); this.go('show', { showId: pl.pid, back: st.view === 'show' ? st.back : st.view }); }, next: rest, hasNext: rest.length > 0 }; }
+    if (this._rs) setTimeout(() => !this._dead && this.ensureEps(), 0);
+    const hEp = this.eps(HERO)[0] || {};
+    const view = st.view;
+    const catSubs = view === 'cat' ? Object.keys(SUBS).filter(k => SUBS[k][1] === st.cat).map(k => ({ k, ids: Object.keys(P).filter(id => P[id].sub === k && this.inLang(id)) })).filter(x => x.ids.length) : [];
+    const selSub = st.sub && catSubs.some(x => x.k === st.sub) ? st.sub : null, pickSub = k => { this.setState({ sub: k }); window.scrollTo(0, 0); };
+    const catSections = catSubs.filter(x => !selSub || x.k === selSub).map(x => ({ rail: !selSub, wrapG: !!selSub, title: SUBS[x.k][0] + '.', count: x.ids.length + ' podcasts', items: (selSub ? x.ids : x.ids.slice(0, mob ? 8 : n)).map(card), hasAll: !selSub && x.ids.length > n, seeAll: (e) => { e && e.preventDefault(); pickSub(x.k); } }));
+    const chipSt = on => ({ bg: on ? 'var(--ink)' : 'var(--surface)', fg: on ? 'var(--bg)' : 'var(--ink)', bd: on ? 'var(--ink)' : 'var(--line)', cnt: on ? 'color-mix(in srgb,var(--bg) 72%,transparent)' : 'var(--t4)' });
+    const subChips = view === 'cat' ? [{ label: 'Tout', n: '', ...chipSt(!selSub), pick: () => pickSub(null) }, ...catSubs.map(x => ({ label: SUBS[x.k][0], n: String(x.ids.length), ...chipSt(selSub === x.k), pick: () => pickSub(x.k) }))] : [];
+    this._wantFirst = view === 'list' ? st.listIds : view === 'cat' ? catSections.flatMap(x => x.items.map(c => c.id)) : view === 'show' && st.showId ? [st.showId] : []; this._want = want;
+    return {
+      np: !!npv.t, npv, heroTitle: hEp.t, heroDesc: hEp.desc || P[HERO].desc, heroPod: P[HERO].t,
+      ...(() => { const F = c => "center / cover no-repeat url('https://flagcdn.com/w80/" + c + ".png'), #dddddd";
+        const O = { fr: { label: 'France', flags: [F('fr')] }, us: { label: 'États-Unis', flags: [F('us')] }, uk: { label: 'Royaume-Uni', flags: [F('gb')] }, ca: { label: 'Canada', flags: [F('ca')] }, bech: { label: 'Belgique / Suisse', flags: [F('be'), F('ch')] }, all: { label: 'Toutes', flags: [F('fr'), F('us'), F('gb')] } };
+        const mk = k => ({ on: st.lang === k, check: st.lang === k ? '✓' : '', label: O[k].label, flags: O[k].flags.map((bg, i) => ({ bg, ml: i ? '-10px' : '0' })), pick: (e) => { e && e.stopPropagation && e.stopPropagation(); this.setLang(k); } });
+        const open = !!st.langOpen;
+        return { langCur: mk(st.lang), langOthers: Object.keys(O).map(mk), langClose: () => this.setState({ langOpen: false }), langOpen: open, langMax: open ? '400px' : '36px', langPe: open ? 'auto' : 'none', langBtnBd: open ? 'transparent' : 'var(--line)', langMaxX: '', langDir: mob ? 'column' : 'row', langWrap: mob ? 'wrap' : 'nowrap', langR: mob && open ? '24px' : '999px', langItems: mob ? 'flex-start' : 'center', langOW: mob && open ? '100%' : 'auto',  langMW: mob ? 'none' : (open ? '520px' : '0px'), langOp: open ? '1' : '0', langChev: open ? 'rotate(180deg)' : 'rotate(0deg)',
+          toggleLang: () => this.setState(s => ({ langOpen: !s.langOpen })) }; })(), heroMin: hEp.min ? hEp.min + ' min' : '', heroEpBg: artOf(HERO, hEp),
+      rootRef: this.rootRef, L, solo: this.props.embedded ? '0' : '1', solo1: !this.props.embedded, hdrBg: this.props.embedded ? 'transparent' : 'var(--hdr)', hdrBd: this.props.embedded ? 'transparent' : 'var(--line-soft)', hdrBlur: this.props.embedded ? 'none' : 'saturate(180%) blur(20px)',
+      homeEy: 'Podcasts · ' + new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }),
+      homeLead: (() => { const nw = lib.filter(id => (this.eps(id)[0] || {}).ago <= 2).length; return lib.length && nw ? nw + (nw > 1 ? ' nouveaux épisodes' : ' nouvel épisode') + ' dans vos podcasts. Le classement ' + LA + ' et nos univers, juste en dessous.' : lib.length ? 'Rien de neuf dans vos ' + lib.length + ' podcasts depuis hier. De quoi explorer : le classement ' + LA + ', puis des émissions rangées par univers.' : 'Le classement ' + LA + ' en direct, puis des émissions rangées par univers. Suivez-en une pour la retrouver ici.'; })(),
+      heroOpen: (e) => { e && e.preventDefault && e.preventDefault(); this.go('show', { showId: HERO, back: 'home' }); }, heroMeta: [hEp.date, hEp.min ? hEp.min + ' min' : ''].filter(Boolean).join(' · '),
+      featShow: showFeat, libCount: lib.length + (lib.length > 1 ? ' podcasts suivis' : ' podcast suivi'), listCount: st.listIds.length + ' podcasts', hdrPos: this.props.embedded ? 'relative' : 'sticky', bottomPad: pl ? '128px' : '80px',
+      tabs: [['home', 'Découvrir'], ['library', 'Bibliothèque']].map(([k, label]) => { const on = view === k || (k === 'home' && (view === 'list' || view === 'cat')) || (k === 'library' && view === 'station'); return { label, on: String(on), bg: on ? 'var(--surface)' : 'transparent', fg: on ? 'var(--ink)' : 'var(--t4)', sh: on ? '0 1px 3px var(--sh-md), 0 0 0 0.5px var(--line)' : 'none', go: () => this.go(k, k === 'home' ? { cat: 'all' } : {}) }; }),
+      goHome: (e) => { e && e.preventDefault && e.preventDefault(); this.go('home', { cat: 'all' }); },
+      goLibrary: (e) => { e && e.preventDefault(); this.go('library'); },
+      goBack: () => this.goBackY(st.back || 'home'), backLabel: backLabels[st.back] || 'Retour',
+      isHome: view === 'home', isList: view === 'list', isShow: view === 'show', isLibrary: view === 'library', showRail: view === 'home' || view === 'cat',
+      heroOn: !!(hp && pl.on), heroOff: !(hp && pl.on), heroLabel: hp && pl.on ? 'Pause' : hp ? "Reprendre l'épisode" : "Écouter l'épisode", playHero: () => this.play(HERO, 0), heroBg: bgOf(P[HERO]),
+      cats: CATS.map(([k, label]) => { const on = st.cat === k; return { label, n: '', bd: on ? 'var(--ink)' : 'var(--line)', bg: on ? 'var(--ink)' : 'var(--surface)', fg: on ? 'var(--bg)' : 'var(--ink)',
+        pick: () => k === 'all' ? this.go('home', { cat: 'all' }) : this.go('cat', { cat: k, sub: null }) }; }),
+      isCat: view === 'cat', catTitle: CATL[st.cat] || '', catCount: Object.keys(P).filter(id => P[id].cat === st.cat && this.inLang(id)).length + ' podcasts',
+      catSections, subChips,
+      featDesk: showFeat && !mob, featMob: showFeat && mob, feat: { ...card(FEAT), desc: P[FEAT].desc },
+      carousel: carouselIds.map(card), dots: carouselIds.map((_, i) => ({ bg: i === st.dot ? 'var(--ink)' : 'var(--line)' })),
+      onCarousel: (e) => { const el = e.currentTarget, c = el.firstElementChild; if (!c) return; const i = Math.min(carouselIds.length - 1, Math.max(0, Math.round(el.scrollLeft / (c.offsetWidth + 16)))); if (i !== this.state.dot) this.setState({ dot: i }); },
+      hasLib: lib.length > 0, libPreview: lib.slice(0, mob ? 8 : n).map(card), libItems: lib.map(card), recent,
+      libSub: lib.length ? 'Vos podcasts suivis, vos stations et ce qui vient de sortir — au même endroit.' : 'Vous ne suivez encore aucun podcast. Ajoutez un flux RSS ou suivez une émission depuis Découvrir.',
+      stationCards, stv, isStation: view === 'station' && !!curStation, hasSm: !!sm, smv, newStation: (e) => { e && e.preventDefault && e.preventDefault(); this.setState({ sm: { id: null, name: '', all: true, pods: [], order: 'new', per: 1, err: '' } }); },
+      sections, listTitle: st.listTitle, listItems: st.listIds.map(card), sh,
+      hasPlayer: !!plv.t && !npv.t, pl: plv, toast: st.toast,
+      modal: st.modal, url: st.url, err: st.err, inputBorder: st.err ? 'var(--err)' : 'var(--line)',
+      openAdd: () => this.setState({ modal: true, err: '' }), closeAdd: () => this.setState({ modal: false, url: '', err: '' }), stop: (e) => e.stopPropagation(),
+      onUrl: (e) => this.setState({ url: e.target.value, err: '' }), onKey: (e) => { if (e.key === 'Enter') this.addFeed(); if (e.key === 'Escape') this.setState({ modal: false }); },
+      addFeed: this.addFeed
+    };
+  }
+}
+</script>
+</body>
+</html>
