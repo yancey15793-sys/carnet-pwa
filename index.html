@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Carnet</title>
 <meta name="description" content="Carnet — vos flux d’information, ce qui est nouveau depuis votre dernier passage.">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -24,9 +24,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,200..500,0..1,-50..200&amp;display=block" rel="stylesheet">
 <style></style>
 <style>@keyframes carnetFade{from{opacity:0}to{opacity:1}}[data-carousel]::-webkit-scrollbar{display:none;height:0}
-      html,body{overscroll-behavior-x:none}
+      html,body{overscroll-behavior-x:none}html{overscroll-behavior-y:none;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}@keyframes cnUp{from{transform:translateY(100%)}to{transform:none}}@keyframes cnSide{from{transform:translateX(100%)}to{transform:none}}@keyframes cnPanel{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}@keyframes cnFade{from{opacity:0}to{opacity:1}}@keyframes cnRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes cnPop{0%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.2)}100%{transform:scale(1)}}
       @keyframes carnetLand{from{opacity:0;transform:translateY(14px) scale(0.985)}to{opacity:1;transform:none}}
-      @keyframes carnetPulse{0%,100%{opacity:1}50%{opacity:.45}}:root{--band:#EEF4FA}:root[data-theme="dark"]{--band:#161617}:root{--hov:rgba(18,18,18,0.05);--paddle:rgba(18,18,18,0.07);--paddle-h:rgba(18,18,18,0.12);--paddle-fg:rgba(18,18,18,0.64)}:root[data-theme="dark"]{--hov:rgba(255,255,255,0.07);--paddle:rgba(255,255,255,0.1);--paddle-h:rgba(255,255,255,0.16);--paddle-fg:rgba(255,255,255,0.76)}@keyframes carnetSpin{to{transform:rotate(360deg)}}[style*="Material Symbols"],[style*="JetBrains"],[style*="Source Serif"],[style*="Georgia"],[style*="monospace"]{font-size-adjust:none}@keyframes carnetPop{from{opacity:0;transform:translateY(-4px) scale(0.97)}to{opacity:1;transform:none}}@keyframes carnetDrawer{from{transform:translateX(100%)}to{transform:none}}@keyframes carnetSheet{from{transform:translateY(100%)}to{transform:none}}/*frame*/:root{--acc:#1F3A68;--frame:#E8E8ED;--bg:#F5F5F7;--surface:#FFFFFF;--ink:#1D1D1F;--panel:#FFFFFF;--panel-2:#FAFAFC;--panel-3:#E8E8ED;--stripe-a:#E8E8ED;--stripe-b:#EFEFF2;--hl:color-mix(in oklch,var(--acc) 10%,#FFFFFF);--line:#D2D2D7;--line-soft:#E8E8ED;--line-2:#D2D2D7;--line-3:color-mix(in oklch,var(--acc) 28%,#FFFFFF);--line-4:#C7C7CC;--line-5:#AEAEB2;--t-faint:#A1A1A6;--t2:#333336;--t3:#424245;--t4:#6E6E73;--t5:#6E6E73;--t6:#6E6E73;--t7:#86868B;--err:#9B2C2C;--ok:#2F6149;--hdr:rgba(245,245,247,0.8);--scrim:rgba(18,18,18,0.35);--sh-lg:rgba(18,18,18,0.22);--sh-md:rgba(18,18,18,0.10);--sh-sm:rgba(18,18,18,0.05);--glass:rgba(255,255,255,0.55);--glass-2:rgba(255,255,255,0.85);color-scheme:light}:root[data-theme="dark"]{--frame:#1C1C1E;--bg:#000000;--surface:#1C1C1E;--ink:#F5F5F7;--panel:#1C1C1E;--panel-2:#2C2C2E;--panel-3:#3A3A3C;--stripe-a:#1d1d1f;--stripe-b:#242426;--hl:color-mix(in oklch,var(--acc) 18%,#1d1d1f);--line:#38383A;--line-soft:#2C2C2E;--line-2:#424245;--line-3:#48484a;--line-4:#6e6e73;--line-5:#86868b;--t-faint:#6e6e73;--t2:#e8e8ed;--t3:#d2d2d7;--t4:#a1a1a6;--t5:#a1a1a6;--t6:#86868b;--t7:#86868b;--err:#ff6961;--ok:#30d158;--hdr:rgba(0,0,0,0.72);--scrim:rgba(0,0,0,0.6);--sh-lg:rgba(0,0,0,0.6);--sh-md:rgba(0,0,0,0.5);--sh-sm:rgba(0,0,0,0.4);--glass:rgba(255,255,255,0.1);--glass-2:rgba(255,255,255,0.2);color-scheme:dark}:root[data-palette="bordeaux"]{--acc:#7A2632}:root[data-palette="sauge"]{--acc:#3B5645}:root[data-palette="mono"]{--acc:var(--ink)}:root[data-theme="dark"]{--acc:#9DB5DE}:root[data-theme="dark"][data-palette="bordeaux"]{--acc:#E3A0A6}:root[data-theme="dark"][data-palette="sauge"]{--acc:#A5C4AE}:root[data-theme="dark"][data-palette="mono"]{--acc:var(--ink)}::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}::view-transition-old(root){z-index:1}::view-transition-new(root){z-index:2}:root{--ui:'Inter',system-ui,sans-serif}body{margin:0;background:var(--bg);font-family:var(--ui);color:var(--ink);-webkit-font-smoothing:antialiased}a{color:var(--ink);text-decoration:none}a:hover{color:var(--acc)}button,input,select,textarea{font-family:inherit;color:var(--ink)}@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0.01ms!important;animation-duration:0.01ms!important}}@keyframes spin{to{transform:rotate(360deg)}}</style>
+      @keyframes carnetPulse{0%,100%{opacity:1}50%{opacity:.45}}:root{--band:#EEF4FA}:root[data-theme="dark"]{--band:#161617}:root{--hov:rgba(18,18,18,0.05);--paddle:rgba(18,18,18,0.07);--paddle-h:rgba(18,18,18,0.12);--paddle-fg:rgba(18,18,18,0.64)}:root[data-theme="dark"]{--hov:rgba(255,255,255,0.07);--paddle:rgba(255,255,255,0.1);--paddle-h:rgba(255,255,255,0.16);--paddle-fg:rgba(255,255,255,0.76)}@keyframes carnetSpin{to{transform:rotate(360deg)}}[style*="Material Symbols"],[style*="JetBrains"],[style*="Source Serif"],[style*="Georgia"],[style*="monospace"]{font-size-adjust:none}@keyframes carnetPop{from{opacity:0;transform:translateY(-4px) scale(0.97)}to{opacity:1;transform:none}}@keyframes carnetDrawer{from{transform:translateX(100%)}to{transform:none}}@keyframes carnetSheet{from{transform:translateY(100%)}to{transform:none}}/*frame*/:root{--acc:#1F3A68;--frame:#E8E8ED;--bg:#F5F5F7;--surface:#FFFFFF;--ink:#1D1D1F;--panel:#FFFFFF;--panel-2:#FAFAFC;--panel-3:#E8E8ED;--stripe-a:#E8E8ED;--stripe-b:#EFEFF2;--hl:color-mix(in oklch,var(--acc) 10%,#FFFFFF);--line:#D2D2D7;--line-soft:#E8E8ED;--line-2:#D2D2D7;--line-3:color-mix(in oklch,var(--acc) 28%,#FFFFFF);--line-4:#C7C7CC;--line-5:#AEAEB2;--t-faint:#A1A1A6;--t2:#333336;--t3:#424245;--t4:#6E6E73;--t5:#6E6E73;--t6:#6E6E73;--t7:#86868B;--err:#9B2C2C;--ok:#2F6149;--hdr:rgba(245,245,247,0.8);--scrim:rgba(18,18,18,0.35);--sh-lg:rgba(18,18,18,0.22);--sh-md:rgba(18,18,18,0.10);--sh-sm:rgba(18,18,18,0.05);--glass:rgba(255,255,255,0.55);--glass-2:rgba(255,255,255,0.85);color-scheme:light}:root[data-theme="dark"]{--frame:#1C1C1E;--bg:#000000;--surface:#1C1C1E;--ink:#F5F5F7;--panel:#1C1C1E;--panel-2:#2C2C2E;--panel-3:#3A3A3C;--stripe-a:#1d1d1f;--stripe-b:#242426;--hl:color-mix(in oklch,var(--acc) 18%,#1d1d1f);--line:#38383A;--line-soft:#2C2C2E;--line-2:#424245;--line-3:#48484a;--line-4:#6e6e73;--line-5:#86868b;--t-faint:#6e6e73;--t2:#e8e8ed;--t3:#d2d2d7;--t4:#a1a1a6;--t5:#a1a1a6;--t6:#86868b;--t7:#86868b;--err:#ff6961;--ok:#30d158;--hdr:rgba(0,0,0,0.72);--scrim:rgba(0,0,0,0.6);--sh-lg:rgba(0,0,0,0.6);--sh-md:rgba(0,0,0,0.5);--sh-sm:rgba(0,0,0,0.4);--glass:rgba(255,255,255,0.1);--glass-2:rgba(255,255,255,0.2);color-scheme:dark}:root[data-palette="electrique"]{--acc:#365CF5}:root[data-palette="sauge"]{--acc:#3B5645}:root[data-palette="mono"]{--acc:var(--ink)}:root[data-theme="dark"]{--acc:#9DB5DE}:root[data-theme="dark"][data-palette="electrique"]{--acc:#B8E66A}:root[data-theme="dark"][data-palette="sauge"]{--acc:#A5C4AE}:root[data-theme="dark"][data-palette="mono"]{--acc:var(--ink)}::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}::view-transition-old(root){z-index:1}::view-transition-new(root){z-index:2}:root{--ui:'Inter',system-ui,sans-serif}body{margin:0;background:var(--bg);font-family:var(--ui);color:var(--ink);-webkit-font-smoothing:antialiased}a{color:var(--ink);text-decoration:none}a:hover{color:var(--acc)}button,input,select,textarea{font-family:inherit;color:var(--ink)}@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0.01ms!important;animation-duration:0.01ms!important}}@keyframes spin{to{transform:rotate(360deg)}}</style>
 <script src="./carnet-catalogue.js"></script>
 <script src="./carnet-engine.js"></script>
 <script src="./carnet-traduction.js"></script>
@@ -111,7 +111,7 @@
               </sc-if>
             </div>
           </div>
-          <div data-tier="1" style="grid-area:n;display:flex;flex-direction:column;gap:10px;min-width:0">
+          <div style="grid-area:n;display:flex;flex-direction:column;gap:10px;min-width:0">
             <span data-cs="1" style="font-size:13px;font-weight:600;letter-spacing:0.02em;text-transform:uppercase;color:var(--ink)">Rubriques</span>
             <nav style="display:flex;flex-direction:column;border-bottom:1px solid var(--line)">
               <sc-for list="{{ mnRubs }}" as="n" hint-placeholder-count="4">
@@ -143,7 +143,7 @@
       </div>
       <sc-if value="{{ sbMob }}" hint-placeholder-val="{{ true }}">
         <div data-mnhint="1" sc-camel-on-click="{{ mnToFull }}" style="position:absolute;left:0;right:0;top:0;height:84px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px;box-sizing:border-box;background:linear-gradient(to bottom,transparent 0%,var(--bg) 62%);cursor:pointer;opacity:0;pointer-events:none">
-          <span style="display:flex;align-items:center;gap:6px;height:32px;font-size:13px;font-weight:600;color:var(--t4)"><span style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:20px;font-variation-settings:'wght' 500,'opsz' 20">keyboard_arrow_up</span>Rubriques · Réglages</span>
+          <span style="display:flex;align-items:center;gap:6px;height:32px;font-size:13px;font-weight:600;color:var(--t4)"><span style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:20px;font-variation-settings:'wght' 500,'opsz' 20">keyboard_arrow_up</span>Dossiers · Réglages</span>
         </div>
       </sc-if>
     </div>
@@ -156,7 +156,7 @@
     </sc-if>
   </sc-if>
   <sc-if value="{{ true }}" hint-placeholder-val="{{ true }}">
-    <header data-recede="1" data-screen-label="Barre du haut" style="position:sticky;top:0;z-index:28;border-bottom:1px solid var(--line-soft);background:var(--hdr);backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8)">
+    <header data-recede="1" data-screen-label="Barre du haut" style="position:sticky;top:0;z-index:28;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);border-bottom:1px solid var(--line-soft);background:var(--hdr);backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8)">
       <div style="height:52px;max-width:{{ V3.mainW }};margin:0 auto;padding:0 {{ hdrPx }};box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:8px">
         <div style="flex:1;min-width:0;display:flex;align-items:center;gap:6px">
         <sc-if value="{{ sbMob }}"><button data-hdr-l="1" sc-camel-on-click="{{ sbOpen }}" aria-label="Menu" aria-expanded="{{ sbSideOpen }}" style="flex:none;width:44px;height:44px;border-radius:22px;border:0;background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:24px;font-variation-settings:'wght' 300,'opsz' 24">{{ sbIcon }}</span></button></sc-if>
@@ -262,7 +262,7 @@
             </sc-if>
           </div></sc-for>
         </nav></sc-if>
-        <div style="flex:1;min-width:0;display:flex;justify-content:flex-end"><button data-hdr-r="1" sc-camel-on-click="{{ toggleTheme }}" role="switch" aria-checked="{{ isDark }}" aria-label="Thème sombre" title="{{ themeLabel }}" style="flex:none;display:flex;align-items:center;gap:8px;padding:0;border:0;background:transparent;cursor:pointer;outline-offset:3px;font-family:inherit;color:var(--ink)"><span style="position:relative;flex:none;box-sizing:border-box;width:40px;height:22px;border-radius:11px;border:1px solid var(--line);background:var(--panel)"><span style="position:absolute;top:1px;left:1px;width:18px;height:18px;border-radius:9px;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,0.2),0 0 0 0.5px var(--line);transform:translateX({{ knobX }})"></span></span></button></div>
+        <div style="flex:1;min-width:0;display:flex;align-items:center;justify-content:flex-end;gap:4px"><sc-if value="{{ cnWide }}" hint-placeholder-val="{{ false }}"><button sc-camel-on-click="{{ cnHdr.bfOpen }}" aria-label="Brief du jour" style="flex:none;height:44px;border:0;background:transparent;padding:0 2px;display:flex;align-items:center;cursor:pointer;font-family:inherit;color:var(--ink)" style-active="transform:scale(0.96)"><span style="height:32px;padding:0 12px 0 9px;box-sizing:border-box;border-radius:16px;background:var(--hov);display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;letter-spacing:-0.01em;white-space:nowrap;transition:background-color 0.2s ease" style-hover="background:var(--paddle-h)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:18px;color:var(--acc);font-variation-settings:'wght' 500,'FILL' 1,'opsz' 20">{{ cnHdr.bfIcon }}</span>Brief<span style="font-weight:500;color:var(--t4);font-variant-numeric:tabular-nums">{{ cnHdr.bfCount }}</span></span></button><button sc-camel-on-click="{{ cnHdr.pfOpen }}" aria-label="Votre profil" title="Votre profil" style="flex:none;width:44px;height:44px;border:0;background:transparent;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer" style-active="transform:scale(0.94)"><span style="width:30px;height:30px;border-radius:15px;background:var(--acc);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;letter-spacing:0"><sc-if value="{{ cnHdr.hasIni }}">{{ cnHdr.ini }}</sc-if><sc-if value="{{ cnHdr.noIni }}"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:19px;font-variation-settings:'wght' 400,'FILL' 1,'opsz' 20">person</span></sc-if></span></button></sc-if><button data-hdr-r="1" sc-camel-on-click="{{ toggleTheme }}" role="switch" aria-checked="{{ isDark }}" aria-label="Thème sombre" title="{{ themeLabel }}" style="flex:none;min-width:44px;min-height:44px;justify-content:center;display:flex;align-items:center;gap:8px;padding:0;border:0;background:transparent;cursor:pointer;outline-offset:3px;font-family:inherit;color:var(--ink)"><span style="position:relative;flex:none;box-sizing:border-box;width:40px;height:22px;border-radius:11px;border:1px solid var(--line);background:var(--panel)"><span style="position:absolute;top:1px;left:1px;width:18px;height:18px;border-radius:9px;background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,0.2),0 0 0 0.5px var(--line);transform:translateX({{ knobX }})"></span></span></button></div>
       </div>
     </header>
   </sc-if>
@@ -1517,12 +1517,12 @@
 
 
     <sc-if value="{{ fxOn }}" hint-placeholder-val="{{ false }}">
-      <div data-recede="1" data-screen-label="Flux · Index" style="position:fixed;top:53px;left:0;right:0;bottom:0;z-index:20;background:var(--bg);visibility:{{ fxVis }};pointer-events:{{ fxPe }}">
+      <div data-recede="1" data-screen-label="Flux · Index" style="position:fixed;top:calc(53px + env(safe-area-inset-top));left:0;right:0;bottom:{{ cnFxBot }};z-index:20;background:var(--bg);visibility:{{ fxVis }};pointer-events:{{ fxPe }}">
         <dc-import name="Carnet - Flux Index" source="app" variant="Grand" plein="{{ true }}" theme="{{ histTheme }}" arts="{{ fxArts }}" depuis="{{ fxDepuis }}" charge="{{ fxCharge }}" lus="{{ fxLus }}" saved="{{ fxSaved }}" suivis="{{ fxSuivis }}" lentilles="{{ fxLent }}" on-open="{{ fxOpen }}" on-save="{{ fxSave }}" on-follow="{{ fxFollow }}" on-carnet="{{ fxCarnet }}" hint-size="100%,100%" style="width:100%;height:100%"></dc-import>
       </div>
     </sc-if>
 
-    <main data-recede="1" style="display:{{ mainDisplay }};flex:1;max-width:{{ V3.mainW }};width:100%;margin:0 auto;padding:{{ V3.pad }};box-sizing:border-box">
+    <main ref="{{ cnMainRef }}" data-recede="1" style="display:{{ mainDisplay }};flex:1;max-width:{{ V3.mainW }};width:100%;margin:0 auto;padding:{{ V3.pad }};box-sizing:border-box">
 
     <sc-if value="{{ offBar }}" hint-placeholder-val="{{ false }}">
       <div role="status" style="margin:16px auto 0;max-width:820px;display:flex;align-items:center;justify-content:center;gap:8px 12px;flex-wrap:wrap;padding:10px 16px;border-radius:14px;background:var(--panel);font-size:14px;line-height:20px;color:var(--ink);text-align:center">
@@ -1538,15 +1538,31 @@
           <h1 style="margin:clamp(12px,2vw,20px) 0 clamp(14px,1.8vw,18px);font-size:clamp(44px,8vw,88px);line-height:0.95;font-weight:600;letter-spacing:-0.05em;color:var(--ink);text-wrap:balance;max-width:12ch">Vos flux d’information<span style="color:var(--fx-dot,#1F3A68)">.</span></h1>
           <p style="margin:0;max-width:460px;font-size:clamp(14.5px,1.5vw,17px);line-height:1.38;font-weight:400;letter-spacing:-0.005em;color:var(--ink);text-wrap:pretty">{{ flx.lead }}</p>
         </header>
+        <sc-if value="{{ cnRs.on }}" hint-placeholder-val="{{ false }}">
+          <div data-screen-label="Reprendre la lecture" style="margin-top:clamp(20px,3vw,28px);display:flex;align-items:center;gap:2px;padding:10px 4px 10px 10px;border-radius:18px;background:var(--panel);animation:cnRise 0.24s cubic-bezier(0.2,0.8,0.2,1)">
+            <button sc-camel-on-click="{{ cnRs.go }}" style="flex:1;min-width:0;min-height:56px;display:flex;align-items:center;gap:14px;border:0;background:transparent;padding:0;text-align:left;cursor:pointer;color:var(--ink);font-family:inherit;transition:opacity 0.15s ease" style-active="opacity:0.6">
+              <span aria-hidden="true" style="flex:none;width:56px;height:56px;border-radius:12px;background:{{ cnRs.bg }};color:{{ cnRs.fg }};display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:600;letter-spacing:-0.04em">{{ cnRs.ini }}</span>
+              <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:5px">
+                <span style="font-size:11px;letter-spacing:0.6px;font-weight:500;color:var(--t4)">REPRENDRE LA LECTURE · {{ cnRs.pct }}</span>
+                <span style="font-size:16px;line-height:1.2;font-weight:600;letter-spacing:-0.03em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:pretty">{{ cnRs.t }}</span>
+                <span style="display:flex;align-items:center;gap:8px;min-width:0;font-size:12.5px;color:var(--t4)"><span aria-hidden="true" style="flex:none;width:56px;height:3px;border-radius:2px;background:var(--line);overflow:hidden"><span style="display:block;height:100%;width:{{ cnRs.pct }};border-radius:2px;background:var(--acc)"></span></span><span style="min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ cnRs.meta }}</span></span>
+              </span>
+            </button>
+            <button sc-camel-on-click="{{ cnRs.dismiss }}" aria-label="Ne plus proposer cet article" style="flex:none;width:44px;height:44px;border:0;border-radius:22px;background:transparent;color:var(--t4);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0" style-active="background:var(--hov)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:20px">close</span></button>
+          </div>
+        </sc-if>
         <label data-fx-q="" data-rv="60" style="margin-top:clamp(22px,3vw,32px);height:46px;display:flex;align-items:center;gap:8px;padding:0 14px 0 20px;border:1.5px solid var(--ink);border-radius:999px;box-sizing:border-box;color:var(--ink);cursor:text">
           <input value="{{ flx.q }}" sc-camel-on-change="{{ flx.setQ }}" sc-camel-on-key-down="{{ flx.qKey }}" placeholder="Chercher un sujet, une source, un auteur…" aria-label="Chercher dans le flux" style="flex:1;min-width:0;height:100%;border:0;outline:0;padding:0;background:transparent;color:var(--ink);font-family:inherit;font-size:15px;font-weight:400;letter-spacing:-0.005em">
           <sc-if value="{{ flx.hasQ }}"><button sc-camel-on-click="{{ flx.clearQ }}" aria-label="Effacer la recherche" style="flex:none;width:28px;height:28px;padding:0;border-radius:999px;border:0;background:var(--fx-seg);color:var(--ink);cursor:pointer;display:grid;place-items:center"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-variation-settings:'FILL' 1;font-size:16px">close</span></button></sc-if>
           <span aria-hidden="true" style="flex:none;display:grid;place-items:center"><svg width="18" height="18" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4.5 4.5"></path></svg></span>
         </label>
-        <sc-if value="{{ sbMob }}"><div role="tablist" aria-label="Dossiers" data-fx-scroll="" style="margin:14px -3px 0;padding:3px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none">
+        <sc-if value="{{ sbMob }}"><div ref="{{ cnRailSRef }}" aria-hidden="true" style="height:0"></div><div ref="{{ cnRailRef }}" role="tablist" aria-label="Dossiers" data-fx-scroll="" data-screen-label="Rail des dossiers" style="position:sticky;top:calc(53px + env(safe-area-inset-top));z-index:12;margin:8px -{{ cnRail.px }} 0;padding:0 {{ cnRail.px }};display:flex;align-items:center;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;background:var(--bg);box-shadow:{{ cnRail.sh }};transition:box-shadow 0.2s ease">
           <sc-for list="{{ flx.folders }}" as="c" hint-placeholder-count="5">
-            <button role="tab" aria-selected="{{ c.on }}" aria-expanded="{{ c.exp }}" sc-camel-on-click="{{ c.pick }}" style="flex:none;max-width:78vw;height:32px;padding:0 13px;border-radius:999px;border:1px solid {{ c.cbd }};background:{{ c.cb }};color:{{ c.cf }};font-family:inherit;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap;transition:background-color 0.2s,color 0.2s"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis">{{ c.label }}</span><sc-if value="{{ c.hasN }}"><span style="font-size:12px;font-weight:500;opacity:0.6;font-variant-numeric:tabular-nums">{{ c.n }}</span></sc-if><sc-if value="{{ c.chev }}"><svg aria-hidden="true" width="10" height="10" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-right:-3px;opacity:0.75;transform:rotate({{ c.rot }});transition:transform 0.45s cubic-bezier(0.34,1.36,0.64,1)"><path d="M4 6l4 4 4-4"></path></svg></sc-if></button>
+            <button data-rail-on="{{ c.on }}" role="tab" aria-selected="{{ c.on }}" aria-expanded="{{ c.exp }}" sc-camel-on-click="{{ c.pick }}" style="flex:none;max-width:78vw;height:52px;padding:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;font-family:inherit;transition:transform 0.15s ease" style-active="transform:scale(0.95)"><span style="max-width:100%;height:36px;padding:0 14px;box-sizing:border-box;border-radius:999px;border:1px solid {{ c.cbd }};background:{{ c.cb }};color:{{ c.cf }};font-size:14px;font-weight:{{ c.fw }};display:flex;align-items:center;gap:6px;white-space:nowrap;transition:background-color 0.2s ease,color 0.2s ease,border-color 0.2s ease"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis">{{ c.label }}</span><sc-if value="{{ c.hasN }}"><span style="font-size:12px;font-weight:500;opacity:0.6;font-variant-numeric:tabular-nums">{{ c.n }}</span></sc-if><sc-if value="{{ c.chev }}"><svg aria-hidden="true" width="10" height="10" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-right:-3px;opacity:0.75;transform:rotate({{ c.rot }});transition:transform 0.45s cubic-bezier(0.34,1.36,0.64,1)"><path d="M4 6l4 4 4-4"></path></svg></sc-if></span></button>
           </sc-for>
+          <sc-if value="{{ cnRail.adding }}"><input ref="{{ cnNfRef }}" value="{{ cnRail.nf }}" sc-camel-on-change="{{ cnRail.setNf }}" sc-camel-on-key-down="{{ cnRail.key }}" sc-camel-on-blur="{{ cnRail.blur }}" placeholder="Nom du dossier" aria-label="Nom du nouveau dossier" sc-camel-enter-key-hint="done" sc-camel-max-length="40" style="flex:none;width:180px;height:36px;box-sizing:border-box;border:1.5px solid var(--ink);border-radius:999px;background:var(--surface);padding:0 14px;font-family:inherit;font-size:16px;font-weight:500;color:var(--ink);outline:none"></sc-if>
+          <sc-if value="{{ cnRail.notAdding }}"><button sc-camel-on-click="{{ cnRail.start }}" style="flex:none;height:52px;padding:0;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;font-family:inherit;transition:transform 0.15s ease" style-active="transform:scale(0.95)"><span style="height:36px;padding:0 14px 0 10px;box-sizing:border-box;border-radius:999px;border:1px dashed var(--line-4);color:var(--t3);font-size:14px;font-weight:500;display:flex;align-items:center;gap:4px;white-space:nowrap"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:18px">add</span>Nouveau dossier</span></button></sc-if>
+          <span aria-hidden="true" style="flex:none;width:6px;height:1px"></span>
         </div>
         <div data-fx-dr="" style="display:grid;grid-template-rows:{{ flx.dr.rows }};transition:grid-template-rows 0.42s cubic-bezier(0.32,0.72,0,1)">
           <div style="min-height:0;overflow:hidden">
@@ -2260,6 +2276,28 @@
     </div>
   </footer>
 
+  <sc-if value="{{ cnNavOn }}" hint-placeholder-val="{{ false }}">
+    <div aria-hidden="true" style="flex:none;height:calc(72px + env(safe-area-inset-bottom))"></div>
+    <nav data-screen-label="Navigation du bas" aria-label="Navigation principale" style="position:fixed;left:0;right:0;bottom:0;z-index:40;box-sizing:border-box;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:var(--hdr);backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8);border-top:1px solid var(--line-soft)">
+      <div style="height:56px;max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))">
+        <sc-for list="{{ cnTabs }}" as="t" hint-placeholder-count="5">
+          <button sc-camel-on-click="{{ t.go }}" aria-current="{{ t.cur }}" aria-label="{{ t.aria }}" style="position:relative;min-width:44px;height:56px;border:0;background:transparent;padding:7px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;cursor:pointer;font-family:inherit;color:{{ t.fg }};transition:color 0.2s ease,transform 0.2s ease" style-active="transform:scale(0.9)">
+            <sc-if value="{{ t.isIcon }}"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';height:26px;display:flex;align-items:center;font-size:25px;font-variation-settings:{{ t.fv }}">{{ t.icon }}</span></sc-if>
+            <sc-if value="{{ t.isAv }}"><span aria-hidden="true" style="width:26px;height:26px;border-radius:13px;box-sizing:border-box;background:{{ t.avBg }};color:{{ t.avFg }};box-shadow:{{ t.avSh }};display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;letter-spacing:0;transition:background-color 0.2s ease,color 0.2s ease">{{ t.ini }}</span></sc-if>
+            <span style="font-size:10.5px;line-height:1;font-weight:{{ t.w }};letter-spacing:0.01em">{{ t.label }}</span>
+            <sc-if value="{{ t.hasBadge }}"><span aria-hidden="true" style="position:absolute;top:3px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;border:2px solid var(--bg);background:var(--acc);color:var(--bg);font-size:10px;font-weight:700;line-height:14px;text-align:center;font-variant-numeric:tabular-nums">{{ t.badge }}</span></sc-if>
+          </button>
+        </sc-for>
+      </div>
+    </nav>
+  </sc-if>
+  <button sc-camel-on-click="{{ cnBtt.go }}" aria-label="Revenir en haut" tabindex="{{ cnBtt.tab }}" style="position:fixed;z-index:39;right:calc(16px + env(safe-area-inset-right));bottom:{{ cnBtt.b }};width:44px;height:44px;border-radius:22px;border:0;background:var(--surface);color:var(--ink);box-shadow:0 0 0 0.5px var(--line),0 10px 28px -6px var(--sh-md);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;opacity:{{ cnBtt.op }};transform:{{ cnBtt.tf }};pointer-events:{{ cnBtt.pe }};transition:opacity 0.22s ease,transform 0.22s cubic-bezier(0.2,0.8,0.2,1),bottom 0.22s ease"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:22px;font-variation-settings:'wght' 500,'opsz' 24">arrow_upward</span></button>
+  <div role="status" aria-live="polite" style="position:fixed;z-index:45;left:50%;bottom:{{ cnTs.b }};transform:translate(-50%,{{ cnTs.y }});opacity:{{ cnTs.op }};pointer-events:{{ cnTs.pe }};transition:opacity 0.22s ease,transform 0.24s cubic-bezier(0.2,0.8,0.2,1);display:flex;align-items:center;gap:10px;height:48px;padding:0 {{ cnTs.pr }} 0 14px;max-width:calc(100vw - 32px);box-sizing:border-box;border-radius:24px;background:var(--ink);color:var(--bg);box-shadow:0 16px 36px -14px var(--sh-lg);font-family:var(--ui);font-size:14px;font-weight:600;letter-spacing:-0.01em;white-space:nowrap">
+    <span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';flex:none;font-size:20px;font-variation-settings:'wght' 500,'FILL' 1,'opsz' 20">{{ cnTs.icon }}</span>
+    <span style="min-width:0;overflow:hidden;text-overflow:ellipsis">{{ cnTs.t }}<span style="font-weight:400;opacity:0.72">{{ cnTs.sub }}</span></span>
+    <sc-if value="{{ cnTs.hasUndo }}"><button sc-camel-on-click="{{ cnTs.undo }}" style="flex:none;height:44px;padding:0 12px;border:0;border-radius:22px;background:transparent;color:var(--bg);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px">Annuler</button></sc-if>
+  </div>
+
   <sc-if value="{{ mgOpen }}" hint-placeholder-val="{{ false }}">
     <div data-m="scrim" sc-camel-on-click="{{ closeManage }}" style="position:fixed;inset:0;z-index:50;background:var(--scrim);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4)"></div>
     <div data-m="modal" style="position:fixed;z-index:51;left:50%;top:50%;transform:translate(-50%,-50%);width:{{ L.mW }};height:{{ L.mH }};background:var(--surface);border-radius:{{ L.mR }};box-shadow:0 30px 80px var(--sh-lg);overflow-y:auto;display:flex;flex-direction:column">
@@ -2556,8 +2594,214 @@
     </div>
   </sc-if>
 
+  <sc-if value="{{ cnPf.on }}" hint-placeholder-val="{{ false }}">
+  <div data-cn-scrim="pf" sc-camel-on-click="{{ cnPf.close }}" aria-hidden="true" style="position:fixed;inset:0;z-index:80;background:var(--scrim);touch-action:none;animation:cnFade 0.22s ease"></div>
+  <div style="position:fixed;inset:0;z-index:81;display:flex;align-items:{{ cnPf.L.ai }};justify-content:{{ cnPf.L.jc }};padding:{{ cnPf.L.pad }};box-sizing:border-box;pointer-events:none">
+    <div ref="{{ cnPfRef }}" role="dialog" aria-modal="true" aria-label="Votre profil" data-screen-label="Votre profil" style="pointer-events:auto;width:100%;max-width:{{ cnPf.L.maxW }};height:{{ cnPf.L.h }};display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:var(--ui);border-radius:{{ cnPf.L.r }};box-shadow:0 30px 80px var(--sh-lg);overflow:hidden;animation:{{ cnPf.L.anim }}">
+      <div style="flex:none;padding:{{ cnPf.L.hdPad }}">
+        <sc-if value="{{ cnMob }}"><div aria-hidden="true" style="width:38px;height:5px;border-radius:3px;background:var(--line-4);margin:8px auto 0"></div></sc-if>
+        <div style="height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <span style="font-size:22px;line-height:1;font-weight:600;letter-spacing:-0.05em">Votre profil<span style="color:var(--acc)">.</span></span>
+          <button sc-camel-on-click="{{ cnPf.close }}" aria-label="Fermer" style="flex:none;width:44px;height:44px;margin-right:-8px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0" style-active="transform:scale(0.92)"><span aria-hidden="true" style="width:30px;height:30px;border-radius:15px;background:var(--panel);color:var(--t4);display:flex;align-items:center;justify-content:center;font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:18px;font-variation-settings:'wght' 600,'opsz' 20">close</span></button>
+        </div>
+      </div>
+      <div data-cn-scroll="1" style="flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin">
+        <div style="padding:{{ cnPf.L.bPad }};display:flex;flex-direction:column;gap:30px">
+          <div style="display:flex;align-items:center;gap:16px;padding-top:6px">
+            <span aria-hidden="true" style="flex:none;width:64px;height:64px;border-radius:32px;background:var(--acc);color:var(--bg);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:600;letter-spacing:-0.02em"><sc-if value="{{ cnPf.hasIni }}">{{ cnPf.ini }}</sc-if><sc-if value="{{ cnPf.noIni }}"><span style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:34px;font-variation-settings:'wght' 400,'FILL' 1,'opsz' 40">person</span></sc-if></span>
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
+              <input value="{{ cnPf.name }}" sc-camel-on-change="{{ cnPf.setName }}" sc-camel-on-key-down="{{ cnPf.nameKey }}" placeholder="Votre prénom" aria-label="Prénom" sc-camel-auto-complete="given-name" sc-camel-max-length="32" sc-camel-enter-key-hint="done" style="width:100%;min-width:0;height:44px;box-sizing:border-box;padding:0;border:0;border-bottom:1.5px solid var(--line);border-radius:0;background:transparent;outline:none;font-family:inherit;font-size:24px;font-weight:600;letter-spacing:-0.04em;color:var(--ink);transition:border-color 0.2s ease" style-focus="border-bottom-color:var(--ink)">
+              <span style="font-size:14px;line-height:1.3;color:var(--t4)">{{ cnPf.since }}</span>
+            </div>
+          </div>
+          <section aria-label="Cette semaine" style="display:flex;flex-direction:column;gap:10px">
+            <span style="font-size:11px;letter-spacing:0.6px;font-weight:500;color:var(--t4)">CETTE SEMAINE</span>
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+              <sc-for list="{{ cnPf.kpis }}" as="k" hint-placeholder-count="3">
+                <div style="display:flex;flex-direction:column;gap:6px;padding:14px 12px 12px;border-radius:16px;background:var(--surface);box-shadow:0 0 0 0.5px var(--line-soft)">
+                  <span style="font-size:28px;line-height:1;font-weight:600;letter-spacing:-0.05em;font-variant-numeric:tabular-nums;white-space:nowrap">{{ k.n }}<span style="font-size:15px;letter-spacing:-0.02em;color:var(--t4);font-weight:500">{{ k.u }}</span></span>
+                  <span style="font-size:12.5px;line-height:1.3;color:var(--t4);text-wrap:pretty">{{ k.label }}</span>
+                </div>
+              </sc-for>
+            </div>
+            <div style="padding:16px 14px 12px;border-radius:16px;background:var(--surface);box-shadow:0 0 0 0.5px var(--line-soft);display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap"><span style="font-size:15px;font-weight:600;letter-spacing:-0.01em">Temps de lecture</span><span style="font-size:13px;color:var(--t4)">{{ cnPf.weekTime }}</span></div>
+              <div role="img" aria-label="{{ cnPf.chartAria }}" style="height:96px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end">
+                <sc-for list="{{ cnPf.bars }}" as="b" hint-placeholder-count="7">
+                  <div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:7px">
+                    <span style="flex:1;width:100%;max-width:28px;display:flex;align-items:flex-end"><span style="display:block;width:100%;height:{{ b.h }};min-height:3px;border-radius:6px;background:{{ b.bg }};transition:height 0.4s cubic-bezier(0.2,0.8,0.2,1)"></span></span>
+                    <span style="font-size:11px;line-height:1;font-weight:{{ b.w }};color:{{ b.fg }}">{{ b.d }}</span>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </section>
+          <section aria-label="Sujets les plus lus" style="display:flex;flex-direction:column;gap:10px">
+            <span style="font-size:11px;letter-spacing:0.6px;font-weight:500;color:var(--t4)">SUJETS LES PLUS LUS</span>
+            <sc-if value="{{ cnPf.hasTopics }}"><div style="display:flex;flex-wrap:wrap;gap:6px"><sc-for list="{{ cnPf.topics }}" as="tp" hint-placeholder-count="5"><span style="height:34px;padding:0 13px;box-sizing:border-box;border-radius:17px;background:{{ tp.bg }};color:{{ tp.fg }};box-shadow:{{ tp.sh }};display:flex;align-items:center;font-size:14px;font-weight:500;white-space:nowrap">{{ tp.label }}</span></sc-for></div></sc-if>
+            <sc-if value="{{ cnPf.noTopics }}"><p style="margin:0;font-size:14px;line-height:1.45;color:var(--t4)">Vos sujets apparaîtront après quelques lectures.</p></sc-if>
+          </section>
+          <section aria-label="Sources les plus lues" style="display:flex;flex-direction:column;gap:10px">
+            <span style="font-size:11px;letter-spacing:0.6px;font-weight:500;color:var(--t4)">SOURCES LES PLUS LUES</span>
+            <sc-if value="{{ cnPf.hasSrcs }}"><div style="border-radius:16px;background:var(--surface);box-shadow:0 0 0 0.5px var(--line-soft);overflow:hidden">
+              <sc-for list="{{ cnPf.srcs }}" as="sr" hint-placeholder-count="3">
+                <div style="min-height:56px;padding:0 14px;display:flex;align-items:center;gap:12px;border-top:{{ sr.bt }}">
+                  <span aria-hidden="true" style="flex:none;width:24px;height:24px;border-radius:6px;background:{{ sr.logo }};box-shadow:0 0 0 0.5px var(--line)"></span>
+                  <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px"><span style="font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ sr.name }}</span><span aria-hidden="true" style="height:3px;border-radius:2px;background:var(--line-soft);overflow:hidden"><span style="display:block;height:100%;width:{{ sr.pct }};border-radius:2px;background:var(--acc)"></span></span></span>
+                  <span style="flex:none;font-size:14px;color:var(--t4);font-variant-numeric:tabular-nums">{{ sr.n }}</span>
+                </div>
+              </sc-for>
+            </div></sc-if>
+            <sc-if value="{{ cnPf.noSrcs }}"><p style="margin:0;font-size:14px;line-height:1.45;color:var(--t4)">Rien pour l’instant.</p></sc-if>
+          </section>
+          <section data-cn-links="1" aria-label="Raccourcis" style="display:flex;flex-direction:column;gap:10px">
+            <span style="font-size:11px;letter-spacing:0.6px;font-weight:500;color:var(--t4)">RACCOURCIS</span>
+            <div style="border-radius:16px;background:var(--surface);box-shadow:0 0 0 0.5px var(--line-soft);overflow:hidden">
+              <sc-for list="{{ cnPf.links }}" as="l" hint-placeholder-count="4">
+                <button sc-camel-on-click="{{ l.go }}" aria-expanded="{{ l.exp }}" style="width:100%;min-height:60px;box-sizing:border-box;border:0;background:transparent;padding:10px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;font-family:inherit;color:var(--ink);text-align:left;transition:background-color 0.15s ease;min-height:52px;padding:0 14px;border-top:{{ l.bt }}" style-active="background:var(--hov)">
+                  <span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';flex:none;width:24px;font-size:22px;color:var(--acc);font-variation-settings:'wght' 400,'FILL' 1,'opsz' 24">{{ l.icon }}</span>
+                  <span style="flex:1;min-width:0;font-size:16px">{{ l.label }}</span>
+                  <span style="font-size:15px;color:var(--t4);font-variant-numeric:tabular-nums">{{ l.n }}</span>
+                  <span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:20px;color:var(--t6);transform:rotate({{ l.rot }});transition:transform 0.24s cubic-bezier(0.32,0.72,0,1)">chevron_right</span>
+                </button>
+                <sc-if value="{{ l.open }}">
+                  <div style="border-top:1px solid var(--line-soft);padding:4px 0;animation:cnRise 0.22s cubic-bezier(0.2,0.8,0.2,1)">
+                    <sc-for list="{{ cnPf.hist }}" as="h" hint-placeholder-count="0">
+                      <button sc-camel-on-click="{{ h.go }}" style="width:100%;min-height:56px;box-sizing:border-box;border:0;background:transparent;padding:9px 14px 9px 50px;display:flex;flex-direction:column;justify-content:center;gap:3px;cursor:{{ h.cur }};font-family:inherit;color:var(--ink);text-align:left;opacity:{{ h.op }}" style-active="background:var(--hov)">
+                        <span style="font-size:15px;line-height:1.25;font-weight:500;letter-spacing:-0.01em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-wrap:pretty">{{ h.t }}</span>
+                        <span style="font-size:12.5px;color:var(--t4)">{{ h.meta }}</span>
+                      </button>
+                    </sc-for>
+                    <sc-if value="{{ cnPf.histEmpty }}"><span style="display:flex;align-items:center;min-height:52px;padding:0 14px 0 50px;font-size:14px;color:var(--t4)">Aucune lecture enregistrée pour l’instant.</span></sc-if>
+                  </div>
+                </sc-if>
+              </sc-for>
+            </div>
+          </section>
+          <section aria-label="Préférences" style="display:flex;flex-direction:column;gap:10px">
+            <span style="font-size:11px;letter-spacing:0.6px;font-weight:500;color:var(--t4)">PRÉFÉRENCES</span>
+            <div style="border-radius:16px;background:var(--surface);box-shadow:0 0 0 0.5px var(--line-soft);overflow:hidden">
+              <div style="padding:14px;display:flex;flex-direction:column;gap:12px">
+                <span style="display:flex;align-items:center;gap:12px;font-size:16px"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';flex:none;width:24px;font-size:22px;color:var(--t4);font-variation-settings:'wght' 400,'FILL' 1,'opsz' 24">contrast</span>Thème</span>
+                <div role="radiogroup" aria-label="Thème" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:2px;border-radius:12px;background:var(--hov)">
+                  <sc-for list="{{ cnPf.themes }}" as="o" hint-placeholder-count="3"><button role="radio" aria-checked="{{ o.on }}" sc-camel-on-click="{{ o.pick }}" style="height:44px;border:0;border-radius:10px;background:{{ o.bg }};color:{{ o.fg }};font-family:inherit;font-size:15px;font-weight:{{ o.w }};cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:background-color 0.2s ease,color 0.2s ease" style-active="transform:scale(0.97)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:18px;font-variation-settings:'wght' 400,'opsz' 20">{{ o.icon }}</span>{{ o.label }}</button></sc-for>
+                </div>
+              </div>
+              <div style="border-top:1px solid var(--line-soft);padding:14px;display:flex;flex-direction:column;gap:12px">
+                <span style="display:flex;align-items:center;gap:12px;font-size:16px"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';flex:none;width:24px;font-size:22px;color:var(--t4);font-variation-settings:'wght' 400,'FILL' 1,'opsz' 24">format_size</span><span style="flex:1;min-width:0">Taille du texte</span><span style="font-size:14px;color:var(--t4)">{{ cnPf.sizeL }}</span></span>
+                <div role="radiogroup" aria-label="Taille du texte" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:2px;border-radius:12px;background:var(--hov)">
+                  <sc-for list="{{ cnPf.sizes }}" as="o" hint-placeholder-count="4"><button role="radio" aria-checked="{{ o.on }}" aria-label="{{ o.label }}" sc-camel-on-click="{{ o.pick }}" style="height:44px;border:0;border-radius:10px;background:{{ o.bg }};color:{{ o.fg }};font-family:inherit;font-size:{{ o.fs }};font-weight:600;cursor:pointer;transition:background-color 0.2s ease,color 0.2s ease" style-active="transform:scale(0.97)">A</button></sc-for>
+                </div>
+              </div>
+              <label style="border-top:1px solid var(--line-soft);min-height:56px;padding:0 14px;display:flex;align-items:center;gap:12px;cursor:pointer">
+                <span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';flex:none;width:24px;font-size:22px;color:var(--t4);font-variation-settings:'wght' 400,'FILL' 1,'opsz' 24">translate</span>
+                <span style="flex:1;min-width:0;font-size:16px">Langue de traduction</span>
+                <span style="position:relative;flex:none;display:flex;align-items:center">
+                  <select value="{{ cnPf.lang }}" sc-camel-on-change="{{ cnPf.setLang }}" aria-label="Langue de traduction" style="height:44px;max-width:150px;padding:0 24px 0 8px;border:0;border-radius:10px;background:transparent;color:var(--t3);font-family:inherit;font-size:16px;text-align:right;text-align-last:right;-webkit-appearance:none;appearance:none;cursor:pointer">
+                    <sc-for list="{{ cnPf.langs }}" as="o" hint-placeholder-count="0"><option value="{{ o.v }}">{{ o.label }}</option></sc-for>
+                  </select>
+                  <span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';position:absolute;right:0;pointer-events:none;font-size:18px;color:var(--t4)">unfold_more</span>
+                </span>
+              </label>
+              <label style="border-top:1px solid var(--line-soft);min-height:64px;padding:8px 14px;box-sizing:border-box;display:flex;align-items:center;gap:12px;cursor:pointer">
+                <span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';flex:none;width:24px;font-size:22px;color:var(--t4);font-variation-settings:'wght' 400,'FILL' 1,'opsz' 24">schedule</span>
+                <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px">Brief quotidien</span><span style="font-size:12.5px;line-height:1.3;color:var(--t4);text-wrap:pretty">Heure du brief · le rappel arrivera plus tard</span></span>
+                <input type="time" value="{{ cnPf.briefH }}" sc-camel-on-change="{{ cnPf.setBriefH }}" aria-label="Heure du brief quotidien" style="flex:none;height:40px;padding:0 10px;box-sizing:border-box;border:0;border-radius:10px;background:var(--hov);color:var(--ink);font-family:inherit;font-size:16px;font-variant-numeric:tabular-nums">
+              </label>
+            </div>
+          </section>
+          <section aria-label="Données" style="display:flex;flex-direction:column;gap:10px">
+            <span style="font-size:11px;letter-spacing:0.6px;font-weight:500;color:var(--t4)">DONNÉES</span>
+            <div style="border-radius:16px;background:var(--surface);box-shadow:0 0 0 0.5px var(--line-soft);overflow:hidden">
+              <button sc-camel-on-click="{{ cnPf.exportD }}" style="width:100%;min-height:60px;box-sizing:border-box;border:0;background:transparent;padding:10px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;font-family:inherit;color:var(--ink);text-align:left;transition:background-color 0.15s ease" style-active="background:var(--hov)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';flex:none;width:24px;font-size:22px;color:var(--acc);font-variation-settings:'wght' 400,'FILL' 1,'opsz' 24">ios_share</span><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px">Exporter mes données</span><span style="font-size:12.5px;color:var(--t4)">Un fichier à garder ou à transférer</span></span></button>
+              <label style="width:100%;min-height:60px;box-sizing:border-box;border:0;background:transparent;padding:10px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;font-family:inherit;color:var(--ink);text-align:left;transition:background-color 0.15s ease;position:relative;border-top:1px solid var(--line-soft)" style-active="background:var(--hov)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';flex:none;width:24px;font-size:22px;color:var(--acc);font-variation-settings:'wght' 400,'FILL' 1,'opsz' 24">download</span><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px">Importer des données</span><span style="font-size:12.5px;color:var(--t4)">Remplace les données de cet appareil</span></span><input type="file" accept="application/json,.json" sc-camel-on-change="{{ cnPf.importD }}" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"></label>
+              <button sc-camel-on-click="{{ cnPf.wipeT }}" aria-expanded="{{ cnPf.wipeS }}" style="width:100%;min-height:60px;box-sizing:border-box;border:0;background:transparent;padding:10px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;font-family:inherit;color:var(--ink);text-align:left;transition:background-color 0.15s ease;min-height:52px;border-top:1px solid var(--line-soft);color:var(--err)" style-active="background:var(--hov)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';flex:none;width:24px;font-size:22px;color:var(--err);font-variation-settings:'wght' 400,'FILL' 1,'opsz' 24">delete</span><span style="flex:1;min-width:0;font-size:16px">Tout effacer</span></button>
+              <sc-if value="{{ cnPf.wipeAsk }}">
+                <div role="alertdialog" aria-label="Confirmer l’effacement" style="border-top:1px solid var(--line-soft);padding:14px;display:flex;flex-direction:column;gap:12px;animation:cnRise 0.22s cubic-bezier(0.2,0.8,0.2,1)">
+                  <p style="margin:0;font-size:14px;line-height:1.45;color:var(--t3);text-wrap:pretty">Lectures, dossiers, sources suivies, sauvegardes et préférences seront supprimés de cet appareil. Pensez à exporter d’abord.</p>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+                    <button sc-camel-on-click="{{ cnPf.wipeT }}" style="height:44px;border:0;border-radius:12px;background:var(--hov);color:var(--ink);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer" style-active="transform:scale(0.98)">Annuler</button>
+                    <button sc-camel-on-click="{{ cnPf.wipeGo }}" style="height:44px;border:0;border-radius:12px;background:var(--err);color:var(--bg);font-family:inherit;font-size:15px;font-weight:600;cursor:pointer" style-active="transform:scale(0.98)">Tout effacer</button>
+                  </div>
+                </div>
+              </sc-if>
+            </div>
+            <p style="margin:0;font-size:12.5px;line-height:1.4;color:var(--t4)">Vos données restent sur cet appareil.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+  </sc-if>
+  <sc-if value="{{ cnBf.on }}" hint-placeholder-val="{{ false }}">
+  <div data-cn-scrim="bf" sc-camel-on-click="{{ cnBf.close }}" aria-hidden="true" style="position:fixed;inset:0;z-index:80;background:var(--scrim);touch-action:none;animation:cnFade 0.22s ease"></div>
+  <div style="position:fixed;inset:0;z-index:81;display:flex;align-items:{{ cnBf.L.ai }};justify-content:center;padding:{{ cnBf.L.pad }};box-sizing:border-box;pointer-events:none">
+    <div ref="{{ cnBfRef }}" role="dialog" aria-modal="true" aria-label="Brief du jour" data-screen-label="Brief du jour" style="pointer-events:auto;width:100%;max-width:{{ cnBf.L.maxW }};height:{{ cnBf.L.h }};display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:var(--ui);border-radius:{{ cnBf.L.r }};box-shadow:0 30px 80px var(--sh-lg);overflow:hidden;animation:{{ cnBf.L.anim }}">
+      <div style="flex:none;padding:{{ cnBf.L.hdPad }}">
+        <sc-if value="{{ cnMob }}"><div aria-hidden="true" style="width:38px;height:5px;border-radius:3px;background:var(--line-4);margin:8px auto 0"></div></sc-if>
+        <div style="height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <span style="font-size:11px;letter-spacing:0.6px;font-weight:500;color:var(--t4)">{{ cnBf.kick }}</span>
+          <button sc-camel-on-click="{{ cnBf.close }}" aria-label="Fermer" style="flex:none;width:44px;height:44px;margin-right:-8px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0" style-active="transform:scale(0.92)"><span aria-hidden="true" style="width:30px;height:30px;border-radius:15px;background:var(--panel);color:var(--t4);display:flex;align-items:center;justify-content:center;font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:18px;font-variation-settings:'wght' 600,'opsz' 20">close</span></button>
+        </div>
+      </div>
+      <sc-if value="{{ cnBf.list }}">
+        <div style="flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin">
+          <div style="padding:0 {{ cnBf.L.px }} 12px">
+            <h2 style="margin:2px 0 0;font-size:clamp(28px,7vw,36px);line-height:1;font-weight:600;letter-spacing:-0.05em;text-wrap:balance">{{ cnBf.title }}<span style="color:var(--acc)">.</span></h2>
+            <div style="margin-top:16px;display:flex;flex-direction:column;gap:8px">
+              <div aria-hidden="true" style="display:grid;grid-template-columns:repeat({{ cnBf.cols }},minmax(0,1fr));gap:4px">
+                <sc-for list="{{ cnBf.segs }}" as="g" hint-placeholder-count="7"><span style="height:4px;border-radius:2px;background:{{ g.bg }};transition:background-color 0.3s ease"></span></sc-for>
+              </div>
+              <div style="display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--t4)"><span style="font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums">{{ cnBf.count }}</span><span>{{ cnBf.eta }}</span></div>
+            </div>
+            <ol style="list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column">
+              <sc-for list="{{ cnBf.items }}" as="it" hint-placeholder-count="5">
+                <li style="display:grid;grid-template-columns:minmax(0,1fr) {{ cnBf.thW }};gap:14px;padding:16px 0;border-top:1px solid var(--line);opacity:{{ it.op }};transition:opacity 0.3s ease">
+                  <button sc-camel-on-click="{{ it.open }}" style="min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:7px;border:0;background:transparent;padding:0;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink);transition:opacity 0.15s ease" style-active="opacity:0.55">
+                    <span style="display:flex;align-items:center;gap:8px;min-width:0;font-size:12.5px;font-weight:600;color:var(--t3)"><span style="flex:none;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:{{ it.nBg }};color:{{ it.nFg }};font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;transition:background-color 0.2s ease">{{ it.num }}</span><span aria-hidden="true" style="flex:none;width:16px;height:16px;border-radius:4px;background:{{ it.logo }};box-shadow:0 0 0 0.5px var(--line)"></span><span style="min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ it.meta }}</span></span>
+                    <span style="font-size:17px;line-height:1.18;font-weight:600;letter-spacing:-0.03em;text-wrap:pretty;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">{{ it.t }}</span>
+                    <sc-if value="{{ it.hasD }}"><span style="font-size:14px;line-height:1.4;color:var(--t4);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ it.d }}</span></sc-if>
+                  </button>
+                  <div style="display:flex;flex-direction:column;align-items:center;gap:2px">
+                    <button sc-camel-on-click="{{ it.open }}" aria-hidden="true" tabindex="-1" style="width:100%;aspect-ratio:1 / 1;border:0;padding:0;border-radius:12px;background:{{ it.th }};color:{{ it.thFg }};cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit;font-size:26px;font-weight:600;letter-spacing:-0.04em" style-active="opacity:0.7">{{ it.ini }}</button>
+                    <button sc-camel-on-click="{{ it.save }}" aria-pressed="{{ it.svOn }}" aria-label="{{ it.svL }}" style="flex:none;width:44px;height:44px;border:0;border-radius:22px;background:transparent;color:{{ it.svFg }};display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:color 0.2s ease" style-active="transform:scale(0.85)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:22px;font-variation-settings:{{ it.svFv }}">bookmark</span></button>
+                  </div>
+                </li>
+              </sc-for>
+            </ol>
+          </div>
+        </div>
+        <div style="flex:none;display:flex;padding:12px {{ cnBf.L.px }} calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line-soft);background:var(--bg)">
+          <button sc-camel-on-click="{{ cnBf.next }}" style="flex:1;height:50px;border:0;border-radius:25px;background:var(--ink);color:var(--bg);font-family:inherit;font-size:16px;font-weight:600;letter-spacing:-0.01em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform 0.15s ease" style-active="transform:scale(0.98)">{{ cnBf.nextL }}<span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:20px">arrow_forward</span></button>
+        </div>
+      </sc-if>
+      <sc-if value="{{ cnBf.empty }}">
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:0 {{ cnBf.L.px }} 64px"><h2 style="margin:0;font-size:30px;line-height:1.05;font-weight:600;letter-spacing:-0.05em">Le brief se prépare<span style="color:var(--acc)">.</span></h2><p style="margin:0;font-size:15px;line-height:1.45;color:var(--t4);text-wrap:pretty">Carnet lit tes sources. Les articles du jour arrivent dans quelques secondes.</p></div>
+      </sc-if>
+      <sc-if value="{{ cnBf.end }}">
+        <div style="flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain">
+          <div data-screen-label="Brief · Tu es à jour" style="min-height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 28px calc(32px + env(safe-area-inset-bottom));animation:cnRise 0.26s cubic-bezier(0.2,0.8,0.2,1)">
+            <h2 style="margin:0;font-size:clamp(34px,9vw,44px);line-height:1;font-weight:600;letter-spacing:-0.05em;text-wrap:balance">Tu es à jour <span style="display:inline-block;color:var(--acc);animation:cnPop 0.42s cubic-bezier(0.34,1.56,0.64,1) 0.12s both">✓</span></h2>
+            <p style="margin:12px 0 0;max-width:320px;font-size:15px;line-height:1.45;color:var(--t4);text-wrap:pretty">{{ cnBf.endSub }}</p>
+            <div style="margin-top:28px;width:100%;max-width:340px;box-sizing:border-box;padding:20px 16px 18px;border-radius:16px;background:var(--surface);box-shadow:0 0 0 0.5px var(--line-soft);display:flex;flex-direction:column;gap:16px">
+              <div style="display:flex;align-items:baseline;justify-content:center;gap:8px"><span style="font-size:52px;line-height:0.9;font-weight:600;letter-spacing:-0.05em;font-variant-numeric:tabular-nums">{{ cnBf.streak }}</span><span style="font-size:16px;font-weight:500;color:var(--t3)">{{ cnBf.streakL }}</span></div>
+              <div role="img" aria-label="{{ cnBf.weekAria }}" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px">
+                <sc-for list="{{ cnBf.week }}" as="d" hint-placeholder-count="7"><span style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="width:28px;height:28px;border-radius:14px;box-sizing:border-box;background:{{ d.bg }};box-shadow:{{ d.sh }};color:var(--bg);display:flex;align-items:center;justify-content:center;font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:17px;font-variation-settings:'wght' 700,'opsz' 20">{{ d.ic }}</span><span style="font-size:11px;line-height:1;color:{{ d.lf }};font-weight:{{ d.w }}">{{ d.l }}</span></span></sc-for>
+              </div>
+            </div>
+            <p style="margin:16px 0 0;font-size:13px;color:var(--t4)">{{ cnBf.nextAt }}</p>
+            <div style="margin-top:26px;width:100%;max-width:340px;display:flex;flex-direction:column;gap:6px">
+              <button sc-camel-on-click="{{ cnBf.toFlux }}" style="height:50px;border:0;border-radius:25px;background:var(--ink);color:var(--bg);font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:transform 0.15s ease" style-active="transform:scale(0.98)">Continuer dans le flux</button>
+              <button sc-camel-on-click="{{ cnBf.again }}" style="height:44px;border:0;border-radius:22px;background:transparent;color:var(--t3);font-family:inherit;font-size:15px;font-weight:500;cursor:pointer" style-active="opacity:0.6">Revoir le brief</button>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+  </sc-if>
 </div></x-dc>
-<script type="text/x-dc" data-dc-script="" data-props="{&quot;metroPalette&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Plan&quot;,&quot;Signalétique&quot;,&quot;Pastel&quot;,&quot;Original&quot;],&quot;default&quot;:&quot;Plan&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Apparence&quot;},&quot;onbLignes&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Carnet&quot;,&quot;Stations&quot;,&quot;Faisceau&quot;,&quot;Tableau&quot;,&quot;Désactivé&quot;],&quot;default&quot;:&quot;Carnet&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Onboarding · Rangement&quot;},&quot;showDemo&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Prototype&quot;},&quot;startView&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;brief&quot;,&quot;flux&quot;,&quot;tout&quot;,&quot;veilles&quot;,&quot;memoire&quot;,&quot;discover&quot;],&quot;default&quot;:&quot;brief&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Prototype&quot;},&quot;onbVariant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Hybride&quot;,&quot;Pochettes&quot;,&quot;Cartes&quot;,&quot;Classement&quot;],&quot;default&quot;:&quot;Hybride&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Onboarding&quot;},&quot;cadres&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Centré&quot;,&quot;Aligné&quot;],&quot;default&quot;:&quot;Centré&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Onboarding&quot;},&quot;onbBloc&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Carrousel&quot;,&quot;Côte à côte&quot;,&quot;Empilé&quot;,&quot;Éditorial&quot;],&quot;default&quot;:&quot;Carrousel&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Onboarding&quot;},&quot;blocForme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Serré&quot;,&quot;Centré&quot;,&quot;Aéré&quot;,&quot;Aéré 160&quot;,&quot;Aéré 180&quot;],&quot;default&quot;:&quot;Aéré 160&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Onboarding&quot;},&quot;palette&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Encre&quot;,&quot;Bordeaux&quot;,&quot;Sauge&quot;,&quot;Monochrome&quot;],&quot;default&quot;:&quot;Encre&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Apparence&quot;},&quot;motion&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Ressort&quot;,&quot;Doux&quot;,&quot;Désactivé&quot;],&quot;default&quot;:&quot;Doux&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Animations&quot;},&quot;blurPx&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:24,&quot;step&quot;:1,&quot;unit&quot;:&quot;px&quot;,&quot;default&quot;:5,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Animations&quot;},&quot;largeur&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Colonne centrée&quot;,&quot;Pleine largeur&quot;],&quot;default&quot;:&quot;Colonne centrée&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Mise en page&quot;},&quot;onbRanger&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Liste&quot;,&quot;Couleur&quot;,&quot;Colonnes&quot;,&quot;Image&quot;,&quot;Tuile&quot;,&quot;Carrousel&quot;],&quot;default&quot;:&quot;Couleur&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Onboarding&quot;},&quot;onbPochette&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Aplat&quot;,&quot;Halo&quot;,&quot;Bandeau&quot;],&quot;default&quot;:&quot;Aplat&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Onboarding&quot;},&quot;fluxForme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Index&quot;,&quot;Ancien&quot;],&quot;default&quot;:&quot;Ancien&quot;,&quot;tsType&quot;:&quot;'Index'|'Ancien'&quot;,&quot;section&quot;:&quot;Flux&quot;},&quot;fluxVue&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Liste&quot;,&quot;Cartes&quot;,&quot;Grille&quot;],&quot;default&quot;:&quot;Liste&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Flux&quot;},&quot;fluxDepuis&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Panneau + cartes&quot;,&quot;Panneau intégré&quot;,&quot;Pile&quot;],&quot;default&quot;:&quot;Panneau intégré&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Flux&quot;},&quot;briefExtra&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Aucun&quot;,&quot;Angle mort&quot;,&quot;Pour comprendre&quot;],&quot;default&quot;:&quot;Aucun&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Brief&quot;},&quot;explorer&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Récit&quot;,&quot;Dossier&quot;],&quot;default&quot;:&quot;Récit&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Brief&quot;},&quot;ville&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Paris&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Brief&quot;},&quot;cascadeGrille&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:45,&quot;min&quot;:0,&quot;max&quot;:150,&quot;step&quot;:5,&quot;unit&quot;:&quot;ms&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Onboarding · sources du thème&quot;},&quot;imgMinW&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:1080,&quot;min&quot;:200,&quot;max&quot;:1600,&quot;step&quot;:20,&quot;unit&quot;:&quot;px&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Onboarding · sources du thème&quot;},&quot;attenteTri&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:1500,&quot;min&quot;:0,&quot;max&quot;:4000,&quot;step&quot;:100,&quot;unit&quot;:&quot;ms&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Onboarding · sources du thème&quot;},&quot;onbDossier&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Index&quot;,&quot;options&quot;:[&quot;Index&quot;,&quot;Articles&quot;,&quot;Pile&quot;,&quot;Kiosque&quot;,&quot;Tuiles&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Onboarding · Dossier&quot;},&quot;carteStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Empilée&quot;,&quot;Centrée&quot;,&quot;Bandeau&quot;],&quot;default&quot;:&quot;Empilée&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Onboarding · Cartes couleur&quot;},&quot;cartePalette&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Vive&quot;,&quot;Pastel&quot;,&quot;Profonde&quot;],&quot;default&quot;:&quot;Vive&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Onboarding · Cartes couleur&quot;},&quot;carteFormat&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Portrait&quot;,&quot;Carré&quot;,&quot;Paysage&quot;],&quot;default&quot;:&quot;Portrait&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Onboarding · Cartes couleur&quot;},&quot;carteFond&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Dégradé&quot;,&quot;Aplat&quot;],&quot;default&quot;:&quot;Dégradé&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Onboarding · Cartes couleur&quot;},&quot;carteDensite&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Aérée&quot;,&quot;Normale&quot;,&quot;Dense&quot;],&quot;default&quot;:&quot;Aérée&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Onboarding · Cartes couleur&quot;},&quot;lecture&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Page&quot;,&quot;Pile&quot;,&quot;Modale&quot;],&quot;default&quot;:&quot;Page&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Lecture&quot;},&quot;onboarding&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Feuille&quot;,&quot;Grand&quot;,&quot;Premiers pas v2&quot;,&quot;Ancien&quot;],&quot;default&quot;:&quot;Feuille&quot;,&quot;tsType&quot;:&quot;'Feuille'|'Grand'|'Premiers pas v2'|'Ancien'&quot;,&quot;section&quot;:&quot;Onboarding&quot;},&quot;histForme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Rituel&quot;,&quot;Vivant&quot;,&quot;Index&quot;,&quot;Palette&quot;],&quot;default&quot;:&quot;Rituel&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Carnet&quot;},&quot;accroche&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Fiche&quot;,&quot;Sample&quot;,&quot;Aucune&quot;],&quot;default&quot;:&quot;Fiche&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Carnet&quot;},&quot;histOuverture&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Palette&quot;,&quot;Mosaïque&quot;,&quot;Générique&quot;],&quot;default&quot;:&quot;Palette&quot;,&quot;tsType&quot;:&quot;'Palette'|'Mosaïque'|'Générique'&quot;,&quot;section&quot;:&quot;Carnet&quot;},&quot;histBureau&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Carte&quot;,&quot;Deux colonnes&quot;],&quot;default&quot;:&quot;Deux colonnes&quot;,&quot;tsType&quot;:&quot;'Carte'|'Deux colonnes'&quot;,&quot;section&quot;:&quot;Carnet&quot;},&quot;histMemoire&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Simulée&quot;,&quot;Réelle&quot;],&quot;default&quot;:&quot;Réelle&quot;,&quot;tsType&quot;:&quot;'Simulée'|'Réelle'&quot;,&quot;section&quot;:&quot;Carnet&quot;},&quot;histIa&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Carnet&quot;},&quot;traduire&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Oui&quot;,&quot;Non&quot;],&quot;default&quot;:&quot;Oui&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Carnet&quot;},&quot;langue&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Auto&quot;,&quot;Français&quot;,&quot;English&quot;,&quot;Español&quot;,&quot;Deutsch&quot;,&quot;Italiano&quot;,&quot;Português&quot;],&quot;default&quot;:&quot;Auto&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Carnet&quot;}}">
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;metroPalette&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Plan&quot;,&quot;Signalétique&quot;,&quot;Pastel&quot;,&quot;Original&quot;],&quot;default&quot;:&quot;Plan&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Apparence&quot;},&quot;onbLignes&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Carnet&quot;,&quot;Stations&quot;,&quot;Faisceau&quot;,&quot;Tableau&quot;,&quot;Désactivé&quot;],&quot;default&quot;:&quot;Carnet&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Onboarding · Rangement&quot;},&quot;showDemo&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Prototype&quot;},&quot;startView&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;brief&quot;,&quot;flux&quot;,&quot;tout&quot;,&quot;veilles&quot;,&quot;memoire&quot;,&quot;discover&quot;],&quot;default&quot;:&quot;brief&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Prototype&quot;},&quot;onbVariant&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Hybride&quot;,&quot;Pochettes&quot;,&quot;Cartes&quot;,&quot;Classement&quot;],&quot;default&quot;:&quot;Hybride&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Onboarding&quot;},&quot;cadres&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Centré&quot;,&quot;Aligné&quot;],&quot;default&quot;:&quot;Centré&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Onboarding&quot;},&quot;onbBloc&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Carrousel&quot;,&quot;Côte à côte&quot;,&quot;Empilé&quot;,&quot;Éditorial&quot;],&quot;default&quot;:&quot;Carrousel&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Onboarding&quot;},&quot;blocForme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Serré&quot;,&quot;Centré&quot;,&quot;Aéré&quot;,&quot;Aéré 160&quot;,&quot;Aéré 180&quot;],&quot;default&quot;:&quot;Aéré 160&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Onboarding&quot;},&quot;palette&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Encre&quot;,&quot;Électrique&quot;,&quot;Sauge&quot;,&quot;Monochrome&quot;],&quot;default&quot;:&quot;Électrique&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Apparence&quot;},&quot;motion&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Ressort&quot;,&quot;Doux&quot;,&quot;Désactivé&quot;],&quot;default&quot;:&quot;Doux&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Animations&quot;},&quot;blurPx&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0,&quot;max&quot;:24,&quot;step&quot;:1,&quot;unit&quot;:&quot;px&quot;,&quot;default&quot;:5,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Animations&quot;},&quot;largeur&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Colonne centrée&quot;,&quot;Pleine largeur&quot;],&quot;default&quot;:&quot;Colonne centrée&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Mise en page&quot;},&quot;onbRanger&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Liste&quot;,&quot;Couleur&quot;,&quot;Colonnes&quot;,&quot;Image&quot;,&quot;Tuile&quot;,&quot;Carrousel&quot;],&quot;default&quot;:&quot;Couleur&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Onboarding&quot;},&quot;onbPochette&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Aplat&quot;,&quot;Halo&quot;,&quot;Bandeau&quot;],&quot;default&quot;:&quot;Aplat&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Onboarding&quot;},&quot;fluxForme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Index&quot;,&quot;Ancien&quot;],&quot;default&quot;:&quot;Ancien&quot;,&quot;tsType&quot;:&quot;'Index'|'Ancien'&quot;,&quot;section&quot;:&quot;Flux&quot;},&quot;fluxVue&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Liste&quot;,&quot;Cartes&quot;,&quot;Grille&quot;],&quot;default&quot;:&quot;Liste&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Flux&quot;},&quot;fluxDepuis&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Panneau + cartes&quot;,&quot;Panneau intégré&quot;,&quot;Pile&quot;],&quot;default&quot;:&quot;Panneau intégré&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Flux&quot;},&quot;briefExtra&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Aucun&quot;,&quot;Angle mort&quot;,&quot;Pour comprendre&quot;],&quot;default&quot;:&quot;Aucun&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Brief&quot;},&quot;explorer&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Récit&quot;,&quot;Dossier&quot;],&quot;default&quot;:&quot;Récit&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Brief&quot;},&quot;ville&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Paris&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Brief&quot;},&quot;cascadeGrille&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:45,&quot;min&quot;:0,&quot;max&quot;:150,&quot;step&quot;:5,&quot;unit&quot;:&quot;ms&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Onboarding · sources du thème&quot;},&quot;imgMinW&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:1080,&quot;min&quot;:200,&quot;max&quot;:1600,&quot;step&quot;:20,&quot;unit&quot;:&quot;px&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Onboarding · sources du thème&quot;},&quot;attenteTri&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:1500,&quot;min&quot;:0,&quot;max&quot;:4000,&quot;step&quot;:100,&quot;unit&quot;:&quot;ms&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Onboarding · sources du thème&quot;},&quot;onbDossier&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Index&quot;,&quot;options&quot;:[&quot;Index&quot;,&quot;Articles&quot;,&quot;Pile&quot;,&quot;Kiosque&quot;,&quot;Tuiles&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Onboarding · Dossier&quot;},&quot;carteStyle&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Empilée&quot;,&quot;Centrée&quot;,&quot;Bandeau&quot;],&quot;default&quot;:&quot;Empilée&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Onboarding · Cartes couleur&quot;},&quot;cartePalette&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Vive&quot;,&quot;Pastel&quot;,&quot;Profonde&quot;],&quot;default&quot;:&quot;Vive&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Onboarding · Cartes couleur&quot;},&quot;carteFormat&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Portrait&quot;,&quot;Carré&quot;,&quot;Paysage&quot;],&quot;default&quot;:&quot;Portrait&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Onboarding · Cartes couleur&quot;},&quot;carteFond&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Dégradé&quot;,&quot;Aplat&quot;],&quot;default&quot;:&quot;Dégradé&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Onboarding · Cartes couleur&quot;},&quot;carteDensite&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Aérée&quot;,&quot;Normale&quot;,&quot;Dense&quot;],&quot;default&quot;:&quot;Aérée&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Onboarding · Cartes couleur&quot;},&quot;lecture&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Page&quot;,&quot;Pile&quot;,&quot;Modale&quot;],&quot;default&quot;:&quot;Page&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Lecture&quot;},&quot;onboarding&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Feuille&quot;,&quot;Grand&quot;,&quot;Premiers pas v2&quot;,&quot;Ancien&quot;],&quot;default&quot;:&quot;Feuille&quot;,&quot;tsType&quot;:&quot;'Feuille'|'Grand'|'Premiers pas v2'|'Ancien'&quot;,&quot;section&quot;:&quot;Onboarding&quot;},&quot;histForme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Rituel&quot;,&quot;Vivant&quot;,&quot;Index&quot;,&quot;Palette&quot;],&quot;default&quot;:&quot;Rituel&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Carnet&quot;},&quot;accroche&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Fiche&quot;,&quot;Sample&quot;,&quot;Aucune&quot;],&quot;default&quot;:&quot;Fiche&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Carnet&quot;},&quot;histOuverture&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Palette&quot;,&quot;Mosaïque&quot;,&quot;Générique&quot;],&quot;default&quot;:&quot;Palette&quot;,&quot;tsType&quot;:&quot;'Palette'|'Mosaïque'|'Générique'&quot;,&quot;section&quot;:&quot;Carnet&quot;},&quot;histBureau&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Carte&quot;,&quot;Deux colonnes&quot;],&quot;default&quot;:&quot;Deux colonnes&quot;,&quot;tsType&quot;:&quot;'Carte'|'Deux colonnes'&quot;,&quot;section&quot;:&quot;Carnet&quot;},&quot;histMemoire&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Simulée&quot;,&quot;Réelle&quot;],&quot;default&quot;:&quot;Réelle&quot;,&quot;tsType&quot;:&quot;'Simulée'|'Réelle'&quot;,&quot;section&quot;:&quot;Carnet&quot;},&quot;histIa&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Carnet&quot;},&quot;traduire&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Oui&quot;,&quot;Non&quot;],&quot;default&quot;:&quot;Oui&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Carnet&quot;},&quot;langue&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Auto&quot;,&quot;Français&quot;,&quot;English&quot;,&quot;Español&quot;,&quot;Deutsch&quot;,&quot;Italiano&quot;,&quot;Português&quot;],&quot;default&quot;:&quot;Auto&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Carnet&quot;}}">
 const INK = 'var(--ink)', ACC = 'var(--acc)', MUT = 'var(--t4)';
 const DOSSIER_FEAT = {"actu-monde":["Le Monde","NYT World","HuffPost France"],"tech-business":["01net","Frandroid","Numerama"],"sport":["L'Équipe","Foot Mercato","Le10Sport Football"],"lifestyle":["Vogue France","Vogue","GQ"],"gaming":["JeuxVideo.com","IGN France","Gamekult"],"idees":["Le Monde Idées","France Culture","The New Yorker"],"design":["Dezeen","ArchDaily","designboom"],"auto":["Electrek","Car and Driver","Automobile Propre"],"science":["Futura Sciences","Sciences&Avenir","NASA"],"sante":["Le Monde Santé","Le Figaro Santé","STAT News"],"climat":["Le Monde Planète","Reporterre","Vert.eco"],"culture":["Telerama Arts","Pitchfork","Variety"],"finance-eco":["BFM Économie","Challenges"],"gastro":["Bon Appétit","Eater"],"voyage":["Condé Nast","Atlas Obscura"],"histoire":["HistoryExtra","Smithsonian Histoire"],"droit-politique":["Franceinfo Politique","The Hill","Village de la Justice"]};
 /* Sources mesurées sous 80 % d’images vérifiées : jamais en grande carte. */
@@ -2641,6 +2885,7 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
 const chip = (on) => ({ bg: on ? INK : 'var(--surface)', fg: on ? 'var(--bg)' : INK, border: on ? INK : 'var(--line)' });
 const seg = (on) => ({ bg: on ? INK : 'transparent', fg: on ? 'var(--bg)' : INK });
 
+const CN_PK = 'carnet-profil-v1', CN_BK = 'carnet-brief-jour-v1', CN_MO = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'], CN_JR = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
 const clampPt = (el) => { try { return parseFloat(getComputedStyle(el).paddingTop) || 0; } catch (e) { return 0; } };
 class Component extends DCLogic {
   state = {
@@ -2670,7 +2915,7 @@ class Component extends DCLogic {
     el.style.fontSynthesis = 'none';
   }
   componentDidMount() {
-    this._uiFont();
+    this._uiFont(); this.cnMount();
     requestAnimationFrame(() => this.flapScan());
     this._spOut = (e) => { if (!this.state.spMenu) return; if (e.type === 'keydown' ? e.key === 'Escape' : !(e.target.closest && e.target.closest('[data-sp]'))) this.setState({ spMenu: false }); };
     document.addEventListener('pointerdown', this._spOut, true); document.addEventListener('keydown', this._spOut);
@@ -2915,6 +3160,7 @@ class Component extends DCLogic {
       g.querySelectorAll('[data-srccard]').forEach((c, i) => c.animate([{ opacity: 0, filter: 'blur(4px)' }, { opacity: 1, filter: 'blur(0px)' }], { duration: 700, delay: 40 + Math.min(i, 12) * step, easing: 'ease-out', fill: 'backwards' })); });
   }
   componentDidUpdate(pp, ps) {
+    this.cnUpdate(pp, ps);
     if (pp && pp.langue !== this.props.langue && window.CarnetTraduction && CarnetTraduction.setLang && CarnetTraduction.setLang(this.trLang())) { this.setState(s => ({ full: {} })); this.schedule(); }
     if (pp && pp.traduire !== this.props.traduire && window.CarnetTraduction) { CarnetTraduction.set((this.props.traduire ?? 'Oui') !== 'Non'); this.setState(s => ({ full: {} })); this.schedule(); }
     this.mnSync();
@@ -2931,9 +3177,9 @@ class Component extends DCLogic {
     const K = ['onboarded', 'read', 'saved', 'notes', 'veilles', 'events', 'artEv', 'evSaved', 'merged', 'folders', 'srcs', 'rej', 'demoV'], st = this.state, prev = this._snap || {};
     if (K.some(k => prev[k] !== st[k])) { this._snap = Object.fromEntries(K.map(k => [k, st[k]])); clearTimeout(this._sv); this._sv = setTimeout(() => this.persist(), 400); }
   }
-  trLang() { return ({ 'Français': 'fr', English: 'en', 'Español': 'es', Deutsch: 'de', Italiano: 'it', 'Português': 'pt' })[this.props.langue] || 'auto'; }
+  trLang() { return ({ 'Français': 'fr', English: 'en', 'Español': 'es', Deutsch: 'de', Italiano: 'it', 'Português': 'pt' })[this.props.langue] || (LSG(CN_PK, {}) || {}).lang || 'auto'; }
   componentWillUnmount() {
-    clearInterval(this._clk); window.removeEventListener('carnet-traduit', this._trL); window.removeEventListener('carnet-traduit-article', this._trA);
+    this.cnUnmount(); clearInterval(this._clk); window.removeEventListener('carnet-traduit', this._trL); window.removeEventListener('carnet-traduit-article', this._trA);
     document.removeEventListener('pointerdown', this._spOut, true); document.removeEventListener('keydown', this._spOut); if (this._ixs) { window.removeEventListener('scroll', this._ixs, true); window.removeEventListener('resize', this._ixs); } clearTimeout(this._ixT); if (this._oIO) this._oIO.disconnect(); if (this._rvIO) this._rvIO.disconnect(); if (this._par) window.removeEventListener('scroll', this._par); if (this._mMO) this._mMO.disconnect(); if (this._mIO) this._mIO.disconnect(); if (this._ttS) window.removeEventListener('scroll', this._ttS); window.removeEventListener('keydown', this._esc); window.removeEventListener('pointerdown', this._egDown); window.removeEventListener('pointerup', this._egUp); window.removeEventListener('popstate', this._pop); const C = this.cp(); if (C) C.close(); clearTimeout(this._st); clearTimeout(this._rb); document.removeEventListener('visibilitychange', this._vis); window.removeEventListener('keydown', this._key); window.removeEventListener('resize', this._rs); clearTimeout(this._t); }
   armMotion() {
     const P = this.props.motion || 'Ressort', rich = P === 'Ressort';
@@ -3009,7 +3255,7 @@ class Component extends DCLogic {
   v2Vals(x) {
     const st = this.state, { followedA, activeV, bEvList, bPool, heroA, unreadIn, view } = x;
     const pv = (e) => { if (e && e.preventDefault) e.preventDefault(); };
-    const vw = st.vw, desk = vw >= 900, mnD = desk, c = vw < 640, pl = (n) => n > 1 ? 's' : '';
+    const vw = st.vw, desk = vw >= 768, mnD = desk, c = vw < 640, pl = (n) => n > 1 ? 's' : '';
     const col = (this.props.largeur || 'Colonne centrée') !== 'Pleine largeur', isB = view === 'brief' && !st.eventId && !st.xp, px = !isB ? (c ? 16 : 22) : c ? 20 : col ? 40 : 64;
     const goV = (k, extra) => (e) => { pv(e); this.setState({ view: k, eventId: null, veilleId: null, back: null, menu: null, creating: false, hlStep: null, xp: null, sbSheet: false, sbSide: false, spMenu: false, ...(extra || {}) }); this.top(); };
     const ICON = { brief: 'newspaper', flux: 'view_agenda', veilles: 'radar', podcast: 'podcasts', memoire: 'bookmark', discover: 'explore', espaces: 'apps' };
@@ -3152,7 +3398,7 @@ class Component extends DCLogic {
       ...this.mnVals({ followedA, activeV, unreadIn, view, goV, desk: mnD, fk, pv }),
       sbNav, sbDiscover: (e) => { goV('discover')(e); this.setState({ sbSide: false }); }, sbFolders, sbSources, sbGroups, sbSrcTot: fk.length + ' SUIVIES', sbVeilles, sbAllSrc: 'Toutes les sources · ' + fk.length,
       sbManage: (e) => { pv(e); this.setState({ manage: true, nuMsg: null, sbSheet: false, sbSide: false }); },
-      sbProfile: (e) => { pv(e); this.setState({ view: 'flux', eventId: null, veilleId: null, sbSheet: false, sbSide: false }); setTimeout(() => this.scrollToSel('#cp-profil'), 80); },
+      sbProfile: (e) => { pv(e); this.cnPfShow(); },
       topDay, bDay, bDayHas: bDay.length > 0, bStats: [s1, s2].map((s, i) => ({ ...s, n: String(s.n), delay: i * 140 })),
       heroLead: heroEv ? this.evName(heroEv) + '.' : heroA ? this.sname(heroA.s) + '.' : '', bLead,
       bDateUp: (JOURS[nd.getDay()] + ' ' + nd.getDate() + ' ' + MOIS[nd.getMonth()] + ' · ' + nd.getHours() + ' h ' + String(nd.getMinutes()).padStart(2, '0')).toUpperCase(),
@@ -3201,13 +3447,13 @@ class Component extends DCLogic {
       else { if (st.sbDet === 'half' && this._mnSc && this._mnSc.scrollTop > 0) this._mnSc.scrollTo({ top: 0, behavior: 'smooth' }); this.mnSpring(g[st.sbDet] ?? g.half, opening ? -900 : v, { k: 420, z: 0.76 }); } }
     if (opening) setTimeout(() => this.mnCascade(), 20); }
   mnClosed() { if (this._mnSc) this._mnSc.scrollTop = 0; if (this.state.mnEdit || this.state.mnAdding) this.setState({ mnEdit: false, mnAdding: false, mnNf: '' }); }
-  mnSync() { if (!this._mnEl) return; const ps = this._mnPs || { sbSide: false, sbDet: 'half' }; this._mnPs = { sbSide: !!this.state.sbSide, sbDet: this.state.sbDet }; const st = this.state, desk = (st.vw || window.innerWidth) >= 900;
+  mnSync() { if (!this._mnEl) return; const ps = this._mnPs || { sbSide: false, sbDet: 'half' }; this._mnPs = { sbSide: !!this.state.sbSide, sbDet: this.state.sbDet }; const st = this.state, desk = (st.vw || window.innerWidth) >= 768;
     if (desk && st.sbSide) { this.setState({ sbSide: false }); return; }
     if (desk !== this._mnDesk) { this._mnDesk = desk; cancelAnimationFrame(this._mnRaf); this._mnRaf = null; this.mnReset(); this.mnApply(st.sbSide ? (desk ? 1 : this.mnG()[st.sbDet] ?? this.mnG().half) : (desk ? 0 : this.mnG().closed)); return; }
     if (ps.sbSide !== !!st.sbSide || (st.sbSide && ps.sbDet !== st.sbDet)) this.mnGo(!ps.sbSide && !!st.sbSide); }
   mnCascade() { const el = this._mnEl; if (!el || !el.animate) return;
     [...el.querySelectorAll('[data-cs]')].slice(0, 20).forEach((n, i) => n.animate([{ opacity: 0, transform: 'translate3d(0,18px,0)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: 60 + i * 28, easing: 'cubic-bezier(0.22,1,0.36,1)', fill: 'backwards' })); }
-  mnSheetRef = (el) => { this._mnEl = el; if (!el || el._mb) return; el._mb = 1; this._mnDesk = (this.state.vw || window.innerWidth) >= 900; let T = null;
+  mnSheetRef = (el) => { this._mnEl = el; if (!el || el._mb) return; el._mb = 1; this._mnDesk = (this.state.vw || window.innerWidth) >= 768; let T = null;
     const start = (x, y, tg) => { if (this._mnDesk || !this.state.sbSide || this.state.mnDnd || (tg.closest && tg.closest('[data-nodrag],input'))) { T = null; return; }
       T = { x0: x, y0: y, ly: y, lt: performance.now(), v: 0, drag: false, inSc: !!(this._mnSc && this._mnSc.contains(tg)), grab: !!(tg.closest && tg.closest('[data-grab]')) }; };
     const move = (x, y, ev) => { if (!T) return; const full = this.state.sbDet === 'full';
@@ -3310,7 +3556,7 @@ class Component extends DCLogic {
       { icon: 'done_all', label: 'Tout marquer comme lu', go: () => this.setState(s => { const r = { ...s.read }; followedA.forEach(a => { r[a.id] = true; }); return { read: r }; }) },
       { icon: 'explore', label: 'Découvrir des sources', go: (e) => goV('discover')(e) },
       { icon: 'tune', label: 'Gérer les dossiers', go: (e) => { pv(e); this.setState({ manage: true, nuMsg: null, sbSide: false }); } },
-      { icon: 'person', label: 'Votre profil', go: (e) => { pv(e); this.setState({ view: 'flux', eventId: null, veilleId: null, sbSide: false }); setTimeout(() => this.scrollToSel('#cp-profil'), 80); } }];
+      { icon: 'person', label: 'Votre profil', go: (e) => { pv(e); this.cnPfShow(); } }];
     return { mnFolders, mnShorts, mnToFull: () => this.setState({ sbDet: 'full' }), mnRubs, mnSets, mnEdit: edit, mnEditLabel: edit ? 'OK' : 'Modifier', mnEditW: edit ? 700 : 500,
       mnAdding: !!st.mnAdding, mnNotAdding: !st.mnAdding, mnNf: st.mnNf || '', mnNfRef: this.mnNfRef,
       mnSetNf: (e) => this.setState({ mnNf: e.target.value }), mnStartAdd: () => this.setState({ mnAdding: true }),
@@ -3319,11 +3565,11 @@ class Component extends DCLogic {
       mnToggleEdit: () => { const e = !this.state.mnEdit; this.setState({ mnEdit: e, mnAdding: false, mnNf: '', ...(e && !desk ? { sbDet: 'full' } : {}) }); },
       mnGrabTap: (e) => { if (Date.now() - (this._mnDragAt || 0) < 300 || (e.target.closest && e.target.closest('a,button'))) return; this.setState(s => ({ sbDet: s.sbDet === 'full' ? 'half' : 'full' })); },
       mnSheetRef: this.mnSheetRef, mnDimRef: this.mnDimRef, mnScRef: this.mnScRef, mnInRef: this.mnInRef, mnGhostRef: this.mnGhostRef,
-      mnDimTop: desk ? '52px' : '0px', mnTop: desk ? '52px' : '10px', mnH: desk ? 'auto' : 'calc(100vh + 70px)', mnMaxH: desk ? 'calc(100vh - 92px)' : 'none',
-      mnPb: desk ? '0px' : '80px', mnRad: desk ? '0 0 28px 28px' : '28px 28px 0 0', mnSh: desk ? '0 34px 70px -30px var(--sh-lg)' : '0 -10px 40px var(--sh-md)',
+      mnDimTop: desk ? '52px' : '0px', mnTop: desk ? '52px' : 'calc(10px + env(safe-area-inset-top))', mnH: desk ? 'auto' : 'calc(100vh + 70px)', mnMaxH: desk ? 'calc(100vh - 92px)' : 'none',
+      mnPb: desk ? '0px' : 'calc(80px + env(safe-area-inset-bottom))', mnRad: desk ? '0 0 28px 28px' : '28px 28px 0 0', mnSh: desk ? '0 34px 70px -30px var(--sh-lg)' : '0 -10px 40px var(--sh-md)',
       mnTf0: desk ? 'none' : 'translate3d(0,110vh,0)', mnClip0: desk ? 'inset(0 0 100% 0)' : 'none',
       mnTa: desk ? 'auto' : full ? 'pan-y' : 'none', mnOvf: desk || full ? 'auto' : 'hidden', mnScTa: desk ? 'auto' : full ? 'pan-y' : 'none',
-      mnCols: desk ? 'minmax(260px,1fr) minmax(0,1.4fr) minmax(220px,0.9fr)' : 'minmax(0,1fr)', mnAreas: desk ? "'r d s' 'n d s'" : "'r' 'd' 'n' 's'",
+      mnCols: desk ? 'minmax(260px,1fr) minmax(0,1.4fr) minmax(220px,0.9fr)' : 'minmax(0,1fr)', mnAreas: desk ? "'r d s' 'n d s'" : "'r' 'n' 'd' 's'",
       mnGap: desk ? '28px clamp(24px,3.4vw,44px)' : '30px', mnMax: 'none', mnPad: desk ? (this._mnEdge ? '30px ' + this._mnEdge.r + 'px 38px ' + this._mnEdge.l + 'px' : '30px 38px 38px') : '10px 22px 44px',
       mnHasGhost: !!d, mnGw: d ? d.w + 'px' : '0px', mnGTf: d ? 'translate3d(' + d.x + 'px,' + d.y + 'px,0) scale(1.03)' : 'none',
       mnGLabel: d ? d.label : '', mnGLogo: d ? d.logo : '', mnGHasLogo: !!(d && d.logo) }; }
@@ -3740,6 +3986,7 @@ class Component extends DCLogic {
   }
 
   persist() {
+    if (this._cnWiped) return;
     const st = this.state, srcs = {}, custom = [];
     Object.keys(st.srcs).forEach(k => { const s = st.srcs[k];
       if (s.custom) custom.push({ k, name: s.name, folder: s.folder, folders: s.folders || [], feed: s.feed, domain: s.domain, followed: s.followed, hidden: !!s.hidden, custom: true, desc: s.desc || '', cat: 'Ajoutées' });
@@ -4079,7 +4326,7 @@ class Component extends DCLogic {
       this.rdPeek(null); c.style.transition = 'transform 0.45s cubic-bezier(0.2,0.9,0.25,1.15), opacity 0.3s'; c.style.transform = ''; c.style.opacity = ''; return; }
     if (T.d > 110) { this.rdClose(); return; } el.style.transition = 'transform 0.3s cubic-bezier(0.2,0.7,0.2,1), opacity 0.3s'; el.style.transform = ''; el.style.opacity = ''; };
   closeReader() { const C = this.cp(); if (C) C.close(); const pg = this.rdMode() !== 'Modale', y = this._rdY || 0;
-    this.setState({ reader: null, rdSeq: null, rmMenu: false }, () => { if (pg) { window.scrollTo(0, y); requestAnimationFrame(() => window.scrollTo(0, y)); } }); }
+    this.setState({ reader: null, rdSeq: null, rmMenu: false }, () => { if (pg) { window.scrollTo(0, y); requestAnimationFrame(() => window.scrollTo(0, y)); } this.cnRet(); }); }
   openEvent(id) {
     if (!id) return;
     const st = this.state; if (st.eventId !== id) this._sp = {};
@@ -4090,7 +4337,7 @@ class Component extends DCLogic {
   goBack() { const b = this.state.back || { view: 'brief' }; this.setState({ view: b.view, eventId: b.eventId || null, veilleId: b.veilleId || null, back: null, hlStep: null }); this.top(); }
   setSaved(id, kind) { const C = this.cp(); if (C && kind && AM[id] && kind !== 'archive') C.signal(AM[id], kind === 'later' ? 'later' : 'save'); this.setState(s => { const n = { ...s.saved }; if (kind) n[id] = kind; else delete n[id]; return { saved: n }; });
     if (kind === 'later' || kind === 'saved') { const f = this.state.full[id]; if (f && f.status === 'ok') this.offPut(id, f); else this.loadFull(id); } else this.offDel(id); }
-  toggleSave(id) { this.setSaved(id, this.state.saved[id] ? null : 'saved'); }
+  toggleSave(id) { const was = this.state.saved[id]; this.setSaved(id, was ? null : 'saved'); this.cnToast(was ? { icon: 'bookmark_remove', t: 'Retiré de Mémoire', undo: () => this.setSaved(id, was) } : { icon: 'bookmark_added', t: 'Sauvegardé', sub: ' · Mémoire', undo: () => this.setSaved(id, null) }); }
   fxArts(list, isEss) {
     const og = this.og || {}, key = list.map(a => a.id + (og[a.id] ? '*' : '') + String(a.t || '').length).join(',');
     if (this._fxK === key && this._fxArt) return this._fxArt;
@@ -4350,9 +4597,232 @@ class Component extends DCLogic {
     clearTimeout(this._fv); this.setState({ fFading: true, menu: null });
     this._fv = setTimeout(() => { this.setState({ fView: k }); requestAnimationFrame(() => requestAnimationFrame(() => this.setState({ fFading: false }))); }, 180);
   }
+
+  cnDay(t) { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  cnP() { if (!this._cnPc) this._cnPc = LSG(CN_PK, {}) || {}; return this._cnPc; }
+  cnPSet(p) { this._cnPc = { ...this.cnP(), ...p }; if (!this._cnDemo) LSS(CN_PK, this._cnPc); this.forceUpdate(); }
+  cnMainRef = (el) => { this._cnMain = el; };
+  cnRailRef = (el) => { this._cnRail = el; };
+  cnRailSRef = (el) => { this._cnRailS = el; };
+  cnBfRef = (el) => { this._cnBfEl = el; };
+  cnPfRef = (el) => { this._cnPfEl = el; };
+  cnNfRef = (el) => { if (el && !el._cnF) { el._cnF = 1; try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } } };
+  cnHdrB() { let h = this._cnHdr; if (!h || !h.isConnected) h = this._cnHdr = document.querySelector('header[data-screen-label="Barre du haut"]'); return h ? h.getBoundingClientRect().bottom : 53; }
+  cnMount() {
+    this._cnT0 = Date.now(); this._cnRsEpoch = 1;
+    const cnChk = () => { const y = window.scrollY || 0, top = y > window.innerHeight * 1.5, sn = this._cnRailS; let stuck = false; if (sn && sn.isConnected) stuck = sn.getBoundingClientRect().top + 8 < this.cnHdrB() - 1; if (top !== !!this.state.cnTop || stuck !== !!this.state.cnRailStuck) this.setState({ cnTop: top, cnRailStuck: stuck }); };
+    this._cnSc = () => { const t = Date.now(); clearTimeout(this._cnScT); if (t - (this._cnScL || 0) > 80) { this._cnScL = t; cnChk(); } this._cnScT = setTimeout(cnChk, 120); };
+    window.addEventListener('scroll', this._cnSc, { passive: true });
+    this._cnKey = (e) => { if (e.key !== 'Escape') return; if (this.state.cnBf) this.cnClose('bf'); else if (this.state.cnPf) this.cnClose('pf'); };
+    window.addEventListener('keydown', this._cnKey);
+    try { this._cnDemo = new URLSearchParams(window.location.search).get('demo') || ''; } catch (e) { this._cnDemo = ''; }
+    if (this._cnDemo) this.cnDemoRun(this._cnDemo); else this._cnAT = setTimeout(() => this.cnBfAuto(), 3200);
+  }
+  cnUnmount() { window.removeEventListener('scroll', this._cnSc); window.removeEventListener('keydown', this._cnKey); clearTimeout(this._cnTsT); clearTimeout(this._cnAT); clearTimeout(this._cnNT); clearTimeout(this._cnScT); }
+  cnUpdate(pp, ps) { const st = this.state; if (!ps) return;
+    if (ps.view !== st.view || ps.eventId !== st.eventId || ps.veilleId !== st.veilleId || ps.xp !== st.xp) { const m = this._cnMain; if (m && m.animate && !st.reader) m.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(0.2,0.8,0.2,1)' }); }
+    if ((ps.loading && !st.loading && !st.reader && (window.scrollY || 0) < 120) || (ps.reader && !st.reader && (this._rdY || 0) < 120)) { this._cnRsEpoch = (this._cnRsEpoch || 1) + 1; this.forceUpdate(); }
+    if (ps.fFolder !== st.fFolder || ps.fSrc !== st.fSrc || ps.view !== st.view || ps.vw !== st.vw) requestAnimationFrame(() => this.cnRailCenter());
+    this.cnBfAuto();
+  }
+  cnRailCenter(smooth) { const r = this._cnRail; if (!r || !r.isConnected) return; const el = r.querySelector('[data-rail-on="true"]'); if (!el) return; const x = el.offsetLeft - (r.clientWidth - el.offsetWidth) / 2, max = r.scrollWidth - r.clientWidth, to = Math.max(0, Math.min(max, x)); if (Math.abs(r.scrollLeft - to) > 2) r.scrollTo({ left: to, behavior: smooth === false ? 'auto' : 'smooth' }); }
+  cnRailJump() { requestAnimationFrame(() => { const sn = this._cnRailS; if (!sn || !sn.isConnected) return; const y = sn.getBoundingClientRect().top + window.scrollY + 8 - this.cnHdrB(); if (window.scrollY > y + 4) window.scrollTo({ top: Math.max(0, y), behavior: 'auto' }); }); }
+  cnRailAddGo() { const n = String(this.state.cnRailNf || '').trim(); if (!n) { if (this.state.cnRailAdd) this.setState({ cnRailAdd: false, cnRailNf: '' }); return; } if (this._cnAdding) return; this._cnAdding = true; setTimeout(() => { this._cnAdding = false; }, 300);
+    const id = 'f' + Date.now().toString(36); this.setState(s => ({ folders: [...s.folders, { id, name: n }], cnRailAdd: false, cnRailNf: '', view: 'flux', fFolder: id, fSrc: null, fLim: 40, fxDr: true, fxDrMore: null, fxDrAdd: true }), () => { this.cnRailJump(); requestAnimationFrame(() => this.cnRailCenter()); });
+    this.cnToast({ icon: 'create_new_folder', t: 'Dossier « ' + n + ' » créé', sub: ' · ajoutez-y des sources' }); }
+  cnTab(k) {
+    const st = this.state, cur = st.view === 'brief' || st.view === 'tout' ? 'flux' : st.view;
+    if (k === 'brief') { this.setState({ cnBf: true, cnBfList: false, cnBfEnd: false, cnPf: false }); return; }
+    if (k === 'profil') { this.cnPfShow(); return; }
+    if (st.cnBf || st.cnPf) this.setState({ cnBf: false, cnPf: false });
+    if (cur === k && !st.eventId && !st.veilleId && !st.xp) { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); } return; }
+    const Y = this._cnY || (this._cnY = {}); if (!st.eventId && !st.xp && !st.veilleId) Y[cur] = window.scrollY || 0; const y = Y[k] || 0;
+    this.setState({ view: k, eventId: null, veilleId: null, back: null, menu: null, creating: false, hlStep: null, xp: null, sbSheet: false, sbSide: false, spMenu: false }, () => requestAnimationFrame(() => window.scrollTo(0, y)));
+  }
+  cnPfShow() { this.setState({ cnPf: true, cnBf: false, cnPfWipe: false, sbSide: false, sbSheet: false }); }
+  cnOpenFrom(kind, id, seq) { if (!AM[id]) return; this._cnRet = kind; this.setState({ cnBf: false, cnPf: false, ...(seq ? { rdSeq: seq } : {}) }, () => this.openArticle(id, null, !!seq)); }
+  cnRet() { if (!this._cnRet) return; const k = this._cnRet; this._cnRet = null; this.setState(k === 'bf' ? { cnBf: true } : { cnPf: true }); }
+  cnClose(kind) { const el = kind === 'bf' ? this._cnBfEl : this._cnPfEl, key = kind === 'bf' ? 'cnBf' : 'cnPf', fin = () => { this._cnClosing = false; this.setState({ [key]: false, ...(kind === 'pf' ? { cnPfWipe: false } : { cnBfEnd: false }) }); };
+    if (!el || !el.animate || this._cnClosing) { fin(); return; } this._cnClosing = true;
+    const mob = (this.state.vw || window.innerWidth) < 768, to = mob ? 'translateY(100%)' : kind === 'pf' ? 'translateX(100%)' : 'translateY(10px) scale(0.98)', fade = !mob && kind !== 'pf';
+    const sc = document.querySelector('[data-cn-scrim="' + kind + '"]'); if (sc && sc.animate) sc.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' });
+    const a = el.animate([{ transform: 'none', opacity: 1 }, { transform: to, opacity: fade ? 0 : 1 }], { duration: 200, easing: 'cubic-bezier(0.4,0,1,1)', fill: 'forwards' }); a.onfinish = fin; setTimeout(() => { if (this._cnClosing) fin(); }, 400); }
+  cnToast(o) { clearTimeout(this._cnTsT); this.setState({ cnTs: o, cnTsOn: true }); if (!o.stay) this._cnTsT = setTimeout(() => this.setState({ cnTsOn: false }), 2600); }
+  cnFmtMin(m) { m = Math.max(0, m || 0); if (m < 1) return '0 min'; if (m < 60) return Math.round(m) + ' min'; return Math.floor(m / 60) + ' h ' + String(Math.round(m % 60)).padStart(2, '0'); }
+  cnAgo(t) { const m = Math.max(1, Math.round((Date.now() - t) / 6e4)), d0 = new Date(); d0.setHours(0, 0, 0, 0); if (m < 60) return 'il y a ' + m + ' min'; if (t >= +d0) return 'il y a ' + Math.round(m / 60) + ' h'; if (t >= +d0 - 864e5) return 'hier'; const d = new Date(t); return 'le ' + d.getDate() + ' ' + CN_MO[d.getMonth()]; }
+  cnKeys() { const out = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && /^(carnet|ce-)/.test(k)) out.push(k); } } catch (e) {} return out; }
+  cnExport() { if (this._cnDemo) { this.cnToast({ icon: 'info', t: 'Désactivé dans l’aperçu' }); return; }
+    const data = {}; this.cnKeys().filter(k => !/^ce-feed-|^carnet-tr-(v2|art-v2)$|^carnet\.groq|^carnet-perf$/.test(k)).forEach(k => { data[k] = localStorage.getItem(k); });
+    const json = JSON.stringify({ app: 'Carnet', v: 1, at: new Date().toISOString(), data }), name = 'carnet-donnees-' + this.cnDay(Date.now()) + '.json', blob = new Blob([json], { type: 'application/json' });
+    try { const f = new File([blob], name, { type: 'application/json' }); if (navigator.canShare && navigator.canShare({ files: [f] }) && window.matchMedia && matchMedia('(pointer:coarse)').matches) { navigator.share({ files: [f], title: 'Données Carnet' }).catch(() => {}); return; } } catch (e) {}
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 3000);
+    this.cnToast({ icon: 'download_done', t: 'Données exportées', sub: ' · ' + Object.keys(data).length + ' éléments' }); }
+  cnImport(e) { const inp = e.target, f = inp.files && inp.files[0]; if (!f) return; if (this._cnDemo) { inp.value = ''; this.cnToast({ icon: 'info', t: 'Désactivé dans l’aperçu' }); return; }
+    const r = new FileReader(); r.onload = () => { try { const o = JSON.parse(String(r.result || '')); if (!o || o.app !== 'Carnet' || !o.data || typeof o.data !== 'object') throw 0; Object.keys(o.data).forEach(k => { if (/^(carnet|ce-)/.test(k) && typeof o.data[k] === 'string') localStorage.setItem(k, o.data[k]); }); this._cnWiped = true; clearTimeout(this._sv); this.cnToast({ icon: 'check_circle', t: 'Données importées', sub: ' · rechargement…', stay: true }); setTimeout(() => window.location.reload(), 900); } catch (x) { this.cnToast({ icon: 'error', t: 'Fichier non reconnu', sub: ' · export Carnet attendu' }); } }; r.readAsText(f); inp.value = ''; }
+  cnWipe() { if (this._cnDemo) { this.setState({ cnPfWipe: false }); this.cnToast({ icon: 'info', t: 'Désactivé dans l’aperçu' }); return; }
+    this._cnWiped = true; clearTimeout(this._sv); this.cnKeys().filter(k => !/^carnet\.groq/.test(k)).forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+    this.cnToast({ icon: 'delete', t: 'Données effacées', sub: ' · rechargement…', stay: true }); setTimeout(() => window.location.reload(), 700); }
+  cnFake() { if (this._cnFk) return this._cnFk; const now = Date.now(), d0 = new Date(); d0.setHours(0, 0, 0, 0); const days = {}, MM = [7, 12, 9, 14, 6, 0, 11, 8, 13, 5];
+    MM.forEach((m, i) => { const d = new Date(d0); d.setDate(d.getDate() - i); if (m) days[this.cnDay(+d)] = m; });
+    const pool = A.filter(a => this.follows(a) && a.t).slice(0, 48), hist = [];
+    pool.slice(0, 30).forEach((a, i) => { const dd = Math.floor(i / 4); if (!MM[dd]) return; hist.push({ id: a.id, t: a.t, src: this.sname(a.s), at: Math.min(now - 6e5, +d0 - dd * 864e5 + (7 + (i % 4) * 3) * 36e5), dur: (2 + (i % 5)) * 60000, depth: 0.9 }); });
+    const topics = {}; ['Climat', 'Intelligence artificielle', 'Europe', 'Économie', 'Cinéma', 'Football', 'Santé'].forEach((l, i) => { topics['t' + i] = { w: 9 - i, last: now, n: 9 - i, label: l }; });
+    const srcs = {}; [...new Set(pool.map(a => a.s))].slice(0, 4).forEach((k, i) => { srcs[k] = { w: 8 - i * 2, last: now, n: 11 - i * 3, label: this.sname(k) }; });
+    return (this._cnFk = { days, hist: hist.sort((x, y) => y.at - x.at), topics, srcs, first: now - 63 * 864e5 }); }
+  cnStats() {
+    const C = this.cp(), S = (C && C.state()) || {}, P = this.cnP(), now = Date.now();
+    let days = S.days || {}, hist = S.hist || [], topics = S.topics || {}, srcs = S.srcs || {}, first = S.firstSeen || now;
+    if (this._cnDemo && hist.length < 3 && A.length) { const f = this.cnFake(); days = f.days; hist = f.hist; if (!Object.keys(topics).length) topics = f.topics; if (!Object.keys(srcs).length) srcs = f.srcs; first = f.first; }
+    const bd = P.bfDone || [], act = (k) => (days[k] || 0) > 0.2 || bd.includes(k), d0 = new Date(); d0.setHours(0, 0, 0, 0); const tk = this.cnDay(+d0);
+    let streak = 0; const c = new Date(d0); if (!act(this.cnDay(+c))) c.setDate(c.getDate() - 1); while (act(this.cnDay(+c)) && streak < 3650) { streak++; c.setDate(c.getDate() - 1); }
+    const week = []; for (let i = 6; i >= 0; i--) { const d = new Date(d0); d.setDate(d.getDate() - i); const k = this.cnDay(+d); week.push({ k, d, min: days[k] || 0, n: hist.filter(h => this.cnDay(h.at) === k).length, on: act(k), today: k === tk }); }
+    hist.forEach(h => { if (h.at && h.at < first) first = h.at; });
+    return { days, hist, topics, srcs, first, streak, week, tk, todayMin: days[tk] || 0 };
+  }
+  cnBfData() {
+    const st = this.state, day = this.cnDay(Date.now());
+    let rec = this._cnBfRec; if (!rec || rec.day !== day) { rec = LSG(CN_BK, null); if (!rec || rec.day !== day || !Array.isArray(rec.ids)) rec = null; this._cnBfRec = rec; }
+    if (rec) { const ok = rec.ids.filter(id => AM[id]); if (ok.length >= Math.min(5, rec.ids.length)) return { rec, ids: ok }; }
+    if (st.loading && !this._cnDemo) return rec ? { rec, ids: rec.ids.filter(id => AM[id]) } : null;
+    const fol = A.filter(a => a && a.t && this.follows(a)); if (fol.length < 5) return null;
+    const fresh = fol.filter(a => a.h < 30), base = fresh.length >= 10 ? fresh : fol.slice().sort((x, y) => x.h - y.h).slice(0, 80), C = this.cp();
+    const ranked = C ? C.rank(base, { read: st.read, limit: 40, perSource: 2, halfLife: 16 }).map(r => r.a) : base.slice().sort((x, y) => x.h - y.h);
+    const perF = {}, perS = {}, out = [];
+    for (const a of ranked) { if (out.length >= 7) break; const f = (st.srcs[a.s] || {}).folder || '_'; if ((perF[f] || 0) >= 2 || perS[a.s]) continue; perF[f] = (perF[f] || 0) + 1; perS[a.s] = 1; out.push(a); }
+    for (const a of ranked) { if (out.length >= 7) break; if (!out.includes(a)) out.push(a); }
+    for (const a of base) { if (out.length >= 5) break; if (!out.includes(a)) out.push(a); }
+    rec = { day, ids: out.map(a => a.id), at: Date.now(), opened: rec ? rec.opened || null : null }; this._cnBfRec = rec; if (!this._cnDemo) LSS(CN_BK, rec);
+    return { rec, ids: rec.ids };
+  }
+  cnBfAuto() {
+    if (this._cnBfAutoDone) return; if (this._cnDemo) { this._cnBfAutoDone = true; return; }
+    const st = this.state; if (Date.now() - (this._cnT0 || 0) < 2500 || st.loading || this._cnOnb || st.reader || st.cnBf || st.cnPf || st.sbSide || st.manage || st.dSrc) return;
+    const b = this.cnBfData(); if (!b || b.ids.length < 5) return; this._cnBfAutoDone = true; const day = this.cnDay(Date.now());
+    if (b.rec.opened === day || b.ids.every(id => st.read[id])) return; b.rec.opened = day; LSS(CN_BK, b.rec);
+    setTimeout(() => { const q = this.state; if (!q.reader && !q.cnPf && !q.sbSide && !q.manage) this.setState({ cnBf: true, cnBfList: false, cnBfEnd: false }); }, 500);
+  }
+  cnDemoRun(d) {
+    const wait = (fn, n = 0) => { if ((A.length > 5 && !this.state.loading) || n > 80) setTimeout(fn, 500); else setTimeout(() => wait(fn, n + 1), 250); };
+    const sy = (k) => wait(() => window.scrollTo(0, Math.round(window.innerHeight * k)));
+    if (d === 'profil') wait(() => this.setState({ cnPf: true }));
+    else if (d === 'historique') wait(() => this.setState({ cnPf: true, cnPfHist: true }, () => setTimeout(() => { const el = document.querySelector('[data-cn-links]'), sc = el && el.closest('[data-cn-scroll]'); if (sc) sc.scrollTop = el.offsetTop - 12; }, 350)));
+    else if (d === 'brief') wait(() => this.setState({ cnBf: true, cnBfList: true }));
+    else if (d === 'fin') wait(() => this.setState({ cnBf: true, cnBfEnd: true }));
+    else if (d === 'menu') wait(() => this.setState({ sbSide: true, sbDet: 'full' }));
+    else if (d === 'megamenu') wait(() => this.setState({ fxMenu: true }));
+    else if (d === 'rail') wait(() => { const f = this.state.folders[1] || this.state.folders[0]; if (f) this.setState({ fFolder: f.id, fSrc: null }); setTimeout(() => window.scrollTo(0, Math.round(window.innerHeight * 1.3)), 400); });
+    else if (d === 'haut') sy(2.4);
+    else if (d === 'reprendre') wait(() => { this._cnRsDemo = true; this._cnRsEpoch = (this._cnRsEpoch || 1) + 1; this.forceUpdate(); setTimeout(() => this.cnToast({ icon: 'bookmark_added', t: 'Sauvegardé', sub: ' · Mémoire', undo: () => {}, stay: true }), 900); });
+  }
+  cnL(kind, mob) {
+    if (mob) return { ai: 'flex-end', jc: 'center', pad: 'calc(env(safe-area-inset-top) + 10px) 0 0', maxW: '100%', h: '100%', r: '20px 20px 0 0', anim: 'cnUp 0.24s cubic-bezier(0.32,0.72,0,1)', hdPad: '0 20px', bPad: '8px 20px calc(40px + env(safe-area-inset-bottom))', px: '20px' };
+    if (kind === 'pf') return { ai: 'stretch', jc: 'flex-end', pad: '0', maxW: '440px', h: '100%', r: '0', anim: 'cnSide 0.24s cubic-bezier(0.32,0.72,0,1)', hdPad: '8px 24px 0', bPad: '8px 24px 40px', px: '24px' };
+    return { ai: 'center', jc: 'center', pad: '32px', maxW: '620px', h: 'min(880px, 100%)', r: '24px', anim: 'cnPanel 0.22s cubic-bezier(0.2,0.8,0.2,1)', hdPad: '8px 28px 0', bPad: '0', px: '28px' };
+  }
+  cnRsVals() {
+    const st = this.state, C = this.cp(); if (st.reader) return this._cnRsV || { on: false };
+    const key = st.view + '|' + (st.eventId || '') + '|' + (this._cnRsEpoch || 1); if (this._cnRsV && this._cnRsK === key) return this._cnRsV; this._cnRsK = key;
+    const U = (((C && C.state()) || {}).unfinished) || {};
+    let best = Object.keys(U).filter(id => AM[id]).sort((a, b) => (U[b].at || 0) - (U[a].at || 0))[0], depth = best ? U[best].depth : 0;
+    if (!best && this._cnRsDemo) { const a = A.find(z => this.follows(z) && (z.img || (this.og || {})[z.id])); if (a) { best = a.id; depth = 0.42; } }
+    if (!best) return (this._cnRsV = { on: false });
+    const a = AM[best], img = a.img || (this.og || {})[a.id] || '', ty = this.tyBg(a), at = U[best] && U[best].at, ep = this._cnRsEpoch || 1;
+    return (this._cnRsV = { on: true, t: a.t, pct: Math.round(Math.max(0.05, Math.min(0.95, depth || 0)) * 100) + '%', meta: [this.sname(a.s), at ? this.cnAgo(at) : 'commencé récemment'].join(' · '),
+      bg: img ? 'center / cover no-repeat url("' + String(img).replace(/"/g, '%22') + '"), var(--panel-3)' : ty, fg: this.tyInk(ty).tyFg, ini: img ? '' : (this.sname(a.s) || '?').trim().charAt(0).toUpperCase(),
+      go: () => this.openArticle(best), dismiss: () => { if (C && C.dropUnfinished && U[best]) C.dropUnfinished(best); this._cnRsDemo = false; this._cnRsEpoch = ep + 1; this.forceUpdate(); } });
+  }
+  cnBfVals(mob, x, b) {
+    const st = this.state, ids = b ? b.ids : [], n = ids.length, P = this.cnP();
+    const rd = ids.filter(id => st.read[id]).length, left = n - rd, nextI = ids.findIndex(id => !st.read[id]), done = n > 0 && left === 0;
+    const base = { n, left, done, hdrCount: n ? rd + '/' + n : '' };
+    if (!st.cnBf) return { on: false, ...base };
+    const now = new Date(), hr = now.getHours(), mo = hr < 12 ? 'ce matin' : hr < 18 ? 'cet après-midi' : 'ce soir', NW = ['Aucun', 'Un', 'Deux', 'Trois', 'Quatre', 'Cinq', 'Six', 'Sept', 'Huit'];
+    const showEnd = !st.cnBfList && (done || (!!st.cnBfEnd && !!this._cnDemo)), og = this.og || {};
+    const items = ids.map((id, i) => { const a = AM[id], r = !!st.read[id], sv = !!st.saved[id], img = a.img || og[id] || '', ty = this.tyBg(a);
+      const dd = String(a.d || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(), d = dd.length > 170 ? dd.slice(0, 168).replace(/\s+\S*$/, '') + '…' : dd;
+      const tm = a.noTime ? '' : (() => { const q = new Date(Date.now() - a.h * 3.6e6); return q.getHours() + ' h ' + String(q.getMinutes()).padStart(2, '0'); })();
+      return { num: r ? '✓' : String(i + 1), nBg: r ? 'var(--acc)' : 'var(--hov)', nFg: r ? 'var(--bg)' : 'var(--t3)', logo: this.lbg(st.srcs[a.s]), meta: [this.sname(a.s), tm].filter(Boolean).join(' · '), t: a.t, d, hasD: !!d,
+        th: img ? 'center / cover no-repeat url("' + String(img).replace(/"/g, '%22') + '"), var(--panel)' : ty, thFg: this.tyInk(ty).tyFg, ini: img ? '' : (this.sname(a.s) || '?').trim().charAt(0).toUpperCase(), op: r ? 0.55 : 1,
+        svOn: String(sv), svL: sv ? 'Retirer des sauvegardes' : 'Sauvegarder', svFg: sv ? 'var(--acc)' : 'var(--t4)', svFv: sv ? "'wght' 500,'FILL' 1,'opsz' 24" : "'wght' 400,'FILL' 0,'opsz' 24",
+        open: () => this.cnOpenFrom('bf', id, ids), save: () => this.toggleSave(id) }; });
+    const DL = ['D', 'L', 'M', 'M', 'J', 'V', 'S'], bh = String(P.briefH || '07:30').split(':');
+    const week = x.week.map(w => ({ l: DL[w.d.getDay()], bg: w.on ? 'var(--acc)' : 'var(--line-soft)', sh: w.today && !w.on ? 'inset 0 0 0 1.5px var(--acc)' : 'none', ic: w.on ? 'check' : '', lf: w.today ? 'var(--ink)' : 'var(--t4)', w: w.today ? 700 : 500 }));
+    return { on: true, ...base, L: this.cnL('bf', mob), close: () => this.cnClose('bf'), kick: ('Brief du jour · ' + CN_JR[now.getDay()] + ' ' + now.getDate() + ' ' + CN_MO[now.getMonth()]).toUpperCase(),
+      title: (NW[n] || String(n)) + ' article' + (n > 1 ? 's' : '') + ' pour ' + mo, count: rd + '/' + n + ' lus', eta: left ? '≈ ' + Math.max(1, Math.round(left * 0.75)) + ' min de lecture' : 'Tout est lu',
+      segs: ids.map(id => ({ bg: st.read[id] ? 'var(--acc)' : 'var(--line)' })), cols: String(Math.max(1, n)), items, thW: mob ? '72px' : '96px',
+      list: !showEnd && n > 0, empty: !showEnd && n === 0, end: showEnd,
+      next: () => { if (nextI >= 0) this.cnOpenFrom('bf', ids[nextI], ids); else this.setState({ cnBfList: false, cnBfEnd: true }); },
+      nextL: nextI < 0 ? 'Voir le bilan' : rd === 0 ? 'Commencer la lecture' : 'Continuer · ' + (nextI + 1) + '/' + n,
+      streak: String(x.streak), streakL: x.streak > 1 ? 'jours de suite' : 'jour de suite', week, weekAria: 'Jours de lecture cette semaine : ' + x.week.filter(w => w.on).length + ' sur 7',
+      endSub: done ? 'Les ' + n + ' articles du brief sont lus' + (x.todayMin >= 1 ? ', en ' + this.cnFmtMin(x.todayMin) + '.' : '.') : 'Les articles du brief sont lus.',
+      nextAt: 'Prochain brief demain à ' + parseInt(bh[0], 10) + ' h ' + (bh[1] || '00') + '.',
+      toFlux: () => { this.cnClose('bf'); if (this.state.view !== 'flux') this.setState({ view: 'flux', eventId: null, veilleId: null, xp: null }); },
+      again: () => this.setState({ cnBfList: true, cnBfEnd: false }) };
+  }
+  cnPfVals(mob, x, nmRaw, ini) {
+    const st = this.state, P = this.cnP(), now = Date.now(), close = () => this.cnClose('pf');
+    const f = new Date(x.first), n0 = new Date(), sameM = f.getMonth() === n0.getMonth() && f.getFullYear() === n0.getFullYear();
+    const since = now - x.first < 864e5 ? 'Lecteur depuis aujourd’hui' : sameM ? 'Lecteur depuis le ' + (f.getDate() === 1 ? '1er' : f.getDate()) + ' ' + CN_MO[f.getMonth()] : 'Lecteur depuis ' + CN_MO[f.getMonth()] + ' ' + f.getFullYear();
+    const wN = x.week.reduce((s, d) => s + d.n, 0), wM = x.week.reduce((s, d) => s + d.min, 0), mx = Math.max(1, ...x.week.map(d => d.min)), DL = ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
+    const kpis = [{ n: String(x.streak), u: '', label: x.streak > 1 ? 'jours de suite' : 'jour de suite' }, { n: String(wN), u: '', label: wN > 1 ? 'articles lus' : 'article lu' },
+      wM < 60 ? { n: String(Math.round(wM)), u: ' min', label: 'de lecture' } : { n: Math.floor(wM / 60) + ' h', u: ' ' + String(Math.round(wM % 60)).padStart(2, '0'), label: 'de lecture' }];
+    const bars = x.week.map(d => ({ h: Math.round(d.min / mx * 100) + '%', bg: d.today ? 'var(--acc)' : d.min > 0 ? 'color-mix(in oklch, var(--ink) 28%, transparent)' : 'var(--line-soft)', d: DL[d.d.getDay()], fg: d.today ? 'var(--ink)' : 'var(--t4)', w: d.today ? 700 : 500 }));
+    const dec = (c) => (c.w || 0) * Math.pow(0.5, (now - (c.last || now)) / (12 * 864e5));
+    const topics = Object.keys(x.topics).map(k => ({ l: String(x.topics[k].label || k), w: dec(x.topics[k]) })).filter(t => t.w > 0.05 && t.l).sort((a, b) => b.w - a.w).slice(0, 8)
+      .map((t, i) => ({ label: t.l.charAt(0).toUpperCase() + t.l.slice(1), bg: i === 0 ? 'var(--ink)' : 'var(--surface)', fg: i === 0 ? 'var(--bg)' : 'var(--ink)', sh: i === 0 ? 'none' : '0 0 0 0.5px var(--line)' }));
+    const ss = Object.keys(x.srcs).map(k => ({ k, name: x.srcs[k].label || this.sname(k), n: Math.round(x.srcs[k].n || 0) })).filter(z => z.n > 0 && z.name && z.name !== '—').sort((a, b) => b.n - a.n).slice(0, 4), smx = Math.max(1, ...ss.map(z => z.n));
+    const srcs = ss.map((z, i) => ({ name: z.name, n: String(z.n), logo: this.lbg(st.srcs[z.k]), pct: Math.round(z.n / smx * 100) + '%', bt: i ? '1px solid var(--line-soft)' : '0' }));
+    const nav = (patch) => { this.setState({ cnPf: false, eventId: null, veilleId: null, back: null, xp: null, sbSide: false, ...patch }); this.top(); };
+    const nSaved = Object.values(st.saved || {}).filter(v => v === 'saved').length, nFol = Object.keys(st.srcs).filter(k => st.srcs[k].followed && !st.srcs[k].hidden).length, ho = !!st.cnPfHist;
+    const links = [{ icon: 'bookmark', label: 'Articles sauvegardés', n: String(nSaved), go: () => nav({ view: 'memoire', memTab: 'saved' }) },
+      { icon: 'history', label: 'Historique de lecture', n: String(x.hist.length), exp: String(ho), open: ho, rot: ho ? '90deg' : '0deg', go: () => this.setState(s => ({ cnPfHist: !s.cnPfHist })) },
+      { icon: 'folder', label: 'Mes dossiers', n: String(st.folders.length), go: () => this.setState({ cnPf: false, manage: true, nuMsg: null }) },
+      { icon: 'rss_feed', label: 'Mes sources', n: String(nFol), go: () => nav({ view: 'tout' }) }].map((l, i) => ({ open: false, rot: '0deg', ...l, bt: i ? '1px solid var(--line-soft)' : '0' }));
+    const hist = ho ? x.hist.slice(0, 20).map(h => { const ok = !!AM[h.id]; return { t: h.t, meta: [h.src, this.cnAgo(h.at), Math.max(1, Math.round((h.dur || 0) / 60000)) + ' min'].filter(Boolean).join(' · '), op: ok ? 1 : 0.5, cur: ok ? 'pointer' : 'default', go: () => { if (ok) this.cnOpenFrom('pf', h.id); } }; }) : [];
+    let tk = null; try { tk = localStorage.getItem('carnet-theme'); } catch (e) {} const tc = tk === 'dark' ? 'sombre' : tk === 'light' ? 'clair' : 'auto';
+    const seg = (on) => ({ on: String(on), bg: on ? 'var(--ink)' : 'transparent', fg: on ? 'var(--bg)' : 'var(--ink)', w: on ? 600 : 500 });
+    const themes = [['clair', 'Clair', 'light_mode'], ['sombre', 'Sombre', 'dark_mode'], ['auto', 'Auto', 'contrast']].map(([k, label, icon]) => ({ label, icon, ...seg(tc === k), pick: () => this.cnTheme(k) }));
+    const SZ = [[1, 'Petit', '13px'], [2, 'Normal', '15px'], [3, 'Grand', '18px'], [4, 'Très grand', '21px']], rs = (st.rm && st.rm.size != null) ? st.rm.size : 2;
+    const sizes = SZ.map(([v, label, fs]) => ({ label, fs, ...seg(rs === v), pick: () => this.setRm({ size: v }) }));
+    const LG = [['auto', 'Auto'], ['fr', 'Français'], ['en', 'English'], ['es', 'Español'], ['de', 'Deutsch'], ['it', 'Italiano'], ['pt', 'Português']], lang = P.lang || 'auto';
+    return { on: true, L: this.cnL('pf', mob), close, ini, hasIni: !!ini, noIni: !ini, name: nmRaw, since,
+      setName: (e) => { const v = String(e.target.value || '').slice(0, 32); this.setState({ cnPfName: v }); clearTimeout(this._cnNT); this._cnNT = setTimeout(() => this.cnPSet({ prenom: v.trim() }), 350); },
+      nameKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); } },
+      kpis, bars, weekTime: wM > 0 ? 'moy. ' + this.cnFmtMin(wM / 7) + ' par jour' : 'Aucune lecture cette semaine', chartAria: 'Minutes de lecture sur 7 jours : ' + x.week.map(d => Math.round(d.min)).join(', '),
+      topics, hasTopics: topics.length > 0, noTopics: !topics.length, srcs, hasSrcs: srcs.length > 0, noSrcs: !srcs.length, links, hist, histEmpty: ho && !hist.length,
+      themes, sizes, sizeL: (SZ.find(z => z[0] === rs) || [0, 'Personnalisée'])[1], langs: LG.map(([v, label]) => ({ v, label })), lang,
+      setLang: (e) => { const v = e.target.value; this.cnPSet({ lang: v }); if (window.CarnetTraduction && CarnetTraduction.setLang && CarnetTraduction.setLang(this.trLang())) { this.setState({ full: {} }); if (this.schedule) this.schedule(); } this.cnToast({ icon: 'translate', t: 'Traduction', sub: ' · ' + (LG.find(z => z[0] === v) || ['', 'Auto'])[1] }); },
+      briefH: P.briefH || '07:30', setBriefH: (e) => this.cnPSet({ briefH: e.target.value || '07:30' }),
+      exportD: () => this.cnExport(), importD: (e) => this.cnImport(e), wipeAsk: !!st.cnPfWipe, wipeS: String(!!st.cnPfWipe), wipeT: () => this.setState(s => ({ cnPfWipe: !s.cnPfWipe })), wipeGo: () => this.cnWipe() };
+  }
+  cnTheme(k) { const sys = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light', v = k === 'auto' ? sys : k === 'sombre' ? 'dark' : 'light';
+    try { if (k === 'auto') localStorage.removeItem('carnet-theme'); else localStorage.setItem('carnet-theme', v); } catch (e) {} document.documentElement.dataset.theme = v; this.setState({ theme: v }); this.cnPSet({ theme: k }); }
+  cnVals(v) {
+    const st = this.state, vw = st.vw || window.innerWidth || 1200, mob = vw < 768, P = this.cnP();
+    const onb = !!(v.onbOpen || v.onbNew); this._cnOnb = onb;
+    const reading = !!st.reader, navOn = mob && !reading && !onb, b = this.cnBfData();
+    if (b && b.ids.length && b.ids.every(id => st.read[id]) && !this._cnDemo) { const tk = this.cnDay(Date.now()), bd = P.bfDone || []; if (!bd.includes(tk)) { this._cnPc = { ...P, bfDone: [...bd, tk].slice(-120) }; LSS(CN_PK, this._cnPc); } }
+    const x = this.cnStats(), nmRaw = st.cnPfName != null ? st.cnPfName : (this.cnP().prenom || ''), nm = String(nmRaw).trim();
+    const ini = nm ? nm.split(/\s+/).slice(0, 2).map(w => w.charAt(0).toUpperCase()).join('') : '';
+    const bf = this.cnBfVals(mob, x, b), pf = st.cnPf ? this.cnPfVals(mob, x, nmRaw, ini) : { on: false }, px = (vw < 640 ? 16 : 22) + 'px';
+    const flx = v.flx && v.flx.folders ? { ...v.flx, folders: v.flx.folders.map(c => { const on = c.on === 'true' || c.on === true; return { ...c, fw: on ? 600 : 500, pick: () => { c.pick(); this.cnRailJump(); } }; }) } : v.flx;
+    const navB = 'calc(56px + env(safe-area-inset-bottom) + 16px)', lowB = navOn ? navB : mob ? 'calc(env(safe-area-inset-bottom) + 20px)' : '28px';
+    const t = st.cnTs || {}, tsOn = !!(st.cnTs && st.cnTsOn), bttOn = !!st.cnTop && !reading && !st.cnBf && !st.cnPf && !onb && !st.sbSide;
+    const vk = st.view === 'brief' || st.view === 'tout' ? 'flux' : st.view, cur = st.cnBf ? 'brief' : st.cnPf ? 'profil' : (st.eventId ? '' : vk);
+    const cnTabs = [['flux', 'Flux', 'view_agenda'], ['brief', 'Brief', 'wb_sunny'], ['veilles', 'Veilles', 'radar'], ['memoire', 'Mémoire', 'bookmark'], ['profil', 'Profil', ini ? '' : 'account_circle']].map(([k, label, icon]) => { const on = cur === k, bd = k === 'brief' && bf.n > 0 && bf.left > 0;
+      return { label, icon, isIcon: !!icon, isAv: !icon, ini, avBg: on ? 'var(--ink)' : 'transparent', avFg: on ? 'var(--bg)' : 'var(--t4)', avSh: on ? 'none' : 'inset 0 0 0 1.5px var(--t4)', cur: on ? 'page' : 'false', aria: label + (bd ? ', ' + bf.left + ' à lire' : ''), fg: on ? 'var(--ink)' : 'var(--t4)', w: on ? 600 : 500, fv: on ? "'wght' 500,'FILL' 1,'opsz' 24" : "'wght' 400,'FILL' 0,'opsz' 24", hasBadge: bd, badge: String(bf.left), go: () => this.cnTab(k) }; });
+    return { flx, cnMob: mob, cnWide: !mob, cnNavOn: navOn, cnTabs, cnMainRef: this.cnMainRef, cnFxBot: navOn ? 'calc(57px + env(safe-area-inset-bottom))' : '0px',
+      cnHdr: { ini, hasIni: !!ini, noIni: !ini, bfCount: bf.hdrCount, bfIcon: bf.done ? 'task_alt' : 'wb_sunny', bfOpen: () => this.setState({ cnBf: true, cnBfList: false, cnBfEnd: false, cnPf: false }), pfOpen: () => this.cnPfShow() },
+      cnBtt: { op: bttOn ? 1 : 0, tf: bttOn ? 'none' : 'translateY(10px) scale(0.9)', pe: bttOn ? 'auto' : 'none', tab: bttOn ? '0' : '-1', b: tsOn ? 'calc(' + lowB + ' + 60px)' : lowB, go: () => { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); } } },
+      cnTs: { op: tsOn ? 1 : 0, y: tsOn ? '0px' : '14px', pe: tsOn ? 'auto' : 'none', b: lowB, icon: t.icon || 'check', t: t.t || '', sub: t.sub || '', hasUndo: !!t.undo, pr: t.undo ? '4px' : '18px', undo: () => { clearTimeout(this._cnTsT); if (t.undo) t.undo(); this.setState({ cnTsOn: false }); } },
+      cnRail: { sh: st.cnRailStuck ? '0 1px 0 var(--line-soft),0 12px 18px -16px var(--sh-md)' : 'none', px, adding: !!st.cnRailAdd, notAdding: !st.cnRailAdd, nf: st.cnRailNf || '',
+        setNf: (e) => this.setState({ cnRailNf: e.target.value }), start: () => this.setState({ cnRailAdd: true, cnRailNf: '' }, () => requestAnimationFrame(() => { const r = this._cnRail; if (r) r.scrollTo({ left: r.scrollWidth, behavior: 'smooth' }); })),
+        key: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.cnRailAddGo(); } if (e.key === 'Escape') { e.stopPropagation(); this.setState({ cnRailAdd: false, cnRailNf: '' }); } }, blur: () => this.cnRailAddGo() },
+      cnRailRef: this.cnRailRef, cnRailSRef: this.cnRailSRef, cnNfRef: this.cnNfRef, cnRs: this.cnRsVals(), cnBf: bf, cnPf: pf, cnBfRef: this.cnBfRef, cnPfRef: this.cnPfRef };
+  }
   renderVals() {
     METRO_V = this.props.metroPalette ?? 'Plan';
-    { const P = { Encre: 'encre', Bordeaux: 'bordeaux', Sauge: 'sauge', Monochrome: 'mono' }[this.props.palette || 'Encre'] || 'encre'; if (document.documentElement.dataset.palette !== P) document.documentElement.dataset.palette = P; } const v = this._themeRv(this._rv()); this.addLogos(v); Object.assign(v, this.rubVals()); Object.assign(v, this.xpVals(v)); Object.assign(v, ({ ...this.stlVals(), ...this.tbVals() })); return v; }
+    { const P = { Encre: 'encre', Bordeaux: 'electrique', 'Électrique': 'electrique', Sauge: 'sauge', Monochrome: 'mono' }[this.props.palette || 'Électrique'] || 'electrique'; if (document.documentElement.dataset.palette !== P) document.documentElement.dataset.palette = P; } const v = this._themeRv(this._rv()); this.addLogos(v); Object.assign(v, this.rubVals()); Object.assign(v, this.xpVals(v)); Object.assign(v, ({ ...this.stlVals(), ...this.tbVals() })); Object.assign(v, this.cnVals(v)); return v; }
   xpCan() { try { const L = window.localStorage; return !!((window.claude && window.claude.complete) || L.getItem('carnet.groqProxy') || L.getItem('carnet.groqKey')); } catch (e) { return false; } }
   openXp(k) { if (!['fil', 'dis', 'cit'].includes(k)) return; const st = this.state; this._sp = {}; if (!st.xp) { this._xpY = window.scrollY || 0; this.navPush(); } this.setState({ xp: k, view: 'brief', eventId: null, veilleId: null, back: null }); this.top(); }
   closeXp() { const y = this._xpY || 0; this.setState({ xp: null }, () => requestAnimationFrame(() => window.scrollTo(0, y))); }
@@ -5751,7 +6221,7 @@ class Component extends DCLogic {
       rdOpen: !!ra, rdScroll: (e) => { const t = e.currentTarget, C = this.cp(); if (C && ra) C.progress(ra.id, (t.scrollTop + t.clientHeight) / Math.max(1, t.scrollHeight)); this.rdProg(); },
       rdCardRef: this.rdCardRef, rdBarRef: this.rdBarRef,
       rdL: (() => { const M = this.rdMode(), pg = M !== 'Modale', pile = M === 'Pile';
-        return { pos: pg ? 'relative' : 'fixed', inset: pg ? 'auto' : '0', z: pg ? 'auto' : (st.onboarded || !st.onb ? '61' : '96'), ovf: pg ? 'visible' : 'auto', ovx: pg ? 'clip' : 'hidden', minH: pg ? 'calc(100vh - 53px)' : '0', top: pg ? '53px' : '0',
+        return { pos: pg ? 'relative' : 'fixed', inset: pg ? 'auto' : '0', z: pg ? 'auto' : (st.onboarded || !st.onb ? '61' : '96'), ovf: pg ? 'visible' : 'auto', ovx: pg ? 'clip' : 'hidden', minH: pg ? 'calc(100vh - 53px)' : '0', top: pg ? 'calc(53px + env(safe-area-inset-top))' : '0',
           pile, wrapW: pile ? '1000px' : '1040px', fadeTo: pile ? 'var(--surface)' : 'var(--bg)', heroH: st.vw < 640 ? 'min(125vw, 86vh)' : 'min(' + Math.round(Math.min(st.vw || 1040, 1040) * 0.625) + 'px, 86vh)', heroPx: pile ? 'clamp(8px,2vw,24px)' : 'clamp(0px,1vw,8px)',
           heroM: pile ? 'calc(-1 * clamp(10px,1.8vw,18px)) calc(-1 * clamp(10px,1.8vw,18px)) 0' : (st.vw < 1040 ? 'calc(-1 * clamp(4px,1.6vw,16px)) calc(-1 * clamp(16px,4vw,32px)) 0' : 'calc(-1 * clamp(4px,1.6vw,16px)) 0 0'), heroR: pile ? 'clamp(22px,3vw,32px) clamp(22px,3vw,32px) 0 0' : (st.vw < 1040 ? '0' : '0 0 0 0'), wrapPad: pile ? '34px clamp(8px,2.6vw,24px) 64px' : '0',
           cardBg: pile ? 'var(--surface)' : 'transparent', cardR: pile ? 'clamp(22px,3vw,32px)' : '0', cardSh: pile ? '0 0 0 1px var(--line-soft), 0 28px 70px var(--sh-lg)' : 'none',

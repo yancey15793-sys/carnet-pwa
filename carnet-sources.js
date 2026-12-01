@@ -374,8 +374,8 @@ window.CARNET_LOGOS = {
   "news.ycombinator.com": "https://news.ycombinator.com/apple-touch-icon.png",
   "realgm.com": "https://www.realgm.com/apple-touch-icon.png",
   "les-yeux-du-monde.fr": "mono",
-  "lemonde.fr": "https://www.google.com/s2/favicons?domain=lemonde.fr&sz=128",
-  "trashtalk.co": "https://www.google.com/s2/favicons?domain=trashtalk.co&sz=128"
+  "lemonde.fr": "https://www.lemonde.fr/apple-touch-icon.png",
+  "trashtalk.co": "https://trashtalk.co/apple-touch-icon.png"
 };
 
 /* Instantané de flux (secours quand le réseau est bloqué dans l'artefact publié). Généré le 22 nov. 2026. */
