@@ -2,7 +2,7 @@
    - Fichiers de l'app (même origine) : servis depuis le cache, mis à jour en arrière-plan.
    - React / Babel (unpkg) et polices Google : cache d'abord (versions figées).
    - Flux RSS, proxys, images d'articles : réseau direct, jamais interceptés (le moteur gère son propre cache). */
-const VERSION = 'carnet-pwa-v7';
+const VERSION = 'carnet-pwa-v8';
 const SHELL = [
   './',
   './index.html',
@@ -43,7 +43,8 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil((async () => {
-    for (const k of await caches.keys()) if (k !== VERSION) await caches.delete(k);
+    // Seulement nos anciennes versions : d'autres caches (modèles de voix, etc.) appartiennent à d'autres pages.
+    for (const k of await caches.keys()) if (k.startsWith('carnet-pwa-') && k !== VERSION) await caches.delete(k);
     await self.clients.claim();
   })());
 });
@@ -69,12 +70,13 @@ self.addEventListener('fetch', (e) => {
   if (u.origin !== self.location.origin) return; // flux, proxys, images : réseau direct
 
   // Même origine : cache d'abord, rafraîchi en arrière-plan. ?v=… ignoré pour retrouver les fichiers.
+  // Seule l'app (racine ou index.html) est servie depuis index.html ; les autres pages (essai-voix.html…) gardent leur URL.
+  const app = req.mode === 'navigate' && /\/(index\.html)?$/.test(u.pathname);
   e.respondWith(caches.open(VERSION).then(async (c) => {
-    const key = req.mode === 'navigate' ? './index.html' : req;
+    const key = app ? './index.html' : req;
     const hit = await c.match(key, { ignoreSearch: true });
     const net = fetch(req).then((res) => {
-      if (res.ok && req.mode !== 'navigate') c.put(req, res.clone());
-      else if (res.ok) c.put('./index.html', res.clone());
+      if (res.ok) c.put(app ? './index.html' : req, res.clone());
       return res;
     }).catch(() => null);
     if (hit) { e.waitUntil(net); return hit; }

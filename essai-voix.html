@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Essai des voix</title>
+<meta name="description" content="Carnet : comparer des voix de lecture gratuites qui tournent sur l'appareil.">
+<meta name="theme-color" content="#F5F5F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<!-- piper-tts-web importe « onnxruntime-web/wasm » sans chemin : on l'épingle sur la version de ses fichiers WASM (1.18.0). -->
+<script type="importmap">{ "imports": { "onnxruntime-web/wasm": "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.18.0/dist/esm/ort.wasm.min.js" } }</script>
+<style>
+  :root { --bg:#F5F5F7; --surface:#FFFFFF; --ink:#1D1D1F; --t3:#48484A; --t4:#6E6E73; --line:#D2D2D7; --soft:#E8E8ED; --acc:#0071E3; --ok:#1E8E3E; --err:#C0392B; --bar:#0071E3; color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#000000; --surface:#1C1C1E; --ink:#F5F5F7; --t3:#D1D1D6; --t4:#98989D; --line:#38383A; --soft:#2C2C2E; --acc:#2997FF; --ok:#30D158; --err:#FF6961; --bar:#2997FF; color-scheme: dark; } }
+  :root[data-theme="dark"] { --bg:#000000; --surface:#1C1C1E; --ink:#F5F5F7; --t3:#D1D1D6; --t4:#98989D; --line:#38383A; --soft:#2C2C2E; --acc:#2997FF; --ok:#30D158; --err:#FF6961; --bar:#2997FF; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Inter", system-ui, sans-serif; letter-spacing: -0.01em; }
+  main { max-width: 640px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 48px); display: flex; flex-direction: column; gap: 18px; }
+  a.back { color: var(--acc); text-decoration: none; font-weight: 600; font-size: 15px; display: inline-flex; min-height: 44px; align-items: center; }
+  h1 { margin: 0; font-size: 34px; line-height: 1.05; letter-spacing: -0.04em; }
+  h1 span { color: var(--acc); }
+  h2 { margin: 0; font-size: 19px; letter-spacing: -0.02em; }
+  p { margin: 0; }
+  .lead { color: var(--t3); text-wrap: pretty; }
+  .card { background: var(--surface); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 0 0 0.5px var(--line); }
+  .kick { font-size: 11px; letter-spacing: 0.6px; font-weight: 600; color: var(--t4); text-transform: uppercase; }
+  .note { font-size: 13.5px; color: var(--t4); text-wrap: pretty; }
+  textarea { width: 100%; min-height: 150px; resize: vertical; border: 0; border-radius: 12px; padding: 12px; background: var(--soft); color: var(--ink); font: inherit; line-height: 1.5; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .seg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; padding: 2px; border-radius: 12px; background: var(--soft); }
+  .seg button { height: 40px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); font: 600 15px/1 inherit; font-family: inherit; cursor: pointer; font-variant-numeric: tabular-nums; }
+  .seg button[aria-checked="true"] { background: var(--ink); color: var(--bg); }
+  .btn { min-height: 46px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--ink); color: var(--bg); font: 600 16px/1 inherit; font-family: inherit; cursor: pointer; }
+  .btn.ghost { background: var(--soft); color: var(--ink); }
+  .btn:disabled { opacity: 0.45; cursor: default; }
+  select { min-height: 44px; flex: 1; min-width: 0; border: 0; border-radius: 12px; padding: 0 12px; background: var(--soft); color: var(--ink); font: inherit; }
+  .prog { height: 6px; border-radius: 3px; background: var(--soft); overflow: hidden; display: none; }
+  .prog > div { height: 100%; width: 0; background: var(--bar); transition: width 0.2s ease; }
+  .stat { font-size: 14px; color: var(--t3); font-variant-numeric: tabular-nums; min-height: 1.45em; text-wrap: pretty; }
+  .stat.err { color: var(--err); }
+  .stat.ok { color: var(--ok); }
+  audio { width: 100%; }
+  .player { position: sticky; top: calc(env(safe-area-inset-top) + 8px); z-index: 5; }
+  details { font-size: 12.5px; color: var(--t4); }
+  details pre { white-space: pre-wrap; word-break: break-word; margin: 8px 0 0; max-height: 260px; overflow: auto; background: var(--soft); border-radius: 10px; padding: 10px; }
+  .tag { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--soft); color: var(--t3); }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">← Carnet</a>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <h1>Essai des voix<span>.</span></h1>
+    <p class="lead">Trois façons de lire un texte, toutes gratuites et sans compte. Écoute le même passage avec chacune, de préférence <b>mode silencieux activé</b> pour vérifier que le son sort bien du haut-parleur.</p>
+  </div>
+
+  <section class="card">
+    <span class="kick">Texte d’essai</span>
+    <textarea id="txt">Le gouvernement a présenté mardi un plan de rénovation des écoles, doté de 2,5 milliards d’euros sur cinq ans. Selon la ministre, « près d’un bâtiment scolaire sur trois » devra être isolé avant 2030. Les maires saluent l’effort, mais s’inquiètent du calendrier : les premiers chantiers ne commenceraient qu’à l’été prochain.</textarea>
+    <span class="kick">Vitesse</span>
+    <div class="seg" role="radiogroup" aria-label="Vitesse de lecture" id="speeds"></div>
+  </section>
+
+  <section class="card player">
+    <span class="kick">Lecteur</span>
+    <audio id="player" controls playsinline preload="none"></audio>
+    <p class="stat" id="nowPlaying">Rien en cours.</p>
+  </section>
+
+  <section class="card">
+    <div class="row" style="justify-content:space-between"><h2>Voix de l’iPhone</h2><span class="tag">actuelle</span></div>
+    <p class="note">Celle que Carnet utilise aujourd’hui. Rien à télécharger, mais elle se tait en mode silencieux et le ton reste mécanique.</p>
+    <div class="row"><button class="btn" id="iosGo">Écouter</button></div>
+    <p class="stat" id="iosStat"></p>
+  </section>
+
+  <section class="card">
+    <div class="row" style="justify-content:space-between"><h2>Piper</h2><span class="tag">≈ 80 Mo la 1<sup>re</sup> fois</span></div>
+    <p class="note">Voix neuronale légère, calculée sur le téléphone. Le modèle se télécharge une fois (≈ 60 Mo par voix + 17 Mo de prononciation), puis fonctionne hors ligne.</p>
+    <div class="row">
+      <select id="piperVoice" aria-label="Voix Piper">
+        <option value="fr_FR-siwis-medium">Siwis · femme</option>
+        <option value="fr_FR-tom-medium">Tom · homme</option>
+        <option value="fr_FR-upmc-medium">UPMC · femme</option>
+        <option value="fr_FR-gilles-low">Gilles · homme (qualité basse)</option>
+      </select>
+      <button class="btn" id="piperGo">Écouter</button>
+    </div>
+    <div class="prog" id="piperProg"><div></div></div>
+    <p class="stat" id="piperStat"></p>
+  </section>
+
+  <section class="card">
+    <div class="row" style="justify-content:space-between"><h2>Kokoro</h2><span class="tag">≈ 110 Mo · expérimental</span></div>
+    <p class="note">Voix plus naturelle, mais modèle lourd : sur iPhone, la page peut se recharger toute seule faute de mémoire. Une seule voix française (Siwis, femme). La prononciation française est branchée à la main : signale-moi les mots mal dits.</p>
+    <div class="row"><button class="btn" id="kokoroGo">Écouter</button></div>
+    <div class="prog" id="kokoroProg"><div></div></div>
+    <p class="stat" id="kokoroStat"></p>
+  </section>
+
+  <section class="card">
+    <span class="kick">Après l’essai</span>
+    <p class="note">Les modèles restent sur cet appareil pour les prochains essais. Tu peux les effacer pour libérer la place.</p>
+    <div class="row"><button class="btn ghost" id="wipe">Effacer les voix téléchargées</button></div>
+    <p class="stat" id="wipeStat"></p>
+    <details><summary>Journal technique (à m’envoyer en cas de problème)</summary><pre id="log"></pre></details>
+  </section>
+</main>
+
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const player = $('player');
+const PIPER_JS = 'https://cdn.jsdelivr.net/npm/@mintplex-labs/piper-tts-web@1.0.5/dist/piper-tts-web.js';
+const PIPER_CHUNK = 'https://cdn.jsdelivr.net/npm/@mintplex-labs/piper-tts-web@1.0.5/dist/piper-o91UDS6e.js';
+const PIPER_WASM = 'https://cdn.jsdelivr.net/npm/@diffusionstudio/piper-wasm@1.0.0/build/piper_phonemize';
+const PIPER_HF = 'https://huggingface.co/diffusionstudio/piper-voices/resolve/main';
+const KOKORO_JS = 'https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/dist/kokoro.web.js';
+const KOKORO_REPO = 'onnx-community/Kokoro-82M-v1.0-ONNX';
+
+/* ---------- Journal ---------- */
+const t0 = performance.now();
+function log(...a) {
+  const line = ((performance.now() - t0) / 1000).toFixed(1).padStart(6) + ' s  ' + a.map(x => typeof x === 'string' ? x : (x && x.message) || JSON.stringify(x)).join(' ');
+  $('log').textContent += line + '\n'; console.log(line);
+}
+log('Appareil :', navigator.userAgent);
+log('Mémoire annoncée :', String(navigator.deviceMemory || 'inconnue'), '· cœurs :', String(navigator.hardwareConcurrency || '?'), '· WebGPU :', String(!!navigator.gpu));
+addEventListener('error', (e) => log('Erreur :', e.message || String(e)));
+addEventListener('unhandledrejection', (e) => log('Erreur (promesse) :', (e.reason && (e.reason.message || String(e.reason))) || '?'));
+
+const stat = (id, txt, kind = '') => { const el = $(id); el.textContent = txt; el.className = 'stat' + (kind ? ' ' + kind : ''); };
+const prog = (id, frac) => { const el = $(id); if (frac == null) { el.style.display = 'none'; return; } el.style.display = 'block'; el.firstElementChild.style.width = Math.round(Math.max(0, Math.min(1, frac)) * 100) + '%'; };
+const sec = (ms) => (ms / 1000).toFixed(1).replace('.', ',') + ' s';
+
+/* ---------- Vitesse ---------- */
+const SPEEDS = [0.9, 1, 1.15, 1.3];
+let speed = 1;
+for (const s of SPEEDS) {
+  const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'radio'); b.textContent = String(s).replace('.', ',') + '×';
+  b.setAttribute('aria-checked', String(s === speed));
+  b.onclick = () => { speed = s; [...$('speeds').children].forEach((x, i) => x.setAttribute('aria-checked', String(SPEEDS[i] === s))); player.playbackRate = s; };
+  $('speeds').appendChild(b);
+}
+
+/* ---------- Audio ---------- */
+// iOS n'autorise play() que dans le geste de l'utilisateur. On « déverrouille » le lecteur tout de suite avec un
+// silence, puis on lui donne le vrai son quand il est prêt (même élément, donc toujours autorisé).
+function wav(samples, rate) {
+  const n = samples.length, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+  for (let i = 0, p = 44; i < n; i++, p += 2) { const s = Math.max(-1, Math.min(1, samples[i])); v.setInt16(p, s < 0 ? s * 0x8000 : s * 0x7fff, true); }
+  return new Blob([buf], { type: 'audio/wav' });
+}
+let lastUrl = null;
+function unlock() { player.onended = null; stopIos(); try { player.pause(); player.src = URL.createObjectURL(wav(new Float32Array(2400), 24000)); player.play().catch(() => {}); } catch (e) {} }
+function playBlob(blob, label) {
+  if (lastUrl) URL.revokeObjectURL(lastUrl);
+  lastUrl = URL.createObjectURL(blob);
+  player.src = lastUrl; player.playbackRate = speed; player.preservesPitch = true;
+  $('nowPlaying').textContent = label;
+  return player.play().catch(e => { log('Lecture bloquée :', e.message); $('nowPlaying').textContent = label + ' · touche ▶ pour écouter'; });
+}
+const durationOf = (blob) => new Promise((res) => { const a = new Audio(); a.preload = 'metadata'; a.onloadedmetadata = () => res(a.duration); a.onerror = () => res(NaN); a.src = URL.createObjectURL(blob); });
+
+/* Phrases de taille raisonnable (les modèles acceptent des entrées limitées). */
+function sentences(text, max = 240) {
+  const s = String(text || '').replace(/\s+/g, ' ').trim(); if (!s) return [];
+  const parts = s.match(/[^.!?…]+(?:[.!?…]+["»”’)\]]*|$)\s*/g) || [s], out = []; let cur = '';
+  for (let p of parts) { if ((cur + p).length > max && cur) { out.push(cur.trim()); cur = ''; } cur += p; while (cur.length > max) { const k = cur.lastIndexOf(' ', max); out.push(cur.slice(0, k > 40 ? k : max).trim()); cur = cur.slice(k > 40 ? k : max); } }
+  if (cur.trim()) out.push(cur.trim()); return out;
+}
+
+/* ---------- 1. Voix de l'iPhone ---------- */
+function stopIos() { try { speechSynthesis.cancel(); } catch (e) {} }
+$('iosGo').onclick = () => {
+  if (!('speechSynthesis' in window)) { stat('iosStat', 'Synthèse vocale indisponible ici.', 'err'); return; }
+  player.pause(); stopIos();
+  const vs = speechSynthesis.getVoices().filter(v => /^fr/i.test(v.lang));
+  const best = vs.find(v => /premium/i.test(v.voiceURI + v.name)) || vs.find(v => /enhanced|amélior/i.test(v.voiceURI + v.name)) || vs.find(v => /fr-FR/i.test(v.lang)) || vs[0];
+  const u = new SpeechSynthesisUtterance($('txt').value); u.lang = 'fr-FR'; if (best) u.voice = best; u.rate = speed;
+  u.onend = () => stat('iosStat', 'Terminé.' + (best ? ' Voix : ' + best.name : ''));
+  speechSynthesis.speak(u);
+  stat('iosStat', 'Lecture… ' + (best ? '(voix : ' + best.name + ')' : '') + ' Pas de son ? Désactive le mode silencieux.');
+  $('nowPlaying').textContent = 'Voix de l’iPhone';
+};
+
+/* ---------- 2. Piper ---------- */
+let piperMod = null, piperSession = null, piperVoice = null, busy = false;
+async function piperLoad(voice) {
+  if (!piperMod) { log('Piper : chargement de la bibliothèque'); piperMod = await import(PIPER_JS); }
+  if (piperSession && piperVoice === voice) return piperSession;
+  if (piperMod.TtsSession) piperMod.TtsSession._instance = null; // la bibliothèque garde une session unique : on repart à zéro pour changer de voix
+  const seen = {};
+  piperSession = await piperMod.TtsSession.create({
+    voiceId: voice,
+    logger: (m) => log('Piper :', m),
+    progress: (p) => { if (!p || !p.total) return; seen[p.url] = p; const all = Object.values(seen), l = all.reduce((a, x) => a + x.loaded, 0), t = all.reduce((a, x) => a + x.total, 0); prog('piperProg', l / t); stat('piperStat', 'Téléchargement… ' + Math.round(l / 1048576) + ' / ' + Math.round(t / 1048576) + ' Mo'); }
+  });
+  piperVoice = voice; return piperSession;
+}
+$('piperGo').onclick = async () => {
+  if (busy) return; busy = true; unlock(); $('piperGo').disabled = true;
+  const voice = $('piperVoice').value, text = $('txt').value;
+  try {
+    const a = performance.now(); stat('piperStat', 'Préparation…');
+    const s = await piperLoad(voice); const b = performance.now(); prog('piperProg', null);
+    if (b - a > 1500) log('Piper : prêt en ' + sec(b - a));
+    stat('piperStat', 'Calcul de la voix…');
+    const blob = await s.predict(text); const c = performance.now();
+    const d = await durationOf(blob);
+    stat('piperStat', 'Calculé en ' + sec(c - b) + ' pour ' + (isFinite(d) ? sec(d * 1000) : '?') + ' d’audio' + (isFinite(d) ? ' (' + (d * 1000 / (c - b)).toFixed(1).replace('.', ',') + '× plus vite que la lecture)' : '') + '.', 'ok');
+    log('Piper', voice, ': calcul', sec(c - b), '· audio', isFinite(d) ? sec(d * 1000) : '?');
+    playBlob(blob, 'Piper · ' + $('piperVoice').selectedOptions[0].textContent);
+  } catch (e) { prog('piperProg', null); stat('piperStat', 'Échec : ' + (e && e.message || e), 'err'); log('Piper échec :', e && (e.stack || e.message) || String(e)); }
+  finally { busy = false; $('piperGo').disabled = false; }
+};
+
+/* ---------- 3. Kokoro (voix française branchée à la main) ---------- */
+// kokoro-js ne propose que des voix anglaises et un phonétiseur anglais. On prend la phonétique française
+// d'espeak-ng (le phonétiseur de Piper) et on appelle le modèle avec la voix ff_siwis du dépôt officiel.
+let kokoro = null, piperPhon = null, idToPhon = null;
+async function frPhonemes(text) {
+  if (!piperPhon) piperPhon = (await import(PIPER_CHUNK)).createPiperPhonemize;
+  if (!idToPhon) { // table phonème → numéro d'une voix Piper française, inversée, en secours si espeak ne renvoie que des numéros
+    const cfg = await (await fetch(PIPER_HF + '/fr/fr_FR/siwis/medium/fr_FR-siwis-medium.onnx.json')).json();
+    idToPhon = {}; for (const [ph, ids] of Object.entries(cfg.phoneme_id_map || {})) idToPhon[ids[0]] = ph;
+  }
+  const out = await new Promise(async (res, rej) => {
+    try {
+      const m = await piperPhon({ print: (d) => res(JSON.parse(d)), printErr: (e) => log('espeak :', e), locateFile: (u) => u.endsWith('.wasm') ? PIPER_WASM + '.wasm' : u.endsWith('.data') ? PIPER_WASM + '.data' : u });
+      m.callMain(['-l', 'fr', '--input', JSON.stringify([{ text }]), '--espeak_data', '/espeak-ng-data']);
+    } catch (e) { rej(e); }
+  });
+  let ph;
+  if (Array.isArray(out.phonemes)) ph = out.phonemes.flat(Infinity).join('');
+  else if (typeof out.phonemes === 'string') ph = out.phonemes;
+  else ph = (out.phoneme_ids || []).map(i => idToPhon[i] ?? '').filter(c => c !== '_' && c !== '^' && c !== '$').join('');
+  // Mêmes retouches que kokoro-js applique à la sortie d'espeak-ng.
+  return ph.replace(/-/g, '').replace(/([.!?])(?=\S)/g, '$1 ').replace(/ʲ/g, 'j').replace(/r/g, 'ɹ').replace(/x/g, 'k').replace(/ɬ/g, 'l').trim();
+}
+async function kokoroLoad() {
+  if (kokoro) return kokoro;
+  log('Kokoro : chargement de la bibliothèque');
+  const { KokoroTTS } = await import(KOKORO_JS);
+  const seen = {};
+  kokoro = await KokoroTTS.from_pretrained(KOKORO_REPO, {
+    dtype: 'q8', device: 'wasm',
+    progress_callback: (p) => { if (p.status !== 'progress' || !p.total) return; seen[p.file] = p; const all = Object.values(seen), l = all.reduce((a, x) => a + x.loaded, 0), t = all.reduce((a, x) => a + x.total, 0); prog('kokoroProg', l / t); stat('kokoroStat', 'Téléchargement… ' + Math.round(l / 1048576) + ' / ' + Math.round(t / 1048576) + ' Mo'); }
+  });
+  return kokoro;
+}
+$('kokoroGo').onclick = async () => {
+  if (busy) return; busy = true; unlock(); $('kokoroGo').disabled = true;
+  try {
+    const a = performance.now(); stat('kokoroStat', 'Préparation…');
+    const tts = await kokoroLoad(); const b = performance.now(); prog('kokoroProg', null);
+    if (b - a > 1500) log('Kokoro : prêt en ' + sec(b - a));
+    // Kokoro est lent : chaque phrase est jouée dès qu'elle est prête, les suivantes s'enchaînent à la fin de la précédente.
+    const parts = sentences($('txt').value, 140); let total = 0, first = null;
+    const queue = []; let playing = false, done = false, k = 0;
+    const next = () => {
+      const blob = queue.shift();
+      if (!blob) { playing = false; $('nowPlaying').textContent = done ? 'Kokoro · terminé.' : k ? 'Kokoro · en attente de la phrase suivante…' : 'Kokoro · calcul de la première phrase…'; return; }
+      playing = true; playBlob(blob, 'Kokoro · Siwis · phrase ' + (++k) + ' / ' + parts.length);
+    };
+    player.onended = next;
+    for (let i = 0; i < parts.length; i++) {
+      stat('kokoroStat', 'Calcul de la voix… phrase ' + (i + 1) + ' / ' + parts.length);
+      const ph = await frPhonemes(parts[i]);
+      if (!i) log('Kokoro phonèmes :', ph.slice(0, 160));
+      const { input_ids } = tts.tokenizer(ph, { truncation: true });
+      const audio = await tts.generate_from_ids(input_ids, { voice: 'ff_siwis', speed: 1 });
+      const rate = audio.sampling_rate || 24000, pad = new Float32Array(Math.round(rate * 0.15)), x = new Float32Array(audio.audio.length + pad.length);
+      x.set(audio.audio); total += x.length / rate;
+      if (first == null) { first = performance.now() - b; log('Kokoro : première phrase prête en ' + sec(first)); }
+      queue.push(wav(x, rate));
+      if (!playing) next();
+    }
+    done = true; if (!playing) next();
+    const c = performance.now();
+    stat('kokoroStat', 'Première phrase en ' + sec(first) + ' · tout calculé en ' + sec(c - b) + ' pour ' + sec(total * 1000) + ' d’audio (' + (total * 1000 / (c - b)).toFixed(1).replace('.', ',') + '× la vitesse de lecture).', 'ok');
+    log('Kokoro : calcul', sec(c - b), '· audio', sec(total * 1000));
+  } catch (e) { prog('kokoroProg', null); stat('kokoroStat', 'Échec : ' + (e && e.message || e), 'err'); log('Kokoro échec :', e && (e.stack || e.message) || String(e)); }
+  finally { busy = false; $('kokoroGo').disabled = false; }
+};
+
+/* ---------- Effacer les modèles ---------- */
+$('wipe').onclick = async () => {
+  if (!confirm('Effacer les voix Piper et Kokoro téléchargées sur cet appareil ?')) return;
+  let n = 0;
+  try { if (!piperMod) piperMod = await import(PIPER_JS); await piperMod.flush(); n++; } catch (e) { log('Effacement Piper :', e.message); }
+  for (const k of await caches.keys()) if (k === 'transformers-cache' || k === 'kokoro-voices') { await caches.delete(k); n++; }
+  piperSession = null; piperVoice = null; kokoro = null;
+  stat('wipeStat', n ? 'Voix effacées.' : 'Rien à effacer.', 'ok');
+};
+</script>
+</body>
+</html>
