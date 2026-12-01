@@ -32,7 +32,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v12`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v13`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -80,6 +80,14 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   feuilles Brief, Profil et Menu. Les articles et le fond restent opaques (lisibilité). Les feuilles prennent le verre sur un
   `::before` : un `backdrop-filter` sur la feuille elle-même ferait de ses enfants `position:fixed` des enfants relatifs à la feuille.
   Le pied du Brief est transparent pour laisser voir le verre. `prefers-reduced-transparency` rend tout opaque.
+- Logo « Pastille » (v13, choisi par l'utilisateur parmi 3 prototypes sur le canevas https://claude.ai/artifact/HhJAwkDkWwBjw3sK65wC41) :
+  rond plein avec un « c » évidé et un point d'accent dans son ouverture, puis « carnet. » en minuscules d'un trait de 26 unités aux
+  bouts ronds (tracé à la main, pas de police). SVG en ligne marqué `data-carnet-logo` aux 4 endroits où « Carnet. » était écrit
+  (feuille Menu, barre du haut bureau et mobile, en-tête de l'onboarding) : `currentColor` pour le rond et le mot, `var(--bg)` pour
+  le « c », `var(--acc)` pour les points (ils suivent la palette). Le fil d'Ariane (« Carnet. › … ») reste en texte.
+  Icônes (`icons/*.png`, plein cadre #1D1D1F, point #365CF5) : régénérées par un script Swift/CoreGraphics (géométrie dans une boîte
+  de 200 : « c » centre 99,5/100, r 44, trait 30 ; point 145,5/100, r 14), le dessin tient dans la zone sûre des icônes maskable.
+  Sur iPhone, l'icône d'écran d'accueil ne change qu'après réinstallation de l'app.
 - **Le moteur exécute deux fois les scripts du `<helmet>`.** Un module qui garde un état ou des abonnés doit
   vérifier qu'il n'existe pas déjà (`if (window.CarnetVoix) return;`), sinon l'interface reste abonnée à une
   instance que plus rien ne pilote.
