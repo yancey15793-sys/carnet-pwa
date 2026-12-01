@@ -1,0 +1,86 @@
+# Carnet — PWA
+
+Lecteur de flux RSS « Carnet », issu d'un prototype Claude Design, publié comme app web installable (PWA).
+L'utilisateur l'utilise sur iPhone, installé sur l'écran d'accueil. Il écrit en français : réponds en français.
+
+- Site : https://yancey15793-sys.github.io/carnet-pwa/
+- Dépôt : github.com/yancey15793-sys/carnet-pwa (public, branche `main`, GitHub Pages depuis la racine)
+- Push en SSH. Le CLI `gh` n'est pas installé : les réglages GitHub se font dans le navigateur intégré.
+
+## Règle n° 1 : ce dossier est la référence
+
+Depuis la v2, le code de `~/carnet-pwa` est la version de référence. Ne jamais recopier de fichiers depuis
+un export Claude Design sans l'accord explicite de l'utilisateur : cela écraserait les changements faits ici.
+Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer avec `diff`) au lieu de remplacer.
+
+## Fichiers
+
+- `index.html` : le prototype `Carnet v19.dc.html` plus un bloc PWA dans `<head>` (manifest, meta Apple,
+  icônes, enregistrement de `sw.js`). Tout le code de l'app est dans ce fichier (un gros composant
+  `class Component extends DCLogic`, environ 920 Ko).
+- `support.js` : moteur dc-runtime de Claude Design. Il charge React et Babel depuis unpkg et compile la page
+  dans le navigateur, d'où un premier lancement lent.
+- `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
+  et composants importés.
+- `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v3`), sinon les téléphones
+  gardent l'ancienne version.
+- `manifest.webmanifest`, `icons/` : installation.
+
+## Points du code à connaître (dans index.html)
+
+- Stockage local : clés `carnet…` et `ce-…`. **Ne jamais renommer une clé existante** : les données de
+  l'utilisateur sur son iPhone en dépendent. Ajouter de nouvelles clés est sans risque.
+- `?demo=<cas>` : mode démonstration utilisé par la page de revue Design. Il désactive l'import et l'effacement.
+- Navigation mobile :
+  - `cnTab(k)` gère les onglets du bas (flux, brief, veilles, mémoire, profil).
+  - `cnClose('bf'|'pf')` ferme les feuilles Brief et Profil.
+  - `sbSide` correspond à la feuille du menu.
+- Balayage de retour :
+  - `egInit()` gère les événements tactiles depuis le bord gauche (28 px) et le repère qui suit le doigt.
+  - `edgeBack(dry)` décide quoi fermer ; `dry` sert seulement à tester s'il y a un retour possible.
+  - `navBack()` passe par l'historique.
+- Préférences et statistiques du Profil : clé `carnet-profil-v1`. Brief du jour : clé `carnet-brief-jour-v1`.
+  Le Profil contient déjà le réglage « heure du brief ».
+
+## Tester en local
+
+- Serveur : `python3 -m http.server 8765 --bind 127.0.0.1 --directory ~/carnet-pwa`.
+  Utiliser la configuration `carnet-pwa` de `.claude/launch.json` avec l'outil d'aperçu.
+- Le service worker sert l'ancienne version en cache. Avant de tester, le désinscrire et vider les caches
+  dans la page.
+- Tester au format iPhone (375 × 812).
+- Les erreurs CORS en console sont normales : le moteur bascule sur ses proxys.
+- Gestes tactiles : on peut les simuler en JS avec `new Touch(...)` et `TouchEvent` (touchstart, touchmove,
+  touchend).
+
+## Mettre en ligne
+
+1. Incrémenter `VERSION` dans `sw.js`.
+2. `git commit` puis `git push origin main`. GitHub Pages republie en une minute environ.
+3. Vérifier que `sw.js` en ligne affiche la nouvelle version.
+4. Sur l'iPhone : fermer l'app complètement et la rouvrir (une ou deux fois).
+
+## Historique
+
+- v1 : PWA du prototype v19.
+- v2 : revue mobile faite dans Design (onglets en bas, rail des dossiers collé, retour en haut, Profil,
+  Brief du jour, reprendre la lecture).
+- v3 : balayage de retour tactile. L'historique ne restaure plus le scroll (`scrollRestoration = manual`).
+  Les sauts de page n'ont pas été reproduits dans Chrome : attendre une description précise de l'utilisateur.
+
+## Prochaines tâches (validées par l'utilisateur)
+
+1. **Notification quotidienne « Ton brief est prêt »**, en Web Push.
+   - iOS ne l'accepte que pour une app installée sur l'écran d'accueil, iOS 16.4 ou plus.
+   - Serveur : un Cloudflare Worker gratuit avec un déclencheur cron. Il stocke les abonnements (KV) et l'heure
+     choisie par chaque appareil, signe avec VAPID et envoie à l'heure réglée dans le Profil.
+   - L'utilisateur crée lui-même le compte Cloudflare et ne colle jamais de mot de passe ni de clé dans le chat.
+   - Côté app :
+     - demander l'autorisation au réglage de l'heure (sur iOS, ce doit être un geste de l'utilisateur) ;
+     - s'abonner avec `pushManager.subscribe` ;
+     - envoyer l'abonnement et l'heure au Worker ;
+     - gérer `push` et `notificationclick` dans `sw.js`, le clic ouvrant le brief.
+2. **Pastille sur l'icône** : `navigator.setAppBadge(n)`, avec n le nombre d'articles du brief non lus,
+   remis à jour à chaque changement. `clearAppBadge()` quand tout est lu.
+   Le push pourra aussi mettre la pastille à jour.
