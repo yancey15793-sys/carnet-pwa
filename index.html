@@ -2946,18 +2946,14 @@ class Component extends DCLogic {
     window.addEventListener('keydown', this._esc);
     // Retour par glissement depuis le bord gauche (tactile uniquement)
     if (window.matchMedia && matchMedia('(pointer: coarse)').matches) this.setState({ touch: true });
-    try { history.replaceState({ carnet: 0 }, ''); } catch (e) {}
+    try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; history.replaceState({ carnet: 0 }, ''); } catch (e) {}
     this._hD = 0;
     this._pop = () => { this._hD = (history.state && history.state.carnet) || 0; this.edgeBack(); };
     window.addEventListener('popstate', this._pop);
-    // Geste de retour : départ dans le tiers gauche, course franche et horizontale
-    this._egDown = (e) => { const z = Math.max(72, window.innerWidth / 3);
-      this._eg = (e.pointerType !== 'mouse' && e.clientX <= z) ? { x: e.clientX, y: e.clientY, t: Date.now() } : null; };
-    this._egUp = (e) => { const g = this._eg; this._eg = null; if (!g || this._rdSw || this.state.sbSide || (this.state.reader && (this.rdMode() === 'Pile' || g.x > 28))) return;
-      const dx = e.clientX - g.x, dy = Math.abs(e.clientY - g.y);
-      if (dx > 70 && dx > dy * 1.6 && Date.now() - g.t < 1000) this.navBack(); };
-    window.addEventListener('pointerdown', this._egDown, { passive: true });
-    window.addEventListener('pointerup', this._egUp, { passive: true });
+    // Geste de retour (iPhone en app, Android, écrans tactiles) : glisser depuis le bord gauche.
+    // Événements tactiles plutôt que pointeur : sur iOS le pointeur est annulé dès que la page défile.
+    // Un repère suit le doigt ; au-delà du seuil, relâcher déclenche le retour.
+    this.egInit();
     this._rdKey = (e) => { if (!this.state.reader || e.metaKey || e.ctrlKey || e.altKey) return; const tg = e.target; if (tg && /INPUT|TEXTAREA|SELECT/.test(tg.tagName)) return; if (e.key === 'ArrowRight') this.rdStep(1); else if (e.key === 'ArrowLeft') this.rdStep(-1); };
     window.addEventListener('keydown', this._rdKey);
     this.motionInit();
@@ -3091,17 +3087,51 @@ class Component extends DCLogic {
   navPush() { try { this._hD = (this._hD || 0) + 1; history.pushState({ carnet: this._hD }, ''); } catch (e) {} }
   navBack() { if ((this._hD || 0) > 0) { try { history.back(); return true; } catch (e) {} } return this.edgeBack(); }
   // Retour par glissement (mobile et écrans tactiles)
-  edgeBack() {
-    const st = this.state;
-    if (st.onbDet) { this.setState({ onbDet: null }); return true; }
-    if (st.onbThP) { this.closeTh(); return true; }
-    if (st.onbLib) { this.setState({ onbLib: false }); return true; }
-    if (st.reader) { this.closeReader(); return true; }
-    if (st.manage) { this.setState({ manage: false }); return true; }
-    if (st.dSrc) { this.setState({ dSrc: null }); return true; }
-    if (st.xp) { this.closeXp(); return true; }
-    if (st.back || st.eventId || st.veilleId) { this.goBack(); return true; }
+  edgeBack(dry) {
+    const st = this.state, go = (f) => { if (!dry) f(); return true; };
+    if (st.onbDet) return go(() => this.setState({ onbDet: null }));
+    if (st.onbThP) return go(() => this.closeTh());
+    if (st.onbLib) return go(() => this.setState({ onbLib: false }));
+    if (st.reader) return go(() => this.closeReader());
+    if (st.cnPf) return go(() => this.cnClose('pf'));
+    if (st.cnBf) return go(() => this.cnClose('bf'));
+    if (st.sbSide) return go(() => this.setState({ sbSide: false }));
+    if (st.fxMenu || st.spMenu) return go(() => this.setState({ fxMenu: false, spMenu: false }));
+    if (st.manage) return go(() => this.setState({ manage: false }));
+    if (st.dSrc) return go(() => this.setState({ dSrc: null }));
+    if (st.xp) return go(() => this.closeXp());
+    if (st.back || st.eventId || st.veilleId) return go(() => this.goBack());
+    if (st.view && st.view !== 'flux' && st.view !== 'brief' && st.view !== 'tout' && typeof this.cnTab === 'function') return go(() => this.cnTab('flux'));
     return false;
+  }
+  egInit() {
+    const EDGE = 28, ARM = 84, MAX = 132;
+    let g = null, ind = null;
+    const mk = () => { if (ind && ind.isConnected) return ind; ind = document.createElement('div'); ind.setAttribute('aria-hidden', 'true');
+      ind.style.cssText = 'position:fixed;left:0;top:0;z-index:2147483000;width:44px;height:44px;margin:-22px 0 0 -48px;border-radius:22px;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;background:var(--ink,#1D1D1F);color:var(--bg,#fff);box-shadow:0 6px 20px -6px rgba(0,0,0,0.35);will-change:transform,opacity';
+      ind.innerHTML = '<span style="font-family:\'Material Symbols Rounded\';font-size:24px;line-height:1;font-feature-settings:\'liga\';font-variation-settings:\'wght\' 500">arrow_back</span>';
+      document.body.appendChild(ind); return ind; };
+    const paint = (dx, y, armed, anim) => { const el = mk(), d = Math.max(0, Math.min(MAX, dx)), k = d / ARM;
+      el.style.transition = anim ? 'transform 0.22s cubic-bezier(0.22,1,0.36,1), opacity 0.22s ease, background-color 0.15s ease' : 'background-color 0.15s ease';
+      el.style.transform = 'translate(' + Math.round(d * 0.62) + 'px,' + Math.round(y) + 'px) scale(' + (armed ? 1.08 : 0.7 + Math.min(1, k) * 0.3) + ')';
+      el.style.opacity = String(Math.min(1, k * 1.25));
+      el.style.background = armed ? 'var(--acc,#7A2632)' : 'var(--ink,#1D1D1F)'; };
+    const hide = (y) => { if (!ind) return; paint(0, y, false, true); };
+    const blocked = () => this._rdSw || (this.state.reader && this.rdMode() === 'Pile');
+    this._egTS = (e) => { g = null; if (e.touches.length !== 1) return; const t = e.touches[0];
+      if (t.clientX > EDGE || blocked() || !this.edgeBack(true)) return;
+      g = { x: t.clientX, y: t.clientY, t: Date.now(), lock: 0, dx: 0 }; };
+    this._egTM = (e) => { if (!g) return; const t = e.touches[0], dx = t.clientX - g.x, dy = t.clientY - g.y;
+      if (!g.lock) { if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return; if (dx > 0 && dx > Math.abs(dy) * 1.2) g.lock = 1; else { g = null; return; } }
+      if (e.cancelable) e.preventDefault();
+      const armed = dx >= ARM; if (armed && !g.armed && navigator.vibrate) { try { navigator.vibrate(8); } catch (er) {} } g.armed = armed; g.dx = dx; g.cy = t.clientY;
+      paint(dx, t.clientY, armed, false); };
+    this._egTE = () => { const c = g; g = null; if (!c || !c.lock) return; hide(c.cy || c.y);
+      const fast = c.dx > 40 && Date.now() - c.t < 220; if (c.armed || fast) this.navBack(); };
+    window.addEventListener('touchstart', this._egTS, { passive: true });
+    window.addEventListener('touchmove', this._egTM, { passive: false });
+    window.addEventListener('touchend', this._egTE, { passive: true });
+    window.addEventListener('touchcancel', () => { const c = g; g = null; if (c && c.lock) hide(c.cy || c.y); }, { passive: true });
   }
   imgQ(u) {
     const m = this._iq || (this._iq = {}); if (m[u]) return m[u] === 'load' ? 'wait' : m[u];
