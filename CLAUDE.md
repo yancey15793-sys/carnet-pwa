@@ -23,7 +23,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v4`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v5`), sinon les téléphones
   gardent l'ancienne version.
 - `manifest.webmanifest`, `icons/` : installation.
 
@@ -47,6 +47,9 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   `window.prompt` si elle manque. Le Profil a une ligne « Clé Groq » (`cnGroqVals`, `cnGroqSet`, `cnGroqDel`) :
   ajouter, changer (vérifiée par `GET api.groq.com/openai/v1/models`) ou effacer. `carnet.groqProxy` (URL d'un
   proxy qui détient la clé) est déjà pris en charge par le code, mais aucun proxy n'existe encore.
+- Modèle Groq par défaut : `openai/gpt-oss-120b` avec `reasoning_effort: 'low'` (dans `index.html`, `carnet-histoires.js`,
+  `carnet-traduction.js`). `carnet.groqModel` peut le remplacer. Groq retire des modèles : si les résumés échouent
+  avec une clé valide, vérifier la liste (`GET /openai/v1/models`). `llama-3.3-70b-versatile` a disparu fin 2026.
 - Dans les tests en JS, `.click()` ne déclenche pas les boutons du moteur : cliquer avec l'outil `computer`.
 
 ## Tester en local
@@ -75,6 +78,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - v3 : balayage de retour tactile. L'historique ne restaure plus le scroll (`scrollRestoration = manual`).
   Les sauts de page n'ont pas été reproduits dans Chrome : attendre une description précise de l'utilisateur.
 - v4 : ligne « Clé Groq » dans le Profil.
+- v5 : modèle Groq `openai/gpt-oss-120b`, l'ancien `llama-3.3-70b-versatile` n'existant plus.
 
 ## Prochaines tâches (validées par l'utilisateur)
 
@@ -86,7 +90,7 @@ trop compliqué). Tout est prêt mais non commité :
   publique est dans `wrangler.toml`.
 - `worker/app-push.patch` : les changements de `index.html` et `sw.js` (ligne « Notification du brief »,
   pastille `cnBadge`, `push` / `notificationclick`). Il a été fait sur la v3 : à réappliquer à la main, et
-  `VERSION` devra passer en v5. Remplacer `A_REMPLIR` dans `CN_PUSH.url` par l'adresse du Worker.
+  `VERSION` devra passer en v6. Remplacer `A_REMPLIR` dans `CN_PUSH.url` par l'adresse du Worker.
 - Deux essais de `wrangler login` ont échoué (pas de session Cloudflare dans le navigateur, puis un onglet
   périmé). À la reprise, proposer une voie plus simple, par exemple un jeton d'API que l'utilisateur met
   lui-même dans son terminal.

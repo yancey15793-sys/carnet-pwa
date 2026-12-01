@@ -90,7 +90,7 @@
     const L = localStorage, proxy = L.getItem('carnet.groqProxy'), key = L.getItem('carnet.groqKey');
     if (!proxy && !key) return window.claude.complete(prompt);
     const r = await fetch(proxy || 'https://api.groq.com/openai/v1/chat/completions', { method: 'POST', headers: { 'Content-Type': 'application/json', ...(proxy ? {} : { Authorization: 'Bearer ' + key }) },
-      body: JSON.stringify({ model: L.getItem('carnet.groqModel') || 'llama-3.3-70b-versatile', temperature: 0.1, messages: [{ role: 'user', content: prompt }] }) });
+      body: JSON.stringify({ ...(m => ({ model: m, ...(/^openai\/gpt-oss/.test(m) ? { reasoning_effort: 'low' } : {}) }))(L.getItem('carnet.groqModel') || 'openai/gpt-oss-120b'), temperature: 0.1, messages: [{ role: 'user', content: prompt }] }) });
     if (!r.ok) throw new Error('Groq ' + r.status); const j = await r.json(); return (j.choices && j.choices[0] && j.choices[0].message.content) || '';
   }
   async function aiBatch(xs, tl) {
