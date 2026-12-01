@@ -31,6 +31,7 @@
 <script src="./carnet-catalogue.js"></script>
 <script src="./carnet-engine.js"></script>
 <script src="./carnet-traduction.js"></script>
+<script src="./carnet-voix.js"></script>
 <script src="./carnet-feed-resolver.js"></script>
 <script src="./carnet-accueil.js"></script>
 <script src="./carnet-histoires.js"></script>
@@ -2277,6 +2278,7 @@
     </div>
   </footer>
 
+  <sc-if value="{{ cnVx.on }}" hint-placeholder-val="{{ false }}"><div aria-hidden="true" style="flex:none;height:72px"></div></sc-if>
   <sc-if value="{{ cnNavOn }}" hint-placeholder-val="{{ false }}">
     <div aria-hidden="true" style="flex:none;height:calc(72px + env(safe-area-inset-bottom))"></div>
     <nav data-screen-label="Navigation du bas" aria-label="Navigation principale" style="position:fixed;left:0;right:0;bottom:0;z-index:40;box-sizing:border-box;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);background:var(--hdr);backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8);border-top:1px solid var(--line-soft)">
@@ -2293,6 +2295,20 @@
     </nav>
   </sc-if>
   <button sc-camel-on-click="{{ cnBtt.go }}" aria-label="Revenir en haut" tabindex="{{ cnBtt.tab }}" style="position:fixed;z-index:39;right:calc(16px + env(safe-area-inset-right));bottom:{{ cnBtt.b }};width:44px;height:44px;border-radius:22px;border:0;background:var(--surface);color:var(--ink);box-shadow:0 0 0 0.5px var(--line),0 10px 28px -6px var(--sh-md);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;opacity:{{ cnBtt.op }};transform:{{ cnBtt.tf }};pointer-events:{{ cnBtt.pe }};transition:opacity 0.22s ease,transform 0.22s cubic-bezier(0.2,0.8,0.2,1),bottom 0.22s ease"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:22px;font-variation-settings:'wght' 500,'opsz' 24">arrow_upward</span></button>
+  <sc-if value="{{ cnVx.on }}" hint-placeholder-val="{{ false }}">
+  <div role="region" aria-label="Lecture à voix haute" data-screen-label="Lecteur vocal" style="position:fixed;z-index:{{ cnVx.z }};left:calc(12px + env(safe-area-inset-left));right:calc(12px + env(safe-area-inset-right));bottom:{{ cnVx.b }};max-width:560px;margin:0 auto;box-sizing:border-box;height:60px;padding:0 4px 0 8px;display:flex;align-items:center;gap:2px;border-radius:30px;background:var(--surface);box-shadow:0 0 0 0.5px var(--line),0 14px 34px -10px var(--sh-lg);overflow:hidden;animation:cnRise 0.24s cubic-bezier(0.2,0.8,0.2,1);font-family:var(--ui);transition:bottom 0.22s ease">
+    <button sc-camel-on-click="{{ cnVx.toggle }}" aria-label="{{ cnVx.aria }}" style="flex:none;width:44px;height:44px;border:0;border-radius:22px;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;transition:transform 0.15s ease" style-active="transform:scale(0.9)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:26px;font-variation-settings:'wght' 500,'FILL' 1,'opsz' 24">{{ cnVx.icon }}</span></button>
+    <button sc-camel-on-click="{{ cnVx.open }}" aria-label="{{ cnVx.openA }}" style="flex:1;min-width:0;height:48px;border:0;background:transparent;padding:0 6px 0 8px;display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:3px;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink)">
+      <span style="font-size:14px;line-height:1.2;font-weight:600;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ cnVx.title }}</span>
+      <span style="font-size:12px;line-height:1.2;color:var(--t4);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums">{{ cnVx.sub }}</span>
+    </button>
+    <button sc-camel-on-click="{{ cnVx.prev }}" aria-label="Paragraphe précédent" style="flex:none;width:40px;height:44px;border:0;border-radius:22px;background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer" style-active="opacity:0.5"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:24px;font-variation-settings:'wght' 500,'FILL' 1,'opsz' 24">skip_previous</span></button>
+    <button sc-camel-on-click="{{ cnVx.next }}" aria-label="Paragraphe suivant" style="flex:none;width:40px;height:44px;border:0;border-radius:22px;background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer" style-active="opacity:0.5"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:24px;font-variation-settings:'wght' 500,'FILL' 1,'opsz' 24">skip_next</span></button>
+    <button sc-camel-on-click="{{ cnVx.rateGo }}" aria-label="{{ cnVx.rateA }}" style="flex:none;width:40px;height:44px;border:0;border-radius:22px;background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;min-width:44px;width:auto;padding:0 4px;font-family:inherit;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums" style-active="opacity:0.5">{{ cnVx.rate }}</button>
+    <button sc-camel-on-click="{{ cnVx.close }}" aria-label="Arrêter la lecture" style="flex:none;width:40px;height:44px;border:0;border-radius:22px;background:transparent;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;color:var(--t4)" style-active="opacity:0.5"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:22px;font-variation-settings:'wght' 500,'FILL' 1,'opsz' 24">close</span></button>
+    <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--line-soft)"><div style="height:100%;width:{{ cnVx.pct }};background:var(--acc);transition:width 0.3s ease"></div></div>
+  </div>
+  </sc-if>
   <div role="status" aria-live="polite" style="position:fixed;z-index:45;left:50%;bottom:{{ cnTs.b }};transform:translate(-50%,{{ cnTs.y }});opacity:{{ cnTs.op }};pointer-events:{{ cnTs.pe }};transition:opacity 0.22s ease,transform 0.24s cubic-bezier(0.2,0.8,0.2,1);display:flex;align-items:center;gap:10px;height:48px;padding:0 {{ cnTs.pr }} 0 14px;max-width:calc(100vw - 32px);box-sizing:border-box;border-radius:24px;background:var(--ink);color:var(--bg);box-shadow:0 16px 36px -14px var(--sh-lg);font-family:var(--ui);font-size:14px;font-weight:600;letter-spacing:-0.01em;white-space:nowrap">
     <span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';flex:none;font-size:20px;font-variation-settings:'wght' 500,'FILL' 1,'opsz' 20">{{ cnTs.icon }}</span>
     <span style="min-width:0;overflow:hidden;text-overflow:ellipsis">{{ cnTs.t }}<span style="font-weight:400;opacity:0.72">{{ cnTs.sub }}</span></span>
@@ -2505,16 +2521,16 @@
           <div style="display:flex;flex-direction:column;gap:10px">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
               <span style="font-family:'Inter',system-ui,sans-serif;font-size:10.5px;letter-spacing:0.5px;color:var(--t6);border:1px {{ rd.labelBorder }} var(--line-4);border-radius:9px;padding:2px 8px">{{ rd.contentLabel }}</span>
-              <button sc-camel-on-click="{{ rd.sumGo }}" disabled="{{ rd.sumBusy }}" style="height:34px;padding:0 14px 0 12px;border-radius:999px;border:1px solid var(--ink);background:{{ rd.sumBg }};color:{{ rd.sumFg }};font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:7px;transition:transform 0.35s cubic-bezier(0.34,1.36,0.64,1)" style-active="transform:scale(0.95)"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 4h10M3 8h7M3 12h4"></path></svg>{{ rd.sumLabel }}</button>
+              <div style="display:flex;gap:8px;flex-wrap:wrap"><button sc-camel-on-click="{{ rd.vxGo }}" disabled="{{ rd.vxDis }}" aria-label="{{ rd.vxAria }}" style="height:34px;padding:0 14px 0 10px;border-radius:999px;border:1px solid var(--ink);background:{{ rd.vxBg }};color:{{ rd.vxFg }};opacity:{{ rd.vxOp }};font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;transition:transform 0.35s cubic-bezier(0.34,1.36,0.64,1)" style-active="transform:scale(0.95)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:18px;font-variation-settings:'wght' 500,'FILL' 1,'opsz' 20">{{ rd.vxI }}</span>{{ rd.vxL }}</button><button sc-camel-on-click="{{ rd.sumGo }}" disabled="{{ rd.sumBusy }}" style="height:34px;padding:0 14px 0 12px;border-radius:999px;border:1px solid var(--ink);background:{{ rd.sumBg }};color:{{ rd.sumFg }};font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:7px;transition:transform 0.35s cubic-bezier(0.34,1.36,0.64,1)" style-active="transform:scale(0.95)"><svg width="14" height="14" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 4h10M3 8h7M3 12h4"></path></svg>{{ rd.sumLabel }}</button></div>
             </div>
             <sc-if value="{{ rd.sumShow }}">
               <div style="max-width:640px;background:var(--panel);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
-                  <span style="font-family:'Inter',system-ui,sans-serif;font-size:10.5px;letter-spacing:0.5px;color:var(--acc)">RÉSUMÉ</span>
+                  <span style="flex:1;font-family:'Inter',system-ui,sans-serif;font-size:10.5px;letter-spacing:0.5px;color:var(--acc)">RÉSUMÉ</span><sc-if value="{{ rd.sumCanVx }}"><button sc-camel-on-click="{{ rd.sumVx }}" aria-label="{{ rd.sumVxA }}" style="flex:none;height:28px;padding:0 10px 0 7px;border-radius:14px;border:0;background:var(--surface);color:var(--ink);font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:4px"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:16px;font-variation-settings:'wght' 500,'FILL' 1,'opsz' 20">{{ rd.sumVxI }}</span>{{ rd.sumVxL }}</button></sc-if>
                   <button sc-camel-on-click="{{ rd.sumClose }}" aria-label="Masquer le résumé" style="width:26px;height:26px;border-radius:13px;border:0;background:var(--surface);cursor:pointer;font-size:14px;line-height:1">×</button>
                 </div>
                 <sc-if value="{{ rd.sumLoading }}"><div style="display:flex;align-items:center;gap:10px;font-size:14px;color:var(--t4)"><span style="width:14px;height:14px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--ink);animation:carnetSpin 0.8s linear infinite"></span>{{ rd.sumWait }}</div></sc-if>
-                <sc-for list="{{ rd.sumPoints }}" as="p"><div style="display:flex;gap:10px;font-size:15.5px;line-height:1.55;text-wrap:pretty"><span style="flex:none;color:var(--acc);font-weight:600">—</span><span>{{ p.t }}</span></div></sc-for>
+                <sc-for list="{{ rd.sumPoints }}" as="p"><div data-vx="{{ p.vk }}" style="display:flex;gap:10px;font-size:15.5px;line-height:1.55;text-wrap:pretty;background:{{ p.hl }};box-shadow:0 0 0 8px {{ p.hl }};border-radius:6px;transition:background-color 0.3s ease,box-shadow 0.3s ease;"><span style="flex:none;color:var(--acc);font-weight:600">—</span><span>{{ p.t }}</span></div></sc-for>
                 <sc-if value="{{ rd.sumErr }}"><div style="font-size:14px;color:var(--err)">{{ rd.sumErrMsg }}</div></sc-if>
                 <sc-if value="{{ rd.sumNote }}"><div style="font-size:12px;color:var(--t4)">{{ rd.sumNoteTxt }}</div></sc-if>
               </div>
@@ -2522,10 +2538,10 @@
             <sc-if value="{{ rd.showFull }}">
               <div style="min-width:0;display:flex;flex-direction:column;gap:18px;max-width:640px;font-family:{{ rm.ff }};overflow-wrap:anywhere">
                 <sc-for list="{{ rd.blocks }}" as="b" hint-placeholder-count="6">
-                  <sc-if value="{{ b.isP }}"><p style="margin:0;font-size:{{ rm.pSize }};line-height:1.6;letter-spacing:-0.005em;color:var(--fx-body,var(--t2));text-wrap:pretty">{{ b.t }}</p></sc-if>
-                  <sc-if value="{{ b.isH }}"><h3 style="margin:10px 0 0;font-size:{{ rm.hSize }};line-height:1.3;font-weight:600;letter-spacing:-0.2px;text-wrap:balance">{{ b.t }}</h3></sc-if>
-                  <sc-if value="{{ b.isQ }}"><blockquote style="margin:4px 0;padding:2px 0 2px 18px;border-left:2px solid var(--ink);font-size:{{ rm.qSize }};line-height:1.55;font-style:italic;color:var(--t2);text-wrap:pretty;font-weight:600">{{ b.t }}</blockquote></sc-if>
-                  <sc-if value="{{ b.isLi }}"><div style="display:flex;gap:12px;font-size:{{ rm.pSize }};line-height:1.6;color:var(--fx-body,var(--t2));text-wrap:pretty"><span style="flex:none;color:var(--ink)">•</span><span>{{ b.t }}</span></div></sc-if>
+                  <sc-if value="{{ b.isP }}"><p data-vx="{{ b.vk }}" style="background:{{ b.hl }};box-shadow:0 0 0 8px {{ b.hl }};border-radius:6px;transition:background-color 0.3s ease,box-shadow 0.3s ease;margin:0;font-size:{{ rm.pSize }};line-height:1.6;letter-spacing:-0.005em;color:var(--fx-body,var(--t2));text-wrap:pretty">{{ b.t }}</p></sc-if>
+                  <sc-if value="{{ b.isH }}"><h3 data-vx="{{ b.vk }}" style="background:{{ b.hl }};box-shadow:0 0 0 8px {{ b.hl }};border-radius:6px;transition:background-color 0.3s ease,box-shadow 0.3s ease;margin:10px 0 0;font-size:{{ rm.hSize }};line-height:1.3;font-weight:600;letter-spacing:-0.2px;text-wrap:balance">{{ b.t }}</h3></sc-if>
+                  <sc-if value="{{ b.isQ }}"><blockquote data-vx="{{ b.vk }}" style="background:{{ b.hl }};box-shadow:0 0 0 8px {{ b.hl }};border-radius:6px;transition:background-color 0.3s ease,box-shadow 0.3s ease;margin:4px 0;padding:2px 0 2px 18px;border-left:2px solid var(--ink);font-size:{{ rm.qSize }};line-height:1.55;font-style:italic;color:var(--t2);text-wrap:pretty;font-weight:600">{{ b.t }}</blockquote></sc-if>
+                  <sc-if value="{{ b.isLi }}"><div data-vx="{{ b.vk }}" style="background:{{ b.hl }};box-shadow:0 0 0 8px {{ b.hl }};border-radius:6px;transition:background-color 0.3s ease,box-shadow 0.3s ease;display:flex;gap:12px;font-size:{{ rm.pSize }};line-height:1.6;color:var(--fx-body,var(--t2));text-wrap:pretty"><span style="flex:none;color:var(--ink)">•</span><span>{{ b.t }}</span></div></sc-if>
                 </sc-for>
               </div>
             </sc-if>
@@ -2704,6 +2720,25 @@
                   <span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';position:absolute;right:0;pointer-events:none;font-size:18px;color:var(--t4)">unfold_more</span>
                 </span>
               </label>
+              <sc-if value="{{ cnPf.vxOk }}">
+              <label style="border-top:1px solid var(--line-soft);min-height:56px;padding:0 14px;display:flex;align-items:center;gap:12px;cursor:pointer">
+                <span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';flex:none;width:24px;font-size:22px;color:var(--t4);font-variation-settings:'wght' 400,'FILL' 1,'opsz' 24">record_voice_over</span>
+                <span style="flex:1;min-width:0;font-size:16px">Voix de lecture</span>
+                <span style="position:relative;flex:none;display:flex;align-items:center;min-width:0">
+                  <select value="{{ cnPf.vxVoice }}" sc-camel-on-change="{{ cnPf.vxSetVoice }}" aria-label="Voix de lecture" style="height:44px;max-width:170px;padding:0 24px 0 8px;border:0;border-radius:10px;background:transparent;color:var(--t3);font-family:inherit;font-size:16px;text-align:right;text-align-last:right;text-overflow:ellipsis;-webkit-appearance:none;appearance:none;cursor:pointer">
+                    <sc-for list="{{ cnPf.vxVoices }}" as="o" hint-placeholder-count="0"><option value="{{ o.v }}">{{ o.label }}</option></sc-for>
+                  </select>
+                  <span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';position:absolute;right:0;pointer-events:none;font-size:18px;color:var(--t4)">unfold_more</span>
+                </span>
+              </label>
+              <div style="border-top:1px solid var(--line-soft);padding:14px;display:flex;flex-direction:column;gap:12px">
+                <span style="display:flex;align-items:center;gap:12px;font-size:16px"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';flex:none;width:24px;font-size:22px;color:var(--t4);font-variation-settings:'wght' 400,'FILL' 1,'opsz' 24">speed</span><span style="flex:1;min-width:0">Vitesse de lecture</span><button sc-camel-on-click="{{ cnPf.vxTest }}" style="flex:none;height:36px;padding:0 14px;border:0;border-radius:999px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;background:var(--hov);color:var(--ink)">{{ cnPf.vxTestL }}</button></span>
+                <div role="radiogroup" aria-label="Vitesse de lecture" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:2px;border-radius:12px;background:var(--hov)">
+                  <sc-for list="{{ cnPf.vxRates }}" as="o" hint-placeholder-count="4"><button role="radio" aria-checked="{{ o.on }}" sc-camel-on-click="{{ o.pick }}" style="height:40px;border:0;border-radius:10px;background:{{ o.bg }};color:{{ o.fg }};font-family:inherit;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer;transition:background-color 0.2s ease,color 0.2s ease" style-active="transform:scale(0.97)">{{ o.label }}</button></sc-for>
+                </div>
+                <span style="font-size:12.5px;line-height:1.35;color:var(--t4);text-wrap:pretty">{{ cnPf.vxHint }}</span>
+              </div>
+              </sc-if>
               <label style="border-top:1px solid var(--line-soft);min-height:64px;padding:8px 14px;box-sizing:border-box;display:flex;align-items:center;gap:12px;cursor:pointer">
                 <span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';flex:none;width:24px;font-size:22px;color:var(--t4);font-variation-settings:'wght' 400,'FILL' 1,'opsz' 24">schedule</span>
                 <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px">Brief quotidien</span><span style="font-size:12.5px;line-height:1.3;color:var(--t4);text-wrap:pretty">Heure du brief · le rappel arrivera plus tard</span></span>
@@ -2763,7 +2798,7 @@
             </div>
             <ol style="list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column">
               <sc-for list="{{ cnBf.items }}" as="it" hint-placeholder-count="5">
-                <li style="display:grid;grid-template-columns:minmax(0,1fr) {{ cnBf.thW }};gap:14px;padding:16px 0;border-top:1px solid var(--line);opacity:{{ it.op }};transition:opacity 0.3s ease">
+                <li data-vx="{{ it.vk }}" style="display:grid;grid-template-columns:minmax(0,1fr) {{ cnBf.thW }};gap:14px;padding:16px 0;border-top:1px solid var(--line);opacity:{{ it.op }};transition:opacity 0.3s ease">
                   <button sc-camel-on-click="{{ it.open }}" style="min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:7px;border:0;background:transparent;padding:0;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink);transition:opacity 0.15s ease" style-active="opacity:0.55">
                     <span style="display:flex;align-items:center;gap:8px;min-width:0;font-size:12.5px;font-weight:600;color:var(--t3)"><span style="flex:none;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:{{ it.nBg }};color:{{ it.nFg }};font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;transition:background-color 0.2s ease">{{ it.num }}</span><span aria-hidden="true" style="flex:none;width:16px;height:16px;border-radius:4px;background:{{ it.logo }};box-shadow:0 0 0 0.5px var(--line)"></span><span style="min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ it.meta }}</span></span>
                     <span style="font-size:17px;line-height:1.18;font-weight:600;letter-spacing:-0.03em;text-wrap:pretty;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">{{ it.t }}</span>
@@ -2778,7 +2813,8 @@
             </ol>
           </div>
         </div>
-        <div style="flex:none;display:flex;padding:12px {{ cnBf.L.px }} calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line-soft);background:var(--bg)">
+        <div style="flex:none;display:flex;padding:12px {{ cnBf.L.px }} calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line-soft);background:var(--bg);gap:10px">
+          <sc-if value="{{ cnBf.vxOk }}"><button sc-camel-on-click="{{ cnBf.vxGo }}" aria-label="{{ cnBf.vxA }}" style="flex:none;width:50px;height:50px;border:0;border-radius:25px;background:{{ cnBf.vxBg }};color:{{ cnBf.vxFg }};display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;transition:transform 0.15s ease" style-active="transform:scale(0.94)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:24px;font-variation-settings:'wght' 500,'FILL' 1,'opsz' 24">{{ cnBf.vxI }}</span></button></sc-if>
           <button sc-camel-on-click="{{ cnBf.next }}" style="flex:1;height:50px;border:0;border-radius:25px;background:var(--ink);color:var(--bg);font-family:inherit;font-size:16px;font-weight:600;letter-spacing:-0.01em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform 0.15s ease" style-active="transform:scale(0.98)">{{ cnBf.nextL }}<span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:20px">arrow_forward</span></button>
         </div>
       </sc-if>
@@ -4300,8 +4336,8 @@ class Component extends DCLogic {
     if (!a || !E || !E.readArticle || !a.link) return;
     if (cur && !force && cur.status !== 'fail') return;
     this.setState(s => ({ full: { ...s.full, [id]: { status: 'loading' } } }));
-    E.readArticle(a.link, a.t).then(r => { this.setState(s => ({ full: { ...s.full, [id]: { status: 'ok', ...r } } })); const k = this.state.saved[id]; if (k === 'later' || k === 'saved') this.offPut(id, r); })
-      .catch(e => this.setState(s => ({ full: { ...s.full, [id]: { status: 'fail', err: (e && e.message) || 'Texte indisponible.' } } })));
+    E.readArticle(a.link, a.t).then(r => { this.setState(s => ({ full: { ...s.full, [id]: { status: 'ok', ...r } } }), () => this.vxGot(id)); const k = this.state.saved[id]; if (k === 'later' || k === 'saved') this.offPut(id, r); })
+      .catch(e => this.setState(s => ({ full: { ...s.full, [id]: { status: 'fail', err: (e && e.message) || 'Texte indisponible.' } } }), () => this.vxGot(id)));
   }
   rdRef = (el) => { this._rdEl = el;
     if (this._rdWS) { window.removeEventListener('scroll', this._rdWS); window.removeEventListener('resize', this._rdWS); this._rdWS = null; }
@@ -4661,6 +4697,69 @@ class Component extends DCLogic {
     const sub = !k ? 'Aucune clé sur cet appareil · nécessaire pour « Résumer »' : chk === 'busy' ? 'Vérification…' : chk === 'bad' ? 'Clé refusée par Groq · à remplacer' : 'Clé enregistrée sur cet appareil · …' + k.slice(-4);
     return { gqSub: sub, gqFg: !k ? 'var(--t4)' : chk === 'bad' ? '#C0392B' : 'var(--acc)', gqHas: !!k, gqBtn: k ? 'Changer' : 'Ajouter', gqSet: () => this.cnGroqSet(), gqDel: () => this.cnGroqDel() };
   }
+  /* Lecture à voix haute (carnet-voix.js) : article, résumé, brief du jour. Préférences : clé `carnet-tts-v1`. */
+  vxOn() { return window.CarnetVoix && CarnetVoix.ok() ? CarnetVoix : null; }
+  vxState() { const V = this.vxOn(); if (!V) return { on: false }; if (!this._vxSub) this._vxSub = V.sub(() => { this.forceUpdate(); this.vxFollow(); }); return V.state(); }
+  vxEnd(t) { t = String(t || '').trim(); return !t || /[.!?…:]$/.test(t) ? t : t + '.'; }
+  /* Segments d'un article : le titre, puis les blocs affichés (mêmes index que data-vx) ou, à défaut, l'extrait du flux. */
+  vxArtBody(id) {
+    const st = this.state, a = AM[id], F = st.full[id], segs = [];
+    if (F && F.status === 'ok' && st.rm.on) (st.rdOrig && F.blocks0 ? F.blocks0 : F.blocks).filter(b => !(b.k === 'img' && b.src === a.img)).forEach((b, i) => { if (b.k !== 'img' && b.t) segs.push({ t: this.vxEnd(b.t), key: 'b' + i }); });
+    else { const x = String((st.rdOrig && a.d0) || (a.body && a.body.length > String(a.d || '').length ? a.body : a.d) || '').replace(/<[^>]+>/g, ' ').trim(); if (x) segs.push({ t: x, key: 'x' }); }
+    return segs;
+  }
+  vxArt(id) {
+    const V = this.vxOn(), st = this.state, a = AM[id]; if (!V || !a) return;
+    const F = st.full[id], wait = st.rm.on && (F ? F.status === 'loading' : !!a.link), title = { t: this.vxEnd(st.rdOrig && a.t0 ? a.t0 : a.t), key: 't' };
+    // Texte complet pas encore là : on lit le titre tout de suite (le premier son doit partir du geste, sur iOS) et la suite s'ajoute à son arrivée.
+    this._vxPend = wait ? id : null;
+    V.play({ id, kind: 'art', title: a.t, hold: wait, segs: wait ? [title] : [title, ...this.vxArtBody(id)] });
+  }
+  vxGot(id) { if (this._vxPend !== id) return; this._vxPend = null; const V = this.vxOn(); if (V) V.extend(id, 'art', this.vxArtBody(id), true); }
+  vxSum(id) {
+    const V = this.vxOn(), S = this.state.sum[id], a = AM[id]; if (!V || !a || !S || S.status !== 'ok') return;
+    V.play({ id, kind: 'sum', title: a.t, lang: 'fr', segs: [{ t: 'Résumé. ' + this.vxEnd(a.t), key: 'st' }, ...S.points.map((t, i) => ({ t: this.vxEnd(t), key: 's' + i, lang: 'fr' }))] });
+  }
+  vxBrief(ids) {
+    const V = this.vxOn(), st = this.state; if (!V || !ids || !ids.length) return;
+    const segs = [{ t: 'Brief du jour. ' + ids.length + ' sujets.', key: 'bi', lang: 'fr' }];
+    ids.forEach((id, i) => { const a = AM[id]; if (!a) return; const S = st.sum[id];
+      let d = S && S.status === 'ok' ? S.points.map(p => this.vxEnd(p)).join(' ') : String(a.d || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      if (d.length > 600) d = d.slice(0, 600).replace(/[^.!?…]*$/, '') || d.slice(0, 600);
+      segs.push({ t: 'Sujet ' + (i + 1) + ', ' + this.sname(a.s) + '. ' + this.vxEnd(a.t) + ' ' + this.vxEnd(d), key: 'f' + id }); });
+    V.play({ id: 'brief', kind: 'bf', title: 'Brief du jour', segs });
+  }
+  vxFollow() {
+    requestAnimationFrame(() => { const V = this.vxOn(); if (!V) return; const S = V.state(); if (!S.on || !S.playing) return;
+      if (S.kind !== 'bf' && this.state.reader !== S.id) return; if (S.kind === 'bf' && !this.state.cnBf) return;
+      const k = S.kind + '|' + S.id + '|' + S.key; if (k === this._vxLastK) return; this._vxLastK = k;
+      const el = document.querySelector('[data-vx="' + S.key + '"]'); if (!el) return;
+      const r = el.getBoundingClientRect(), vh = window.innerHeight || 800;
+      if (r.top < 90 || r.bottom > vh - 150) { try { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { el.scrollIntoView(); } } });
+  }
+  vxFmt(r) { return String(r).replace('.', ',') + '×'; }
+  vxVals(navOn, mob) {
+    const V = this.vxOn(), S = this.vxState(); if (!V || !S.on || S.kind === 'test') return { on: false }; // l'essai se pilote depuis le Profil
+    const st = this.state, KL = { art: 'Article', sum: 'Résumé', bf: 'Brief du jour', test: 'Essai de la voix' }, RT = [1, 1.2, 1.5, 0.8], r = V.rate();
+    const b = st.cnBf && mob ? 'calc(74px + env(safe-area-inset-bottom) + 8px)' : navOn ? 'calc(56px + env(safe-area-inset-bottom) + 10px)' : mob ? 'calc(env(safe-area-inset-bottom) + 12px)' : '24px';
+    const there = S.kind === 'bf' ? !!st.cnBf : st.reader === S.id, fa = S.kind === 'bf' && /^f/.test(S.key || '') ? AM[S.key.slice(1)] : null;
+    return { on: true, z: (st.cnBf || st.cnPf) && !mob ? 44 : 85, b, title: fa ? fa.t : S.title, sub: (KL[S.kind] || 'Lecture') + ' · ' + (S.waiting ? 'chargement du texte…' : (S.i + 1) + ' / ' + S.n) + (S.playing ? '' : ' · en pause'),
+      icon: S.playing ? 'pause' : 'play_arrow', aria: S.playing ? 'Pause' : 'Lecture', pct: Math.round((S.i + 1) / Math.max(1, S.n) * 100) + '%',
+      rate: this.vxFmt(r), rateA: 'Vitesse ' + this.vxFmt(r) + ', changer', openA: there ? S.title : 'Ouvrir : ' + S.title,
+      toggle: () => V.toggle(), prev: () => V.prev(), next: () => V.next(), close: () => V.stop(),
+      rateGo: () => { const i = RT.indexOf(r); V.setRate(RT[(i + 1) % RT.length]); },
+      open: () => { if (there) return; if (S.kind === 'bf') this.setState({ cnBf: true, cnBfList: true, cnBfEnd: false, cnPf: false }); else if (AM[S.id]) this.openArticle(S.id); } };
+  }
+  vxPfVals(seg) {
+    const V = this.vxOn(); if (!V) return { vxOk: false };
+    const vs = V.voices('fr'), cur = V.voice(), r = V.rate(), S = V.state(), testing = S.on && S.kind === 'test' && S.playing;
+    const good = vs.some(v => v.q);
+    return { vxOk: true, vxVoice: vs.some(v => v.uri === cur) ? cur : '', vxVoices: [{ v: '', label: 'Automatique' }, ...vs.map(v => ({ v: v.uri, label: v.label }))],
+      vxSetVoice: (e) => V.setVoice(e.target.value),
+      vxRates: [0.8, 1, 1.2, 1.5].map(x => ({ label: this.vxFmt(x), ...seg(Math.abs(r - x) < 0.01), pick: () => V.setRate(x) })),
+      vxTestL: testing ? 'Arrêter' : 'Essayer', vxTest: () => { if (testing) { V.stop(); return; } V.play({ id: 'test', kind: 'test', title: 'Essai de la voix', lang: 'fr', segs: [{ t: 'Bonjour ! Voici la voix que Carnet utilisera pour lire vos articles, vos résumés et le brief du jour.', key: 'x', lang: 'fr' }] }); },
+      vxHint: !vs.length ? 'Aucune voix française trouvée sur cet appareil : la voix par défaut sera utilisée.' : good ? 'Une voix de qualité est installée. La lecture se met en pause si l’écran se verrouille.' : 'Pour une voix plus naturelle : Réglages › Accessibilité › Contenu énoncé › Voix › Français, puis télécharge une voix « améliorée ». La lecture se met en pause si l’écran se verrouille.' };
+  }
   cnMainRef = (el) => { this._cnMain = el; };
   cnRailRef = (el) => { this._cnRail = el; };
   cnRailSRef = (el) => { this._cnRailS = el; };
@@ -4798,19 +4897,22 @@ class Component extends DCLogic {
     if (!st.cnBf) return { on: false, ...base };
     const now = new Date(), hr = now.getHours(), mo = hr < 12 ? 'ce matin' : hr < 18 ? 'cet après-midi' : 'ce soir', NW = ['Aucun', 'Un', 'Deux', 'Trois', 'Quatre', 'Cinq', 'Six', 'Sept', 'Huit'];
     const showEnd = !st.cnBfList && (done || (!!st.cnBfEnd && !!this._cnDemo)), og = this.og || {};
+    const VS = this.vxState(), vxB = VS.on && VS.kind === 'bf', vxCur = (id) => vxB && VS.key === 'f' + id;
     const items = ids.map((id, i) => { const a = AM[id], r = !!st.read[id], sv = !!st.saved[id], img = a.img || og[id] || '', ty = this.tyBg(a);
       const dd = String(a.d || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(), d = dd.length > 170 ? dd.slice(0, 168).replace(/\s+\S*$/, '') + '…' : dd;
       const tm = a.noTime ? '' : (() => { const q = new Date(Date.now() - a.h * 3.6e6); return q.getHours() + ' h ' + String(q.getMinutes()).padStart(2, '0'); })();
-      return { num: r ? '✓' : String(i + 1), nBg: r ? 'var(--acc)' : 'var(--hov)', nFg: r ? 'var(--bg)' : 'var(--t3)', logo: this.lbg(st.srcs[a.s]), meta: [this.sname(a.s), tm].filter(Boolean).join(' · '), t: a.t, d, hasD: !!d,
+      return { vk: 'f' + id, num: vxCur(id) ? '♪' : r ? '✓' : String(i + 1), nBg: vxCur(id) ? 'var(--ink)' : r ? 'var(--acc)' : 'var(--hov)', nFg: vxCur(id) || r ? 'var(--bg)' : 'var(--t3)', logo: this.lbg(st.srcs[a.s]), meta: [this.sname(a.s), tm].filter(Boolean).join(' · '), t: a.t, d, hasD: !!d,
         th: img ? 'center / cover no-repeat url("' + String(img).replace(/"/g, '%22') + '"), var(--panel)' : ty, thFg: this.tyInk(ty).tyFg, ini: img ? '' : (this.sname(a.s) || '?').trim().charAt(0).toUpperCase(), op: r ? 0.55 : 1,
         svOn: String(sv), svL: sv ? 'Retirer des sauvegardes' : 'Sauvegarder', svFg: sv ? 'var(--acc)' : 'var(--t4)', svFv: sv ? "'wght' 500,'FILL' 1,'opsz' 24" : "'wght' 400,'FILL' 0,'opsz' 24",
-        open: () => this.cnOpenFrom('bf', id, ids), save: () => this.toggleSave(id) }; });
+        open: () => this.cnOpenFrom('bf', id, ids), save: () => this.toggleSave(id), ...(vxCur(id) ? { op: 1 } : {}) }; });
     const DL = ['D', 'L', 'M', 'M', 'J', 'V', 'S'], bh = String(P.briefH || '07:30').split(':');
     const week = x.week.map(w => ({ l: DL[w.d.getDay()], bg: w.on ? 'var(--acc)' : 'var(--line-soft)', sh: w.today && !w.on ? 'inset 0 0 0 1.5px var(--acc)' : 'none', ic: w.on ? 'check' : '', lf: w.today ? 'var(--ink)' : 'var(--t4)', w: w.today ? 700 : 500 }));
     return { on: true, ...base, L: this.cnL('bf', mob), close: () => this.cnClose('bf'), kick: ('Brief du jour · ' + CN_JR[now.getDay()] + ' ' + now.getDate() + ' ' + CN_MO[now.getMonth()]).toUpperCase(),
       title: (NW[n] || String(n)) + ' article' + (n > 1 ? 's' : '') + ' pour ' + mo, count: rd + '/' + n + ' lus', eta: left ? '≈ ' + Math.max(1, Math.round(left * 0.75)) + ' min de lecture' : 'Tout est lu',
       segs: ids.map(id => ({ bg: st.read[id] ? 'var(--acc)' : 'var(--line)' })), cols: String(Math.max(1, n)), items, thW: mob ? '72px' : '96px',
       list: !showEnd && n > 0, empty: !showEnd && n === 0, end: showEnd,
+      vxOk: !!this.vxOn(), vxI: vxB ? (VS.playing ? 'pause' : 'play_arrow') : 'headphones', vxA: vxB ? (VS.playing ? 'Mettre le brief en pause' : 'Reprendre l’écoute du brief') : 'Écouter le brief', vxBg: vxB ? 'var(--ink)' : 'var(--hov)', vxFg: vxB ? 'var(--bg)' : 'var(--ink)',
+      vxGo: () => { if (vxB) CarnetVoix.toggle(); else this.vxBrief(ids); },
       next: () => { if (nextI >= 0) this.cnOpenFrom('bf', ids[nextI], ids); else this.setState({ cnBfList: false, cnBfEnd: true }); },
       nextL: nextI < 0 ? 'Voir le bilan' : rd === 0 ? 'Commencer la lecture' : 'Continuer · ' + (nextI + 1) + '/' + n,
       streak: String(x.streak), streakL: x.streak > 1 ? 'jours de suite' : 'jour de suite', week, weekAria: 'Jours de lecture cette semaine : ' + x.week.filter(w => w.on).length + ' sur 7',
@@ -4852,7 +4954,7 @@ class Component extends DCLogic {
       topics, hasTopics: topics.length > 0, noTopics: !topics.length, srcs, hasSrcs: srcs.length > 0, noSrcs: !srcs.length, links, hist, histEmpty: ho && !hist.length,
       themes, sizes, sizeL: (SZ.find(z => z[0] === rs) || [0, 'Personnalisée'])[1], langs: LG.map(([v, label]) => ({ v, label })), lang,
       setLang: (e) => { const v = e.target.value; this.cnPSet({ lang: v }); if (window.CarnetTraduction && CarnetTraduction.setLang && CarnetTraduction.setLang(this.trLang())) { this.setState({ full: {} }); if (this.schedule) this.schedule(); } this.cnToast({ icon: 'translate', t: 'Traduction', sub: ' · ' + (LG.find(z => z[0] === v) || ['', 'Auto'])[1] }); },
-      briefH: P.briefH || '07:30', setBriefH: (e) => this.cnPSet({ briefH: e.target.value || '07:30' }), ...this.cnGroqVals(),
+      briefH: P.briefH || '07:30', setBriefH: (e) => this.cnPSet({ briefH: e.target.value || '07:30' }), ...this.cnGroqVals(), ...this.vxPfVals(seg),
       exportD: () => this.cnExport(), importD: (e) => this.cnImport(e), wipeAsk: !!st.cnPfWipe, wipeS: String(!!st.cnPfWipe), wipeT: () => this.setState(s => ({ cnPfWipe: !s.cnPfWipe })), wipeGo: () => this.cnWipe() };
   }
   cnTheme(k) { const sys = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light', v = k === 'auto' ? sys : k === 'sombre' ? 'dark' : 'light';
@@ -4866,7 +4968,8 @@ class Component extends DCLogic {
     const ini = nm ? nm.split(/\s+/).slice(0, 2).map(w => w.charAt(0).toUpperCase()).join('') : '';
     const bf = this.cnBfVals(mob, x, b), pf = st.cnPf ? this.cnPfVals(mob, x, nmRaw, ini) : { on: false }, px = (vw < 640 ? 16 : 22) + 'px';
     const flx = v.flx && v.flx.folders ? { ...v.flx, folders: v.flx.folders.map(c => { const on = c.on === 'true' || c.on === true; return { ...c, fw: on ? 600 : 500, pick: () => { c.pick(); this.cnRailJump(); } }; }) } : v.flx;
-    const navB = 'calc(56px + env(safe-area-inset-bottom) + 16px)', lowB = navOn ? navB : mob ? 'calc(env(safe-area-inset-bottom) + 20px)' : '28px';
+    const navB = 'calc(56px + env(safe-area-inset-bottom) + 16px)', lowB0 = navOn ? navB : mob ? 'calc(env(safe-area-inset-bottom) + 20px)' : '28px';
+    const vx = this.vxVals(navOn, mob), lowB = vx.on ? 'calc(' + lowB0 + ' + 68px)' : lowB0;
     const t = st.cnTs || {}, tsOn = !!(st.cnTs && st.cnTsOn), bttOn = !!st.cnTop && !reading && !st.cnBf && !st.cnPf && !onb && !st.sbSide;
     const vk = st.view === 'brief' || st.view === 'tout' ? 'flux' : st.view, cur = st.cnBf ? 'brief' : st.cnPf ? 'profil' : (st.eventId ? '' : vk);
     const cnTabs = [['flux', 'Flux', 'view_agenda'], ['brief', 'Brief', 'wb_sunny'], ['veilles', 'Veilles', 'radar'], ['memoire', 'Mémoire', 'bookmark'], ['profil', 'Profil', ini ? '' : 'account_circle']].map(([k, label, icon]) => { const on = cur === k, bd = k === 'brief' && bf.n > 0 && bf.left > 0;
@@ -4878,7 +4981,7 @@ class Component extends DCLogic {
       cnRail: { sh: st.cnRailStuck ? '0 1px 0 var(--line-soft),0 12px 18px -16px var(--sh-md)' : 'none', px, adding: !!st.cnRailAdd, notAdding: !st.cnRailAdd, nf: st.cnRailNf || '',
         setNf: (e) => this.setState({ cnRailNf: e.target.value }), start: () => this.setState({ cnRailAdd: true, cnRailNf: '' }, () => requestAnimationFrame(() => { const r = this._cnRail; if (r) r.scrollTo({ left: r.scrollWidth, behavior: 'smooth' }); })),
         key: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.cnRailAddGo(); } if (e.key === 'Escape') { e.stopPropagation(); this.setState({ cnRailAdd: false, cnRailNf: '' }); } }, blur: () => this.cnRailAddGo() },
-      cnRailRef: this.cnRailRef, cnRailSRef: this.cnRailSRef, cnNfRef: this.cnNfRef, cnRs: this.cnRsVals(), cnBf: bf, cnPf: pf, cnBfRef: this.cnBfRef, cnPfRef: this.cnPfRef };
+      cnRailRef: this.cnRailRef, cnRailSRef: this.cnRailSRef, cnNfRef: this.cnNfRef, cnRs: this.cnRsVals(), cnVx: vx, cnBf: bf, cnPf: pf, cnBfRef: this.cnBfRef, cnPfRef: this.cnPfRef };
   }
   renderVals() {
     METRO_V = this.props.metroPalette ?? 'Plan';
@@ -6050,7 +6153,11 @@ class Component extends DCLogic {
       const s = st.srcs[ra.s], e = this.evOf(ra), p = this.posOf(ra), sv = st.saved[ra.id];
       const rel = [...A.filter(b => b.id !== ra.id && e && this.evOf(b) === e).slice(0, 4).map(b => ({ b, why: 'même événement' })), ...(ra.sim || []).map(i => ({ b: AM[i], why: 'article proche' }))];
       const act = (label, on, go) => ({ label, go, bg: on ? INK : 'var(--surface)', fg: on ? 'var(--bg)' : INK, border: on ? INK : 'var(--line)' });
-      rd = { src: s.name, when: this.when(ra), t: st.rdOrig && ra.t0 ? ra.t0 : ra.t,
+      const VS = this.vxState(), vxMine = (k) => VS.on && VS.id === ra.id && VS.kind === k, vxHl = (key, k = 'art') => vxMine(k) && VS.key === key ? 'color-mix(in srgb, var(--acc) 13%, transparent)' : 'transparent';
+      const vxA = vxMine('art'), vxNo = !this.vxOn();
+      rd = { vxOk: !!this.vxOn(), vxL: vxA ? (VS.playing ? 'Pause' : 'Reprendre') : 'Écouter', vxI: vxA ? (VS.playing ? 'pause' : 'play_arrow') : 'headphones', vxAria: vxA ? (VS.playing ? 'Mettre la lecture en pause' : 'Reprendre la lecture') : 'Écouter l’article', vxBg: vxA ? INK : 'var(--surface)', vxFg: vxA ? 'var(--bg)' : INK, vxDis: vxNo, vxOp: vxNo ? 0.45 : 1,
+        vxGo: () => { if (vxMine('art')) CarnetVoix.toggle(); else this.vxArt(ra.id); },
+         src: s.name, when: this.when(ra), t: st.rdOrig && ra.t0 ? ra.t0 : ra.t,
         ...(() => { const F0 = st.full[ra.id] || {}, has = !!(ra.t0 || F0.blocks0), TR = window.CarnetTraduction;
           return { trHas: has, trLbl: has && TR ? (st.rdOrig ? 'Texte original' : TR.label(ra.lg || F0.lg) + (F0.status === 'ok' && !F0.blocks0 && TR.busyArt && TR.busyArt(ra.link) ? ' · traduction du texte…' : '')) : '', trBtn: st.rdOrig ? 'Voir la traduction' : 'Voir l’original', trGo: () => this.setState(s => ({ rdOrig: !s.rdOrig })) }; })(), from: st.rdFrom, external: !this.follows(ra), domain: window.CarnetEngine && ra.link ? CarnetEngine.domainOf(ra.link) : (s.domain || ''), link: ra.link || '#', orig: () => { const C = this.cp(); if (C) C.progress(ra.id, 1); },
         imgBg: this.bg(ra), imgLabel: ra.img ? '' : 'aucune image fournie par le flux', hasImg: !!ra.img, noImg: !ra.img, ...(() => { const dk = String((st.rdOrig && ra.d0 ? ra.d0 : ra.d) || '').replace(/\s+/g, ' ').trim(); const ok = dk.length > 30 && dk.slice(0, 40) !== String(ra.t || '').slice(0, 40); return { hasDek: ok, dek: ok ? (dk.length > 220 ? dk.slice(0, 217).replace(/\s+\S*$/, '') + '…' : dk) : '' }; })(), slogo: this.lbg(s), from: st.rdFrom || 'Retour',
@@ -6058,7 +6165,8 @@ class Component extends DCLogic {
           return { fullOk: F.status === 'ok', fullLoading: F.status === 'loading', fullFail: F.status === 'fail', labelBorder: F.status === 'ok' ? 'solid' : 'dashed',
             contentLabel: F.status === 'ok' ? 'ARTICLE COMPLET · ' + F.min + ' MIN DE LECTURE' : F.status === 'loading' ? 'EXTRAIT DU FLUX · CHARGEMENT DU TEXTE' : ra.noExcerpt ? 'AUCUN EXTRAIT DISPONIBLE' : 'EXTRAIT DU FLUX',
             ...(() => { const S = st.sum[ra.id], open = !!(S && S.open), ld = !!S && S.status === 'loading';
-              return { sumShow: open, sumLoading: open && ld, sumWait: S ? S.wait || '' : '', sumBusy: ld, sumPoints: open && S.status === 'ok' ? S.points.map(t => ({ t })) : [],
+              return { sumShow: open, sumLoading: open && ld, sumWait: S ? S.wait || '' : '', sumBusy: ld, sumPoints: open && S.status === 'ok' ? S.points.map((t, i) => ({ t, vk: 's' + i, hl: vxHl('s' + i, 'sum') })) : [],
+                sumCanVx: open && S.status === 'ok' && !!this.vxOn(), sumVxL: vxMine('sum') ? (VS.playing ? 'Pause' : 'Reprendre') : 'Écouter', sumVxI: vxMine('sum') ? (VS.playing ? 'pause' : 'play_arrow') : 'headphones', sumVxA: vxMine('sum') && VS.playing ? 'Mettre le résumé en pause' : 'Écouter le résumé', sumVx: () => { if (vxMine('sum')) CarnetVoix.toggle(); else this.vxSum(ra.id); },
                 sumErr: open && S.status === 'fail', sumErrMsg: S ? S.err || '' : '', sumNote: open && S.status === 'ok' && S.partial, sumNoteTxt: 'Résumé établi à partir de l’extrait du flux : le texte complet n’a pas pu être récupéré.',
                 sumLabel: ld ? 'Résumé…' : S && S.status === 'ok' ? (open ? 'Masquer le résumé' : 'Voir le résumé') : 'Résumer', sumBg: open ? INK : 'var(--surface)', sumFg: open ? 'var(--bg)' : INK,
                 sumGo: () => this.summarize(ra.id), sumClose: () => this.setState(s => ({ sum: { ...s.sum, [ra.id]: { ...s.sum[ra.id], open: false } } })) }; })(),
@@ -6067,7 +6175,7 @@ class Component extends DCLogic {
             failAct: st.rm.on ? () => this.loadFull(ra.id, true) : () => this.setRm({ on: true }), failActLabel: st.rm.on ? 'Réessayer' : 'Activer le mode lecture',
             ...(st.rm.on ? {} : { failMsg: 'Mode lecture désactivé : extrait du flux uniquement.', contentLabel: ra.noExcerpt ? 'AUCUN EXTRAIT DISPONIBLE' : 'EXTRAIT DU FLUX', labelBorder: 'dashed' }),
             minRead: F.status === 'ok' ? F.min : null,
-            blocks: F.status === 'ok' ? (st.rdOrig && F.blocks0 ? F.blocks0 : F.blocks).filter(b => !(b.k === 'img' && b.src === ra.img)).map(b => ({ t: b.t || '', isP: b.k === 'p', isH: b.k === 'h', isQ: b.k === 'q', isLi: b.k === 'li', isImg: b.k === 'img', bg: b.k === 'img' ? 'center / cover no-repeat url("' + String(b.src).replace(/"/g, '%22') + '"), var(--panel)' : '' })) : [] }; })(),
+            blocks: F.status === 'ok' ? (st.rdOrig && F.blocks0 ? F.blocks0 : F.blocks).filter(b => !(b.k === 'img' && b.src === ra.img)).map((b, i) => ({ vk: 'b' + i, hl: vxHl('b' + i), t: b.t || '', isP: b.k === 'p', isH: b.k === 'h', isQ: b.k === 'q', isLi: b.k === 'li', isImg: b.k === 'img', bg: b.k === 'img' ? 'center / cover no-repeat url("' + String(b.src).replace(/"/g, '%22') + '"), var(--panel)' : '' })) : [] }; })(),
         body: ra.noExcerpt ? "Ce flux ne transmet que le titre. Ouvrez l'article original pour le lire." : (() => { const b = ra.t0 && !st.rdOrig ? ra.d : st.rdOrig && ra.d0 && !(ra.body && ra.body.length > ra.d0.length) ? ra.d0 : ra.body && ra.body.length > ra.d.length ? ra.body : ra.d; return b.length > 1800 ? b.slice(0, 1800).replace(/\s\S*$/, '') + '…' : b; })(),
         actions: [act(sv === 'saved' ? '✓ Sauvegardé' : 'Sauvegarder', sv === 'saved', () => this.setSaved(ra.id, sv === 'saved' ? null : 'saved')),
           act(sv === 'later' ? '✓ À lire plus tard' : 'À lire plus tard', sv === 'later', () => this.setSaved(ra.id, sv === 'later' ? null : 'later')),

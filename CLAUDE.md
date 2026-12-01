@@ -20,10 +20,12 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   `class Component extends DCLogic`, environ 920 Ko).
 - `support.js` : moteur dc-runtime de Claude Design. Il charge React et Babel depuis unpkg et compile la page
   dans le navigateur, d'où un premier lancement lent.
+- `carnet-voix.js` : lecture à voix haute avec les voix de l'appareil (Web Speech API), `window.CarnetVoix`.
+  Voir « Lecture à voix haute » plus bas.
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v6`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v7`), sinon les téléphones
   gardent l'ancienne version.
 - `manifest.webmanifest`, `icons/` : installation.
 
@@ -55,6 +57,21 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   d'un bord à l'autre grâce à `border-image: conic-gradient(...) fill 0//0 100vmax` (pas de défilement horizontal,
   pas de `clip-path` qui couperait les menus). Le trait au-dessus de chaque tranche est retiré. L'ancienne `--band`
   (bleutée, #EEF4FA) sert encore à l'onboarding et à d'autres écrans.
+- **Le moteur exécute deux fois les scripts du `<helmet>`.** Un module qui garde un état ou des abonnés doit
+  vérifier qu'il n'existe pas déjà (`if (window.CarnetVoix) return;`), sinon l'interface reste abonnée à une
+  instance que plus rien ne pilote.
+- Lecture à voix haute (`carnet-voix.js` + méthodes `vx…` dans `index.html`) :
+  - Boutons « Écouter » : vue article (à côté de « Résumer »), en-tête du résumé, pied du Brief (casque).
+  - Mini-lecteur fixe (`cnVx`, `vxVals`) au-dessus des onglets : lecture/pause, paragraphe précédent/suivant,
+    vitesse, arrêt. Toucher le titre rouvre l'article ou le Brief. Le toast et le bouton « haut » remontent.
+  - Le paragraphe lu est surligné et suivi au défilement : attribut `data-vx` (`t`, `b<i>` = index des blocs
+    affichés, `s<i>` = points du résumé, `f<id>` = sujets du Brief), `vxFollow()`.
+  - Texte complet pas encore chargé : on lit le titre tout de suite (iOS exige que le premier son parte d'un
+    geste), la lecture attend (`hold`) et `loadFull` appelle `vxGot(id)` qui ajoute la suite (`CarnetVoix.extend`).
+  - Profil : voix (françaises, triées : premium > améliorée > standard, voix fantaisie en dernier), vitesse
+    (0,8× à 1,5×), « Essayer ». Clé `carnet-tts-v1` = `{ voice: voiceURI, rate }`, propre à chaque appareil.
+  - Limites iOS : la lecture s'arrête écran verrouillé ou app en arrière-plan ; le module se met alors en pause.
+    Pas de commandes sur l'écran verrouillé. Pour aller plus loin : voix neuronale (fichier audio) via un proxy.
 - Dans les tests en JS, `.click()` ne déclenche pas les boutons du moteur : cliquer avec l'outil `computer`.
 
 ## Tester en local
@@ -85,6 +102,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - v4 : ligne « Clé Groq » dans le Profil.
 - v6 : bandes de fond alternées entre les tranches du flux.
 - v5 : modèle Groq `openai/gpt-oss-120b`, l'ancien `llama-3.3-70b-versatile` n'existant plus.
+- v7 : lecture à voix haute (articles, résumés, Brief du jour), mini-lecteur, réglages voix et vitesse.
 
 ## Prochaines tâches (validées par l'utilisateur)
 
