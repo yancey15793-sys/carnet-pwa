@@ -93,9 +93,16 @@
   </section>
 
   <section class="card">
-    <div class="row" style="justify-content:space-between"><h2>Kokoro</h2><span class="tag">≈ 110 Mo · expérimental</span></div>
+    <div class="row" style="justify-content:space-between"><h2>Kokoro</h2><span class="tag">expérimental</span></div>
     <p class="note">Voix plus naturelle, mais modèle lourd : sur iPhone, la page peut se recharger toute seule faute de mémoire. Une seule voix française (Siwis, femme). La prononciation française est branchée à la main : signale-moi les mots mal dits.</p>
-    <div class="row"><button class="btn" id="kokoroGo">Écouter</button></div>
+    <div class="row">
+      <select id="kokoroDev" aria-label="Moteur de calcul Kokoro">
+        <option value="webgpu">Puce graphique (WebGPU) · ≈ 330 Mo</option>
+        <option value="wasm">Processeur · ≈ 110 Mo</option>
+      </select>
+      <button class="btn" id="kokoroGo">Écouter</button>
+    </div>
+    <p class="note" id="kokoroGpuNote"></p>
     <div class="prog" id="kokoroProg"><div></div></div>
     <p class="stat" id="kokoroStat"></p>
   </section>
@@ -222,19 +229,29 @@ $('piperGo').onclick = async () => {
 /* ---------- 3. Kokoro (voix française branchée à la main) ---------- */
 // kokoro-js ne propose que des voix anglaises et un phonétiseur anglais. On prend la phonétique française
 // d'espeak-ng (le phonétiseur de Piper) et on appelle le modèle avec la voix ff_siwis du dépôt officiel.
-let kokoro = null, piperPhon = null, idToPhon = null;
-async function frPhonemes(text) {
+let kokoro = null, kokoroDev = null, piperPhon = null, idToPhon = null, phonMod = null, phonCb = null;
+// Un seul module espeak-ng réutilisé d'une phrase à l'autre (le recréer à chaque phrase coûtait du temps) ;
+// s'il refuse un second appel, on en recrée un et on le note dans le journal.
+async function getPhonMod() {
   if (!piperPhon) piperPhon = (await import(PIPER_CHUNK)).createPiperPhonemize;
+  if (!phonMod) phonMod = await piperPhon({ print: (d) => { const f = phonCb; phonCb = null; if (f) f(d); }, printErr: (e) => log('espeak :', e), locateFile: (u) => u.endsWith('.wasm') ? PIPER_WASM + '.wasm' : u.endsWith('.data') ? PIPER_WASM + '.data' : u });
+  return phonMod;
+}
+function phonCall(m, text) {
+  return new Promise((res, rej) => {
+    const tm = setTimeout(() => { if (phonCb) { phonCb = null; rej(new Error('espeak sans réponse')); } }, 8000);
+    phonCb = (d) => { clearTimeout(tm); try { res(JSON.parse(d)); } catch (e) { rej(e); } };
+    try { m.callMain(['-l', 'fr', '--input', JSON.stringify([{ text }]), '--espeak_data', '/espeak-ng-data']); } catch (e) { clearTimeout(tm); phonCb = null; rej(e); }
+  });
+}
+async function frPhonemes(text) {
   if (!idToPhon) { // table phonème → numéro d'une voix Piper française, inversée, en secours si espeak ne renvoie que des numéros
     const cfg = await (await fetch(PIPER_HF + '/fr/fr_FR/siwis/medium/fr_FR-siwis-medium.onnx.json')).json();
     idToPhon = {}; for (const [ph, ids] of Object.entries(cfg.phoneme_id_map || {})) idToPhon[ids[0]] = ph;
   }
-  const out = await new Promise(async (res, rej) => {
-    try {
-      const m = await piperPhon({ print: (d) => res(JSON.parse(d)), printErr: (e) => log('espeak :', e), locateFile: (u) => u.endsWith('.wasm') ? PIPER_WASM + '.wasm' : u.endsWith('.data') ? PIPER_WASM + '.data' : u });
-      m.callMain(['-l', 'fr', '--input', JSON.stringify([{ text }]), '--espeak_data', '/espeak-ng-data']);
-    } catch (e) { rej(e); }
-  });
+  let out;
+  try { out = await phonCall(await getPhonMod(), text); }
+  catch (e) { log('espeak : module recréé (' + (e.message || e) + ')'); phonMod = null; out = await phonCall(await getPhonMod(), text); }
   let ph;
   if (Array.isArray(out.phonemes)) ph = out.phonemes.flat(Infinity).join('');
   else if (typeof out.phonemes === 'string') ph = out.phonemes;
@@ -242,25 +259,29 @@ async function frPhonemes(text) {
   // Mêmes retouches que kokoro-js applique à la sortie d'espeak-ng.
   return ph.replace(/-/g, '').replace(/([.!?])(?=\S)/g, '$1 ').replace(/ʲ/g, 'j').replace(/r/g, 'ɹ').replace(/x/g, 'k').replace(/ɬ/g, 'l').trim();
 }
-async function kokoroLoad() {
-  if (kokoro) return kokoro;
-  log('Kokoro : chargement de la bibliothèque');
+const hasGpu = !!navigator.gpu;
+if (!hasGpu) { $('kokoroDev').value = 'wasm'; $('kokoroDev').options[0].disabled = true; $('kokoroGpuNote').textContent = 'WebGPU n’est pas disponible sur cet appareil (iOS 26 ou plus requis) : seul le processeur est possible.'; }
+async function kokoroLoad(dev) {
+  if (kokoro && kokoroDev === dev) return kokoro;
+  kokoro = null; kokoroDev = null; // libère l'autre moteur avant d'en charger un nouveau
+  log('Kokoro : chargement (' + dev + ')');
   const { KokoroTTS } = await import(KOKORO_JS);
   const seen = {};
   kokoro = await KokoroTTS.from_pretrained(KOKORO_REPO, {
-    dtype: 'q8', device: 'wasm',
+    dtype: dev === 'webgpu' ? 'fp32' : 'q8', device: dev, // WebGPU : fp32, comme le recommande kokoro-js
     progress_callback: (p) => { if (p.status !== 'progress' || !p.total) return; seen[p.file] = p; const all = Object.values(seen), l = all.reduce((a, x) => a + x.loaded, 0), t = all.reduce((a, x) => a + x.total, 0); prog('kokoroProg', l / t); stat('kokoroStat', 'Téléchargement… ' + Math.round(l / 1048576) + ' / ' + Math.round(t / 1048576) + ' Mo'); }
   });
+  kokoroDev = dev;
   return kokoro;
 }
 $('kokoroGo').onclick = async () => {
   if (busy) return; busy = true; unlock(); $('kokoroGo').disabled = true;
   try {
     const a = performance.now(); stat('kokoroStat', 'Préparation…');
-    const tts = await kokoroLoad(); const b = performance.now(); prog('kokoroProg', null);
+    const dev = $('kokoroDev').value, tts = await kokoroLoad(dev); const b = performance.now(); prog('kokoroProg', null);
     if (b - a > 1500) log('Kokoro : prêt en ' + sec(b - a));
     // Kokoro est lent : chaque phrase est jouée dès qu'elle est prête, les suivantes s'enchaînent à la fin de la précédente.
-    const parts = sentences($('txt').value, 140); let total = 0, first = null;
+    const parts = sentences($('txt').value, 140); let total = 0, first = null, tPh = 0, tVx = 0;
     const queue = []; let playing = false, done = false, k = 0;
     const next = () => {
       const blob = queue.shift();
@@ -270,10 +291,10 @@ $('kokoroGo').onclick = async () => {
     player.onended = next;
     for (let i = 0; i < parts.length; i++) {
       stat('kokoroStat', 'Calcul de la voix… phrase ' + (i + 1) + ' / ' + parts.length);
-      const ph = await frPhonemes(parts[i]);
+      const p0 = performance.now(), ph = await frPhonemes(parts[i]), p1 = performance.now(); tPh += p1 - p0;
       if (!i) log('Kokoro phonèmes :', ph.slice(0, 160));
       const { input_ids } = tts.tokenizer(ph, { truncation: true });
-      const audio = await tts.generate_from_ids(input_ids, { voice: 'ff_siwis', speed: 1 });
+      const audio = await tts.generate_from_ids(input_ids, { voice: 'ff_siwis', speed: 1 }); tVx += performance.now() - p1;
       const rate = audio.sampling_rate || 24000, pad = new Float32Array(Math.round(rate * 0.15)), x = new Float32Array(audio.audio.length + pad.length);
       x.set(audio.audio); total += x.length / rate;
       if (first == null) { first = performance.now() - b; log('Kokoro : première phrase prête en ' + sec(first)); }
@@ -282,8 +303,9 @@ $('kokoroGo').onclick = async () => {
     }
     done = true; if (!playing) next();
     const c = performance.now();
-    stat('kokoroStat', 'Première phrase en ' + sec(first) + ' · tout calculé en ' + sec(c - b) + ' pour ' + sec(total * 1000) + ' d’audio (' + (total * 1000 / (c - b)).toFixed(1).replace('.', ',') + '× la vitesse de lecture).', 'ok');
-    log('Kokoro : calcul', sec(c - b), '· audio', sec(total * 1000));
+    const lbl = dev === 'webgpu' ? 'WebGPU' : 'Processeur';
+    stat('kokoroStat', lbl + ' · première phrase en ' + sec(first) + ' · tout calculé en ' + sec(c - b) + ' pour ' + sec(total * 1000) + ' d’audio (' + (total * 1000 / (c - b)).toFixed(1).replace('.', ',') + '× la vitesse de lecture) · dont prononciation ' + sec(tPh) + ', voix ' + sec(tVx) + '.', 'ok');
+    log('Kokoro', lbl, ': calcul', sec(c - b), '· audio', sec(total * 1000), '· prononciation', sec(tPh), '· voix', sec(tVx));
   } catch (e) { prog('kokoroProg', null); stat('kokoroStat', 'Échec : ' + (e && e.message || e), 'err'); log('Kokoro échec :', e && (e.stack || e.message) || String(e)); }
   finally { busy = false; $('kokoroGo').disabled = false; }
 };

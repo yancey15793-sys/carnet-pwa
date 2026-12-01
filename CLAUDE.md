@@ -25,7 +25,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v8`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v9`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -34,8 +34,9 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `essai-voix.html` : page d'essai autonome (hors app) qui compare la voix de l'iPhone, Piper
   (`@mintplex-labs/piper-tts-web`, voix fr_FR depuis Hugging Face, modèles dans l'OPFS) et Kokoro (`kokoro-js` +
   voix `ff_siwis` ; la phonétique française vient d'espeak-ng via le phonétiseur de Piper, car `kokoro-js` et
-  `phonemizer` ne gèrent que l'anglais). Le son passe par un `<audio>` (pas la synthèse de Safari). Mesures sur Mac
-  (un seul fil, pas de crossOriginIsolated) : Piper environ 5× plus rapide que la lecture, Kokoro 0,7×.
+  `phonemizer` ne gèrent que l'anglais). Le son passe par un `<audio>` (pas la synthèse de Safari). Mesures (un seul fil, pas de
+  crossOriginIsolated) : Piper environ 5× la vitesse de lecture sur Mac ; Kokoro sur processeur 0,7× sur Mac et
+  0,5× sur l'iPhone de l'utilisateur ; Kokoro en WebGPU (fp32, 310 Mo) 4,9× sur Mac. L'utilisateur a choisi Kokoro.
 - `manifest.webmanifest`, `icons/` : installation.
 
 ## Points du code à connaître (dans index.html)
@@ -112,6 +113,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - v6 : bandes de fond alternées entre les tranches du flux.
 - v5 : modèle Groq `openai/gpt-oss-120b`, l'ancien `llama-3.3-70b-versatile` n'existant plus.
 - v7 : lecture à voix haute (articles, résumés, Brief du jour), mini-lecteur, réglages voix et vitesse.
+- v9 : Kokoro en WebGPU sur la page d'essai, module espeak réutilisé entre les phrases.
 - v8 : page `essai-voix.html` (voix neuronales gratuites sur l'appareil) et correction de la navigation dans `sw.js`.
 
 ## Prochaines tâches (validées par l'utilisateur)
