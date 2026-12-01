@@ -24,12 +24,15 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   API) ou Kokoro (audio lu par un `<audio>`). Voir « Lecture à voix haute » plus bas.
 - `carnet-kokoro.js` (`window.CarnetKokoro`) : modèle Kokoro, file de calcul par priorité, audio gardé dans
   IndexedDB (base `carnet-voix`, magasins `clips` et `meta`, 300 Mo au plus, les plus anciens effacés).
-- `carnet-kokoro-worker.js` : worker de type module qui calcule la voix (kokoro-js, voix `ff_siwis`, phonétique
-  française d'espeak-ng via le phonétiseur de Piper). Bibliothèques et modèle viennent de jsDelivr et Hugging Face.
+- `carnet-kokoro-worker.js` : worker de type module qui calcule la voix Kokoro (kokoro-js, voix `ff_siwis`, q8, WASM).
+- `carnet-piper-worker.js` : worker du relais rapide Piper (voix `fr_FR-siwis-medium`, ONNX Runtime 1.18 importé
+  directement, modèle dans le cache `carnet-piper`). Environ 10× plus rapide que Kokoro.
+- `carnet-espeak.js` : module ES partagé par les deux workers (phonétique française d'espeak-ng via le phonétiseur
+  de Piper : `frIds` pour Piper, `frIpa` pour Kokoro, `wav`). Bibliothèques et modèles : jsDelivr et Hugging Face.
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v10`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v11`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -96,8 +99,16 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
       que lira `CarnetVoix` (`CarnetVoix.chunks`) : la clé de cache est le texte du morceau (`CarnetKokoro.keyOf`).
     - Repères : « Écouter · 40 % » ou « · prêt » (`vxReady`), pastille en % ou ✓ sur le casque du Brief, mini-lecteur
       « préparation de la voix… » quand un morceau n'est pas prêt.
+    - Relais Piper (v11) : un morceau pas encore préparé par Kokoro est calculé par Piper (`CarnetKokoro.quick`) et
+      lu tout de suite ; le suivant est calculé d'avance, et Kokoro saute ces deux morceaux pour prendre de l'avance.
+      Mini-lecteur « · voix rapide » pendant le relais. Les morceaux Piper restent en mémoire (40 au plus).
+    - Les deux voix sont calculées directement à la vitesse choisie (Kokoro `speed`, Piper `length_scale`) : la clé
+      de cache contient la vitesse (`k2|ff_siwis|r1.2|…`), changer de vitesse fait recalculer. Les clés `k1|` (v10)
+      sont effacées au démarrage.
     - Lecture par un `<audio>` déverrouillé dans le geste (silence joué tout de suite), pause en milieu de phrase,
-      vitesse appliquée sans relancer (`playbackRate`), Media Session pour l'écran verrouillé.
+      `playbackRate` = vitesse choisie ÷ vitesse de calcul du morceau, Media Session pour l'écran verrouillé.
+    - Le bouton « Télécharger » du Profil charge Kokoro et Piper (≈ 170 Mo) ; si Kokoro était déjà téléchargé,
+      Piper se télécharge seul à l'ouverture suivante (accord de l'utilisateur, 2026-12-01).
   - Repli : tant que le modèle n'est pas téléchargé, ou en cas d'erreur, la voix de l'appareil est utilisée.
 - Dans les tests en JS, `.click()` ne déclenche pas les boutons du moteur : cliquer avec l'outil `computer`.
 
@@ -130,6 +141,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - v6 : bandes de fond alternées entre les tranches du flux.
 - v5 : modèle Groq `openai/gpt-oss-120b`, l'ancien `llama-3.3-70b-versatile` n'existant plus.
 - v7 : lecture à voix haute (articles, résumés, Brief du jour), mini-lecteur, réglages voix et vitesse.
+- v11 : relais rapide Piper quand Kokoro n'est pas prêt ; voix calculées à la vitesse choisie.
 - v10 : Kokoro dans Carnet (worker, file par priorité, audio gardé sur l'appareil, préparation à l'avance,
   repères « prêt », réglages dans le Profil).
 - v9 : Kokoro en WebGPU sur la page d'essai, module espeak réutilisé entre les phrases.

@@ -4803,7 +4803,7 @@ class Component extends DCLogic {
     const st = this.state, KL = { art: 'Article', sum: 'Résumé', bf: 'Brief du jour', test: 'Essai de la voix' }, RT = [1, 1.2, 1.5, 0.8], r = V.rate();
     const b = st.cnBf && mob ? 'calc(74px + env(safe-area-inset-bottom) + 8px)' : navOn ? 'calc(56px + env(safe-area-inset-bottom) + 10px)' : mob ? 'calc(env(safe-area-inset-bottom) + 12px)' : '24px';
     const there = S.kind === 'bf' ? !!st.cnBf : st.reader === S.id, fa = S.kind === 'bf' && /^f/.test(S.key || '') ? AM[S.key.slice(1)] : null;
-    return { on: true, z: (st.cnBf || st.cnPf) && !mob ? 44 : 85, b, title: fa ? fa.t : S.title, sub: (KL[S.kind] || 'Lecture') + ' · ' + (S.waiting ? 'chargement du texte…' : S.preparing ? 'préparation de la voix…' : (S.i + 1) + ' / ' + S.n) + (S.playing ? '' : ' · en pause'),
+    return { on: true, z: (st.cnBf || st.cnPf) && !mob ? 44 : 85, b, title: fa ? fa.t : S.title, sub: (KL[S.kind] || 'Lecture') + ' · ' + (S.waiting ? 'chargement du texte…' : S.preparing ? 'préparation de la voix…' : (S.i + 1) + ' / ' + S.n + (S.relay ? ' · voix rapide' : '')) + (S.playing ? '' : ' · en pause'),
       icon: S.playing ? 'pause' : 'play_arrow', aria: S.playing ? 'Pause' : 'Lecture', pct: Math.round((S.i + 1) / Math.max(1, S.n) * 100) + '%',
       rate: this.vxFmt(r), rateA: 'Vitesse ' + this.vxFmt(r) + ', changer', openA: there ? S.title : 'Ouvrir : ' + S.title,
       toggle: () => V.toggle(), prev: () => V.prev(), next: () => V.next(), close: () => V.stop(),
@@ -4821,10 +4821,12 @@ class Component extends DCLogic {
       if (stt === 'loading') { kBar = true; kPct = Math.round(p * 100) + '%'; kStat = p > 0 && p < 1 ? 'Téléchargement de la voix… ' + Math.round(p * 100) + ' % (≈ 110 Mo)' : 'Chargement de la voix…'; }
       else if (stt === 'error') { kStat = 'Échec : ' + K.error() + '. La voix de l’iPhone prend le relais.'; kBtn = 'Réessayer'; kGo = () => K.download(); }
       else if (stt === 'ready' || K.downloaded()) {
-        const n = K.pending();
-        kStat = (stt === 'ready' ? 'Prête' : 'Téléchargée · se charge à l’ouverture') + (K.used() ? ' · ' + mo(K.used()) + ' d’audio préparé' : '') + (n ? ' · ' + n + ' morceau' + (n > 1 ? 'x' : '') + ' en préparation' : '');
+        const n = K.pending(), ps = K.quickStatus ? K.quickStatus() : 'absent', pp = K.quickProgress ? K.quickProgress() : 0;
+        const relay = ps === 'ready' ? ' · relais rapide prêt' : ps === 'loading' ? ' · relais rapide : ' + (pp > 0 && pp < 1 ? 'téléchargement ' + Math.round(pp * 100) + ' % (≈ 60 Mo)' : 'chargement…') : ps === 'error' ? ' · relais rapide indisponible' : '';
+        if (ps === 'loading' && pp > 0 && pp < 1) { kBar = true; kPct = Math.round(pp * 100) + '%'; }
+        kStat = (stt === 'ready' ? 'Prête' : 'Téléchargée · se charge à l’ouverture') + relay + (K.used() ? ' · ' + mo(K.used()) + ' d’audio préparé' : '') + (n ? ' · ' + n + ' morceau' + (n > 1 ? 'x' : '') + ' en préparation' : '');
         if (K.used()) { kBtn = 'Vider'; kAlt = true; kGo = () => { if (window.confirm('Effacer l’audio déjà préparé (' + mo(K.used()) + ') ? Il sera recalculé au besoin.')) K.clearAudio(); }; }
-      } else { kStat = 'Voix naturelle à télécharger une fois : ≈ 110 Mo, en Wi-Fi de préférence. En attendant, la voix de l’iPhone est utilisée.'; kBtn = 'Télécharger'; kGo = () => K.download(); }
+      } else { kStat = 'Voix naturelle et relais rapide à télécharger une fois : ≈ 170 Mo, en Wi-Fi de préférence. En attendant, la voix de l’iPhone est utilisée.'; kBtn = 'Télécharger'; kGo = () => K.download(); }
     }
     const kSample = 'Bonjour ! Voici la voix que Carnet utilisera pour lire vos articles, vos résumés et le brief du jour.';
     return { vxOk: true, vxIsK: isK, vxIsIos: !isK,
@@ -4834,7 +4836,7 @@ class Component extends DCLogic {
       vxSetVoice: (e) => V.setVoice(e.target.value),
       vxRates: [0.8, 1, 1.2, 1.5].map(x => ({ label: this.vxFmt(x), ...seg(Math.abs(r - x) < 0.01), pick: () => V.setRate(x) })),
       vxTestL: testing ? (S.preparing ? 'Préparation…' : 'Arrêter') : 'Essayer', vxTest: () => { if (testing) { V.stop(); return; } V.play({ id: 'test', kind: 'test', title: 'Essai de la voix', lang: 'fr', segs: [{ t: kSample, key: 'x', lang: 'fr' }] }); },
-      vxHint: isK ? 'Kokoro prépare l’audio à l’avance quand Carnet est ouvert : le brief du jour, l’article ouvert et son résumé, les articles « À lire plus tard ». Les boutons « Écouter » indiquent ce qui est prêt. La lecture continue écran verrouillé.'
+      vxHint: isK ? 'Kokoro prépare l’audio à l’avance quand Carnet est ouvert : le brief du jour, l’article ouvert et son résumé, les articles « À lire plus tard ». Ce qui n’est pas encore prêt est lu tout de suite par le relais rapide (Piper, même voix d’origine, un peu moins naturelle). La lecture continue écran verrouillé. Changer la vitesse fait recalculer l’audio préparé.'
         : !vs.length ? 'Aucune voix française trouvée sur cet appareil : la voix par défaut sera utilisée.' : good ? 'Une voix de qualité est installée. La lecture se met en pause si l’écran se verrouille.' : 'Pour une voix plus naturelle : Réglages › Accessibilité › Contenu énoncé › Voix › Français, puis télécharge une voix « améliorée ». La lecture se met en pause si l’écran se verrouille.' };
   }
   cnMainRef = (el) => { this._cnMain = el; };

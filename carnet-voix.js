@@ -120,20 +120,27 @@
     for (let i = Q.i; i < Q.segs.length; i++) { const c = chunksOf(i); for (let j = i === Q.i ? Q.j : 0; j < c.length; j++) out.push(c[j]); }
     return out;
   }
-  /* Kokoro : lit le morceau courant dès qu'il est prêt (le calcule en priorité sinon) et prépare la suite. */
+  /* Kokoro : lit le morceau courant avec la voix Kokoro s'il est déjà préparé. Sinon, le relais Piper le calcule en
+     quelques secondes et le lit tout de suite, en préparant aussi le suivant ; Kokoro saute alors ces deux morceaux
+     pour prendre de l'avance sur la suite. Sans relais disponible, on attend Kokoro (« préparation de la voix… »). */
   function kPlay(txt) {
-    const g = ++gen, k = curKey(), a = aud(), K = KK();
-    K.prepare(restTexts(), 0);
-    const prep = !K.has(txt); if (prep !== !!Q.prep) { Q.prep = prep; emit(); }
-    K.when(txt).then((blob) => {
+    const g = ++gen, k = curKey(), a = aud(), K = KK(), rest = restTexts();
+    const ready = K.has(txt), relay = !ready && !!(K.quickOk && K.quickOk());
+    K.prepare(relay ? rest.slice(2) : rest, 0);
+    const prep = !ready && !relay; if (prep !== !!Q.prep) { Q.prep = prep; emit(); }
+    const viaK = () => { if (!Q.prep && g === gen) { Q.prep = true; emit(); } return K.when(txt).then((b) => ({ b, p: false })); };
+    const src = relay ? K.quick(txt).then((b) => (b ? { b, p: true } : viaK())) : K.when(txt).then((b) => ({ b, p: false }));
+    const baked = K.speed ? K.speed() : 1; // vitesse à laquelle le morceau est calculé
+    src.then(({ b: blob, p }) => {
       if (g !== gen || !Q || curKey() !== k) return;
       if (!blob) { advance(); return; } // calcul impossible pour ce morceau : on passe au suivant
-      if (Q.prep) { Q.prep = false; emit(); }
+      if (Q.prep || !!Q.relay !== p) { Q.prep = false; Q.relay = p; emit(); }
       if (a._url) URL.revokeObjectURL(a._url);
-      a._url = URL.createObjectURL(blob); a._key = k; a.src = a._url;
-      a.defaultPlaybackRate = a.playbackRate = pref.rate || 1; a.preservesPitch = true;
+      a._url = URL.createObjectURL(blob); a._key = k; a._rate = baked; a.src = a._url;
+      a.defaultPlaybackRate = a.playbackRate = (pref.rate || 1) / baked; a.preservesPitch = true;
       a.onended = () => { if (g === gen) advance(); };
       if (playing) a.play().catch(() => { if (g === gen) { playing = false; emit(); } }); // refusé : ▶ relance
+      const nx = rest[1]; if (nx && !K.has(nx) && K.quickOk && K.quickOk()) K.quick(nx); // le suivant, d'avance
     });
   }
   function speakCur() {
@@ -171,7 +178,7 @@
     hush();
     if (k) unlockA(); // dans le geste de l'utilisateur
     const segs = q.segs.map(s => ({ t: String(s.t || ''), key: s.key, lang: s.lang || null }));
-    Q = { id: q.id, kind: q.kind || '', title: q.title || '', lang: q.lang || guess(segs.map(s => s.t).join(' ')) || 'fr', segs, i: Math.max(0, Math.min(q.from || 0, segs.length - 1)), j: 0, hold: !!q.hold, wait: false, eng: k ? 'k' : 's', prep: false };
+    Q = { id: q.id, kind: q.kind || '', title: q.title || '', lang: q.lang || guess(segs.map(s => s.t).join(' ')) || 'fr', segs, i: Math.max(0, Math.min(q.from || 0, segs.length - 1)), j: 0, hold: !!q.hold, wait: false, eng: k ? 'k' : 's', prep: false, relay: false };
     playing = true; msMeta(); speakCur(); emit(); return true;
   }
   function pause() {
@@ -209,7 +216,7 @@
   function stop() { if (!Q) return; finish(); }
   function setRate(r) {
     pref.rate = Math.max(0.5, Math.min(2, +r || 1)); save();
-    if (Q && Q.eng === 'k') { if (A) A.defaultPlaybackRate = A.playbackRate = pref.rate; }
+    if (Q && Q.eng === 'k') { if (A) A.defaultPlaybackRate = A.playbackRate = pref.rate / (A._rate || 1); } // les morceaux suivants seront calculés à la nouvelle vitesse
     else if (Q && playing) { hush(); speakCur(); }
     emit();
   }
@@ -218,7 +225,7 @@
   function state() {
     if (!Q) return { on: false, playing: false };
     const s = Q.segs[Q.i] || {};
-    return { on: true, playing, id: Q.id, kind: Q.kind, title: Q.title, i: Math.min(Q.i, Q.segs.length - 1), n: Q.segs.length, key: s.key, waiting: !!Q.wait || (Q.hold && Q.i >= Q.segs.length), preparing: !!Q.prep, engine: Q.eng === 'k' ? 'kokoro' : 'ios' };
+    return { on: true, playing, id: Q.id, kind: Q.kind, title: Q.title, i: Math.min(Q.i, Q.segs.length - 1), n: Q.segs.length, key: s.key, waiting: !!Q.wait || (Q.hold && Q.i >= Q.segs.length), preparing: !!Q.prep, relay: !!Q.relay, engine: Q.eng === 'k' ? 'kokoro' : 'ios' };
   }
 
   if (OK) { if (SS.addEventListener) SS.addEventListener('voiceschanged', emit); else SS.onvoiceschanged = emit; }

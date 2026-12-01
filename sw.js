@@ -2,7 +2,7 @@
    - Fichiers de l'app (même origine) : servis depuis le cache, mis à jour en arrière-plan.
    - React / Babel (unpkg) et polices Google : cache d'abord (versions figées).
    - Flux RSS, proxys, images d'articles : réseau direct, jamais interceptés (le moteur gère son propre cache). */
-const VERSION = 'carnet-pwa-v10';
+const VERSION = 'carnet-pwa-v11';
 const SHELL = [
   './',
   './index.html',
@@ -14,6 +14,8 @@ const SHELL = [
   './carnet-voix.js',
   './carnet-kokoro.js',
   './carnet-kokoro-worker.js',
+  './carnet-piper-worker.js',
+  './carnet-espeak.js',
   './carnet-feed-resolver.js',
   './carnet-accueil.js',
   './carnet-histoires.js',
