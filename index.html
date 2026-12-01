@@ -2708,6 +2708,12 @@
                 <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px">Brief quotidien</span><span style="font-size:12.5px;line-height:1.3;color:var(--t4);text-wrap:pretty">Heure du brief · le rappel arrivera plus tard</span></span>
                 <input type="time" value="{{ cnPf.briefH }}" sc-camel-on-change="{{ cnPf.setBriefH }}" aria-label="Heure du brief quotidien" style="flex:none;height:40px;padding:0 10px;box-sizing:border-box;border:0;border-radius:10px;background:var(--hov);color:var(--ink);font-family:inherit;font-size:16px;font-variant-numeric:tabular-nums">
               </label>
+              <div style="border-top:1px solid var(--line-soft);min-height:64px;padding:8px 14px;box-sizing:border-box;display:flex;align-items:center;gap:12px">
+                <span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';flex:none;width:24px;font-size:22px;color:{{ cnPf.gqFg }};font-variation-settings:'wght' 400,'FILL' 1,'opsz' 24">key</span>
+                <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px">Clé Groq</span><span role="status" style="font-size:12.5px;line-height:1.3;color:var(--t4);text-wrap:pretty">{{ cnPf.gqSub }}</span></span>
+                <button sc-camel-on-click="{{ cnPf.gqSet }}" style="flex:none;height:36px;padding:0 14px;border:0;border-radius:999px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;background:var(--hov);color:var(--ink)">{{ cnPf.gqBtn }}</button>
+                <sc-if value="{{ cnPf.gqHas }}"><button sc-camel-on-click="{{ cnPf.gqDel }}" aria-label="Effacer la clé Groq" title="Effacer la clé Groq" style="flex:none;width:36px;height:36px;margin-left:-4px;border:0;border-radius:999px;background:transparent;color:var(--t4);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:20px">delete</span></button></sc-if>
+              </div>
             </div>
           </section>
           <section aria-label="Données" style="display:flex;flex-direction:column;gap:10px">
@@ -4631,6 +4637,29 @@ class Component extends DCLogic {
   cnDay(t) { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   cnP() { if (!this._cnPc) this._cnPc = LSG(CN_PK, {}) || {}; return this._cnPc; }
   cnPSet(p) { this._cnPc = { ...this.cnP(), ...p }; if (!this._cnDemo) LSS(CN_PK, this._cnPc); this.forceUpdate(); }
+  /* Clé Groq (résumés IA) : clé localStorage historique `carnet.groqKey`, propre à chaque appareil. */
+  cnGroqGet() { try { return localStorage.getItem('carnet.groqKey') || ''; } catch (e) { return ''; } }
+  async cnGroqSet() {
+    if (this._cnDemo) return;
+    const old = this.cnGroqGet(), v = (window.prompt(old ? 'Nouvelle clé API Groq (remplace l’actuelle, reste sur cet appareil) :' : 'Clé API Groq (stockée uniquement sur cet appareil) :') || '').trim();
+    if (!v) return;
+    try { localStorage.setItem('carnet.groqKey', v); } catch (e) { this.cnToast({ icon: 'error', t: 'Enregistrement impossible' }); return; }
+    this.setState({ cnGroqChk: 'busy' });
+    let ok = null;
+    try { const r = await fetch('https://api.groq.com/openai/v1/models', { headers: { Authorization: 'Bearer ' + v } }); ok = r.ok ? true : (r.status === 401 || r.status === 403) ? false : null; } catch (e) { ok = null; }
+    this.setState({ cnGroqChk: ok === false ? 'bad' : ok ? 'ok' : '' });
+    this.cnToast(ok === false ? { icon: 'key_off', t: 'Clé refusée par Groq', sub: ' · vérifie-la puis recommence' } : ok ? { icon: 'key', t: 'Clé Groq enregistrée', sub: ' · les résumés sont prêts' } : { icon: 'key', t: 'Clé enregistrée', sub: ' · vérification impossible hors ligne' });
+  }
+  cnGroqDel() {
+    if (this._cnDemo || !window.confirm('Effacer la clé Groq de cet appareil ? Les résumés IA ne fonctionneront plus ici.')) return;
+    try { localStorage.removeItem('carnet.groqKey'); } catch (e) {}
+    this.setState({ cnGroqChk: '' }); this.cnToast({ icon: 'key_off', t: 'Clé Groq effacée de cet appareil' });
+  }
+  cnGroqVals() {
+    const k = this._cnDemo ? '' : this.cnGroqGet(), chk = this.state.cnGroqChk || '';
+    const sub = !k ? 'Aucune clé sur cet appareil · nécessaire pour « Résumer »' : chk === 'busy' ? 'Vérification…' : chk === 'bad' ? 'Clé refusée par Groq · à remplacer' : 'Clé enregistrée sur cet appareil · …' + k.slice(-4);
+    return { gqSub: sub, gqFg: !k ? 'var(--t4)' : chk === 'bad' ? '#C0392B' : 'var(--acc)', gqHas: !!k, gqBtn: k ? 'Changer' : 'Ajouter', gqSet: () => this.cnGroqSet(), gqDel: () => this.cnGroqDel() };
+  }
   cnMainRef = (el) => { this._cnMain = el; };
   cnRailRef = (el) => { this._cnRail = el; };
   cnRailSRef = (el) => { this._cnRailS = el; };
@@ -4822,7 +4851,7 @@ class Component extends DCLogic {
       topics, hasTopics: topics.length > 0, noTopics: !topics.length, srcs, hasSrcs: srcs.length > 0, noSrcs: !srcs.length, links, hist, histEmpty: ho && !hist.length,
       themes, sizes, sizeL: (SZ.find(z => z[0] === rs) || [0, 'Personnalisée'])[1], langs: LG.map(([v, label]) => ({ v, label })), lang,
       setLang: (e) => { const v = e.target.value; this.cnPSet({ lang: v }); if (window.CarnetTraduction && CarnetTraduction.setLang && CarnetTraduction.setLang(this.trLang())) { this.setState({ full: {} }); if (this.schedule) this.schedule(); } this.cnToast({ icon: 'translate', t: 'Traduction', sub: ' · ' + (LG.find(z => z[0] === v) || ['', 'Auto'])[1] }); },
-      briefH: P.briefH || '07:30', setBriefH: (e) => this.cnPSet({ briefH: e.target.value || '07:30' }),
+      briefH: P.briefH || '07:30', setBriefH: (e) => this.cnPSet({ briefH: e.target.value || '07:30' }), ...this.cnGroqVals(),
       exportD: () => this.cnExport(), importD: (e) => this.cnImport(e), wipeAsk: !!st.cnPfWipe, wipeS: String(!!st.cnPfWipe), wipeT: () => this.setState(s => ({ cnPfWipe: !s.cnPfWipe })), wipeGo: () => this.cnWipe() };
   }
   cnTheme(k) { const sys = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light', v = k === 'auto' ? sys : k === 'sombre' ? 'dark' : 'light';
