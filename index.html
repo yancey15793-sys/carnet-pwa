@@ -32,6 +32,7 @@
 <script src="./carnet-engine.js"></script>
 <script src="./carnet-traduction.js"></script>
 <script src="./carnet-voix.js"></script>
+<script src="./carnet-kokoro.js"></script>
 <script src="./carnet-feed-resolver.js"></script>
 <script src="./carnet-accueil.js"></script>
 <script src="./carnet-histoires.js"></script>
@@ -2721,16 +2722,31 @@
                 </span>
               </label>
               <sc-if value="{{ cnPf.vxOk }}">
+              <div style="border-top:1px solid var(--line-soft);padding:14px;display:flex;flex-direction:column;gap:12px">
+                <span style="display:flex;align-items:center;gap:12px;font-size:16px"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';flex:none;width:24px;font-size:22px;color:var(--t4);font-variation-settings:'wght' 400,'FILL' 1,'opsz' 24">graphic_eq</span><span style="flex:1;min-width:0">Voix de lecture</span></span>
+                <div role="radiogroup" aria-label="Voix de lecture" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;padding:2px;border-radius:12px;background:var(--hov)">
+                  <sc-for list="{{ cnPf.vxEngs }}" as="o" hint-placeholder-count="2"><button role="radio" aria-checked="{{ o.on }}" sc-camel-on-click="{{ o.pick }}" style="height:40px;border:0;border-radius:10px;background:{{ o.bg }};color:{{ o.fg }};font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background-color 0.2s ease,color 0.2s ease" style-active="transform:scale(0.97)">{{ o.label }}</button></sc-for>
+                </div>
+                <sc-if value="{{ cnPf.vxIsK }}">
+                  <div style="display:flex;align-items:center;gap:12px">
+                    <span role="status" style="flex:1;min-width:0;font-size:13px;line-height:1.35;color:var(--t3);text-wrap:pretty">{{ cnPf.kStat }}</span>
+                    <sc-if value="{{ cnPf.kHasBtn }}"><button sc-camel-on-click="{{ cnPf.kGo }}" style="flex:none;height:36px;padding:0 14px;border:0;border-radius:999px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;background:{{ cnPf.kBtnBg }};color:{{ cnPf.kBtnFg }}">{{ cnPf.kBtn }}</button></sc-if>
+                  </div>
+                  <sc-if value="{{ cnPf.kBar }}"><div aria-hidden="true" style="height:4px;border-radius:2px;background:var(--hov);overflow:hidden"><div style="height:100%;width:{{ cnPf.kPct }};background:var(--acc);transition:width 0.3s ease"></div></div></sc-if>
+                </sc-if>
+              </div>
+              <sc-if value="{{ cnPf.vxIsIos }}">
               <label style="border-top:1px solid var(--line-soft);min-height:56px;padding:0 14px;display:flex;align-items:center;gap:12px;cursor:pointer">
                 <span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';flex:none;width:24px;font-size:22px;color:var(--t4);font-variation-settings:'wght' 400,'FILL' 1,'opsz' 24">record_voice_over</span>
-                <span style="flex:1;min-width:0;font-size:16px">Voix de lecture</span>
+                <span style="flex:1;min-width:0;font-size:16px">Voix de l’iPhone</span>
                 <span style="position:relative;flex:none;display:flex;align-items:center;min-width:0">
-                  <select value="{{ cnPf.vxVoice }}" sc-camel-on-change="{{ cnPf.vxSetVoice }}" aria-label="Voix de lecture" style="height:44px;max-width:170px;padding:0 24px 0 8px;border:0;border-radius:10px;background:transparent;color:var(--t3);font-family:inherit;font-size:16px;text-align:right;text-align-last:right;text-overflow:ellipsis;-webkit-appearance:none;appearance:none;cursor:pointer">
+                  <select value="{{ cnPf.vxVoice }}" sc-camel-on-change="{{ cnPf.vxSetVoice }}" aria-label="Voix de l’iPhone" style="height:44px;max-width:170px;padding:0 24px 0 8px;border:0;border-radius:10px;background:transparent;color:var(--t3);font-family:inherit;font-size:16px;text-align:right;text-align-last:right;text-overflow:ellipsis;-webkit-appearance:none;appearance:none;cursor:pointer">
                     <sc-for list="{{ cnPf.vxVoices }}" as="o" hint-placeholder-count="0"><option value="{{ o.v }}">{{ o.label }}</option></sc-for>
                   </select>
                   <span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';position:absolute;right:0;pointer-events:none;font-size:18px;color:var(--t4)">unfold_more</span>
                 </span>
               </label>
+              </sc-if>
               <div style="border-top:1px solid var(--line-soft);padding:14px;display:flex;flex-direction:column;gap:12px">
                 <span style="display:flex;align-items:center;gap:12px;font-size:16px"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';flex:none;width:24px;font-size:22px;color:var(--t4);font-variation-settings:'wght' 400,'FILL' 1,'opsz' 24">speed</span><span style="flex:1;min-width:0">Vitesse de lecture</span><button sc-camel-on-click="{{ cnPf.vxTest }}" style="flex:none;height:36px;padding:0 14px;border:0;border-radius:999px;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;background:var(--hov);color:var(--ink)">{{ cnPf.vxTestL }}</button></span>
                 <div role="radiogroup" aria-label="Vitesse de lecture" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:2px;border-radius:12px;background:var(--hov)">
@@ -2814,7 +2830,7 @@
           </div>
         </div>
         <div style="flex:none;display:flex;padding:12px {{ cnBf.L.px }} calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line-soft);background:var(--bg);gap:10px">
-          <sc-if value="{{ cnBf.vxOk }}"><button sc-camel-on-click="{{ cnBf.vxGo }}" aria-label="{{ cnBf.vxA }}" style="flex:none;width:50px;height:50px;border:0;border-radius:25px;background:{{ cnBf.vxBg }};color:{{ cnBf.vxFg }};display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;transition:transform 0.15s ease" style-active="transform:scale(0.94)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:24px;font-variation-settings:'wght' 500,'FILL' 1,'opsz' 24">{{ cnBf.vxI }}</span></button></sc-if>
+          <sc-if value="{{ cnBf.vxOk }}"><button sc-camel-on-click="{{ cnBf.vxGo }}" aria-label="{{ cnBf.vxA }}" style="position:relative;flex:none;width:50px;height:50px;border:0;border-radius:25px;background:{{ cnBf.vxBg }};color:{{ cnBf.vxFg }};display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;transition:transform 0.15s ease" style-active="transform:scale(0.94)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:24px;font-variation-settings:'wght' 500,'FILL' 1,'opsz' 24">{{ cnBf.vxI }}</span><sc-if value="{{ cnBf.vxBadge }}"><span aria-hidden="true" style="position:absolute;top:-2px;right:-4px;min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;border:2px solid var(--bg);background:var(--acc);color:var(--bg);font-size:10px;font-weight:700;line-height:16px;text-align:center;font-variant-numeric:tabular-nums">{{ cnBf.vxBadgeT }}</span></sc-if></button></sc-if>
           <button sc-camel-on-click="{{ cnBf.next }}" style="flex:1;height:50px;border:0;border-radius:25px;background:var(--ink);color:var(--bg);font-family:inherit;font-size:16px;font-weight:600;letter-spacing:-0.01em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform 0.15s ease" style-active="transform:scale(0.98)">{{ cnBf.nextL }}<span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:20px">arrow_forward</span></button>
         </div>
       </sc-if>
@@ -4699,35 +4715,79 @@ class Component extends DCLogic {
   }
   /* Lecture à voix haute (carnet-voix.js) : article, résumé, brief du jour. Préférences : clé `carnet-tts-v1`. */
   vxOn() { return window.CarnetVoix && CarnetVoix.ok() ? CarnetVoix : null; }
-  vxState() { const V = this.vxOn(); if (!V) return { on: false }; if (!this._vxSub) this._vxSub = V.sub(() => { this.forceUpdate(); this.vxFollow(); }); return V.state(); }
+  /* Kokoro choisi dans le Profil (téléchargé ou non) : null sinon. */
+  vxK() { const V = this.vxOn(), K = window.CarnetKokoro; return V && K && K.ok() && V.engineChoice() === 'kokoro' ? K : null; }
+  vxState() {
+    const V = this.vxOn(); if (!V) return { on: false };
+    if (!this._vxSub) {
+      this._vxSub = V.sub(() => { this.forceUpdate(); this.vxFollow(); });
+      // Chaque morceau calculé par Kokoro fait avancer les repères « prêt » : rendu groupé, au plus toutes les 0,6 s.
+      const K = window.CarnetKokoro; if (K) K.sub(() => { if (this._vxKT) return; this._vxKT = setTimeout(() => { this._vxKT = 0; this.forceUpdate(); }, 600); });
+    }
+    return V.state();
+  }
   vxEnd(t) { t = String(t || '').trim(); return !t || /[.!?…:]$/.test(t) ? t : t + '.'; }
-  /* Segments d'un article : le titre, puis les blocs affichés (mêmes index que data-vx) ou, à défaut, l'extrait du flux. */
+  /* Segments d'un article : le titre, puis les blocs affichés (mêmes index que data-vx) ou, à défaut, l'extrait du flux.
+     Un article gardé hors ligne (« À lire plus tard ») fournit son texte même s'il n'est pas ouvert. */
   vxArtBody(id) {
-    const st = this.state, a = AM[id], F = st.full[id], segs = [];
-    if (F && F.status === 'ok' && st.rm.on) (st.rdOrig && F.blocks0 ? F.blocks0 : F.blocks).filter(b => !(b.k === 'img' && b.src === a.img)).forEach((b, i) => { if (b.k !== 'img' && b.t) segs.push({ t: this.vxEnd(b.t), key: 'b' + i }); });
+    const st = this.state, a = AM[id], F0 = st.full[id], off = (!F0 || F0.status !== 'ok') && this.offAll()[id], F = off ? { status: 'ok', ...off.r } : F0, segs = [];
+    if (F && F.status === 'ok' && st.rm.on) (st.rdOrig && F.blocks0 ? F.blocks0 : F.blocks || []).filter(b => !(b.k === 'img' && b.src === a.img)).forEach((b, i) => { if (b.k !== 'img' && b.t) segs.push({ t: this.vxEnd(b.t), key: 'b' + i }); });
     else { const x = String((st.rdOrig && a.d0) || (a.body && a.body.length > String(a.d || '').length ? a.body : a.d) || '').replace(/<[^>]+>/g, ' ').trim(); if (x) segs.push({ t: x, key: 'x' }); }
     return segs;
   }
-  vxArt(id) {
-    const V = this.vxOn(), st = this.state, a = AM[id]; if (!V || !a) return;
-    const F = st.full[id], wait = st.rm.on && (F ? F.status === 'loading' : !!a.link), title = { t: this.vxEnd(st.rdOrig && a.t0 ? a.t0 : a.t), key: 't' };
-    // Texte complet pas encore là : on lit le titre tout de suite (le premier son doit partir du geste, sur iOS) et la suite s'ajoute à son arrivée.
-    this._vxPend = wait ? id : null;
-    V.play({ id, kind: 'art', title: a.t, hold: wait, segs: wait ? [title] : [title, ...this.vxArtBody(id)] });
+  /* Descriptions des lectures (servent à écouter, à préparer à l'avance et à mesurer ce qui est prêt). */
+  vxArtQ(id) {
+    const st = this.state, a = AM[id]; if (!a) return null;
+    const F = st.full[id], wait = st.rm.on && (F ? F.status === 'loading' : !!a.link) && !this.offAll()[id], title = { t: this.vxEnd(st.rdOrig && a.t0 ? a.t0 : a.t), key: 't' };
+    return { id, kind: 'art', title: a.t, hold: wait, segs: wait ? [title] : [title, ...this.vxArtBody(id)] };
   }
-  vxGot(id) { if (this._vxPend !== id) return; this._vxPend = null; const V = this.vxOn(); if (V) V.extend(id, 'art', this.vxArtBody(id), true); }
-  vxSum(id) {
-    const V = this.vxOn(), S = this.state.sum[id], a = AM[id]; if (!V || !a || !S || S.status !== 'ok') return;
-    V.play({ id, kind: 'sum', title: a.t, lang: 'fr', segs: [{ t: 'Résumé. ' + this.vxEnd(a.t), key: 'st' }, ...S.points.map((t, i) => ({ t: this.vxEnd(t), key: 's' + i, lang: 'fr' }))] });
+  vxSumQ(id) {
+    const S = this.state.sum[id], a = AM[id]; if (!a || !S || S.status !== 'ok') return null;
+    return { id, kind: 'sum', title: a.t, lang: 'fr', segs: [{ t: 'Résumé. ' + this.vxEnd(a.t), key: 'st' }, ...S.points.map((t, i) => ({ t: this.vxEnd(t), key: 's' + i, lang: 'fr' }))] };
   }
-  vxBrief(ids) {
-    const V = this.vxOn(), st = this.state; if (!V || !ids || !ids.length) return;
+  vxBriefQ(ids) {
+    const st = this.state; if (!ids || !ids.length) return null;
     const segs = [{ t: 'Brief du jour. ' + ids.length + ' sujets.', key: 'bi', lang: 'fr' }];
     ids.forEach((id, i) => { const a = AM[id]; if (!a) return; const S = st.sum[id];
       let d = S && S.status === 'ok' ? S.points.map(p => this.vxEnd(p)).join(' ') : String(a.d || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
       if (d.length > 600) d = d.slice(0, 600).replace(/[^.!?…]*$/, '') || d.slice(0, 600);
       segs.push({ t: 'Sujet ' + (i + 1) + ', ' + this.sname(a.s) + '. ' + this.vxEnd(a.t) + ' ' + this.vxEnd(d), key: 'f' + id }); });
-    V.play({ id: 'brief', kind: 'bf', title: 'Brief du jour', segs });
+    return { id: 'brief', kind: 'bf', title: 'Brief du jour', segs };
+  }
+  vxArt(id) {
+    const V = this.vxOn(), q = this.vxArtQ(id); if (!V || !q) return;
+    // Texte complet pas encore là : on lit le titre tout de suite (le premier son doit partir du geste, sur iOS) et la suite s'ajoute à son arrivée.
+    this._vxPend = q.hold ? id : null;
+    V.play(q);
+  }
+  vxGot(id) { if (this._vxPend !== id) return; this._vxPend = null; const V = this.vxOn(); if (V) V.extend(id, 'art', this.vxArtBody(id), true); }
+  vxSum(id) { const V = this.vxOn(), q = this.vxSumQ(id); if (V && q) V.play(q); }
+  vxBrief(ids) { const V = this.vxOn(), q = this.vxBriefQ(ids); if (V && q) V.play(q); }
+  /* Kokoro : morceaux exacts qu'écoutera CarnetVoix, mise en file, part déjà prête (mémorisée par version). */
+  vxTexts(q) { const V = this.vxOn(); return q && V ? q.segs.flatMap(sg => V.chunks(sg.t)) : []; }
+  vxPrep(q, prio) { const K = this.vxK(); if (K && K.usable() && q && !q.hold) K.prepare(this.vxTexts(q), prio); }
+  vxReady(q) {
+    const K = this.vxK(); if (!K || !K.usable() || !q || q.hold) return -1;
+    const m = this._vxFr || (this._vxFr = new Map()), k = q.kind + '|' + q.id + '|' + q.segs.length + '|' + (q.segs[1] || q.segs[0] || {}).t + '|' + K.version();
+    if (!m.has(k)) { if (m.size > 80) m.clear(); m.set(k, K.frac(this.vxTexts(q))); }
+    return m.get(k);
+  }
+  vxReadyL(fr) { return fr >= 1 ? ' · prêt' : fr > 0 ? ' · ' + Math.max(1, Math.floor(fr * 100)) + ' %' : ''; }
+  /* Préparation à l'avance (Kokoro), relancée quand quelque chose change : article ouvert et son résumé (priorité 1),
+     brief du jour (2), « À lire plus tard » (3, les 5 derniers). Rien ne se calcule quand Carnet est en arrière-plan. */
+  vxAuto() {
+    const K = this.vxK(); if (!K || !K.usable()) return;
+    const st = this.state, F = st.reader ? st.full[st.reader] : null, later = Object.keys(st.saved || {}).filter(id => st.saved[id] === 'later' && AM[id]).slice(-5);
+    const sums = Object.keys(st.sum || {}).filter(id => st.sum[id] && st.sum[id].status === 'ok');
+    const bf = this._cnBfRec, sig = [K.status(), st.reader || '', F ? F.status : '', !!st.rdOrig, sums.join(','), bf ? bf.day + bf.ids.join(',') : '', later.join(','), st.rm && st.rm.on].join('~');
+    if (sig === this._vxAutoSig) return; this._vxAutoSig = sig;
+    clearTimeout(this._vxAutoT);
+    this._vxAutoT = setTimeout(() => {
+      later.forEach(id => this.vxPrep(this.vxArtQ(id), 3));
+      const b = this.cnBfData(); if (b && b.ids && b.ids.length) this.vxPrep(this.vxBriefQ(b.ids), 2);
+      sums.filter(id => id !== st.reader).slice(-3).forEach(id => this.vxPrep(this.vxSumQ(id), 2));
+      if (st.reader) { this.vxPrep(this.vxArtQ(st.reader), 1); this.vxPrep(this.vxSumQ(st.reader), 1); }
+    }, 1500);
   }
   vxFollow() {
     requestAnimationFrame(() => { const V = this.vxOn(); if (!V) return; const S = V.state(); if (!S.on || !S.playing) return;
@@ -4743,7 +4803,7 @@ class Component extends DCLogic {
     const st = this.state, KL = { art: 'Article', sum: 'Résumé', bf: 'Brief du jour', test: 'Essai de la voix' }, RT = [1, 1.2, 1.5, 0.8], r = V.rate();
     const b = st.cnBf && mob ? 'calc(74px + env(safe-area-inset-bottom) + 8px)' : navOn ? 'calc(56px + env(safe-area-inset-bottom) + 10px)' : mob ? 'calc(env(safe-area-inset-bottom) + 12px)' : '24px';
     const there = S.kind === 'bf' ? !!st.cnBf : st.reader === S.id, fa = S.kind === 'bf' && /^f/.test(S.key || '') ? AM[S.key.slice(1)] : null;
-    return { on: true, z: (st.cnBf || st.cnPf) && !mob ? 44 : 85, b, title: fa ? fa.t : S.title, sub: (KL[S.kind] || 'Lecture') + ' · ' + (S.waiting ? 'chargement du texte…' : (S.i + 1) + ' / ' + S.n) + (S.playing ? '' : ' · en pause'),
+    return { on: true, z: (st.cnBf || st.cnPf) && !mob ? 44 : 85, b, title: fa ? fa.t : S.title, sub: (KL[S.kind] || 'Lecture') + ' · ' + (S.waiting ? 'chargement du texte…' : S.preparing ? 'préparation de la voix…' : (S.i + 1) + ' / ' + S.n) + (S.playing ? '' : ' · en pause'),
       icon: S.playing ? 'pause' : 'play_arrow', aria: S.playing ? 'Pause' : 'Lecture', pct: Math.round((S.i + 1) / Math.max(1, S.n) * 100) + '%',
       rate: this.vxFmt(r), rateA: 'Vitesse ' + this.vxFmt(r) + ', changer', openA: there ? S.title : 'Ouvrir : ' + S.title,
       toggle: () => V.toggle(), prev: () => V.prev(), next: () => V.next(), close: () => V.stop(),
@@ -4753,12 +4813,29 @@ class Component extends DCLogic {
   vxPfVals(seg) {
     const V = this.vxOn(); if (!V) return { vxOk: false };
     const vs = V.voices('fr'), cur = V.voice(), r = V.rate(), S = V.state(), testing = S.on && S.kind === 'test' && S.playing;
-    const good = vs.some(v => v.q);
-    return { vxOk: true, vxVoice: vs.some(v => v.uri === cur) ? cur : '', vxVoices: [{ v: '', label: 'Automatique' }, ...vs.map(v => ({ v: v.uri, label: v.label }))],
+    const good = vs.some(v => v.q), K = window.CarnetKokoro, kOk = !!(K && K.ok()), choice = kOk ? V.engineChoice() : 'ios', isK = choice === 'kokoro';
+    const mo = (b) => b >= 1048576 ? Math.round(b / 1048576) + ' Mo' : Math.max(1, Math.round(b / 1024)) + ' Ko';
+    let kStat = '', kBtn = '', kGo = null, kBar = false, kPct = '0%', kAlt = false;
+    if (isK) {
+      const stt = K.status(), p = K.progress();
+      if (stt === 'loading') { kBar = true; kPct = Math.round(p * 100) + '%'; kStat = p > 0 && p < 1 ? 'Téléchargement de la voix… ' + Math.round(p * 100) + ' % (≈ 110 Mo)' : 'Chargement de la voix…'; }
+      else if (stt === 'error') { kStat = 'Échec : ' + K.error() + '. La voix de l’iPhone prend le relais.'; kBtn = 'Réessayer'; kGo = () => K.download(); }
+      else if (stt === 'ready' || K.downloaded()) {
+        const n = K.pending();
+        kStat = (stt === 'ready' ? 'Prête' : 'Téléchargée · se charge à l’ouverture') + (K.used() ? ' · ' + mo(K.used()) + ' d’audio préparé' : '') + (n ? ' · ' + n + ' morceau' + (n > 1 ? 'x' : '') + ' en préparation' : '');
+        if (K.used()) { kBtn = 'Vider'; kAlt = true; kGo = () => { if (window.confirm('Effacer l’audio déjà préparé (' + mo(K.used()) + ') ? Il sera recalculé au besoin.')) K.clearAudio(); }; }
+      } else { kStat = 'Voix naturelle à télécharger une fois : ≈ 110 Mo, en Wi-Fi de préférence. En attendant, la voix de l’iPhone est utilisée.'; kBtn = 'Télécharger'; kGo = () => K.download(); }
+    }
+    const kSample = 'Bonjour ! Voici la voix que Carnet utilisera pour lire vos articles, vos résumés et le brief du jour.';
+    return { vxOk: true, vxIsK: isK, vxIsIos: !isK,
+      vxEngs: (kOk ? [['kokoro', 'Naturelle (Kokoro)'], ['ios', 'iPhone']] : [['ios', 'iPhone']]).map(([v, label]) => ({ label, ...seg(choice === v), pick: () => V.setEngine(v) })),
+      kStat, kBtn, kHasBtn: !!kBtn, kGo: () => kGo && kGo(), kBar, kPct, kBtnBg: kAlt ? 'var(--hov)' : 'var(--ink)', kBtnFg: kAlt ? 'var(--ink)' : 'var(--bg)',
+      vxVoice: vs.some(v => v.uri === cur) ? cur : '', vxVoices: [{ v: '', label: 'Automatique' }, ...vs.map(v => ({ v: v.uri, label: v.label }))],
       vxSetVoice: (e) => V.setVoice(e.target.value),
       vxRates: [0.8, 1, 1.2, 1.5].map(x => ({ label: this.vxFmt(x), ...seg(Math.abs(r - x) < 0.01), pick: () => V.setRate(x) })),
-      vxTestL: testing ? 'Arrêter' : 'Essayer', vxTest: () => { if (testing) { V.stop(); return; } V.play({ id: 'test', kind: 'test', title: 'Essai de la voix', lang: 'fr', segs: [{ t: 'Bonjour ! Voici la voix que Carnet utilisera pour lire vos articles, vos résumés et le brief du jour.', key: 'x', lang: 'fr' }] }); },
-      vxHint: !vs.length ? 'Aucune voix française trouvée sur cet appareil : la voix par défaut sera utilisée.' : good ? 'Une voix de qualité est installée. La lecture se met en pause si l’écran se verrouille.' : 'Pour une voix plus naturelle : Réglages › Accessibilité › Contenu énoncé › Voix › Français, puis télécharge une voix « améliorée ». La lecture se met en pause si l’écran se verrouille.' };
+      vxTestL: testing ? (S.preparing ? 'Préparation…' : 'Arrêter') : 'Essayer', vxTest: () => { if (testing) { V.stop(); return; } V.play({ id: 'test', kind: 'test', title: 'Essai de la voix', lang: 'fr', segs: [{ t: kSample, key: 'x', lang: 'fr' }] }); },
+      vxHint: isK ? 'Kokoro prépare l’audio à l’avance quand Carnet est ouvert : le brief du jour, l’article ouvert et son résumé, les articles « À lire plus tard ». Les boutons « Écouter » indiquent ce qui est prêt. La lecture continue écran verrouillé.'
+        : !vs.length ? 'Aucune voix française trouvée sur cet appareil : la voix par défaut sera utilisée.' : good ? 'Une voix de qualité est installée. La lecture se met en pause si l’écran se verrouille.' : 'Pour une voix plus naturelle : Réglages › Accessibilité › Contenu énoncé › Voix › Français, puis télécharge une voix « améliorée ». La lecture se met en pause si l’écran se verrouille.' };
   }
   cnMainRef = (el) => { this._cnMain = el; };
   cnRailRef = (el) => { this._cnRail = el; };
@@ -4911,7 +4988,8 @@ class Component extends DCLogic {
       title: (NW[n] || String(n)) + ' article' + (n > 1 ? 's' : '') + ' pour ' + mo, count: rd + '/' + n + ' lus', eta: left ? '≈ ' + Math.max(1, Math.round(left * 0.75)) + ' min de lecture' : 'Tout est lu',
       segs: ids.map(id => ({ bg: st.read[id] ? 'var(--acc)' : 'var(--line)' })), cols: String(Math.max(1, n)), items, thW: mob ? '72px' : '96px',
       list: !showEnd && n > 0, empty: !showEnd && n === 0, end: showEnd,
-      vxOk: !!this.vxOn(), vxI: vxB ? (VS.playing ? 'pause' : 'play_arrow') : 'headphones', vxA: vxB ? (VS.playing ? 'Mettre le brief en pause' : 'Reprendre l’écoute du brief') : 'Écouter le brief', vxBg: vxB ? 'var(--ink)' : 'var(--hov)', vxFg: vxB ? 'var(--bg)' : 'var(--ink)',
+      ...(() => { const fr = vxB ? -1 : this.vxReady(this.vxBriefQ(ids)); return { vxBadge: fr > 0, vxBadgeT: fr >= 1 ? '✓' : Math.max(1, Math.floor(fr * 100)) + '%', vxReadyA: fr >= 1 ? ' · prêt à écouter' : fr > 0 ? ' · ' + Math.floor(fr * 100) + ' % préparé' : '' }; })(),
+      vxOk: !!this.vxOn(), vxI: vxB ? (VS.playing ? 'pause' : 'play_arrow') : 'headphones', vxA: vxB ? (VS.playing ? 'Mettre le brief en pause' : 'Reprendre l’écoute du brief') : 'Écouter le brief' + (this.vxReady(this.vxBriefQ(ids)) >= 1 ? ' · prêt à écouter' : ''), vxBg: vxB ? 'var(--ink)' : 'var(--hov)', vxFg: vxB ? 'var(--bg)' : 'var(--ink)',
       vxGo: () => { if (vxB) CarnetVoix.toggle(); else this.vxBrief(ids); },
       next: () => { if (nextI >= 0) this.cnOpenFrom('bf', ids[nextI], ids); else this.setState({ cnBfList: false, cnBfEnd: true }); },
       nextL: nextI < 0 ? 'Voir le bilan' : rd === 0 ? 'Commencer la lecture' : 'Continuer · ' + (nextI + 1) + '/' + n,
@@ -4969,7 +5047,7 @@ class Component extends DCLogic {
     const bf = this.cnBfVals(mob, x, b), pf = st.cnPf ? this.cnPfVals(mob, x, nmRaw, ini) : { on: false }, px = (vw < 640 ? 16 : 22) + 'px';
     const flx = v.flx && v.flx.folders ? { ...v.flx, folders: v.flx.folders.map(c => { const on = c.on === 'true' || c.on === true; return { ...c, fw: on ? 600 : 500, pick: () => { c.pick(); this.cnRailJump(); } }; }) } : v.flx;
     const navB = 'calc(56px + env(safe-area-inset-bottom) + 16px)', lowB0 = navOn ? navB : mob ? 'calc(env(safe-area-inset-bottom) + 20px)' : '28px';
-    const vx = this.vxVals(navOn, mob), lowB = vx.on ? 'calc(' + lowB0 + ' + 68px)' : lowB0;
+    const vx = this.vxVals(navOn, mob), lowB = vx.on ? 'calc(' + lowB0 + ' + 68px)' : lowB0; this.vxAuto();
     const t = st.cnTs || {}, tsOn = !!(st.cnTs && st.cnTsOn), bttOn = !!st.cnTop && !reading && !st.cnBf && !st.cnPf && !onb && !st.sbSide;
     const vk = st.view === 'brief' || st.view === 'tout' ? 'flux' : st.view, cur = st.cnBf ? 'brief' : st.cnPf ? 'profil' : (st.eventId ? '' : vk);
     const cnTabs = [['flux', 'Flux', 'view_agenda'], ['brief', 'Brief', 'wb_sunny'], ['veilles', 'Veilles', 'radar'], ['memoire', 'Mémoire', 'bookmark'], ['profil', 'Profil', ini ? '' : 'account_circle']].map(([k, label, icon]) => { const on = cur === k, bd = k === 'brief' && bf.n > 0 && bf.left > 0;
@@ -6155,7 +6233,7 @@ class Component extends DCLogic {
       const act = (label, on, go) => ({ label, go, bg: on ? INK : 'var(--surface)', fg: on ? 'var(--bg)' : INK, border: on ? INK : 'var(--line)' });
       const VS = this.vxState(), vxMine = (k) => VS.on && VS.id === ra.id && VS.kind === k, vxHl = (key, k = 'art') => vxMine(k) && VS.key === key ? 'color-mix(in srgb, var(--acc) 13%, transparent)' : 'transparent';
       const vxA = vxMine('art'), vxNo = !this.vxOn();
-      rd = { vxOk: !!this.vxOn(), vxL: vxA ? (VS.playing ? 'Pause' : 'Reprendre') : 'Écouter', vxI: vxA ? (VS.playing ? 'pause' : 'play_arrow') : 'headphones', vxAria: vxA ? (VS.playing ? 'Mettre la lecture en pause' : 'Reprendre la lecture') : 'Écouter l’article', vxBg: vxA ? INK : 'var(--surface)', vxFg: vxA ? 'var(--bg)' : INK, vxDis: vxNo, vxOp: vxNo ? 0.45 : 1,
+      rd = { vxOk: !!this.vxOn(), vxL: vxA ? (VS.playing ? 'Pause' : 'Reprendre') : 'Écouter' + this.vxReadyL(this.vxReady(this.vxArtQ(ra.id))), vxI: vxA ? (VS.playing ? 'pause' : 'play_arrow') : 'headphones', vxAria: vxA ? (VS.playing ? 'Mettre la lecture en pause' : 'Reprendre la lecture') : 'Écouter l’article', vxBg: vxA ? INK : 'var(--surface)', vxFg: vxA ? 'var(--bg)' : INK, vxDis: vxNo, vxOp: vxNo ? 0.45 : 1,
         vxGo: () => { if (vxMine('art')) CarnetVoix.toggle(); else this.vxArt(ra.id); },
          src: s.name, when: this.when(ra), t: st.rdOrig && ra.t0 ? ra.t0 : ra.t,
         ...(() => { const F0 = st.full[ra.id] || {}, has = !!(ra.t0 || F0.blocks0), TR = window.CarnetTraduction;
@@ -6166,7 +6244,7 @@ class Component extends DCLogic {
             contentLabel: F.status === 'ok' ? 'ARTICLE COMPLET · ' + F.min + ' MIN DE LECTURE' : F.status === 'loading' ? 'EXTRAIT DU FLUX · CHARGEMENT DU TEXTE' : ra.noExcerpt ? 'AUCUN EXTRAIT DISPONIBLE' : 'EXTRAIT DU FLUX',
             ...(() => { const S = st.sum[ra.id], open = !!(S && S.open), ld = !!S && S.status === 'loading';
               return { sumShow: open, sumLoading: open && ld, sumWait: S ? S.wait || '' : '', sumBusy: ld, sumPoints: open && S.status === 'ok' ? S.points.map((t, i) => ({ t, vk: 's' + i, hl: vxHl('s' + i, 'sum') })) : [],
-                sumCanVx: open && S.status === 'ok' && !!this.vxOn(), sumVxL: vxMine('sum') ? (VS.playing ? 'Pause' : 'Reprendre') : 'Écouter', sumVxI: vxMine('sum') ? (VS.playing ? 'pause' : 'play_arrow') : 'headphones', sumVxA: vxMine('sum') && VS.playing ? 'Mettre le résumé en pause' : 'Écouter le résumé', sumVx: () => { if (vxMine('sum')) CarnetVoix.toggle(); else this.vxSum(ra.id); },
+                sumCanVx: open && S.status === 'ok' && !!this.vxOn(), sumVxL: vxMine('sum') ? (VS.playing ? 'Pause' : 'Reprendre') : 'Écouter' + this.vxReadyL(this.vxReady(this.vxSumQ(ra.id))), sumVxI: vxMine('sum') ? (VS.playing ? 'pause' : 'play_arrow') : 'headphones', sumVxA: vxMine('sum') && VS.playing ? 'Mettre le résumé en pause' : 'Écouter le résumé', sumVx: () => { if (vxMine('sum')) CarnetVoix.toggle(); else this.vxSum(ra.id); },
                 sumErr: open && S.status === 'fail', sumErrMsg: S ? S.err || '' : '', sumNote: open && S.status === 'ok' && S.partial, sumNoteTxt: 'Résumé établi à partir de l’extrait du flux : le texte complet n’a pas pu être récupéré.',
                 sumLabel: ld ? 'Résumé…' : S && S.status === 'ok' ? (open ? 'Masquer le résumé' : 'Voir le résumé') : 'Résumer', sumBg: open ? INK : 'var(--surface)', sumFg: open ? 'var(--bg)' : INK,
                 sumGo: () => this.summarize(ra.id), sumClose: () => this.setState(s => ({ sum: { ...s.sum, [ra.id]: { ...s.sum[ra.id], open: false } } })) }; })(),

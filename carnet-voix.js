@@ -17,11 +17,34 @@
   const OK = !!(SS && U);
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null') || {}; } catch (e) { return {}; } };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(pref)); } catch (e) {} };
-  const pref = Object.assign({ voice: '', rate: 1 }, load());
+  const pref = Object.assign({ voice: '', rate: 1, engine: 'ios' }, load());
+  /* Moteur : 'ios' = voix de l'appareil (speechSynthesis) ; 'kokoro' = audio calculé par CarnetKokoro et lu par un
+     <audio> (il passe en mode silencieux et continue écran verrouillé). Kokoro n'est utilisé qu'une fois son
+     modèle téléchargé ; sinon on retombe sur la voix de l'appareil. */
+  const KK = () => window.CarnetKokoro;
+  const useK = () => pref.engine === 'kokoro' && !!KK() && KK().usable();
+  let A = null, SILENT = null;
+  function aud() {
+    if (!A) { A = new Audio(); A.preload = 'auto'; A.setAttribute('playsinline', ''); }
+    return A;
+  }
+  // iOS n'autorise play() que dans le geste de l'utilisateur : un silence joué tout de suite « déverrouille »
+  // l'élément, qui pourra ensuite lire l'audio préparé plus tard.
+  function unlockA() {
+    const a = aud();
+    if (!SILENT) { const n = 1200, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), w = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+      w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 24000, true); v.setUint32(28, 48000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+      SILENT = URL.createObjectURL(new Blob([b], { type: 'audio/wav' })); }
+    try { a.onended = null; a._key = null; a.src = SILENT; a.play().catch(() => {}); } catch (e) {}
+  }
 
   let Q = null, playing = false, gen = 0, utt = null, tmr = 0;
   const subs = new Set();
-  const emit = () => subs.forEach(f => { try { f(); } catch (e) {} });
+  const MS = navigator.mediaSession;
+  const emit = () => {
+    if (MS) { try { MS.playbackState = Q ? (playing ? 'playing' : 'paused') : 'none'; } catch (e) {} }
+    subs.forEach(f => { try { f(); } catch (e) {} });
+  };
 
   /* ---------- Langue : mots outils les plus fréquents ---------- */
   const SW = {
@@ -91,12 +114,35 @@
 
   /* ---------- Lecture ---------- */
   function chunksOf(i) { const s = Q.segs[i]; if (!s._c) s._c = chunks(s.t); return s._c; }
+  const curKey = () => Q ? Q.id + '|' + Q.kind + '|' + Q.i + '|' + Q.j : '';
+  function restTexts() { // morceaux restants, dans l'ordre, à partir de la position courante
+    const out = []; if (!Q) return out;
+    for (let i = Q.i; i < Q.segs.length; i++) { const c = chunksOf(i); for (let j = i === Q.i ? Q.j : 0; j < c.length; j++) out.push(c[j]); }
+    return out;
+  }
+  /* Kokoro : lit le morceau courant dès qu'il est prêt (le calcule en priorité sinon) et prépare la suite. */
+  function kPlay(txt) {
+    const g = ++gen, k = curKey(), a = aud(), K = KK();
+    K.prepare(restTexts(), 0);
+    const prep = !K.has(txt); if (prep !== !!Q.prep) { Q.prep = prep; emit(); }
+    K.when(txt).then((blob) => {
+      if (g !== gen || !Q || curKey() !== k) return;
+      if (!blob) { advance(); return; } // calcul impossible pour ce morceau : on passe au suivant
+      if (Q.prep) { Q.prep = false; emit(); }
+      if (a._url) URL.revokeObjectURL(a._url);
+      a._url = URL.createObjectURL(blob); a._key = k; a.src = a._url;
+      a.defaultPlaybackRate = a.playbackRate = pref.rate || 1; a.preservesPitch = true;
+      a.onended = () => { if (g === gen) advance(); };
+      if (playing) a.play().catch(() => { if (g === gen) { playing = false; emit(); } }); // refusé : ▶ relance
+    });
+  }
   function speakCur() {
     if (!Q) return;
     while (Q.i < Q.segs.length && !chunksOf(Q.i).length) Q.i++;
     if (Q.i >= Q.segs.length) { if (Q.hold) { Q.i = Q.segs.length; Q.j = 0; if (!Q.wait) { Q.wait = true; emit(); } return; } finish(); return; }
     Q.wait = false;
     const seg = Q.segs[Q.i], c = chunksOf(Q.i), txt = c[Math.min(Q.j, c.length - 1)];
+    if (Q.eng === 'k') { kPlay(txt); return; }
     const l = seg.lang || (seg._l === undefined ? (seg._l = seg.t.length > 120 ? guess(seg.t) : null) : seg._l) || Q.lang || 'fr';
     const g = ++gen, u = new U(txt), v = pick(l);
     if (v) { u.voice = v; u.lang = v.lang; } else u.lang = l;
@@ -116,18 +162,34 @@
     if (Q.i !== segBefore && Q.i < Q.segs.length) emit();
     speakCur();
   }
-  function hush() { gen++; clearTimeout(tmr); if (OK && (SS.speaking || SS.pending)) SS.cancel(); }
+  function hush() { gen++; clearTimeout(tmr); if (OK && (SS.speaking || SS.pending)) SS.cancel(); if (A) { A.onended = null; try { A.pause(); } catch (e) {} } }
   function finish() { hush(); playing = false; Q = null; emit(); }
 
   function play(q) {
-    if (!OK || !q || !q.segs || !q.segs.length) return false;
+    const k = useK();
+    if ((!OK && !k) || !q || !q.segs || !q.segs.length) return false;
     hush();
+    if (k) unlockA(); // dans le geste de l'utilisateur
     const segs = q.segs.map(s => ({ t: String(s.t || ''), key: s.key, lang: s.lang || null }));
-    Q = { id: q.id, kind: q.kind || '', title: q.title || '', lang: q.lang || guess(segs.map(s => s.t).join(' ')) || 'fr', segs, i: Math.max(0, Math.min(q.from || 0, segs.length - 1)), j: 0, hold: !!q.hold, wait: false };
-    playing = true; speakCur(); emit(); return true;
+    Q = { id: q.id, kind: q.kind || '', title: q.title || '', lang: q.lang || guess(segs.map(s => s.t).join(' ')) || 'fr', segs, i: Math.max(0, Math.min(q.from || 0, segs.length - 1)), j: 0, hold: !!q.hold, wait: false, eng: k ? 'k' : 's', prep: false };
+    playing = true; msMeta(); speakCur(); emit(); return true;
   }
-  function pause() { if (!Q || !playing) return; hush(); playing = false; emit(); }
-  function resume() { if (!Q || playing) return; playing = true; speakCur(); emit(); }
+  function pause() {
+    if (!Q || !playing) return;
+    if (Q.eng === 'k') { if (A) A.pause(); playing = false; emit(); return; } // l'audio reprendra où il s'est arrêté
+    hush(); playing = false; emit();
+  }
+  function resume() {
+    if (!Q || playing) return;
+    playing = true;
+    if (Q.eng === 'k' && A && A._key === curKey() && A.src && !A.ended) { A.play().catch(() => { playing = false; emit(); }); emit(); return; }
+    if (Q.eng === 'k') unlockA();
+    speakCur(); emit();
+  }
+  function msMeta() {
+    if (!MS || !Q || !window.MediaMetadata) return;
+    try { MS.metadata = new MediaMetadata({ title: Q.title || 'Carnet', artist: 'Carnet', album: ({ art: 'Article', sum: 'Résumé', bf: 'Brief du jour' })[Q.kind] || 'Lecture', artwork: [{ src: new URL('./icons/icon-512.png', document.baseURI).href, sizes: '512x512', type: 'image/png' }] }); } catch (e) {}
+  }
   function toggle() { if (playing) pause(); else resume(); }
   function go(i) {
     if (!Q) return; if (i < 0) i = 0;
@@ -145,23 +207,34 @@
   const next = () => Q && go(Q.i + 1);
   const prev = () => Q && go(Q.j > 1 ? Q.i : Q.i - 1); // en cours de paragraphe : le reprend au début
   function stop() { if (!Q) return; finish(); }
-  function setRate(r) { pref.rate = Math.max(0.5, Math.min(2, +r || 1)); save(); if (Q && playing) { hush(); speakCur(); } emit(); }
+  function setRate(r) {
+    pref.rate = Math.max(0.5, Math.min(2, +r || 1)); save();
+    if (Q && Q.eng === 'k') { if (A) A.defaultPlaybackRate = A.playbackRate = pref.rate; }
+    else if (Q && playing) { hush(); speakCur(); }
+    emit();
+  }
+  function setEngine(e) { pref.engine = e === 'kokoro' ? 'kokoro' : 'ios'; save(); emit(); }
   function setVoice(uri) { pref.voice = uri || ''; save(); if (Q && playing) { hush(); speakCur(); } emit(); }
   function state() {
     if (!Q) return { on: false, playing: false };
     const s = Q.segs[Q.i] || {};
-    return { on: true, playing, id: Q.id, kind: Q.kind, title: Q.title, i: Math.min(Q.i, Q.segs.length - 1), n: Q.segs.length, key: s.key, waiting: !!Q.wait || (Q.hold && Q.i >= Q.segs.length) };
+    return { on: true, playing, id: Q.id, kind: Q.kind, title: Q.title, i: Math.min(Q.i, Q.segs.length - 1), n: Q.segs.length, key: s.key, waiting: !!Q.wait || (Q.hold && Q.i >= Q.segs.length), preparing: !!Q.prep, engine: Q.eng === 'k' ? 'kokoro' : 'ios' };
   }
 
-  if (OK) {
-    if (SS.addEventListener) SS.addEventListener('voiceschanged', emit); else SS.onvoiceschanged = emit;
-    // Sur iPhone, la synthèse s'arrête quand l'app passe en arrière-plan : on se met en pause pour pouvoir reprendre.
-    document.addEventListener('visibilitychange', () => { if (document.hidden && playing && navigator.maxTouchPoints > 0) pause(); });
-    window.addEventListener('pagehide', () => { if (playing) pause(); });
+  if (OK) { if (SS.addEventListener) SS.addEventListener('voiceschanged', emit); else SS.onvoiceschanged = emit; }
+  // Voix de l'appareil : sur iPhone elle s'arrête quand l'app passe en arrière-plan, on se met donc en pause.
+  // Kokoro lit un vrai fichier audio : il continue écran verrouillé.
+  document.addEventListener('visibilitychange', () => { if (document.hidden && playing && Q && Q.eng !== 'k' && navigator.maxTouchPoints > 0) pause(); });
+  window.addEventListener('pagehide', () => { if (playing && Q && Q.eng !== 'k') pause(); });
+  if (MS) { // commandes de l'écran verrouillé et du centre de contrôle
+    const h = (a, f) => { try { MS.setActionHandler(a, f); } catch (e) {} };
+    h('play', () => resume()); h('pause', () => pause()); h('stop', () => stop());
+    h('previoustrack', () => prev()); h('nexttrack', () => next());
   }
 
   window.CarnetVoix = {
-    ok: () => OK, play, extend, pause, resume, toggle, next, prev, go, stop, state, setRate, setVoice,
+    ok: () => OK || !!KK(), play, extend, pause, resume, toggle, next, prev, go, stop, state, setRate, setVoice, setEngine,
+    engine: () => (useK() ? 'kokoro' : 'ios'), engineChoice: () => pref.engine,
     rate: () => pref.rate || 1, voice: () => pref.voice || '', voices: voiceList, guess, chunks,
     sub(f) { subs.add(f); return () => subs.delete(f); }
   };

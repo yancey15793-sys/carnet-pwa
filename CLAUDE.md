@@ -20,12 +20,16 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   `class Component extends DCLogic`, environ 920 Ko).
 - `support.js` : moteur dc-runtime de Claude Design. Il charge React et Babel depuis unpkg et compile la page
   dans le navigateur, d'où un premier lancement lent.
-- `carnet-voix.js` : lecture à voix haute avec les voix de l'appareil (Web Speech API), `window.CarnetVoix`.
-  Voir « Lecture à voix haute » plus bas.
+- `carnet-voix.js` : lecture à voix haute, `window.CarnetVoix`. Deux moteurs : voix de l'appareil (Web Speech
+  API) ou Kokoro (audio lu par un `<audio>`). Voir « Lecture à voix haute » plus bas.
+- `carnet-kokoro.js` (`window.CarnetKokoro`) : modèle Kokoro, file de calcul par priorité, audio gardé dans
+  IndexedDB (base `carnet-voix`, magasins `clips` et `meta`, 300 Mo au plus, les plus anciens effacés).
+- `carnet-kokoro-worker.js` : worker de type module qui calcule la voix (kokoro-js, voix `ff_siwis`, phonétique
+  française d'espeak-ng via le phonétiseur de Piper). Bibliothèques et modèle viennent de jsDelivr et Hugging Face.
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v9`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v10`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -80,8 +84,21 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
     geste), la lecture attend (`hold`) et `loadFull` appelle `vxGot(id)` qui ajoute la suite (`CarnetVoix.extend`).
   - Profil : voix (françaises, triées : premium > améliorée > standard, voix fantaisie en dernier), vitesse
     (0,8× à 1,5×), « Essayer ». Clé `carnet-tts-v1` = `{ voice: voiceURI, rate }`, propre à chaque appareil.
-  - Limites iOS : la lecture s'arrête écran verrouillé ou app en arrière-plan ; le module se met alors en pause.
-    Pas de commandes sur l'écran verrouillé. Pour aller plus loin : voix neuronale (fichier audio) via un proxy.
+  - Moteur « iPhone » : la lecture s'arrête écran verrouillé ou app en arrière-plan (pause automatique) et se tait
+    en mode silencieux sur le haut-parleur.
+  - Moteur Kokoro (choisi par l'utilisateur, v10). Préférence `carnet-tts-v1.engine = 'kokoro'` ; le modèle est
+    téléchargé une fois depuis le Profil (`carnet-kokoro-v1.dl`), puis rechargé dans le worker 6 s après chaque
+    ouverture. Sur l'iPhone de l'utilisateur : environ 0,5× la vitesse de lecture (WebGPU s'est bloqué), d'où :
+    - Préparation à l'avance (`vxAuto`, relancée quand l'état change) : article ouvert et son résumé (priorité 1),
+      brief du jour et résumés récents (2), 5 derniers « À lire plus tard » (3, texte de `carnet-offline-v1`).
+      L'écoute en cours a la priorité 0. Rien ne se calcule quand Carnet n'est pas à l'écran.
+    - Les lectures sont décrites par `vxArtQ`, `vxSumQ` et `vxBriefQ`. Les morceaux préparés sont exactement ceux
+      que lira `CarnetVoix` (`CarnetVoix.chunks`) : la clé de cache est le texte du morceau (`CarnetKokoro.keyOf`).
+    - Repères : « Écouter · 40 % » ou « · prêt » (`vxReady`), pastille en % ou ✓ sur le casque du Brief, mini-lecteur
+      « préparation de la voix… » quand un morceau n'est pas prêt.
+    - Lecture par un `<audio>` déverrouillé dans le geste (silence joué tout de suite), pause en milieu de phrase,
+      vitesse appliquée sans relancer (`playbackRate`), Media Session pour l'écran verrouillé.
+  - Repli : tant que le modèle n'est pas téléchargé, ou en cas d'erreur, la voix de l'appareil est utilisée.
 - Dans les tests en JS, `.click()` ne déclenche pas les boutons du moteur : cliquer avec l'outil `computer`.
 
 ## Tester en local
@@ -113,6 +130,8 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - v6 : bandes de fond alternées entre les tranches du flux.
 - v5 : modèle Groq `openai/gpt-oss-120b`, l'ancien `llama-3.3-70b-versatile` n'existant plus.
 - v7 : lecture à voix haute (articles, résumés, Brief du jour), mini-lecteur, réglages voix et vitesse.
+- v10 : Kokoro dans Carnet (worker, file par priorité, audio gardé sur l'appareil, préparation à l'avance,
+  repères « prêt », réglages dans le Profil).
 - v9 : Kokoro en WebGPU sur la page d'essai, module espeak réutilisé entre les phrases.
 - v8 : page `essai-voix.html` (voix neuronales gratuites sur l'appareil) et correction de la navigation dans `sw.js`.
 
