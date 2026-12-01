@@ -32,7 +32,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v11`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v12`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -74,6 +74,12 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   d'un bord à l'autre grâce à `border-image: conic-gradient(...) fill 0//0 100vmax` (pas de défilement horizontal,
   pas de `clip-path` qui couperait les menus). Le trait au-dessus de chaque tranche est retiré. L'ancienne `--band`
   (bleutée, #EEF4FA) sert encore à l'onboarding et à d'autres écrans.
+- Glassmorphisme (v12, « chrome en verre », choix de l'utilisateur) : bloc `<style>` « Glassmorphisme » juste après celui des
+  bandes. Jetons `--gl-bar`, `--gl-sheet`, `--gl-float`, `--gl-blur`, `--gl-blur-lg`, `--gl-edge` (reflet), `--gl-rim` (bordure),
+  redéfinis en sombre. En verre : barre du haut, rail des dossiers, onglets du bas, mini-lecteur, toast, menus `[data-m="pop"]`,
+  feuilles Brief, Profil et Menu. Les articles et le fond restent opaques (lisibilité). Les feuilles prennent le verre sur un
+  `::before` : un `backdrop-filter` sur la feuille elle-même ferait de ses enfants `position:fixed` des enfants relatifs à la feuille.
+  Le pied du Brief est transparent pour laisser voir le verre. `prefers-reduced-transparency` rend tout opaque.
 - **Le moteur exécute deux fois les scripts du `<helmet>`.** Un module qui garde un état ou des abonnés doit
   vérifier qu'il n'existe pas déjà (`if (window.CarnetVoix) return;`), sinon l'interface reste abonnée à une
   instance que plus rien ne pilote.
