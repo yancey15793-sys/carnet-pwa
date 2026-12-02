@@ -35,7 +35,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v23`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v24`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -125,6 +125,12 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   `html`/`body` sont en `overflow-x: clip`, donc pas de défilement horizontal). Une fois collée (`data-stuck`, lu de `cnRailStuck`),
   la bordure de l'en-tête disparaît et le verre déborde de 18 px en s'effaçant (flou progressif, pas de trait ni d'ombre).
   Liste ouverte : verre plus dense (`--gl-sheet`). Bloc `<style>` juste après celui du Glassmorphisme.
+- Couleurs (v24) : en sombre, l'accent de la palette Électrique est le jaune #FFC531 de Carnet App v18 (à la place du vert
+  citron #B8E66A) ; jeton `--cn-jaune`, qui colore aussi les noms de dossiers du gestionnaire « Dossiers et sources »
+  (`[data-mg-folder]`, sombre seulement). En clair, le blanc est adouci en papier chaud (`:root[data-fx]` : fond #f4f2ee,
+  surfaces #faf9f6, traits et panneaux accordés). Le point bleu du titre « Vos flux d'information. » (`--fx-dot`) n'a pas changé.
+- Profil fixé (v24) : la feuille Profil n'accepte que le défilement vertical (`touch-action: pan-y`, `overflow: clip` sur la
+  feuille, `overflow-x: hidden` sur sa zone qui défile). Bloc `<style>` « Profil fixé à l'écran ».
 - Logo « Pastille » (v13, choisi par l'utilisateur parmi 3 prototypes sur le canevas https://claude.ai/artifact/HhJAwkDkWwBjw3sK65wC41) :
   rond plein avec un « c » évidé et un point d'accent dans son ouverture, puis « carnet. » en minuscules d'un trait de 26 unités aux
   bouts ronds (tracé à la main, pas de police). SVG en ligne marqué `data-carnet-logo` aux 4 endroits où « Carnet. » était écrit
