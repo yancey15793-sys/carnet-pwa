@@ -35,7 +35,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v15`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v16`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -158,7 +158,8 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 
 ## Mettre en ligne
 
-1. Incrémenter `VERSION` dans `sw.js`.
+1. Incrémenter `VERSION` dans `sw.js` **et** `window.CN_BUILD` dans le script d'enregistrement en tête d'`index.html` (même numéro).
+   Le bas du Profil affiche « Carnet vN · cache vN » : si les deux diffèrent sur l'iPhone, il a une copie périmée.
 2. `git commit` puis `git push origin main`. GitHub Pages republie en une minute environ.
 3. Vérifier que `sw.js` en ligne affiche la nouvelle version.
 4. Sur l'iPhone : fermer l'app complètement et la rouvrir (une ou deux fois).
@@ -184,6 +185,10 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   toutes les veilles : limitée aux veilles d'exemple (`from: 'demo'`, ids `v1`–`v3`). Pour un prochain export, refaire
   la fusion avec pour base l'`index.html` de ce commit v14.
 - v12 : chrome en verre. v13 : logo Pastille.
+- v16 : mises à jour fiables. GitHub Pages sert tout avec `max-age=600` : la v15 s'installait avec l'ancien `index.html` resté dans
+  le cache HTTP. Le SW installe maintenant avec `cache: 'reload'` et rafraîchit avec `cache: 'no-cache'` ; enregistrement avec
+  `updateViaCache: 'none'` + `update()` à chaque ouverture ; la page se recharge seule si une nouvelle version prend la main dans
+  les 20 s qui suivent l'ouverture. Version affichée en bas du Profil.
 - v15 : anti-doublon « Tamis » (`carnet-tamis.js`) : piles « ×N », éventail des journaux, « Même info chez » dans l'article, section du Profil.
 - v8 : page `essai-voix.html` (voix neuronales gratuites sur l'appareil) et correction de la navigation dans `sw.js`.
 

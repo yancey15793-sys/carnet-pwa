@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}</script>
+<script>window.CN_BUILD='v16';if('serviceWorker' in navigator){var cnHad=!!navigator.serviceWorker.controller,cnT0=Date.now(),cnRl=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(cnHad&&!cnRl&&Date.now()-cnT0<20000){cnRl=true;location.reload();}});addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(r){if(r&&r.update)r.update().catch(function(){});}).catch(function(){});});}</script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -2925,7 +2925,7 @@
                 </div>
               </sc-if>
             </div>
-            <p style="margin:0;font-size:12.5px;line-height:1.4;color:var(--t4)">Vos données restent sur cet appareil.</p>
+            <p style="margin:0;font-size:12.5px;line-height:1.4;color:var(--t4)">Vos données restent sur cet appareil.</p> <p data-cn-ver="" style="margin:0;font-size:12px;line-height:1.4;color:var(--t6);font-variant-numeric:tabular-nums">{{ cnVer }}</p>
           </section>
         </div>
       </div>
@@ -4638,6 +4638,11 @@ class Component extends DCLogic {
     const L = [top, ...top.pile.map(p => AM[p.id]).filter(Boolean)].filter(b => b.id !== ra.id);
     return { pileOn: L.length > 0, pileAlso: L.map(b => ({ src: this.sname(b.s), slogo: this.lbg(this.state.srcs[b.s]), aria: 'Lire la même info chez ' + this.sname(b.s), open: (ev) => { pd(ev); this.openArticle(b.id); } })) };
   }
+  // Version affichée en bas du Profil : celle de la page (CN_BUILD) et celle du cache du service worker ; si elles diffèrent, l'iPhone a une copie périmée.
+  cnVerTxt() {
+    if (this._cnSw == null && window.caches) { this._cnSw = '…'; caches.keys().then(k => { this._cnSw = k.filter(x => x.indexOf('carnet-pwa-') === 0).map(x => x.slice(11)).join(', ') || 'aucun'; this.setState({ cnSwT: Date.now() }); }).catch(() => { this._cnSw = '?'; }); }
+    return 'Carnet ' + (window.CN_BUILD || '?') + ' · cache ' + (this._cnSw || '—');
+  }
   pileClose() { if (this.state.pileOf) this.setState({ pileOf: null }); }
   tamisNote() {
     if (this._cnDemo) return;
@@ -5307,7 +5312,7 @@ class Component extends DCLogic {
     const cnTabs = [['flux', 'Flux', 'view_agenda'], ['brief', 'Brief', 'wb_sunny'], ['veilles', 'Veilles', 'radar'], ['memoire', 'Mémoire', 'bookmark'], ['profil', 'Profil', ini ? '' : 'account_circle']].map(([k, label, icon]) => { const on = cur === k, bd = k === 'brief' && bf.n > 0 && bf.left > 0;
       return { label, icon, isIcon: !!icon, isAv: !icon, ini, avBg: on ? 'var(--ink)' : 'transparent', avFg: on ? 'var(--bg)' : 'var(--t4)', avSh: on ? 'none' : 'inset 0 0 0 1.5px var(--t4)', cur: on ? 'page' : 'false', aria: label + (bd ? ', ' + bf.left + ' à lire' : ''), fg: on ? 'var(--ink)' : 'var(--t4)', w: on ? 600 : 500, fv: on ? "'wght' 500,'FILL' 1,'opsz' 24" : "'wght' 400,'FILL' 0,'opsz' 24", hasBadge: bd, badge: String(bf.left), go: () => this.cnTab(k) }; });
     const fdV = this.fdVals(flx, st, v.flx && v.flx.dr).vert, flxO = fdV && flx && flx.dr ? { ...flx, dr: { ...flx.dr, rows: '0fr', op: 0 } } : flx;
-    return { cnPile: this.pileVals(mob), cnTm: st.cnPf ? this.tamisStats() : { on: false }, flx: flxO, cnMob: mob, cnWide: !mob, cnNavOn: navOn, cnTabs, cnMainRef: this.cnMainRef, cnFxBot: navOn ? 'calc(57px + env(safe-area-inset-bottom))' : '0px',
+    return { cnVer: st.cnPf ? this.cnVerTxt() : '', cnPile: this.pileVals(mob), cnTm: st.cnPf ? this.tamisStats() : { on: false }, flx: flxO, cnMob: mob, cnWide: !mob, cnNavOn: navOn, cnTabs, cnMainRef: this.cnMainRef, cnFxBot: navOn ? 'calc(57px + env(safe-area-inset-bottom))' : '0px',
       cnHdr: { ini, hasIni: !!ini, noIni: !ini, bfCount: bf.hdrCount, bfIcon: bf.done ? 'task_alt' : 'wb_sunny', bfOpen: () => this.setState({ cnBf: true, cnBfList: false, cnBfEnd: false, cnPf: false }), pfOpen: () => this.cnPfShow() },
       cnBtt: { op: bttOn ? 1 : 0, tf: bttOn ? 'none' : 'translateY(10px) scale(0.9)', pe: bttOn ? 'auto' : 'none', tab: bttOn ? '0' : '-1', b: tsOn ? 'calc(' + lowB + ' + 60px)' : lowB, go: () => { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); } } },
       cnTs: { op: tsOn ? 1 : 0, y: tsOn ? '0px' : '14px', pe: tsOn ? 'auto' : 'none', b: lowB, icon: t.icon || 'check', t: t.t || '', sub: t.sub || '', hasUndo: !!t.undo, pr: t.undo ? '4px' : '18px', undo: () => { clearTimeout(this._cnTsT); if (t.undo) t.undo(); this.setState({ cnTsOn: false }); } },

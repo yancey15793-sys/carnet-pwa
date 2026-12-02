@@ -2,7 +2,7 @@
    - Fichiers de l'app (même origine) : servis depuis le cache, mis à jour en arrière-plan.
    - React / Babel (unpkg) et polices Google : cache d'abord (versions figées).
    - Flux RSS, proxys, images d'articles : réseau direct, jamais interceptés (le moteur gère son propre cache). */
-const VERSION = 'carnet-pwa-v15';
+const VERSION = 'carnet-pwa-v16';
 const SHELL = [
   './',
   './index.html',
@@ -42,7 +42,9 @@ const CDN = [
 self.addEventListener('install', (e) => {
   e.waitUntil((async () => {
     const c = await caches.open(VERSION);
-    await c.addAll(SHELL);
+    // cache: 'reload' : GitHub Pages sert tout avec max-age=600 ; sans ça, une version installée moins de 10 min
+    // après la précédente garde l'ancien index.html (bug de la v15).
+    await c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })));
     await Promise.all(CDN.map(u => c.add(new Request(u, { mode: 'cors' })).catch(() => {})));
     await self.skipWaiting();
   })());
@@ -82,7 +84,9 @@ self.addEventListener('fetch', (e) => {
   e.respondWith(caches.open(VERSION).then(async (c) => {
     const key = app ? './index.html' : req;
     const hit = await c.match(key, { ignoreSearch: true });
-    const net = fetch(req).then((res) => {
+    // Rafraîchissement : requête conditionnelle (no-cache) pour ne pas relire le cache HTTP de 10 min.
+    const fresh = app ? new Request('./index.html', { cache: 'no-cache' }) : req.mode === 'navigate' ? new Request(u.href, { cache: 'no-cache' }) : new Request(req, { cache: 'no-cache' });
+    const net = fetch(fresh).then((res) => {
       if (res.ok) c.put(app ? './index.html' : req, res.clone());
       return res;
     }).catch(() => null);
