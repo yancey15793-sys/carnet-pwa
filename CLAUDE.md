@@ -35,7 +35,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v19`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v20`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -164,6 +164,12 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
     - Le bouton « Télécharger » du Profil charge Kokoro et Piper (≈ 170 Mo) ; si Kokoro était déjà téléchargé,
       Piper se télécharge seul à l'ouverture suivante (accord de l'utilisateur, 2026-12-01).
   - Repli : tant que le modèle n'est pas téléchargé, ou en cas d'erreur, la voix de l'appareil est utilisée.
+- Veilles (2026-12-02) : `vArts(v)` filtre et note les articles (mot-clé dans le titre = 3, dans le texte = 1). Les motifs
+  passent par `vPats` / `vNorm`, qui ignorent casse **et accents** (Mbappe = Mbappé) ; les textes d'article normalisés
+  sont mis en cache dans `a._vz` / `a._vt`. `v.scope` = **sources surveillées** (toutes, ou un dossier), pas un dossier
+  de rangement : le libellé dit « Sources surveillées ». « À partir de » (`type`) a été retiré du formulaire de création
+  (il ne servait qu'à l'étiquette ; les nouvelles veilles valent `type: 'Sujet'`). Le formulaire montre les 3 premiers
+  articles trouvés (`vFormPrev`) ; ✕ les met dans `form.rm`, recopié dans `removed` à la création.
 - Dans les tests en JS, `.click()` ne déclenche pas les boutons du moteur : cliquer avec l'outil `computer`.
 
 ## Tester en local
