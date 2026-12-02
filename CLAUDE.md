@@ -35,7 +35,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v22`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v23`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -121,7 +121,8 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   `::before` : un `backdrop-filter` sur la feuille elle-même ferait de ses enfants `position:fixed` des enfants relatifs à la feuille.
   Le pied du Brief est transparent pour laisser voir le verre. `prefers-reduced-transparency` rend tout opaque.
 - Barre des dossiers fondue dans l'en-tête (v22) : la barre « Tous ⌄ » (`Dossiers · Liste verticale`) colle à `top: 52px` (hauteur
-  de l'en-tête sans sa bordure) et prend le même verre, porté par un `::before`. Une fois collée (`data-stuck`, lu de `cnRailStuck`),
+  de l'en-tête sans sa bordure) et prend le même verre, porté par un `::before` qui, sur bureau (≥ 768 px), déborde de la colonne sur toute la largeur (v23 ;
+  `html`/`body` sont en `overflow-x: clip`, donc pas de défilement horizontal). Une fois collée (`data-stuck`, lu de `cnRailStuck`),
   la bordure de l'en-tête disparaît et le verre déborde de 18 px en s'effaçant (flou progressif, pas de trait ni d'ombre).
   Liste ouverte : verre plus dense (`--gl-sheet`). Bloc `<style>` juste après celui du Glassmorphisme.
 - Logo « Pastille » (v13, choisi par l'utilisateur parmi 3 prototypes sur le canevas https://claude.ai/artifact/HhJAwkDkWwBjw3sK65wC41) :
