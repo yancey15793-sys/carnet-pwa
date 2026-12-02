@@ -68,7 +68,11 @@
   // Aucune usurpation d'identité de robot : requêtes envoyées sous l'identité du relais.
   const GBOT = {};
   // Proxy personnel (FlareSolverr ou Worker) : prioritaire s'il est configuré
-  const getProxy = () => LS.get('ce-custom-proxy', '');
+  // Relais de Carnet (Worker Cloudflare gratuit de l'utilisateur, code dans relais/relais.js), utilisé quand aucun autre n'est réglé.
+  // Son adresse est publique de toute façon (le site sert ce fichier) ; il ne répond qu'à l'origine de l'app. S'il tombe (quota du jour
+  // épuisé, panne), customFetch renvoie null et Carnet repasse par les relais publics.
+  const RELAIS = 'https://carnet-relais.yancey15793.workers.dev/?url={url}';
+  const getProxy = () => LS.get('ce-custom-proxy', '') || RELAIS;
   const setProxy = (v) => LS.set('ce-custom-proxy', String(v || '').trim());
   async function customFetch(u) {
     const p = getProxy(); if (!p) return null;

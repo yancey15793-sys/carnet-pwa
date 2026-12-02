@@ -35,7 +35,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v17`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v18`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -67,8 +67,10 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   n'accepte que l'origine de l'app et l'aperçu local, refuse le réseau local. Réglé dans Carnet : Profil → Mes dossiers → « Flux protégés »,
   valeur `https://carnet-relais.<sous-domaine>.workers.dev/?url={url}`. Test local : `../worker/node_modules/.bin/wrangler dev relais.js
   --compatibility-date 2025-06-01 --port 8787`, puis `CarnetEngine.setProxy('http://127.0.0.1:8787/?url=')` (60/60 flux, 2 déc. 2026).
-  **Déployé le 2 déc. 2026** sous le nom `carnet-relais` sur le compte Cloudflare de l'utilisateur. Adresse volontairement absente de ce
-  dépôt public (elle est dans la mémoire locale de Claude et dans le réglage de l'app) : la publier exposerait le quota gratuit. (Vérifié : flux, refus origine/SSRF, OPTIONS, 304 ;
+  **Déployé le 2 déc. 2026** sous le nom `carnet-relais` sur le compte Cloudflare de l'utilisateur. Depuis la v18, c'est le relais **par
+  défaut** (`RELAIS` dans `carnet-engine.js`, utilisé quand `ce-custom-proxy` est vide) : plus aucun réglage à faire sur un nouvel appareil.
+  Son adresse est donc publique (le site sert ce fichier, dépôt privé ou non) ; accepté par l'utilisateur : le relais ne répond qu'à l'origine
+  de l'app et l'offre gratuite ne facture rien (au pire, quota du jour épuisé → relais publics). (Vérifié : flux, refus origine/SSRF, OPTIONS, 304 ;
   Carnet branché dessus : 60/60 flux en 11 s). Pour le modifier, recoller `relais.js` dans le tableau de bord Cloudflare et redéployer.
 - `outils/mesure-tamis.html` : outil de développement (hors app) qui charge des flux qui se recoupent et liste les doublons ratés.
 
@@ -193,6 +195,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   toutes les veilles : limitée aux veilles d'exemple (`from: 'demo'`, ids `v1`–`v3`). Pour un prochain export, refaire
   la fusion avec pour base l'`index.html` de ce commit v14.
 - v12 : chrome en verre. v13 : logo Pastille.
+- v18 : le relais de Carnet devient le relais par défaut ; « Flux protégés » vide = relais de Carnet.
 - v17 : relais des flux (2 déc. 2026). État des relais publics : allorigins hors ligne, Jina exige une clé (401), Feedly ne renvoie
   plus d'en-tête CORS (inutilisable depuis le navigateur), rss2json limite les nouveaux flux ; reste proxy.cors.dev, lent (6 à 20 s) et qui
   commence à répondre 429. Un délai dépassé ne met plus le relais de côté, délai porté à 20 s. Vraie solution : un relais personnel

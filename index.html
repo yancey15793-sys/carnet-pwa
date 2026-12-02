@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<script>window.CN_BUILD='v17';if('serviceWorker' in navigator){var cnHad=!!navigator.serviceWorker.controller,cnT0=Date.now(),cnRl=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(cnHad&&!cnRl&&Date.now()-cnT0<20000){cnRl=true;location.reload();}});addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(r){if(r&&r.update)r.update().catch(function(){});}).catch(function(){});});}</script>
+<script>window.CN_BUILD='v18';if('serviceWorker' in navigator){var cnHad=!!navigator.serviceWorker.controller,cnT0=Date.now(),cnRl=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(cnHad&&!cnRl&&Date.now()-cnT0<20000){cnRl=true;location.reload();}});addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(r){if(r&&r.update)r.update().catch(function(){});}).catch(function(){});});}</script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -2529,7 +2529,7 @@
         </section>
         <section style="display:flex;flex-direction:column;gap:10px;padding-top:8px;border-top:1px solid var(--line-soft)">
           <span style="padding-top:16px;font-size:13px;font-weight:600;letter-spacing:0.02em;text-transform:uppercase;color:var(--ink)">Flux protégés</span>
-          <span style="font-size:14px;line-height:1.45;color:var(--t4);text-wrap:pretty">Adresse FlareSolverr (ex. http://localhost:8191/v1) ou d’un Worker (ex. https://mon-worker.dev/?url={url}). Laissez vide pour désactiver.</span>
+          <span style="font-size:14px;line-height:1.45;color:var(--t4);text-wrap:pretty">Adresse FlareSolverr (ex. http://localhost:8191/v1) ou d’un Worker (ex. https://mon-worker.dev/?url={url}). Laissez vide pour utiliser le relais de Carnet.</span>
           <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
             <input value="{{ pxVal }}" sc-camel-on-change="{{ setPx }}" placeholder="http://localhost:8191/v1" aria-label="Adresse du proxy" style="flex:1 1 220px;min-width:0;height:48px;box-sizing:border-box;border:0;border-bottom:1.5px solid var(--line);border-radius:0;background:transparent;padding:0;font-family:inherit;font-size:18px;font-weight:600;letter-spacing:-0.02em;color:var(--ink);outline:none">
             <button sc-camel-on-click="{{ savePx }}" style="flex:none;height:40px;padding:0 16px;border:0;border-radius:20px;background:var(--paddle);font-family:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer;transition:transform 0.15s ease" style-active="transform:scale(0.95)">Enregistrer et relancer</button>
@@ -6725,7 +6725,7 @@ class Component extends DCLogic {
       mgOpen: st.manage, mgFolders, folderOpts, mgErrHas: fErrors.length > 0, mgErrN: String(fErrors.length),
       nu: st.nu, setNu: (e) => this.setState({ nu: e.target.value, nuMsg: null }), nuFolder: st.nuFolder, setNuFolder: (e) => this.setState({ nuFolder: e.target.value }),
       pxVal: st.px ?? ((window.CarnetEngine && CarnetEngine.getProxy && CarnetEngine.getProxy()) || ''), setPx: (e) => this.setState({ px: e.target.value, pxMsg: null }),
-      savePx: () => { const v = (st.px ?? '').trim(); if (window.CarnetEngine && CarnetEngine.setProxy) CarnetEngine.setProxy(v); this.setState({ pxMsg: v ? 'Proxy enregistré · nouvelle lecture des flux en erreur…' : 'Proxy désactivé.' }); Object.keys(st.srcs).filter(k => st.srcs[k].followed && st.srcs[k].status === 'error').forEach(k => this.loadSrc(k, true)); },
+      savePx: () => { const v = (st.px ?? '').trim(); if (window.CarnetEngine && CarnetEngine.setProxy) CarnetEngine.setProxy(v); this.setState({ pxMsg: v ? 'Proxy enregistré · nouvelle lecture des flux en erreur…' : 'Relais de Carnet rétabli · nouvelle lecture des flux en erreur…' }); Object.keys(st.srcs).filter(k => st.srcs[k].followed && st.srcs[k].status === 'error').forEach(k => this.loadSrc(k, true)); },
       pxHasMsg: !!st.pxMsg, pxMsg: st.pxMsg || '',
       addFeed: () => this.addFeed(), nuHasMsg: !!st.nuMsg, nuMsg: st.nuMsg || '', nuColor: st.nuErr ? 'var(--err)' : 'var(--ok)',
       nf: st.nf, setNf: (e) => this.setState({ nf: e.target.value }),
