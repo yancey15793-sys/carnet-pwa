@@ -105,47 +105,101 @@
     return { F, o };
   }
 
+  // Clé d'une paire d'articles (avis du lecteur, verdicts de l'IA) : identifiants triés
+  const clePaire = (a, b) => (String(a) < String(b) ? a + '|' + b : b + '|' + a);
+  // Empreinte d'un article lu, gardée 14 jours par l'app pour reconnaître la même info quand elle revient
+  function empreinte(it) {
+    const t = it.t || it.title || '';
+    return { w: motsTitre(t), g: [...signature(t + '. ' + (it.d || ''))] };
+  }
+
+  // options en plus de preparer : avis / ia = { clePaire: true (même info) | false (différent) } — l'avis du lecteur passe avant l'IA ;
+  // lus = [{ id, k, at, w, g }] empreintes des articles lus (mémoire « déjà lu »)
   function grouper(entrees, opt) {
-    const t0 = Date.now(), { F, o } = preparer(entrees, opt);
+    const t0 = Date.now(), { F, o } = preparer(entrees, opt), avis = (opt && opt.avis) || {}, ia = (opt && opt.ia) || {};
+    const verdict = (a, b) => { const k = clePaire(a, b); return k in avis ? { v: !!avis[k], par: 'ton avis' } : k in ia ? { v: !!ia[k], par: 'arbitre IA' } : null; };
     // Paires à examiner : même identifiant, même adresse, ou au moins deux mots de titre en commun
     const paires = new Map(), add = (a, b) => { if (a === b) return; const x = Math.min(a, b), y = Math.max(a, b); paires.set(x * 1e6 + y, 1); };
-    const parCle = new Map(), parMot = new Map();
+    const parCle = new Map(), parMot = new Map(), parId = new Map();
     F.forEach(f => {
+      if (f.id && !parId.has(f.id)) parId.set(f.id, f.i);
       [f.id && 'i' + f.id, f.guid && 'g' + f.guid, f.url && 'u' + f.url].forEach(c => { if (!c) return; const l = parCle.get(c); if (l) l.forEach(j => add(j, f.i)); else parCle.set(c, []); parCle.get(c).push(f.i); });
       f.tw.forEach(w => { if (!parMot.has(w)) parMot.set(w, []); parMot.get(w).push(f.i); });
     });
     const co = new Map();
     parMot.forEach(l => { if (l.length > 60) return; for (let a = 0; a < l.length; a++) for (let b = a + 1; b < l.length; b++) { const key = l[a] * 1e6 + l[b]; const n = (co.get(key) || 0) + 1; co.set(key, n); if (n === 2) paires.set(key, 1); } });
+    // Les avis « même info » relient aussi des titres sans mot commun (reformulés)
+    const separes = [];
+    [avis, ia].forEach(V => Object.keys(V).forEach(k => { const [a, b] = k.split('|'), x = parId.get(a), y = parId.get(b); if (x == null || y == null) return; if (V[k]) add(x, y); }));
+    Object.keys(Object.assign({}, ia, avis)).forEach(k => { const v = verdict(...k.split('|')); if (v && !v.v) { const [a, b] = k.split('|'); if (parId.has(a) && parId.has(b)) separes.push([parId.get(a), parId.get(b)]); } });
 
-    // Union des paires jugées identiques, sans jamais réunir deux articles gardés ni dépasser la fenêtre
-    const P = F.map((f, i) => ({ r: i, garde: f.garde ? f.id : null, min: f.dt || Infinity, max: f.dt || 0 })), why = {};
+    // Union des paires jugées identiques, sans jamais réunir deux articles gardés, dépasser la fenêtre ou réunir deux articles déclarés différents
+    const P = F.map((f, i) => ({ r: i, garde: f.garde ? f.id : null, min: f.dt || Infinity, max: f.dt || 0 })), why = {}, doutes = [];
     const root = (i) => { while (P[i].r !== i) { P[i].r = P[P[i].r].r; i = P[i].r; } return i; };
+    const exact = (r) => r === 'même article' || r === 'même identifiant' || r === 'même adresse';
     paires.forEach((_, key) => {
-      const a = Math.floor(key / 1e6), b = key % 1e6, r = juge(F[a], F[b], o); if (!r) return;
+      const a = Math.floor(key / 1e6), b = key % 1e6, p = F[a], q = F[b];
+      let r = juge(p, q, o);
+      const v = verdict(p.id, q.id);
+      if (v && !exact(r)) r = v.v ? v.par : null;
+      if (!r) {
+        // Zone grise : sources différentes, assez proches pour hésiter (mini-jeu « Même histoire ? » et arbitre IA)
+        if (!v && p.k !== q.k && !p.direct && !q.direct && !p.generique && !q.generique && !(p.dt && q.dt && Math.abs(p.dt - q.dt) > o.fenetre)) {
+          const m = mesure(p, q, o); if (m && (m.t >= 0.3 || (m.n >= 2 && m.s >= 3))) doutes.push({ a, b, score: m.t + m.s * 0.08 });
+        }
+        return;
+      }
       const x = root(a), y = root(b); if (x === y) return;
       const X = P[x], Y = P[y];
       if (X.garde && Y.garde && X.garde !== Y.garde) return; // deux articles gardés différents (le même article lu dans deux flux, oui)
       const mn = Math.min(X.min, Y.min), mx = Math.max(X.max, Y.max);
-      if (mx && mn !== Infinity && mx - mn > o.fenetre) return;
+      if (mx && mn !== Infinity && mx - mn > o.fenetre && !(v && v.v)) return;
+      if (separes.some(([u, w]) => { const ru = root(u), rw = root(w); return (ru === x && rw === y) || (ru === y && rw === x); })) return;
       Y.r = x; X.garde = X.garde || Y.garde; X.min = mn; X.max = mx; why[b] = why[b] || r; why[a] = why[a] || r;
     });
 
     // Piles et carte du dessus : gardé > source suivie (prefere ≥ 20, sinon la pile sortirait du flux) > déjà lu > source épinglée > texte complet > image > première publiée
     const piles = new Map();
     F.forEach(f => { const r = root(f.i); if (!piles.has(r)) piles.set(r, []); piles.get(r).push(f); });
+    // Mémoire « déjà lu » : une pile dont aucun article n'est lu, mais qui raconte une info lue ces 14 derniers jours
+    const lus = ((opt && opt.lus) || []).map(e => ({ ...e, ws: new Set(e.w || []), gs: new Set(e.g || []) })), parMotLu = new Map();
+    lus.forEach((e, n) => e.ws.forEach(w => { if (!parMotLu.has(w)) parMotLu.set(w, []); parMotLu.get(w).push(n); }));
+    const memoire = (L) => {
+      if (!lus.length || L.some(f => f.lu)) return null;
+      const ids = new Set(L.map(f => f.id)); let best = null;
+      L.forEach(f => {
+        if (f.direct || f.generique || f.tw.size < 3) return;
+        const cpt = new Map(); f.tw.forEach(w => (parMotLu.get(w) || []).forEach(n => cpt.set(n, (cpt.get(n) || 0) + 1)));
+        cpt.forEach((nb, n) => {
+          const e = lus[n]; if (nb < 2 || ids.has(e.id)) return;
+          const t = nb / (f.tw.size + e.ws.size - nb), c = nb / Math.min(f.tw.size, e.ws.size);
+          let sg = 0; f.sgBrut.forEach(w => { if (e.gs.has(w) && !o.commun.has(w)) sg++; });
+          // Lu il y a moins de 48 h : mêmes règles que l'empilement (l'article lu a seulement quitté son flux).
+          // Plus ancien : plus exigeant, car une affaire qui avance garde ses noms mais change ses faits.
+          const mn = Math.min(f.tw.size, e.ws.size), recent = !f.dt || Math.abs(f.dt - e.at) <= o.fenetre;
+          const ok = recent ? (t >= 0.6 || (t >= 0.5 && c >= 0.75) || (t >= 0.45 && sg >= 2) || (t >= 0.4 && sg >= 3) || (t >= 0.3 && sg >= 4) || (c >= 0.8 && mn >= 4 && sg >= 2))
+            : (t >= 0.6 || (t >= 0.45 && sg >= 3) || (c >= 0.8 && mn >= 4 && sg >= 3));
+          if (ok && (!best || e.at > best.at)) best = { id: e.id, k: e.k, at: e.at, t: e.t || '' };
+        });
+      });
+      return best;
+    };
     const out = [];
     piles.forEach(L => {
       const tot = Math.min(...L.map(f => f.dt || Infinity));
       const note = (f) => (f.garde ? 10000 : 0) + (f.lu ? 500 : 0) + (+o.prefere(f.k) || 0) * 100 + (String(f.it.body || '').length >= 400 ? 4 : 0)
         + (f.it.img ? 2 : 0) + (f.it.d ? 1 : 0) + (f.dt && f.dt === tot ? 1 : 0) - (f.serie ? 1 : 0);
       L.sort((a, b) => note(b) - note(a) || (a.dt || 0) - (b.dt || 0) || a.i - b.i);
-      out.push({ lead: L[0].i, membres: L.slice(1).map(f => ({ i: f.i, raison: why[f.i] || why[L[0].i] || '' })) });
+      out.push({ lead: L[0].i, membres: L.slice(1).map(f => ({ i: f.i, raison: why[f.i] || why[L[0].i] || '' })), dejaLu: memoire(L) });
     });
     out.sort((a, b) => a.lead - b.lead);
-    // Bilan du dernier passage (compteur du Profil, diagnostic)
+    // Doutes restants : pas déjà dans la même pile, les plus proches d'abord, une seule fois par paire
+    const vu = new Set(), D = [];
+    doutes.sort((x, y) => y.score - x.score).forEach(d => { if (root(d.a) === root(d.b)) return; const k = clePaire(F[d.a].id, F[d.b].id); if (vu.has(k)) return; vu.add(k); if (D.length < 40) D.push({ a: F[d.a].id, b: F[d.b].id, ka: F[d.a].k, kb: F[d.b].k, score: +d.score.toFixed(2) }); });
+    // Bilan du dernier passage (compteur du Profil, mini-jeu, arbitre IA, diagnostic)
     const raisons = {}; out.forEach(p => p.membres.forEach(m => { raisons[m.raison] = (raisons[m.raison] || 0) + 1; }));
-    window.CarnetTamis.dernier = { at: Date.now(), ms: Date.now() - t0, articles: F.length, piles: out.filter(p => p.membres.length).length, empiles: F.length - out.length, raisons };
-    return out.map(p => ({ lead: entrees[p.lead], membres: p.membres.map(m => Object.assign({ raison: m.raison }, entrees[m.i])) }));
+    window.CarnetTamis.dernier = { at: Date.now(), ms: Date.now() - t0, articles: F.length, piles: out.filter(p => p.membres.length).length, empiles: F.length - out.length, raisons, doutes: D, dejaLu: out.filter(p => p.dejaLu).length };
+    return out.map(p => ({ lead: entrees[p.lead], membres: p.membres.map(m => Object.assign({ raison: m.raison }, entrees[m.i])), dejaLu: p.dejaLu }));
   }
 
   // Diagnostic : pourquoi deux articles s'empilent (ou pas), sans le contexte des autres articles de leur source
@@ -154,5 +208,5 @@
     return g.length === 1 ? (g[0].membres[0].raison || 'empilés') : null;
   }
 
-  window.CarnetTamis = { version: 1, grouper, paire, motsTitre, signature, preparer, mesure, juge };
+  window.CarnetTamis = { version: 2, grouper, paire, motsTitre, signature, preparer, mesure, juge, empreinte, clePaire };
 })();

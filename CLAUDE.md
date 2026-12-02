@@ -35,7 +35,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v18`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v19`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -62,6 +62,17 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   - vue article : ligne « Même info chez » (`rd.pileOn`, `rd.pileAlso`) ; ouvrir un article de la pile marque aussi la carte du dessus comme lue ;
   - Profil : section « Le Tamis · 30 jours » (`cnTm`) : doublons écartés, temps épargné (estimation : mots ÷ 230, sinon 2 min), piles, plus grosse pile.
   Clé `carnet-tamis-v1` = `{ ids: { id: [date, minutes] } }`, 45 jours, seuls les articles de sources suivies comptent.
+  v19 (méthodes `tm…`, `jeu…`, `dlCard`, `tamisLu` juste avant `pileClose`) :
+  - Mémoire « déjà lu » : chaque article ouvert laisse une empreinte (`CarnetTamis.empreinte`) dans `carnet-tamis-lus-v1` (14 jours, 600 au plus).
+    Une pile dont aucun article n'est lu mais qui raconte une info lue reçoit `a.dejaLu` → tampon « Déjà lu hier » (`data-tm-dl`) et carte
+    estompée. Moins de 48 h : mêmes règles que l'empilement ; au-delà, plus strict (une affaire qui avance garde ses noms).
+  - Avis du lecteur `carnet-tamis-avis-v1` = `{ pairs: { idA|idB: bool }, days }` (`CarnetTamis.clePaire`) : `true` empile (même sans mot commun),
+    `false` sépare (jamais une preuve exacte). Sources : bouton « Pas la même info · séparer » dans la pile, et le mini-jeu.
+  - Mini-jeu « Même histoire ? » (feuille `cnJeu`, état `tmJeu`) : 3 paires par jour tirées de `CarnetTamis.dernier.doutes` (zone grise :
+    sources différentes, titre à 30 % ou 2 mots + 3 faits communs), série de jours, entrée dans le Profil.
+  - Arbitre IA `tmIaRun` : si une clé Groq (ou `carnet.groqProxy`) existe — jamais de `window.prompt` —, 6 s après une actualisation, au plus
+    toutes les 15 min, envoie jusqu'à 12 paires douteuses, lit un JSON `{"1": true}` ; verdicts dans `carnet-tamis-ia-v1`. L'avis du lecteur
+    passe avant l'IA. Testé avec une réponse Groq simulée (pas de clé dans l'aperçu).
 - `relais/relais.js` + `relais/LISEZMOI.md` : relais personnel des flux (Worker Cloudflare gratuit, déployé par l'utilisateur en
   copier-coller dans le tableau de bord, sans wrangler). Protocole du Feed Resolver (`x-carnet-status`, `x-carnet-final-url`, ETag/304),
   n'accepte que l'origine de l'app et l'aperçu local, refuse le réseau local. Réglé dans Carnet : Profil → Mes dossiers → « Flux protégés »,
@@ -195,6 +206,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   toutes les veilles : limitée aux veilles d'exemple (`from: 'demo'`, ids `v1`–`v3`). Pour un prochain export, refaire
   la fusion avec pour base l'`index.html` de ce commit v14.
 - v12 : chrome en verre. v13 : logo Pastille.
+- v19 : Tamis complet : mémoire « déjà lu » 14 jours, mini-jeu « Même histoire ? », bouton Séparer, arbitre IA Groq.
 - v18 : le relais de Carnet devient le relais par défaut ; « Flux protégés » vide = relais de Carnet.
 - v17 : relais des flux (2 déc. 2026). État des relais publics : allorigins hors ligne, Jina exige une clé (401), Feedly ne renvoie
   plus d'en-tête CORS (inutilisable depuis le navigateur), rss2json limite les nouveaux flux ; reste proxy.cors.dev, lent (6 à 20 s) et qui
