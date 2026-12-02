@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesure du Tamis</title>
+<style>
+  :root { --bg: #fff; --ink: #1d1d1f; --mute: #6e6e73; --line: #e5e5ea; --acc: #365cf5; --ok: #1f8a4c; --ko: #c0392b; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #111; --ink: #f2f2f7; --mute: #a1a1a6; --line: #2c2c2e; } }
+  body { background: var(--bg); color: var(--ink); font: 14px/1.45 -apple-system, system-ui, sans-serif; margin: 0 auto; max-width: 980px; padding: 16px; }
+  h1 { font-size: 20px; } h2 { font-size: 16px; margin-top: 28px; }
+  .mute { color: var(--mute); } .pair { border-top: 1px solid var(--line); padding: 8px 0; }
+  .pair b { font-weight: 600; } .tag { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 9px; border: 1px solid var(--line); margin-right: 4px; color: var(--mute); }
+  table { border-collapse: collapse; } td, th { padding: 2px 10px 2px 0; text-align: left; }
+  a { color: var(--acc); }
+</style>
+<script src="../carnet-engine.js"></script>
+<script src="../carnet-feed-resolver.js"></script>
+<script src="../carnet-catalogue.js"></script>
+</head>
+<body>
+<h1>Mesure du Tamis</h1>
+<p class="mute">Outil de développement, hors de l'app. Charge des flux qui se recoupent, applique l'anti-doublon actuel de Carnet,
+puis cherche avec un filet large les doublons qu'il laisse passer. Résultat complet dans <code>window.MESURE</code>.</p>
+<div id="etat">Chargement…</div>
+<div id="out"></div>
+<script>
+(async function () {
+  // Flux qui se recoupent : actualité, monde, économie, tech et football en français, plus deux agences en anglais
+  const NOMS = ['Le Monde', 'Le Figaro', 'France Info', 'Le Parisien', 'Ouest-France', '20 Minutes', 'Libération', "L'Express", 'Le Nouvel Obs',
+    'Mediapart', 'HuffPost France', 'La Croix', "L'Humanite", 'France 24', 'RFI', 'Courrier International', 'Euronews FR', 'Franceinfo Monde', 'Le Temps',
+    'Les Échos', 'Capital', 'BFM Économie', 'Challenges', 'Le Figaro Eco', 'La Tribune', "L'Express Eco",
+    '01net', 'Frandroid', 'Numerama', 'Les Numériques', 'Clubic', 'Presse-citron', 'Korben', 'Next.ink', 'Siècle Digital', 'Journal du Net',
+    "L'Équipe", 'RMC Sport', 'Foot Mercato', 'SoFoot', 'Le10Sport Football', 'Le10Sport Mercato', 'Football Addict',
+    'Reuters World', 'BBC World'];
+  const E = window.CarnetEngine, R = window.FeedResolver, CAT = window.CARNET_CATALOG;
+  const etat = document.getElementById('etat'), out = document.getElementById('out');
+  const srcs = NOMS.map(n => CAT.find(c => c.n === n)).filter(Boolean);
+
+  // 1. Chargement (6 à la fois, 30 articles par flux comme dans l'app)
+  const feeds = {}, fails = [];
+  let i = 0, done = 0;
+  async function worker() { while (i < srcs.length) { const s = srcs[i++];
+    try { const r = await E.loadFeed(s.u, { max: 30 }); feeds[s.n] = r.items || []; } catch (e) { fails.push(s.n); }
+    etat.textContent = 'Flux chargés : ' + (++done) + ' / ' + srcs.length; } }
+  await Promise.all([1, 2, 3, 4, 5, 6].map(worker));
+
+  // 2. Anti-doublon actuel, reproduit à l'identique de rebuild() dans index.html
+  const DX = R.createDedupIndex(), seen = new Set(), byId = {}, kept = [], merges = [], all = [];
+  Object.keys(feeds).forEach(k => feeds[k].forEach(it => {
+    all.push({ ...it, s: k });
+    const dup = seen.has(it.id) ? it.id : DX.match(it);
+    if (dup) { merges.push({ a: byId[dup], b: { ...it, s: k }, why: raison(byId[dup], it) }); return; }
+    const a = { ...it, s: k }; seen.add(it.id); byId[it.id] = a; DX.add(it, it.id); kept.push(a);
+  }));
+  function raison(a, b) {
+    if (!a) return 'id';
+    if (a.id === b.id) return 'même id';
+    const ka = DX.keys(a), kb = DX.keys(b);
+    if (ka.g && ka.g === kb.g) return 'GUID';
+    if (ka.u && ka.u === kb.u) return 'URL';
+    if (ka.t && ka.t === kb.t) return 'titre exact';
+    return 'titre approché';
+  }
+
+  // 3. Filet large sur ce qui reste : titre, texte (dépêches), chiffres et noms propres
+  const fold = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const STOP = new Set('les des une est pour dans par sur avec qui que pas plus son ses aux ont été sont mais elle ils leur cette comme après avant entre sans sous être fait the and for with from that this was are has have will its after over into new says'.split(' '));
+  const words = s => fold(s).replace(/[^a-z0-9%]+/g, ' ').split(' ').filter(w => w.length >= 3 && !STOP.has(w));
+  const jac = (x, y) => { if (!x.size || !y.size) return 0; let n = 0; x.forEach(w => { if (y.has(w)) n++; }); return n / (x.size + y.size - n); };
+  const shingles = (s) => { const w = words(s).slice(0, 120), o = new Set(); for (let j = 0; j + 3 < w.length; j++) o.add(w.slice(j, j + 4).join(' ')); return o; };
+  // Signature : nombres et mots à majuscule (hors début de phrase), le squelette factuel d'une info
+  const sig = (s) => { const o = new Set(); String(s || '').replace(/\d[\d\s.,]*%?/g, m => { const n = m.replace(/[\s.,]/g, ''); if (n.length >= 2 || /%/.test(n)) o.add('#' + n); return m; });
+    String(s || '').replace(/(?:^|[^.!?:«"]\s)([A-ZÉÈÀÂÎÔÛÇ][a-zà-ÿ'’-]{2,})/g, (m, w) => { o.add(fold(w)); return m; }); return o; };
+  const F = kept.map(a => { const txt = (a.d || '') + ' ' + (a.body || '');
+    return { a, tw: new Set(words(a.t)), sh: shingles(txt), sg: sig(a.t + ' ' + (a.d || '')), txtLen: txt.trim().length }; });
+  const cands = [];
+  for (let x = 0; x < F.length; x++) for (let y = x + 1; y < F.length; y++) {
+    const p = F[x], q = F[y];
+    if (p.a.date && q.a.date && Math.abs(p.a.date - q.a.date) > 72 * 3600e3) continue;
+    const t = jac(p.tw, q.tw), b = jac(p.sh, q.sh), g = jac(p.sg, q.sg);
+    let nSig = 0; p.sg.forEach(w => { if (q.sg.has(w)) nSig++; });
+    const hits = [];
+    if (t >= 0.5) hits.push('titre ' + Math.round(t * 100) + ' %');
+    if (b >= 0.25) hits.push('texte ' + Math.round(b * 100) + ' %');
+    if (g >= 0.45 && nSig >= 3) hits.push('signature ' + nSig + ' communs');
+    if (!hits.length) continue;
+    cands.push({ a: p.a, b: q.a, t, b2: b, g, nSig, hits, memeSource: p.a.s === q.a.s, score: Math.max(t, b * 1.6, g * (nSig >= 4 ? 1 : 0.8)) });
+  }
+  cands.sort((u, v) => v.score - u.score);
+
+  // 4. Angles morts de l'index actuel
+  const angles = { titreCourt: 0, peuDeMots: 0, sansTexte: 0 };
+  kept.forEach(a => { const k = DX.keys(a); if (!k.t) angles.titreCourt++; else if (new Set(k.t.split(' ').filter(w => w.length >= 3)).size < 5) angles.peuDeMots++; });
+  F.forEach(f => { if (f.txtLen < 80) angles.sansTexte++; });
+
+  const raisons = {}; merges.forEach(m => raisons[m.why] = (raisons[m.why] || 0) + 1);
+  window.MESURE = { flux: Object.keys(feeds).length, echecs: fails, articles: all.length, gardes: kept.length, fusions: merges.length, raisons, angles,
+    fusionsDetail: merges.map(m => ({ why: m.why, a: m.a && { s: m.a.s, t: m.a.t, link: m.a.link }, b: { s: m.b.s, t: m.b.t, link: m.b.link } })),
+    candidats: cands.map(c => ({ hits: c.hits, memeSource: c.memeSource, t: +c.t.toFixed(2), texte: +c.b2.toFixed(2), sig: +c.g.toFixed(2), nSig: c.nSig,
+      a: { s: c.a.s, t: c.a.t, d: (c.a.d || '').slice(0, 220), link: c.a.link, date: c.a.date }, b: { s: c.b.s, t: c.b.t, d: (c.b.d || '').slice(0, 220), link: c.b.link, date: c.b.date } })) };
+
+  // 5. Affichage
+  const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const M = window.MESURE;
+  etat.innerHTML = '<table><tr><th>Flux lus</th><td>' + M.flux + ' / ' + srcs.length + (fails.length ? ' <span class="mute">(échec : ' + esc(fails.join(', ')) + ')</span>' : '') + '</td></tr>'
+    + '<tr><th>Articles</th><td>' + M.articles + '</td></tr><tr><th>Doublons fusionnés aujourd\'hui</th><td>' + M.fusions + ' — ' + esc(Object.entries(raisons).map(([k, v]) => k + ' ' + v).join(', ')) + '</td></tr>'
+    + '<tr><th>Articles affichés</th><td>' + M.gardes + '</td></tr><tr><th>Paires suspectes restantes</th><td>' + cands.length + ' (dont ' + cands.filter(c => c.memeSource).length + ' dans une même source)</td></tr>'
+    + '<tr><th>Angles morts</th><td>' + angles.titreCourt + ' titres trop courts, ' + angles.peuDeMots + ' titres de moins de 5 mots (pas de comparaison approchée), ' + angles.sansTexte + ' articles sans texte</td></tr></table>';
+  out.innerHTML = '<h2>Paires suspectes que l\'index actuel laisse passer</h2>' + cands.map(c =>
+    '<div class="pair">' + c.hits.map(h => '<span class="tag">' + esc(h) + '</span>').join('') + (c.memeSource ? '<span class="tag">même source</span>' : '')
+    + '<br><b>' + esc(c.a.s) + '</b> · <a href="' + esc(c.a.link) + '" target="_blank" rel="noopener">' + esc(c.a.t) + '</a>'
+    + '<br><b>' + esc(c.b.s) + '</b> · <a href="' + esc(c.b.link) + '" target="_blank" rel="noopener">' + esc(c.b.t) + '</a></div>').join('')
+    + '<h2>Doublons déjà fusionnés</h2>' + merges.map(m => '<div class="pair"><span class="tag">' + esc(m.why) + '</span> <b>' + esc(m.a && m.a.s) + '</b> · ' + esc(m.a && m.a.t) + '<br><b>' + esc(m.b.s) + '</b> · ' + esc(m.b.t) + '</div>').join('');
+})();
+</script>
+</body>
+</html>

@@ -35,7 +35,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v14`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v15`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -48,6 +48,21 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   crossOriginIsolated) : Piper environ 5× la vitesse de lecture sur Mac ; Kokoro sur processeur 0,7× sur Mac et
   0,5× sur l'iPhone de l'utilisateur ; Kokoro en WebGPU (fp32, 310 Mo) 4,9× sur Mac. L'utilisateur a choisi Kokoro.
 - `manifest.webmanifest`, `icons/` : installation.
+- `carnet-tamis.js` (`window.CarnetTamis`, v15 en cours) : anti-doublon « Tamis ». Empile les articles qui racontent la même info,
+  même venant de journaux différents (choix de l'utilisateur, 2026-12-02). Branché dans `rebuild()` à la place de `createDedupIndex` :
+  la carte du dessus est dans `A` avec `a.alsoIn` (sources) et `a.pile` (`{ id, s, why }`) ; les autres articles restent dans `AM`
+  avec `b.under` = id de la carte du dessus. Jamais rangé dessous : sauvegardé, annoté, lié à un événement. Un article lu passe dessus.
+  Directs, titres génériques (« Émission du 2 décembre ») et séries d'une même source (« Bon plan : … ») ne s'empilent que sur preuve
+  exacte (id, GUID, adresse). `CarnetTamis.dernier` = bilan du dernier passage. Seuils réglés sur `outils/mesure-tamis.html`
+  (45 flux, 1 067 articles, 113 paires relues à la main) : 0 article sans rapport empilé, 36 des 50 cartes en trop retirées.
+  Une source suivie passe toujours dessus (sinon la pile sortirait du flux, qui ne montre que les sources suivies).
+  Interface (méthodes `pileCard`, `pileVals`, `pileRd`, `pileClose`, `tamisNote`, `tamisStats` juste avant `card(a)`) :
+  - cartes du flux (4 mises en page + carte vedette) : pastille « ×N » (`data-tm-chip`) et feuilles empilées derrière la vignette (`pileSh`, box-shadow) ;
+  - éventail = feuille `cnPile` (état `pileOf` = id de la carte du dessus, `data-tm-sheet`, rangées `data-tm-fan` animées) ; fermée par le geste retour ;
+  - vue article : ligne « Même info chez » (`rd.pileOn`, `rd.pileAlso`) ; ouvrir un article de la pile marque aussi la carte du dessus comme lue ;
+  - Profil : section « Le Tamis · 30 jours » (`cnTm`) : doublons écartés, temps épargné (estimation : mots ÷ 230, sinon 2 min), piles, plus grosse pile.
+  Clé `carnet-tamis-v1` = `{ ids: { id: [date, minutes] } }`, 45 jours, seuls les articles de sources suivies comptent.
+- `outils/mesure-tamis.html` : outil de développement (hors app) qui charge des flux qui se recoupent et liste les doublons ratés.
 
 ## Points du code à connaître (dans index.html)
 
@@ -169,6 +184,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   toutes les veilles : limitée aux veilles d'exemple (`from: 'demo'`, ids `v1`–`v3`). Pour un prochain export, refaire
   la fusion avec pour base l'`index.html` de ce commit v14.
 - v12 : chrome en verre. v13 : logo Pastille.
+- v15 : anti-doublon « Tamis » (`carnet-tamis.js`) : piles « ×N », éventail des journaux, « Même info chez » dans l'article, section du Profil.
 - v8 : page `essai-voix.html` (voix neuronales gratuites sur l'appareil) et correction de la navigation dans `sw.js`.
 
 ## Prochaines tâches (validées par l'utilisateur)
