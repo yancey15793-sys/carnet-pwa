@@ -62,6 +62,14 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   - vue article : ligne « Même info chez » (`rd.pileOn`, `rd.pileAlso`) ; ouvrir un article de la pile marque aussi la carte du dessus comme lue ;
   - Profil : section « Le Tamis · 30 jours » (`cnTm`) : doublons écartés, temps épargné (estimation : mots ÷ 230, sinon 2 min), piles, plus grosse pile.
   Clé `carnet-tamis-v1` = `{ ids: { id: [date, minutes] } }`, 45 jours, seuls les articles de sources suivies comptent.
+- `relais/relais.js` + `relais/LISEZMOI.md` : relais personnel des flux (Worker Cloudflare gratuit, déployé par l'utilisateur en
+  copier-coller dans le tableau de bord, sans wrangler). Protocole du Feed Resolver (`x-carnet-status`, `x-carnet-final-url`, ETag/304),
+  n'accepte que l'origine de l'app et l'aperçu local, refuse le réseau local. Réglé dans Carnet : Profil → Mes dossiers → « Flux protégés »,
+  valeur `https://carnet-relais.<sous-domaine>.workers.dev/?url={url}`. Test local : `../worker/node_modules/.bin/wrangler dev relais.js
+  --compatibility-date 2025-06-01 --port 8787`, puis `CarnetEngine.setProxy('http://127.0.0.1:8787/?url=')` (60/60 flux, 2 déc. 2026).
+  **Déployé le 2 déc. 2026** sous le nom `carnet-relais` sur le compte Cloudflare de l'utilisateur. Adresse volontairement absente de ce
+  dépôt public (elle est dans la mémoire locale de Claude et dans le réglage de l'app) : la publier exposerait le quota gratuit. (Vérifié : flux, refus origine/SSRF, OPTIONS, 304 ;
+  Carnet branché dessus : 60/60 flux en 11 s). Pour le modifier, recoller `relais.js` dans le tableau de bord Cloudflare et redéployer.
 - `outils/mesure-tamis.html` : outil de développement (hors app) qui charge des flux qui se recoupent et liste les doublons ratés.
 
 ## Points du code à connaître (dans index.html)
