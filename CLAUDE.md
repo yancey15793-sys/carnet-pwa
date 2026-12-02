@@ -35,7 +35,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v16`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v17`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -185,6 +185,10 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   toutes les veilles : limitée aux veilles d'exemple (`from: 'demo'`, ids `v1`–`v3`). Pour un prochain export, refaire
   la fusion avec pour base l'`index.html` de ce commit v14.
 - v12 : chrome en verre. v13 : logo Pastille.
+- v17 : relais des flux (2 déc. 2026). État des relais publics : allorigins hors ligne, Jina exige une clé (401), Feedly ne renvoie
+  plus d'en-tête CORS (inutilisable depuis le navigateur), rss2json limite les nouveaux flux ; reste proxy.cors.dev, lent (6 à 20 s) et qui
+  commence à répondre 429. Un délai dépassé ne met plus le relais de côté, délai porté à 20 s. Vraie solution : un relais personnel
+  (Worker Cloudflare gratuit) réglé dans `ce-custom-proxy`, que `customFetch` essaie en premier.
 - v16 : mises à jour fiables. GitHub Pages sert tout avec `max-age=600` : la v15 s'installait avec l'ancien `index.html` resté dans
   le cache HTTP. Le SW installe maintenant avec `cache: 'reload'` et rafraîchit avec `cache: 'no-cache'` ; enregistrement avec
   `updateViaCache: 'none'` + `update()` à chaque ouverture ; la page se recharge seule si une nouvelle version prend la main dans

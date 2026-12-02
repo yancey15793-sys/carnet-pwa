@@ -59,7 +59,7 @@
   // Relais publics (test du 2 nov. 2026 sur les 398 flux du catalogue) : proxy.cors.dev lit 331 flux, vite et tels quels.
   // allorigins ne répond plus (gardé au cas où il revient, délai court) ; codetabs a fermé ; corsproxy.io exige une clé.
   const PROXIES = [
-    async (u, T) => { const r = await fetch('https://proxy.cors.dev/?url=' + encodeURIComponent(u), { signal: AbortSignal.timeout(Math.max(T, 12000)) }); if (r.status === 429) throw new Error('429'); return r.ok ? r.text() : null; },
+    async (u, T) => { const r = await fetch('https://proxy.cors.dev/?url=' + encodeURIComponent(u), { signal: AbortSignal.timeout(Math.max(T, 20000)) }); if (r.status === 429) throw new Error('429'); return r.ok ? r.text() : null; },
     async (u, T) => { const r = await fetch('https://api.allorigins.win/get?url=' + encodeURIComponent(u), { signal: AbortSignal.timeout(Math.min(T, 6000)) }); const d = await r.json(); return d && d.contents; },
     async (u, T) => { const r = await fetch('https://api.allorigins.win/raw?url=' + encodeURIComponent(u), { signal: AbortSignal.timeout(Math.min(T, 6000)) }); return r.ok ? r.text() : null; },
     // Navigateur invisible distant : passe certains tests anti-robot (BleepingComputer, Dezeen, Substack…)
@@ -83,7 +83,9 @@
   let sawChallenge = false;
   const JINA = PROXIES.length - 1;
   const wins = LS.get('ce-proxy-wins-v3', {});
-  // Un relais n'est mis de côté qu'après 3 pannes réseau d'affilée (30 s, puis de plus en plus longtemps s'il reste en panne, 10 min au plus)
+  // Un relais n'est mis de côté qu'après 3 pannes réseau d'affilée (30 s, puis de plus en plus longtemps s'il reste en panne, 10 min au plus).
+  // Une réponse trop lente n'est pas une panne (déc. 2026 : proxy.cors.dev, seul relais encore ouvert, met souvent 6 à 11 s ; sur le réseau
+  // mobile, trois délais dépassés le mettaient de côté et tous les flux suivants tombaient d'un coup en « injoignable »).
   const health = {}, pfail = {}, busy = {}, strikes = {};
   const sickP = (i) => health[i] && health[i] > Date.now();
   const markP = (i, bad) => { if (!bad) { pfail[i] = 0; strikes[i] = 0; return; } pfail[i] = (pfail[i] || 0) + 1; if (pfail[i] >= 3) { strikes[i] = (strikes[i] || 0) + 1; health[i] = Date.now() + Math.min(600000, 30000 * Math.pow(2, strikes[i] - 1)); pfail[i] = 0; } };
@@ -92,7 +94,7 @@
     while ((busy[i] || 0) >= (i === 0 ? 6 : 4)) await sleep(120);
     busy[i] = (busy[i] || 0) + 1;
     try { const t = undata(await PROXIES[i](url, T)); markP(i, false); return ok(t) ? t : null; }
-    catch (e) { markP(i, true); return null; }
+    catch (e) { markP(i, !(e && (e.name === 'TimeoutError' || e.name === 'AbortError'))); return null; }
     finally { busy[i]--; }
   }
   async function fetchText(url, opt) {
