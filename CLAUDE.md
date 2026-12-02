@@ -29,10 +29,13 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   directement, modèle dans le cache `carnet-piper`). Environ 10× plus rapide que Kokoro.
 - `carnet-espeak.js` : module ES partagé par les deux workers (phonétique française d'espeak-ng via le phonétiseur
   de Piper : `frIds` pour Piper, `frIpa` pour Kokoro, `wav`). Bibliothèques et modèles : jsDelivr et Hugging Face.
+- `carnet-swipe-back.js` (v14, fait dans Design) : registre partagé du retour par balayage, `window.CarnetSwipe.add({ level, can, back, veto, busy, label })`.
+  L'app s'inscrit avec `swUse` (niveau 3 pour les surcouches, 1 pour le reste), Podcast avec le niveau 2.
+- `carnet-mobile-lock.js` (v14, fait dans Design) : bloque le zoom (pincement, double-tap) et la dérive horizontale ; chargé en tête du `<helmet>`.
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v13`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v14`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -55,8 +58,9 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   - `cnTab(k)` gère les onglets du bas (flux, brief, veilles, mémoire, profil).
   - `cnClose('bf'|'pf')` ferme les feuilles Brief et Profil.
   - `sbSide` correspond à la feuille du menu.
-- Balayage de retour :
-  - `egInit()` gère les événements tactiles depuis le bord gauche (28 px) et le repère qui suit le doigt.
+- Balayage de retour (v14) :
+  - Geste et repère dans `carnet-swipe-back.js` (départ dans le tiers gauche) ; l'ancien `egInit()` a été retiré.
+  - `canEdgeBack()` = historique ou `edgeBack(true)` (version Design corrigée pour couvrir Brief, Profil, menus et onglets).
   - `edgeBack(dry)` décide quoi fermer ; `dry` sert seulement à tester s'il y a un retour possible.
   - `navBack()` passe par l'historique.
 - Préférences et statistiques du Profil : clé `carnet-profil-v1`. Brief du jour : clé `carnet-brief-jour-v1`.
@@ -159,6 +163,12 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - v10 : Kokoro dans Carnet (worker, file par priorité, audio gardé sur l'appareil, préparation à l'avance,
   repères « prêt », réglages dans le Profil).
 - v9 : Kokoro en WebGPU sur la page d'essai, module espeak réutilisé entre les phrases.
+- v14 : deuxième passage dans Design, fusionné à la main (`git merge-file` à 3 voies, base = index.html de la v2) :
+  liste verticale des dossiers (`fdVals`), page Veilles avec guide « première veille », exclusions et score, nouveau
+  geste de retour partagé, verrou du zoom, Podcast (genres sport). La purge `carnet-veilles-purge-v2` de Design effaçait
+  toutes les veilles : limitée aux veilles d'exemple (`from: 'demo'`, ids `v1`–`v3`). Pour un prochain export, refaire
+  la fusion avec pour base l'`index.html` de ce commit v14.
+- v12 : chrome en verre. v13 : logo Pastille.
 - v8 : page `essai-voix.html` (voix neuronales gratuites sur l'appareil) et correction de la navigation dans `sw.js`.
 
 ## Prochaines tâches (validées par l'utilisateur)

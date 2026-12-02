@@ -2,12 +2,12 @@
 <html>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
-<helmet>
+<helmet><script src="./carnet-mobile-lock.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <script src="./carnet-sources.js?v=1102b"></script>
@@ -379,7 +379,9 @@ class Component extends DCLogic {
   scRef = React.createRef();
   feeds = {}; fErr = {}; fReq = {}; badImg = {}; _seen = new WeakSet();
   variant() { return this.props.variant === 'Grand' ? 'Grand' : 'Feuille'; }
-  componentDidMount() {
+  swUse(...specs) { const go = () => { if (this._swDead) return; this._swOffs = (this._swOffs || []).concat(specs.map(s => window.CarnetSwipe.add(s))); }; if (window.CarnetSwipe) return go(); let s = document.querySelector('script[data-cswipe]'); if (!s) { s = document.createElement('script'); s.src = './carnet-swipe-back.js'; s.setAttribute('data-cswipe', '1'); document.head.appendChild(s); } s.addEventListener('load', go, { once: true }); }
+  swOff() { this._swDead = true; (this._swOffs || []).forEach(f => f()); this._swOffs = []; }
+  componentDidMount() { this.swUse({ level: 2, can: () => !!this.state.open || this.state.step === 2, label: () => this.state.open ? 'Fermer' : 'Retour', back: () => { const id = this.state.open; if (id) { clearTimeout(this._ct); this.setState({ open: null, closing: id, srcOpen: null }); this._ct = setTimeout(() => this.setState({ closing: null }), 560); return; } this.goStep(1); } }); 
     this._trL = () => { const T = window.CarnetTraduction; if (!T || this._dead) return; let ch = false; Object.values(this.feeds).forEach(a => (a || []).forEach(x => { if (T.apply(x)) ch = true; })); if (ch) this.forceUpdate(); };
     window.addEventListener('carnet-traduit', this._trL);
     const el = this.rootRef.current;
@@ -388,7 +390,7 @@ class Component extends DCLogic {
     this.fx();
   }
   componentDidUpdate() { this.fx(); }
-  componentWillUnmount() { this._dead = true; window.removeEventListener('carnet-traduit', this._trL); if (this._ro) this._ro.disconnect(); clearInterval(this._poll); clearTimeout(this._ct); clearTimeout(this._lt); if (this._auto) this._auto.cancel(); }
+  componentWillUnmount() { this.swOff();  this._dead = true; window.removeEventListener('carnet-traduit', this._trL); if (this._ro) this._ro.disconnect(); clearInterval(this._poll); clearTimeout(this._ct); clearTimeout(this._lt); if (this._auto) this._auto.cancel(); }
   data() {
     if (this._D) return this._D;
     const TH = window.CARNET_THEMES, CAT = window.CARNET_CATALOG, POP = window.CARNET_POP || {};

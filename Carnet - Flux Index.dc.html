@@ -2,12 +2,12 @@
 <html>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
-<helmet>
+<helmet><script src="./carnet-mobile-lock.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <script src="./carnet-sources.js?v=1102b"></script>
@@ -207,7 +207,9 @@ class Component extends DCLogic {
   rootRef = React.createRef(); scRef = React.createRef();
   vu = LSG('carnet-flux-vu-v1', {}); lu = LSG('carnet-flux-lu-v1', {}); bad = {}; _pr = {}; live = new Map(); _arr = new Set(); _backs = []; _seen = new WeakSet(); _seenA = new WeakSet(); _fx = new WeakSet(); _tm = new Map(); t0 = Date.now();
 
-  componentDidMount() {
+  swUse(...specs) { const go = () => { if (this._swDead) return; this._swOffs = (this._swOffs || []).concat(specs.map(s => window.CarnetSwipe.add(s))); }; if (window.CarnetSwipe) return go(); let s = document.querySelector('script[data-cswipe]'); if (!s) { s = document.createElement('script'); s.src = './carnet-swipe-back.js'; s.setAttribute('data-cswipe', '1'); document.head.appendChild(s); } s.addEventListener('load', go, { once: true }); }
+  swOff() { this._swDead = true; (this._swOffs || []).forEach(f => f()); this._swOffs = []; }
+  componentDidMount() { this.swUse({ level: 2, can: () => !!this.state.open, label: () => 'Fermer', back: () => this.collapse(this.state.open) }); 
     setTimeout(() => window.__perfWrap && window.__perfWrap(this, 'flux'), 0);
     const el = this.rootRef.current;
     if (el && window.ResizeObserver) { this._ro = new ResizeObserver(() => { const r = el.getBoundingClientRect(); if (Math.abs(r.width - this.state.w) > 1 || Math.abs(r.height - this.state.h) > 1) this.setState({ w: r.width, h: r.height }); }); this._ro.observe(el); }
@@ -217,7 +219,7 @@ class Component extends DCLogic {
     this._clk = setInterval(() => this.setState({ clock: Date.now() }), 20000);
     setTimeout(() => this.after(), 0);
   }
-  componentWillUnmount() { [this._poll, this._clk].forEach(clearInterval); [this._tt, this._vs, this._bt].forEach(clearTimeout); this._tm.forEach(clearTimeout); if (this._un) this._un(); [this._ro, this._io, this._io2].forEach(o => o && o.disconnect()); }
+  componentWillUnmount() { this.swOff();  [this._poll, this._clk].forEach(clearInterval); [this._tt, this._vs, this._bt].forEach(clearTimeout); this._tm.forEach(clearTimeout); if (this._un) this._un(); [this._ro, this._io, this._io2].forEach(o => o && o.disconnect()); }
   componentDidUpdate(pp) { if (this.app() && pp && (pp.arts !== this.props.arts || pp.charge !== this.props.charge)) this.fromProps(); this.after(); }
   app() { return this.props.source === 'app'; }
   fromProps() {

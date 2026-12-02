@@ -2,12 +2,12 @@
 <html>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
-<helmet>
+<helmet><script src="./carnet-mobile-lock.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..600&amp;display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..500,0..1,0&display=block" rel="stylesheet">
 <script src="./carnet-sources.js"></script>
@@ -345,12 +345,14 @@ class Component extends DCLogic {
   state = { s2: null, act: null, draft: '', step: 1, sel: {}, open: null, anim: false, closing: null, more: {}, q: '', w: 390, folders: [], mv: null, mode: 'theme', names: {} };
   rootRef = React.createRef();
   scRef = React.createRef();
-  componentDidMount() {
+  swUse(...specs) { const go = () => { if (this._swDead) return; this._swOffs = (this._swOffs || []).concat(specs.map(s => window.CarnetSwipe.add(s))); }; if (window.CarnetSwipe) return go(); let s = document.querySelector('script[data-cswipe]'); if (!s) { s = document.createElement('script'); s.src = './carnet-swipe-back.js'; s.setAttribute('data-cswipe', '1'); document.head.appendChild(s); } s.addEventListener('load', go, { once: true }); }
+  swOff() { this._swDead = true; (this._swOffs || []).forEach(f => f()); this._swOffs = []; }
+  componentDidMount() { this.swUse({ level: 2, can: () => this.state.step === 2, back: () => { this.setState({ step: 1, mv: null }); this.scTop(); } }); 
     const el = this.rootRef.current;
     if (el && window.ResizeObserver) { this._ro = new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w !== this.state.w) this.setState({ w }); }); this._ro.observe(el); }
     if (!window.CARNET_CATALOG) this._poll = setInterval(() => { if (window.CARNET_CATALOG) { clearInterval(this._poll); this.forceUpdate(); } }, 100);
   }
-  componentWillUnmount() { if (this._ro) this._ro.disconnect(); clearInterval(this._poll); clearTimeout(this._ct); }
+  componentWillUnmount() { this.swOff();  if (this._ro) this._ro.disconnect(); clearInterval(this._poll); clearTimeout(this._ct); }
   data() {
     if (this._D) return this._D;
     const TH = window.CARNET_THEMES, CAT = window.CARNET_CATALOG, POP = window.CARNET_POP || {};
