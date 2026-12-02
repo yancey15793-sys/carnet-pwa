@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<script>window.CN_BUILD='v20';if('serviceWorker' in navigator){var cnHad=!!navigator.serviceWorker.controller,cnT0=Date.now(),cnRl=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(cnHad&&!cnRl&&Date.now()-cnT0<20000){cnRl=true;location.reload();}});addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(r){if(r&&r.update)r.update().catch(function(){});}).catch(function(){});});}</script>
+<script>window.CN_BUILD='v21';if('serviceWorker' in navigator){var cnHad=!!navigator.serviceWorker.controller,cnT0=Date.now(),cnRl=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(cnHad&&!cnRl&&Date.now()-cnT0<20000){cnRl=true;location.reload();}});addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(r){if(r&&r.update)r.update().catch(function(){});}).catch(function(){});});}</script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -5417,7 +5417,7 @@ class Component extends DCLogic {
     const vx = this.vxVals(navOn, mob), lowB = vx.on ? 'calc(' + lowB0 + ' + 68px)' : lowB0; this.vxAuto();
     const t = st.cnTs || {}, tsOn = !!(st.cnTs && st.cnTsOn), bttOn = !!st.cnTop && !reading && !st.cnBf && !st.cnPf && !onb && !st.sbSide;
     const vk = st.view === 'brief' || st.view === 'tout' ? 'flux' : st.view, cur = st.cnBf ? 'brief' : st.cnPf ? 'profil' : (st.eventId ? '' : vk);
-    const cnTabs = [['flux', 'Flux', 'view_agenda'], ['brief', 'Brief', 'wb_sunny'], ['veilles', 'Veilles', 'radar'], ['memoire', 'Mémoire', 'bookmark'], ['profil', 'Profil', ini ? '' : 'account_circle']].map(([k, label, icon]) => { const on = cur === k, bd = k === 'brief' && bf.n > 0 && bf.left > 0;
+    const cnTabs = [['flux', 'Flux', 'view_agenda'], ['brief', 'Brief', 'wb_sunny'], ['veilles', 'Veilles', 'radar'], ['podcast', 'Podcast', 'podcasts'], ['profil', 'Profil', ini ? '' : 'account_circle']].map(([k, label, icon]) => { const on = cur === k, bd = k === 'brief' && bf.n > 0 && bf.left > 0;
       return { label, icon, isIcon: !!icon, isAv: !icon, ini, avBg: on ? 'var(--ink)' : 'transparent', avFg: on ? 'var(--bg)' : 'var(--t4)', avSh: on ? 'none' : 'inset 0 0 0 1.5px var(--t4)', cur: on ? 'page' : 'false', aria: label + (bd ? ', ' + bf.left + ' à lire' : ''), fg: on ? 'var(--ink)' : 'var(--t4)', w: on ? 600 : 500, fv: on ? "'wght' 500,'FILL' 1,'opsz' 24" : "'wght' 400,'FILL' 0,'opsz' 24", hasBadge: bd, badge: String(bf.left), go: () => this.cnTab(k) }; });
     const fdV = this.fdVals(flx, st, v.flx && v.flx.dr).vert, flxO = fdV && flx && flx.dr ? { ...flx, dr: { ...flx.dr, rows: '0fr', op: 0 } } : flx;
     return { cnVer: st.cnPf ? this.cnVerTxt() : '', cnJeu: this.jeuVals(mob), cnPile: this.pileVals(mob), cnTm: st.cnPf ? this.tamisStats() : { on: false }, flx: flxO, cnMob: mob, cnWide: !mob, cnNavOn: navOn, cnTabs, cnMainRef: this.cnMainRef, cnFxBot: navOn ? 'calc(57px + env(safe-area-inset-bottom))' : '0px',

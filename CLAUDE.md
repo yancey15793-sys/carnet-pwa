@@ -35,7 +35,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v20`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v21`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -91,7 +91,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   l'utilisateur sur son iPhone en dépendent. Ajouter de nouvelles clés est sans risque.
 - `?demo=<cas>` : mode démonstration utilisé par la page de revue Design. Il désactive l'import et l'effacement.
 - Navigation mobile :
-  - `cnTab(k)` gère les onglets du bas (flux, brief, veilles, mémoire, profil).
+  - `cnTab(k)` gère les onglets du bas (flux, brief, veilles, podcast, profil ; la Mémoire reste dans le menu).
   - `cnClose('bf'|'pf')` ferme les feuilles Brief et Profil.
   - `sbSide` correspond à la feuille du menu.
 - Balayage de retour (v14) :
