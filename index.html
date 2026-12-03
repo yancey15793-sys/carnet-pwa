@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<script>window.CN_BUILD='v25';if('serviceWorker' in navigator){var cnHad=!!navigator.serviceWorker.controller,cnT0=Date.now(),cnRl=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(cnHad&&!cnRl&&Date.now()-cnT0<20000){cnRl=true;location.reload();}});addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(r){if(r&&r.update)r.update().catch(function(){});}).catch(function(){});});}</script>
+<script>window.CN_BUILD='v26';if('serviceWorker' in navigator){var cnHad=!!navigator.serviceWorker.controller,cnT0=Date.now(),cnRl=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(cnHad&&!cnRl&&Date.now()-cnT0<20000){cnRl=true;location.reload();}});addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(r){if(r&&r.update)r.update().catch(function(){});}).catch(function(){});});}</script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -2118,12 +2118,18 @@
             </sc-if>
             <sc-if value="{{ vHas }}" hint-placeholder-val="{{ false }}">
               <div style="display:flex;flex-direction:column">
-                <div style="margin-top:clamp(28px,4vw,44px);display:flex;gap:4px;background:var(--panel);padding:4px;border-radius:18px;width:max-content;max-width:100%;flex-wrap:wrap">
+                <div style="margin-top:clamp(28px,4vw,44px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+                  <div style="display:flex;gap:4px;background:var(--panel);padding:4px;border-radius:18px;width:max-content;max-width:100%;flex-wrap:wrap">
                   <sc-for list="{{ vTabs }}" as="t" hint-placeholder-count="3"><button sc-camel-on-click="{{ t.pick }}" style="border:0;background:{{ t.bg }};color:{{ t.fg }};font-size:13px;font-weight:600;padding:6px 13px;border-radius:14px;cursor:pointer">{{ t.label }}</button></sc-for>
                 </div>
+                  <sc-if value="{{ vCanOrd }}" hint-placeholder-val="{{ false }}"><button data-v-ord sc-camel-on-click="{{ vOrdToggle }}" aria-pressed="{{ vOrdS }}" style="display:flex;align-items:center;gap:6px;height:36px;padding:0 15px 0 11px;border-radius:18px;border:0;background:{{ vOrdBg }};color:{{ vOrdFg }};font-family:inherit;font-size:13px;font-weight:600;cursor:pointer"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:18px">{{ vOrdIcon }}</span>{{ vOrdLabel }}</button></sc-if>
+                </div>
+                <sc-if value="{{ vOrd }}" hint-placeholder-val="{{ false }}"><span style="margin-top:12px;font-size:13px;line-height:1.5;color:var(--t4);text-wrap:pretty">Glissez la poignée d’une carte pour changer sa place.</span></sc-if>
                 <div style="margin-top:clamp(32px,4.4vw,52px);display:grid;grid-template-columns:{{ vCols }};gap:clamp(44px,6vw,80px) clamp(16px,3.6vw,48px)">
                   <sc-for list="{{ vCards }}" as="v" hint-placeholder-count="3">
-                    <div style="min-width:0;display:flex;flex-direction:column;color:var(--ink)">
+                    <div data-vk="{{ v.id }}" style="position:relative;min-width:0;display:flex;flex-direction:column;color:var(--ink);opacity:{{ v.dOp }};transition:opacity 0.15s">
+                      <sc-if value="{{ v.ind }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position:absolute;z-index:2;top:0;bottom:0;left:{{ v.indL }};right:{{ v.indR }};width:4px;border-radius:2px;background:var(--acc)"></span></sc-if>
+                      <sc-if value="{{ v.ord }}" hint-placeholder-val="{{ false }}"><span data-v-grip sc-camel-on-pointer-down="{{ v.grab }}" aria-label="Déplacer la veille" title="Glisser pour réordonner" style="position:absolute;z-index:3;top:8px;right:8px;width:44px;height:44px;border-radius:22px;display:grid;place-items:center;background:rgba(0,0,0,0.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;cursor:grab;touch-action:none;font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:24px">drag_indicator</span></sc-if>
                       <button sc-camel-on-click="{{ v.open }}" aria-label="{{ v.title }}" style="position:relative;display:block;width:100%;aspect-ratio:4/5;border:0;padding:0;border-radius:20px;overflow:hidden;background:{{ v.cardBg }};box-shadow:inset 0 0 0 0.5px var(--line-soft);cursor:pointer;transition:transform 0.6s cubic-bezier(0.22,1,0.36,1)" style-hover="transform:scale(1.02)">
                         <span style="position:absolute;inset:0;background:{{ v.tint }};mix-blend-mode:{{ v.blend }};opacity:{{ v.tintOp }}"></span>
                         <span style="position:absolute;inset:0;background:{{ v.scrim }}"></span>
@@ -2185,20 +2191,7 @@
               </div>
               <div style="display:flex;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;font-size:12px;line-height:1.4;color:var(--t4)"><span>{{ V.curveFrom }}</span><span style="font-weight:600;color:var(--ink)">{{ V.peakLine }}</span><span>Aujourd’hui</span></div>
             </div>
-            <div data-v-synth style="margin-top:clamp(40px,6vw,72px)">
-              <div style="border-radius:24px;padding:clamp(22px,3.4vw,36px);background:{{ V.soft }};display:flex;flex-direction:column;gap:16px">
-                <span style="display:flex;align-items:center;gap:8px;font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.8px;color:{{ V.hueInk }}"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:18px">auto_awesome</span>SYNTHÈSE ÉVOLUTIVE</span>
-                <div style="font-size:clamp(19px,2.4vw,24px);line-height:1.38;font-weight:600;letter-spacing:-0.03em;text-wrap:pretty">{{ V.auto }}</div>
-                <div style="display:flex;flex-direction:column;gap:4px;padding-top:14px;border-top:1px solid var(--line-soft)"><span style="font-family:'Inter',system-ui,sans-serif;font-size:11px;line-height:16px;letter-spacing:0.5px;color:var(--ink)">{{ V.chk }}</span><span style="font-size:13px;line-height:19px;color:var(--t4);text-wrap:pretty">{{ V.chkSrc }}</span></div>
-                <sc-if value="{{ V.hasSynth }}">
-                  <div style="border-top:1px solid var(--line-soft);padding-top:14px;display:flex;flex-direction:column;gap:6px">
-                    <span style="font-size:12px;font-weight:600;color:var(--t4)">Note de synthèse · texte de démonstration</span>
-                    <span style="font-size:15.5px;line-height:25px;text-wrap:pretty">{{ V.synth }}</span>
-                  </div>
-                </sc-if>
-              </div>
-            </div>
-                <div style="margin-top:clamp(36px,5vw,56px);display:flex;flex-direction:column">
+                <div style="margin-top:clamp(40px,6vw,72px);display:flex;flex-direction:column">
                   <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap">
                     <div style="display:flex;flex-direction:column;gap:6px">
                       <h2 style="margin:0;font-size:clamp(26px,3.4vw,34px);line-height:1.1;font-weight:600;letter-spacing:-0.05em">Chronologie</h2>
@@ -3171,7 +3164,7 @@ class Component extends DCLogic {
     this._pop = () => { this._hD = (history.state && history.state.carnet) || 0; this.edgeBack(); };
     window.addEventListener('popstate', this._pop);
     // Geste de retour partagé (carnet-swipe-back.js) : les surcouches passent avant les pages intégrées, la vue en dernier.
-    { const veto = (x) => { const st = this.state; return st.sbSide || (st.reader && (this.rdMode() === 'Pile' || x > 28)); }, busy = () => !!this._rdSw, back = () => this.navBack();
+    { const veto = (x) => { const st = this.state; return st.sbSide || (st.vOrd && st.view === 'veilles' && !st.veilleId) || (st.reader && (this.rdMode() === 'Pile' || x > 28)); }, busy = () => !!this._rdSw || !!this._vDd, back = () => this.navBack();
       this.swUse({ level: 3, veto, busy, back, can: () => { const st = this.state; return !!(st.onbDet || st.onbThP || st.onbLib || st.reader || st.manage || st.dSrc || st.xp); }, label: () => this.state.reader || this.state.onbDet ? 'Fermer' : 'Retour' },
         { level: 1, veto, busy, back, can: () => this.canEdgeBack() }); }
     this._rdKey = (e) => { if (!this.state.reader || e.metaKey || e.ctrlKey || e.altKey) return; const tg = e.target; if (tg && /INPUT|TEXTAREA|SELECT/.test(tg.tagName)) return; if (e.key === 'ArrowRight') this.rdStep(1); else if (e.key === 'ArrowLeft') this.rdStep(-1); };
@@ -3324,7 +3317,8 @@ class Component extends DCLogic {
     if (st.manage) return go(() => this.setState({ manage: false }));
     if (st.dSrc) return go(() => this.setState({ dSrc: null }));
     if (st.xp) return go(() => this.closeXp());
-    if (st.back || st.eventId || st.veilleId) return go(() => this.goBack());
+    if (st.veilleId) return go(() => { this.setState({ view: 'veilles', veilleId: null }); this.top(); });
+    if (st.back || st.eventId) return go(() => this.goBack());
     if (st.view && st.view !== 'flux' && st.view !== 'brief' && st.view !== 'tout' && typeof this.cnTab === 'function') return go(() => this.cnTab('flux'));
     return false;
   }
@@ -4809,6 +4803,35 @@ class Component extends DCLogic {
   }
   vSc(v) { this.vArts(v); const m = this._vaM && this._vaM.get(v); return (m && m.sc) || {}; }
   vSeen(id) { const v = this.state.veilles.find(x => x.id === id); if (!v) return; (this._vPrev || (this._vPrev = {}))[id] = v.seenAt || vBorn(v); this.updV(id, n => ({ ...n, seenAt: Date.now() })); }
+  // Ordre des cartes de la page Veilles (v26) : bouton « Réorganiser » (état vOrd), poignée data-v-grip sur chaque carte.
+  // L'ordre affiché est celui de state.veilles (enregistré dans carnet-user-v2). Le fantôme suit le doigt, le repère data-vk marque la place.
+  vDdStart(e, id) {
+    if (e.button) return; e.preventDefault(); e.stopPropagation();
+    const card = e.currentTarget.closest('[data-vk]'); if (!card) return;
+    const face = card.querySelector('button') || card, b = face.getBoundingClientRect(), g = face.cloneNode(true);
+    g.removeAttribute('aria-label'); g.setAttribute('aria-hidden', 'true');
+    Object.assign(g.style, { position: 'fixed', left: '0px', top: '0px', width: b.width + 'px', height: b.height + 'px', margin: '0', zIndex: '9999', pointerEvents: 'none', boxShadow: '0 18px 40px rgba(0,0,0,0.35)', transition: 'none', transform: 'translate3d(' + b.left + 'px,' + b.top + 'px,0) scale(1.04)' });
+    this.egHost().appendChild(g);
+    this._vDd = { id, ox: e.clientX - b.left, oy: e.clientY - b.top, g, over: null, after: false };
+    this.setState({ vDd: { id, over: null, after: false } });
+    const mv = (ev) => this.vDdMove(ev), up = (ev) => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); this.vDdEnd(ev.type === 'pointerup'); };
+    window.addEventListener('pointermove', mv, { passive: false }); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+  }
+  vDdMove(ev) {
+    const D = this._vDd; if (!D) return; if (ev.cancelable) ev.preventDefault();
+    D.g.style.transform = 'translate3d(' + (ev.clientX - D.ox) + 'px,' + (ev.clientY - D.oy) + 'px,0) scale(1.04)';
+    if (ev.clientY < 90) window.scrollBy(0, -12); else if (ev.clientY > window.innerHeight - 130) window.scrollBy(0, 12);
+    const t = document.elementFromPoint(ev.clientX, ev.clientY), c = t && t.closest && t.closest('[data-vk]'); if (!c) return;
+    let over = c.getAttribute('data-vk'), after = false;
+    if (over === D.id) over = null; else { const r = c.getBoundingClientRect(); after = ev.clientX > r.left + r.width / 2; }
+    if (over !== D.over || after !== D.after) { D.over = over; D.after = after; this.setState({ vDd: { id: D.id, over, after } }); }
+  }
+  vDdEnd(ok) {
+    const D = this._vDd; this._vDd = null; if (!D) return; D.g.remove();
+    if (!ok || !D.over) { this.setState({ vDd: null }); return; }
+    this.setState(s => { const me = s.veilles.find(v => v.id === D.id), vs = s.veilles.filter(v => v.id !== D.id), i = vs.findIndex(v => v.id === D.over);
+      if (!me || i < 0) return { vDd: null }; vs.splice(i + (D.after ? 1 : 0), 0, me); return { veilles: vs, vDd: null }; });
+  }
   vDetailX(V, arts) {
     const st = this.state, hu = [...(V.title || '')].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) % 360, 7), hue = `oklch(0.58 0.16 ${hu})`, soft = `color-mix(in oklch, ${hue} 13%, var(--surface))`, hueInk = `color-mix(in oklch, ${hue} 70%, var(--ink))`;
     const sc = this.vSc(V), pv0 = (this._vPrev || {})[V.id], base = pv0 != null ? pv0 : (V.seenAt || vBorn(V)), isNew = (a) => !!a.date && a.date > base, pl = (n) => n > 1 ? 's' : '';
@@ -6588,7 +6611,8 @@ class Component extends DCLogic {
       const hu = [...(v.title || '')].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) % 360, 7);
       return { cardBg: im ? this.bg(im) : `linear-gradient(160deg,oklch(0.62 0.13 ${hu}),oklch(0.38 0.11 ${(hu + 40) % 360}))`, tint: `oklch(0.55 0.15 ${hu})`, blend: im ? 'color' : 'normal', tintOp: im ? '0.45' : '0', fg: '#F5F5F7', scrim: 'linear-gradient(0deg,rgba(0,0,0,0.62) 0%,rgba(0,0,0,0.18) 45%,rgba(0,0,0,0) 70%),linear-gradient(180deg,rgba(0,0,0,0.35) 0%,rgba(0,0,0,0) 22%)', capLead: v.type + ' · ' + v.kw.join(', '), title: v.title, desc: v.desc || '', kicker: `${v.type.toUpperCase()} · ${v.kw.join(', ').toUpperCase()}`,
       ...(() => { const b = v.seenAt || vBorn(v), n = arts.filter(a => a.date && a.date > b).length; return { hasNew: n > 0, newLabel: n + ' nouveau' + (n > 1 ? 'x' : '') }; })(),
-      meta: `${arts.length} articles · ${arts.filter(a => a.h < 24).length} depuis hier`, open: () => { this.setState({ veilleId: v.id, vSearch: '', kwDraft: '' }); this.top(); } }; });
+      meta: `${arts.length} articles · ${arts.filter(a => a.h < 24).length} depuis hier`, open: () => { if (this.state.vOrd) return; this.setState({ veilleId: v.id, vSearch: '', kwDraft: '' }); this.top(); },
+      ...(() => { const d = st.vDd, on = !!(d && d.over === v.id); return { id: v.id, ord: !!st.vOrd, dOp: d && d.id === v.id ? 0.35 : 1, ind: on, indL: on && !d.after ? '-10px' : 'auto', indR: on && d.after ? '-10px' : 'auto', grab: (e) => this.vDdStart(e, v.id) }; })() }; });
 
     // Mémoire
     const mKinds = [['later', 'À lire'], ['saved', 'Sauvegardés'], ['notes', 'Notes'], ['archive', 'Archives']];
@@ -6791,7 +6815,8 @@ class Component extends DCLogic {
         const id = 'v' + Date.now().toString(36);
         this.setState(s => ({ veilles: [...s.veilles, { id, title: f.title.trim(), type: f.type, desc: '', kw, req: [], ex: (f.ex || '').split(',').map(x => x.trim()).filter(Boolean), seenAt: Date.now(), scope: f.scope, state: 'active', manual: [], removed: [...(f.rm || [])], synth: null, history: [{ d: "Aujourd'hui", t: 'Veille créée' }] }], creating: false, form: { title: '', type: 'Sujet', kw: '', ex: '', scope: 'all', rm: [] }, veilleId: id, vTab: 'active', vSearch: '' })); },
       vTabs: Object.keys(VSTATE).map(k => ({ label: `${VSTATE[k]} ${st.veilles.filter(v => v.state === k).length}`, ...seg(st.vTab === k), pick: () => this.setState({ vTab: k }) })),
-      vCards, vGalNav: this.galNav, vNone: !vCards.length, vHas: st.veilles.length > 0, vGuide: !st.veilles.length && !st.creating,
+      vCards, vGalNav: this.galNav, vNone: !vCards.length, vHas: st.veilles.length > 0, vCanOrd: vCards.length > 1 || !!st.vOrd, vOrd: !!st.vOrd, vOrdS: String(!!st.vOrd), vOrdLabel: st.vOrd ? 'Terminé' : 'Réorganiser', vOrdIcon: st.vOrd ? 'check' : 'drag_indicator',
+      vOrdBg: st.vOrd ? 'var(--ink)' : 'var(--paddle)', vOrdFg: st.vOrd ? 'var(--bg)' : 'var(--ink)', vOrdToggle: (e) => { pd(e); this.setState(s => ({ vOrd: !s.vOrd, vDd: null })); }, vGuide: !st.veilles.length && !st.creating,
       vCols: 'repeat(' + ((st.vw || 1200) >= 768 ? 3 : 2) + ',minmax(0,1fr))',
       vSteps: [['01', 'Nommez ce que vous suivez', 'Un sujet, une personne, un lieu, une organisation ou une question : « Élections municipales », « Mistral AI »…'], ['02', 'Ajoutez des mots-clés', 'Carnet repère chaque jour les articles qui les mentionnent dans vos sources suivies.'], ['03', 'Choisissez les sources', 'Toutes vos sources, ou seulement celles d’un dossier pour une veille plus ciblée. La chronologie se construit ensuite toute seule.']].map(([n, t, d]) => ({ n, t, d })), vNoneText: st.vTab === 'active' ? 'Aucune veille active. Créez-en une à partir d’un sujet, d’une personne ou d’une question.' : 'Aucune veille dans cet état.',
       vSearch: st.vSearch, vSetSearch: (e) => this.setState({ vSearch: e.target.value }),

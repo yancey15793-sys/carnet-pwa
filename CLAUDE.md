@@ -35,7 +35,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v25`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v26`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -181,8 +181,14 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   de rangement : le libellé dit « Sources surveillées ». « À partir de » (`type`) a été retiré du formulaire de création
   (il ne servait qu'à l'étiquette ; les nouvelles veilles valent `type: 'Sujet'`). Le formulaire montre les 3 premiers
   articles trouvés (`vFormPrev`) ; ✕ les met dans `form.rm`, recopié dans `removed` à la création.
-- Page d'une veille (v25) : la carte « Synthèse évolutive » (`data-v-synth`) passe sur toute la largeur, suivie aussitôt de la
-  « Chronologie » (cartes des articles) ; les colonnes « Associer un article » / règle, mots-clés, sources, historique viennent après.
+- Page d'une veille (v26) : la « Synthèse évolutive » a été retirée (trop de place) ; la « Chronologie » (cartes des articles) suit
+  la courbe d'activité, puis viennent « Associer un article » / règle, mots-clés, sources, historique.
+  - Ordre des cartes de la page Veilles : bouton « Réorganiser » / « Terminé » à côté des onglets d'état (`data-v-ord`, état `vOrd`),
+    poignée `data-v-grip` sur chaque carte (`data-vk` = id), glisser-déposer par pointeurs (`vDdStart`, `vDdMove`, `vDdEnd` juste avant
+    `vDetailX`, état `vDd`, fantôme cloné dans `egHost()`). L'ordre est celui du tableau `state.veilles` (donc enregistré dans `carnet-user-v2`).
+    Pendant ce mode, toucher une carte ne l'ouvre pas et le geste retour est bloqué sur la page Veilles.
+    (L'utilisateur ne veut pas changer les illustrations des cartes : il voulait seulement leur ordre.)
+  - Retour glissant depuis une veille : `edgeBack` ramène à l'accueil des Veilles (avant, `goBack` renvoyait au Brief).
 - Dans les tests en JS, `.click()` ne déclenche pas les boutons du moteur : cliquer avec l'outil `computer`.
 
 ## Tester en local
