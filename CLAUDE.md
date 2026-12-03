@@ -35,7 +35,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v24`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v25`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -181,6 +181,8 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   de rangement : le libellé dit « Sources surveillées ». « À partir de » (`type`) a été retiré du formulaire de création
   (il ne servait qu'à l'étiquette ; les nouvelles veilles valent `type: 'Sujet'`). Le formulaire montre les 3 premiers
   articles trouvés (`vFormPrev`) ; ✕ les met dans `form.rm`, recopié dans `removed` à la création.
+- Page d'une veille (v25) : la carte « Synthèse évolutive » (`data-v-synth`) passe sur toute la largeur, suivie aussitôt de la
+  « Chronologie » (cartes des articles) ; les colonnes « Associer un article » / règle, mots-clés, sources, historique viennent après.
 - Dans les tests en JS, `.click()` ne déclenche pas les boutons du moteur : cliquer avec l'outil `computer`.
 
 ## Tester en local
