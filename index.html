@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<script>window.CN_BUILD='v26';if('serviceWorker' in navigator){var cnHad=!!navigator.serviceWorker.controller,cnT0=Date.now(),cnRl=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(cnHad&&!cnRl&&Date.now()-cnT0<20000){cnRl=true;location.reload();}});addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(r){if(r&&r.update)r.update().catch(function(){});}).catch(function(){});});}</script>
+<script>window.CN_BUILD='v27';if('serviceWorker' in navigator){var cnHad=!!navigator.serviceWorker.controller,cnT0=Date.now(),cnRl=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(cnHad&&!cnRl&&Date.now()-cnT0<20000){cnRl=true;location.reload();}});addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(r){if(r&&r.update)r.update().catch(function(){});}).catch(function(){});});}</script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -1768,7 +1768,7 @@
               </sc-for>
             </div></sc-if>
 
-            <sc-if value="{{ fxModeG }}" hint-placeholder-val="{{ false }}"><div data-rv="120" style="margin-top:22px;padding-top:18px;border-top:1px solid var(--line);display:grid;grid-template-columns:{{ fxCols }};gap:clamp(22px,3vw,32px) clamp(12px,2vw,20px)">
+            <sc-if value="{{ fxModeG }}" hint-placeholder-val="{{ false }}"><div data-rv="120" style="margin-top:22px;padding-top:18px;border-top:1px solid var(--line);display:grid;grid-template-columns:{{ fxCols }};gap:{{ fxGap }}">
               <sc-for list="{{ g.rows }}" as="it" hint-placeholder-count="6">
                 <article style="min-width:0;display:flex;flex-direction:column;opacity:{{ it.op }};transition:opacity 0.3s">
                   <a href="#" sc-camel-on-click="{{ it.open }}" aria-hidden="true" tabindex="-1" data-fx-th="" style="box-shadow:{{ it.pileSh }};display:block;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:var(--panel)">
@@ -6731,7 +6731,7 @@ class Component extends DCLogic {
         const FV = ok(st.fluxVue) || ok(LSG('carnet-flux-mode', null)) || OLD[LSG('carnet-flux-vue', null)] || ok(this.props.fluxVue) || (this.props.fluxVue === 'Grandes cartes' ? 'Liste' : null) || 'Liste', vw = st.vw || 1200;
         const opt = (label) => { const on = FV === label; return { on: String(on), bg: on ? 'var(--ink)' : 'transparent', fg: on ? 'var(--bg)' : 'var(--t4)',
           pick: () => { if (on) return; LSS('carnet-flux-mode', label); this.setState({ fluxVue: label }, () => setTimeout(() => this.armMotion(), 40)); } }; };
-        return { fxModeL: FV === 'Liste', fxModeC: FV === 'Cartes' && vw >= 600, fxModeCM: FV === 'Cartes' && vw < 600, fxModeG: FV === 'Grille', fvL: opt('Liste'), fvC: opt('Cartes'), fvG: opt('Grille'), fxCols: vw >= 900 ? 'repeat(3,minmax(0,1fr))' : 'repeat(2,minmax(0,1fr))' }; })(), isEvent, isVeilles: view === 'veilles' && !isEvent, isMemoire: view === 'memoire' && !isEvent, isDiscover: view === 'discover' && !isEvent, isPodcast: view === 'podcast' && !isEvent, mainDisplay: (view === 'podcast' && !isEvent) || (st.reader && this.rdMode() !== 'Modale') ? 'none' : 'block', podDisplay: st.reader && this.rdMode() !== 'Modale' ? 'none' : 'block',
+        return { fxModeL: FV === 'Liste', fxModeC: FV === 'Cartes' && vw >= 600, fxModeCM: FV === 'Cartes' && vw < 600, fxModeG: FV === 'Grille', fvL: opt('Liste'), fvC: opt('Cartes'), fvG: opt('Grille'), fxCols: vw >= 900 ? 'repeat(3,minmax(0,1fr))' : 'repeat(2,minmax(0,1fr))', fxGap: vw >= 900 ? 'clamp(44px,4.4vw,64px) clamp(32px,3vw,44px)' : 'clamp(22px,3vw,32px) clamp(12px,2vw,20px)' }; })(), isEvent, isVeilles: view === 'veilles' && !isEvent, isMemoire: view === 'memoire' && !isEvent, isDiscover: view === 'discover' && !isEvent, isPodcast: view === 'podcast' && !isEvent, mainDisplay: (view === 'podcast' && !isEvent) || (st.reader && this.rdMode() !== 'Modale') ? 'none' : 'block', podDisplay: st.reader && this.rdMode() !== 'Modale' ? 'none' : 'block',
       crumb: this.ctxLabel(), noop: (e) => pd(e),
 
       ...(() => { const TID = new Set((window.CARNET_THEMES || []).map(t => t.id)), mine = st.folders.filter(fo => !TID.has(fo.id));

@@ -35,7 +35,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v26`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v27`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -231,6 +231,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   toutes les veilles : limitée aux veilles d'exemple (`from: 'demo'`, ids `v1`–`v3`). Pour un prochain export, refaire
   la fusion avec pour base l'`index.html` de ce commit v14.
 - v12 : chrome en verre. v13 : logo Pastille.
+- v27 : affichage Grille du flux plus aéré sur bureau (≥ 900 px, 3 colonnes) : `fxGap` = clamp(44px,4.4vw,64px) entre rangées, clamp(32px,3vw,44px) entre colonnes ; mobile et tablette inchangés.
 - v19 : Tamis complet : mémoire « déjà lu » 14 jours, mini-jeu « Même histoire ? », bouton Séparer, arbitre IA Groq.
 - v18 : le relais de Carnet devient le relais par défaut ; « Flux protégés » vide = relais de Carnet.
 - v17 : relais des flux (2 déc. 2026). État des relais publics : allorigins hors ligne, Jina exige une clé (401), Feedly ne renvoie
