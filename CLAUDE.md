@@ -29,9 +29,9 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   directement, modèle dans le cache `carnet-piper`). Environ 10× plus rapide que Kokoro.
 - `carnet-espeak.js` : module ES partagé par les deux workers (phonétique française d'espeak-ng via le phonétiseur
   de Piper : `frIds` pour Piper, `frIpa` pour Kokoro, `wav`). Bibliothèques et modèles : jsDelivr et Hugging Face.
-- `carnet-liquid.js` (`window.CarnetLiquid`, v28-v33) : effet « Liquid Glass » de la barre d'onglets du bas, de la barre du haut (mobile), du mini-lecteur, du bouton « revenir en haut », du toast, des menus et de la barre des dossiers (mobile). Étire la lentille de l'onglet
+- `carnet-liquid.js` (`window.CarnetLiquid`, v28-v33) : effet « Liquid Glass » de la barre d'onglets du bas, de la barre du haut (mobile), du mini-lecteur, du bouton « revenir en haut », du toast, des menus, de la barre des dossiers (mobile) et de la barre d'outils de l'article. Étire la lentille de l'onglet
   actif quand elle glisse (classes `cn-lg-a` / `cn-lg-b` sur `<html>`) et, sur Chromium seulement, ajoute la réfraction des bords : filtre SVG
-  par surface, `#cn-lg` (bas) et `#cn-lg-top` (capsule du haut, mobile), `#cn-lg-vx` (mini-lecteur), `#cn-lg-btt` (bouton « haut », mesuré par `offsetWidth` car il apparaît avec un `scale(0.9)`), `#cn-lg-ts` (toast, idem car il glisse par `transform`), `#cn-lg-rl` (réglages de lecture), `#cn-lg-fd` (barre des dossiers, liste fermée seulement) (carte de déplacement calculée à la taille de la barre, dispersion R/G/B) branché par la classe `cn-lg-ref` sur `<html>`.
+  par surface, `#cn-lg` (bas) et `#cn-lg-top` (capsule du haut, mobile), `#cn-lg-vx` (mini-lecteur), `#cn-lg-btt` (bouton « haut », mesuré par `offsetWidth` car il apparaît avec un `scale(0.9)`), `#cn-lg-ts` (toast, idem car il glisse par `transform`), `#cn-lg-rl` (réglages de lecture), `#cn-lg-fd` (barre des dossiers, liste fermée seulement), `#cn-lg-rd` (barre d'outils de l'article) (carte de déplacement calculée à la taille de la barre, dispersion R/G/B) branché par la classe `cn-lg-ref` sur `<html>`.
   Safari/iOS n'acceptent pas `url()` dans `backdrop-filter` : sur iPhone, verre flou + reflets, sans déformation.
 - `carnet-swipe-back.js` (v14, fait dans Design) : registre partagé du retour par balayage, `window.CarnetSwipe.add({ level, can, back, veto, busy, label })`.
   L'app s'inscrit avec `swUse` (niveau 3 pour les surcouches, 1 pour le reste), Podcast avec le niveau 2.
@@ -39,7 +39,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v36`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v37`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -159,6 +159,13 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   (fond uni derrière, et performance sur iPhone avec des dizaines de cartes) : c'est l'exception voulue à la règle v12 « articles opaques ».
   Racines marquées `data-lg-card` : `v` (article vedette), `l` (Liste), `c` (Cartes, bureau), `cm` (Cartes, mobile), `g` (Grille).
   Les traits entre articles (Liste, Grille) sont retirés. `prefers-reduced-transparency` rend les tuiles opaques (`--surface`).
+- Liquid Glass de la vue article (v37, toutes largeurs) : bloc `<style>` juste après celui de la v36. La barre d'outils (`data-rd-bar`)
+  devient une capsule flottante comme la barre du haut : rangée de 56 px (marges `--rd-px` = clamp(20px,3.4vw,28px)), capsule en `::before`
+  de la rangée (4 px en haut et en bas, `--rd-px` − 12 px des côtés, rayon 24 px), anneau en `::after`, réfraction Chromium `#cn-lg-rd`.
+  Le verre plein de la v33 (`[data-rd-bar]::before`) devient un voile flouté qui s'efface vers le bas. La progression de lecture est un
+  trait de 2 px dans la capsule (8 px du bas). Pastilles `data-lg-pill` (Écouter, Résumer, Sauvegarder / À lire plus tard / …, « Lire sur »,
+  « Garder dans la Mémoire ») : anneau, ombres internes, ombre douce, bordure retirée (fond inchangé, l'état actif reste en encre).
+  Carte « Article suivant » : `data-lg-card="n"`, même tuile que la v36.
 - Barre des dossiers fondue dans l'en-tête (v22) : la barre « Tous ⌄ » (`Dossiers · Liste verticale`) colle à `top: 52px` (hauteur
   de l'en-tête sans sa bordure) et prend le même verre, porté par un `::before` qui, sur bureau (≥ 768 px), déborde de la colonne sur toute la largeur (v23 ;
   `html`/`body` sont en `overflow-x: clip`, donc pas de défilement horizontal). Une fois collée (`data-stuck`, lu de `cnRailStuck`),
@@ -280,6 +287,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - v34 : feuilles Brief et Profil en « Liquid Glass » (anneau et ombres internes).
 - v35 : barre des dossiers en « Liquid Glass » sur mobile (capsule, panneau arrondi quand la liste est ouverte).
 - v36 : cartes du flux en « tuiles de verre » (Liste, Cartes, Grille, article vedette ; voile, anneau, relief, sans flou).
+- v37 : vue article en « Liquid Glass » (barre d'outils en capsule flottante avec progression intégrée, pastilles et carte « Article suivant » en relief).
 - v19 : Tamis complet : mémoire « déjà lu » 14 jours, mini-jeu « Même histoire ? », bouton Séparer, arbitre IA Groq.
 - v18 : le relais de Carnet devient le relais par défaut ; « Flux protégés » vide = relais de Carnet.
 - v17 : relais des flux (2 déc. 2026). État des relais publics : allorigins hors ligne, Jina exige une clé (401), Feedly ne renvoie
