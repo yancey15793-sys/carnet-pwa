@@ -1,4 +1,4 @@
-/* Carnet — Liquid Glass de la barre d'onglets du bas (v28), de la barre du haut sur mobile (v29) du mini-lecteur (v30) du bouton « revenir en haut » (v31) et du toast (v32).
+/* Carnet — Liquid Glass de la barre d'onglets du bas (v28), de la barre du haut sur mobile (v29) du mini-lecteur (v30) du bouton « revenir en haut » (v31) du toast (v32) et des menus (v33).
    Le style vient du bloc <style> « Liquid Glass » d'index.html ; ce module ajoute deux choses :
    1. la lentille de la barre du bas de l'onglet actif s'étire pendant qu'elle glisse (classe sur <html>, aucun nœud géré par React n'est touché) ;
    2. sur Chromium seulement, une vraie réfraction des bords : un filtre SVG (feDisplacementMap + dispersion
@@ -79,8 +79,11 @@
     // offsetWidth : le bouton apparaît avec un scale(0.9), la carte doit suivre sa taille réelle
     { id: 'cn-lg-btt', sel: 'button[aria-label="Revenir en haut"]', size: function (el) { var w = el.offsetWidth, h = el.offsetHeight; return { w: w, h: h, r: Math.min(w, h) / 2 }; } },
     // le toast : toujours présent (opacité 0 au repos), largeur selon le message ; offsetWidth car il glisse par transform
-    { id: 'cn-lg-ts', sel: '[role="status"][aria-live="polite"]', size: function (el) { var w = el.offsetWidth, h = el.offsetHeight; return { w: w, h: h, r: Math.min(h / 2, parseFloat(getComputedStyle(el).borderTopLeftRadius) || h / 2) }; } }
+    { id: 'cn-lg-ts', sel: '[role="status"][aria-live="polite"]', size: function (el) { var w = el.offsetWidth, h = el.offsetHeight; return { w: w, h: h, r: Math.min(h / 2, parseFloat(getComputedStyle(el).borderTopLeftRadius) || h / 2) }; } },
+    // menu flottant (v33) : réglages de lecture d'un article. La feuille Menu n'a pas de réfraction (grande, redimensionnée en glissant).
+    { id: 'cn-lg-rl', sel: '[data-m="pop"][data-screen-label="Réglages de lecture"]', size: popSize }
   ];
+  function popSize(el) { var w = el.offsetWidth, h = el.offsetHeight; if (!w || !h) return null; return { w: w, h: h, r: parseFloat(getComputedStyle(el).borderTopLeftRadius) || 18 }; }
   function refract(gs) {
     var el = gs.el; if (!el || !el.isConnected) return;
     var z = gs.size(el); if (!z) return;
