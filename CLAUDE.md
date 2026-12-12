@@ -39,7 +39,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v37`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v38`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -166,6 +166,12 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   trait de 2 px dans la capsule (8 px du bas). Pastilles `data-lg-pill` (Écouter, Résumer, Sauvegarder / À lire plus tard / …, « Lire sur »,
   « Garder dans la Mémoire ») : anneau, ombres internes, ombre douce, bordure retirée (fond inchangé, l'état actif reste en encre).
   Carte « Article suivant » : `data-lg-card="n"`, même tuile que la v36.
+- Liquid Glass de la page Veilles (v38) : bloc `<style>` juste après celui de la v37. Même verre sans flou que les tuiles (v36) et les
+  pastilles (v37). Marqueurs dans le gabarit de la page (`data-screen-label="Veilles"`, accueil et page d'une veille) :
+  `data-lg-seg` (onglets segmentés : Active / En pause / Archivée, état, tri, mode des mots-clés ; l'onglet choisi reste en encre),
+  `data-lg-pill` (Nouvelle veille, Créer…, +, Associer) et `data-lg-pill="g"` (fond gris remplacé par le verre : Réorganiser, Ouvrir la veille,
+  ‹ Veilles, Annuler), `data-lg-field` (recherche, mot-clé, champs et listes du formulaire, « Sources surveillées »), `data-lg-tile`
+  (formulaire de création, conseil), `data-lg-ill` (illustrations des cartes et grande carte : dessin inchangé, anneau et ombre seulement).
 - Barre des dossiers fondue dans l'en-tête (v22) : la barre « Tous ⌄ » (`Dossiers · Liste verticale`) colle à `top: 52px` (hauteur
   de l'en-tête sans sa bordure) et prend le même verre, porté par un `::before` qui, sur bureau (≥ 768 px), déborde de la colonne sur toute la largeur (v23 ;
   `html`/`body` sont en `overflow-x: clip`, donc pas de défilement horizontal). Une fois collée (`data-stuck`, lu de `cnRailStuck`),
@@ -287,6 +293,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - v34 : feuilles Brief et Profil en « Liquid Glass » (anneau et ombres internes).
 - v35 : barre des dossiers en « Liquid Glass » sur mobile (capsule, panneau arrondi quand la liste est ouverte).
 - v36 : cartes du flux en « tuiles de verre » (Liste, Cartes, Grille, article vedette ; voile, anneau, relief, sans flou).
+- v38 : page Veilles en « Liquid Glass » (onglets segmentés, pastilles, champs, panneaux ; illustrations inchangées, avec anneau et ombre).
 - v37 : vue article en « Liquid Glass » (barre d'outils en capsule flottante avec progression intégrée, pastilles et carte « Article suivant » en relief).
 - v19 : Tamis complet : mémoire « déjà lu » 14 jours, mini-jeu « Même histoire ? », bouton Séparer, arbitre IA Groq.
 - v18 : le relais de Carnet devient le relais par défaut ; « Flux protégés » vide = relais de Carnet.
