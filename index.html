@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<script>window.CN_BUILD='v30';if('serviceWorker' in navigator){var cnHad=!!navigator.serviceWorker.controller,cnT0=Date.now(),cnRl=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(cnHad&&!cnRl&&Date.now()-cnT0<20000){cnRl=true;location.reload();}});addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(r){if(r&&r.update)r.update().catch(function(){});}).catch(function(){});});}</script>
+<script>window.CN_BUILD='v31';if('serviceWorker' in navigator){var cnHad=!!navigator.serviceWorker.controller,cnT0=Date.now(),cnRl=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(cnHad&&!cnRl&&Date.now()-cnT0<20000){cnRl=true;location.reload();}});addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(r){if(r&&r.update)r.update().catch(function(){});}).catch(function(){});});}</script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -64,6 +64,11 @@ header[data-screen-label="Barre du haut"]>div::after{content:"";position:absolut
 [data-screen-label="Lecteur vocal"]::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:radial-gradient(120% 90% at 18% 0%,rgba(255,255,255,.2),transparent 55%)}
 [data-screen-label="Lecteur vocal"]>div[aria-hidden="true"]:last-child{left:26px!important;right:26px!important;bottom:4px!important;height:2px!important;border-radius:1px;overflow:hidden;background:color-mix(in srgb,var(--ink) 10%,transparent)!important}
 @media (prefers-reduced-transparency:reduce){html.cn-lg-ref{--lg-blur-vx:none}}</style>
+<style>/* Liquid Glass du bouton « revenir en haut » (v31) : pastille de verre ronde, même voile et même anneau que les barres, réfraction Chromium par le filtre #cn-lg-btt. */
+:root{--lg-blur-btt:blur(12px) saturate(1.9)}html.cn-lg-ref{--lg-blur-btt:url(#cn-lg-btt) blur(2px) saturate(1.9)}
+button[aria-label="Revenir en haut"]{background:var(--lg-fill)!important;-webkit-backdrop-filter:blur(12px) saturate(1.9);backdrop-filter:var(--lg-blur-btt);box-shadow:inset 0 1px 1px var(--lg-in),inset 0 -1px 1px color-mix(in srgb,var(--lg-in) 40%,transparent),var(--lg-sh)!important;isolation:isolate}
+button[aria-label="Revenir en haut"]::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(135deg,var(--lg-hi),var(--lg-lo) 30%,var(--lg-lo) 70%,var(--lg-hi));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+@media (prefers-reduced-transparency:reduce){html.cn-lg-ref{--lg-blur-btt:none}button[aria-label="Revenir en haut"]{background:var(--surface)!important}}</style>
 <style>@keyframes carnetFade{from{opacity:0}to{opacity:1}}[data-carousel]::-webkit-scrollbar{display:none;height:0}
       html,body{overscroll-behavior-x:none}html{overscroll-behavior-y:none;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}@keyframes cnUp{from{transform:translateY(100%)}to{transform:none}}@keyframes cnSide{from{transform:translateX(100%)}to{transform:none}}@keyframes cnPanel{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}@keyframes cnFade{from{opacity:0}to{opacity:1}}@keyframes cnRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes cnPop{0%{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.2)}100%{transform:scale(1)}}
       @keyframes carnetLand{from{opacity:0;transform:translateY(14px) scale(0.985)}to{opacity:1;transform:none}}
