@@ -1,4 +1,4 @@
-/* Carnet — Liquid Glass de la barre d'onglets du bas (v28), de la barre du haut sur mobile (v29) du mini-lecteur (v30) du bouton « revenir en haut » (v31) du toast (v32) et des menus (v33).
+/* Carnet — Liquid Glass de la barre d'onglets du bas (v28), de la barre du haut sur mobile (v29) du mini-lecteur (v30) du bouton « revenir en haut » (v31) du toast (v32), des menus (v33) et de la barre des dossiers sur mobile (v35).
    Le style vient du bloc <style> « Liquid Glass » d'index.html ; ce module ajoute deux choses :
    1. la lentille de la barre du bas de l'onglet actif s'étire pendant qu'elle glisse (classe sur <html>, aucun nœud géré par React n'est touché) ;
    2. sur Chromium seulement, une vraie réfraction des bords : un filtre SVG (feDisplacementMap + dispersion
@@ -81,7 +81,14 @@
     // le toast : toujours présent (opacité 0 au repos), largeur selon le message ; offsetWidth car il glisse par transform
     { id: 'cn-lg-ts', sel: '[role="status"][aria-live="polite"]', size: function (el) { var w = el.offsetWidth, h = el.offsetHeight; return { w: w, h: h, r: Math.min(h / 2, parseFloat(getComputedStyle(el).borderTopLeftRadius) || h / 2) }; } },
     // menu flottant (v33) : réglages de lecture d'un article. La feuille Menu n'a pas de réfraction (grande, redimensionnée en glissant).
-    { id: 'cn-lg-rl', sel: '[data-m="pop"][data-screen-label="Réglages de lecture"]', size: popSize }
+    { id: 'cn-lg-rl', sel: '[data-m="pop"][data-screen-label="Réglages de lecture"]', size: popSize },
+    // barre des dossiers (v35, mobile) : capsule en ::after, 8px des côtés, 4px en haut et en bas de la rangée « Tous ⌄ » (56px).
+    // Réfraction seulement liste fermée : la hauteur ne dépend que de la rangée, donc l'ouverture ne recalcule rien.
+    { id: 'cn-lg-fd', sel: '[data-screen-label="Dossiers · Liste verticale"]', size: function (el) {
+      if (window.innerWidth >= 768) return null;
+      var bt = el.querySelector('button[aria-label="Choisir un dossier"]'), h = (bt ? bt.offsetHeight : 56) - 8;
+      return { w: el.offsetWidth - 16, h: h, r: 22 };
+    } }
   ];
   function popSize(el) { var w = el.offsetWidth, h = el.offsetHeight; if (!w || !h) return null; return { w: w, h: h, r: parseFloat(getComputedStyle(el).borderTopLeftRadius) || 18 }; }
   function refract(gs) {

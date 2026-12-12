@@ -29,9 +29,9 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   directement, modèle dans le cache `carnet-piper`). Environ 10× plus rapide que Kokoro.
 - `carnet-espeak.js` : module ES partagé par les deux workers (phonétique française d'espeak-ng via le phonétiseur
   de Piper : `frIds` pour Piper, `frIpa` pour Kokoro, `wav`). Bibliothèques et modèles : jsDelivr et Hugging Face.
-- `carnet-liquid.js` (`window.CarnetLiquid`, v28-v33) : effet « Liquid Glass » de la barre d'onglets du bas, de la barre du haut (mobile), du mini-lecteur, du bouton « revenir en haut », du toast et des menus. Étire la lentille de l'onglet
+- `carnet-liquid.js` (`window.CarnetLiquid`, v28-v33) : effet « Liquid Glass » de la barre d'onglets du bas, de la barre du haut (mobile), du mini-lecteur, du bouton « revenir en haut », du toast, des menus et de la barre des dossiers (mobile). Étire la lentille de l'onglet
   actif quand elle glisse (classes `cn-lg-a` / `cn-lg-b` sur `<html>`) et, sur Chromium seulement, ajoute la réfraction des bords : filtre SVG
-  par surface, `#cn-lg` (bas) et `#cn-lg-top` (capsule du haut, mobile), `#cn-lg-vx` (mini-lecteur), `#cn-lg-btt` (bouton « haut », mesuré par `offsetWidth` car il apparaît avec un `scale(0.9)`), `#cn-lg-ts` (toast, idem car il glisse par `transform`), `#cn-lg-rl` (réglages de lecture) (carte de déplacement calculée à la taille de la barre, dispersion R/G/B) branché par la classe `cn-lg-ref` sur `<html>`.
+  par surface, `#cn-lg` (bas) et `#cn-lg-top` (capsule du haut, mobile), `#cn-lg-vx` (mini-lecteur), `#cn-lg-btt` (bouton « haut », mesuré par `offsetWidth` car il apparaît avec un `scale(0.9)`), `#cn-lg-ts` (toast, idem car il glisse par `transform`), `#cn-lg-rl` (réglages de lecture), `#cn-lg-fd` (barre des dossiers, liste fermée seulement) (carte de déplacement calculée à la taille de la barre, dispersion R/G/B) branché par la classe `cn-lg-ref` sur `<html>`.
   Safari/iOS n'acceptent pas `url()` dans `backdrop-filter` : sur iPhone, verre flou + reflets, sans déformation.
 - `carnet-swipe-back.js` (v14, fait dans Design) : registre partagé du retour par balayage, `window.CarnetSwipe.add({ level, can, back, veto, busy, label })`.
   L'app s'inscrit avec `swUse` (niveau 3 pour les surcouches, 1 pour le reste), Podcast avec le niveau 2.
@@ -39,7 +39,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v34`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v35`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -149,6 +149,10 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   (`NAV` n'a pas d'entrée `espaces`) : non traité.
 - Liquid Glass des feuilles Brief et Profil (v34) : bloc `<style>` juste après celui de la v33. Comme la feuille Menu : anneau spéculaire
   en `::after`, ombres internes sur le verre du `::before` (v12, `--gl-sheet`). Pas de réfraction.
+- Liquid Glass de la barre des dossiers (v35, mobile < 768 px) : bloc `<style>` juste après celui de la v34. La rangée « Tous ⌄ » est une
+  capsule de verre en `::after` (8 px des côtés, 4 px en haut et en bas, rayon 22 px, marges du contenu 22 px) ; ouverte, la capsule
+  devient un panneau arrondi autour de la liste (`--gl-sheet`, sans réfraction). Le `::before` de la v22 n'apparaît plus qu'une fois
+  collée (`data-stuck`), où il prolonge la plaque de l'en-tête derrière la capsule. Réfraction Chromium `#cn-lg-fd`, liste fermée.
 - Barre des dossiers fondue dans l'en-tête (v22) : la barre « Tous ⌄ » (`Dossiers · Liste verticale`) colle à `top: 52px` (hauteur
   de l'en-tête sans sa bordure) et prend le même verre, porté par un `::before` qui, sur bureau (≥ 768 px), déborde de la colonne sur toute la largeur (v23 ;
   `html`/`body` sont en `overflow-x: clip`, donc pas de défilement horizontal). Une fois collée (`data-stuck`, lu de `cnRailStuck`),
@@ -268,6 +272,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - v32 : toast en « Liquid Glass » (verre clair, texte en encre, icône dans l'accent).
 - v33 : menus en « Liquid Glass » (réglages de lecture, feuille Menu) ; le menu des réglages floute enfin l'article derrière lui.
 - v34 : feuilles Brief et Profil en « Liquid Glass » (anneau et ombres internes).
+- v35 : barre des dossiers en « Liquid Glass » sur mobile (capsule, panneau arrondi quand la liste est ouverte).
 - v19 : Tamis complet : mémoire « déjà lu » 14 jours, mini-jeu « Même histoire ? », bouton Séparer, arbitre IA Groq.
 - v18 : le relais de Carnet devient le relais par défaut ; « Flux protégés » vide = relais de Carnet.
 - v17 : relais des flux (2 déc. 2026). État des relais publics : allorigins hors ligne, Jina exige une clé (401), Feedly ne renvoie
