@@ -29,9 +29,9 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   directement, modèle dans le cache `carnet-piper`). Environ 10× plus rapide que Kokoro.
 - `carnet-espeak.js` : module ES partagé par les deux workers (phonétique française d'espeak-ng via le phonétiseur
   de Piper : `frIds` pour Piper, `frIpa` pour Kokoro, `wav`). Bibliothèques et modèles : jsDelivr et Hugging Face.
-- `carnet-liquid.js` (`window.CarnetLiquid`, v28) : effet « Liquid Glass » de la barre d'onglets du bas. Étire la lentille de l'onglet
+- `carnet-liquid.js` (`window.CarnetLiquid`, v28-v29) : effet « Liquid Glass » de la barre d'onglets du bas et de la barre du haut (mobile). Étire la lentille de l'onglet
   actif quand elle glisse (classes `cn-lg-a` / `cn-lg-b` sur `<html>`) et, sur Chromium seulement, ajoute la réfraction des bords : filtre SVG
-  `#cn-lg` (carte de déplacement calculée à la taille de la barre, dispersion R/G/B) branché par la classe `cn-lg-ref` sur `<html>`.
+  par surface, `#cn-lg` (bas) et `#cn-lg-top` (capsule du haut, mobile) (carte de déplacement calculée à la taille de la barre, dispersion R/G/B) branché par la classe `cn-lg-ref` sur `<html>`.
   Safari/iOS n'acceptent pas `url()` dans `backdrop-filter` : sur iPhone, verre flou + reflets, sans déformation.
 - `carnet-swipe-back.js` (v14, fait dans Design) : registre partagé du retour par balayage, `window.CarnetSwipe.add({ level, can, back, veto, busy, label })`.
   L'app s'inscrit avec `swUse` (niveau 3 pour les surcouches, 1 pour le reste), Podcast avec le niveau 2.
@@ -39,7 +39,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v28`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v29`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -128,6 +128,11 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   flottante (rayon 28 px, 12 px des bords, `max-width` 440 px), anneau spéculaire en dégradé (`::after` masqué), lentille de l'onglet
   actif (`nav > div::before`, position par `:has(button:nth-of-type(n)[aria-current=page])`, rebond). `--cn-navtop` = haut de la capsule
   depuis le bas de l'écran ; le mini-lecteur, le bouton « haut » et `cnFxBot` s'y calent (avant : `56px + safe-area`).
+- Liquid Glass de la barre du haut (v29, mobile < 768 px seulement) : bloc `<style>` juste après celui de la v28. La rangée de l'en-tête
+  (`header > div`, marges ramenées à 12 px) porte une capsule de verre en `::before` (44 px de haut, 8 px des bords, rayon 22 px) et son
+  anneau en `::after`. L'en-tête lui-même n'a plus de fond : son `::before` est un voile flouté qui s'efface vers le bas ; quand la barre
+  des dossiers est collée, ce voile redevient plein (`--gl-bar`) et forme une plaque avec elle. Hauteur de l'en-tête inchangée
+  (52 px + safe-area). Bureau inchangé.
 - Barre des dossiers fondue dans l'en-tête (v22) : la barre « Tous ⌄ » (`Dossiers · Liste verticale`) colle à `top: 52px` (hauteur
   de l'en-tête sans sa bordure) et prend le même verre, porté par un `::before` qui, sur bureau (≥ 768 px), déborde de la colonne sur toute la largeur (v23 ;
   `html`/`body` sont en `overflow-x: clip`, donc pas de défilement horizontal). Une fois collée (`data-stuck`, lu de `cnRailStuck`),
@@ -241,6 +246,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - v12 : chrome en verre. v13 : logo Pastille.
 - v27 : affichage Grille du flux plus aéré sur bureau (≥ 900 px, 3 colonnes) : `fxGap` = clamp(44px,4.4vw,64px) entre rangées, clamp(32px,3vw,44px) entre colonnes ; mobile et tablette inchangés.
 - v28 : barre d'onglets du bas en « Liquid Glass » (capsule flottante, reflets, lentille qui glisse, réfraction sur Chromium).
+- v29 : barre du haut en « Liquid Glass » sur mobile (capsule flottante au-dessus d'un voile flouté).
 - v19 : Tamis complet : mémoire « déjà lu » 14 jours, mini-jeu « Même histoire ? », bouton Séparer, arbitre IA Groq.
 - v18 : le relais de Carnet devient le relais par défaut ; « Flux protégés » vide = relais de Carnet.
 - v17 : relais des flux (2 déc. 2026). État des relais publics : allorigins hors ligne, Jina exige une clé (401), Feedly ne renvoie

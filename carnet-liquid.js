@@ -1,6 +1,6 @@
-/* Carnet — Liquid Glass de la barre d'onglets du bas (v28).
+/* Carnet — Liquid Glass de la barre d'onglets du bas (v28) et de la barre du haut sur mobile (v29).
    Le style vient du bloc <style> « Liquid Glass » d'index.html ; ce module ajoute deux choses :
-   1. la lentille de l'onglet actif s'étire pendant qu'elle glisse (classe sur <html>, aucun nœud géré par React n'est touché) ;
+   1. la lentille de la barre du bas de l'onglet actif s'étire pendant qu'elle glisse (classe sur <html>, aucun nœud géré par React n'est touché) ;
    2. sur Chromium seulement, une vraie réfraction des bords : un filtre SVG (feDisplacementMap + dispersion
       des couleurs) appliqué en backdrop-filter. Safari et iOS n'acceptent pas url() dans backdrop-filter :
       ils gardent le verre flou avec reflets, sans déformation. */
@@ -14,14 +14,14 @@
   var api = window.CarnetLiquid = { refraction: chromium };
 
   // ---- Carte de déplacement : même profil que le shader de la démo (bord bombé, nul au centre).
-  var NS = 'http://www.w3.org/2000/svg', svg, feImg, maps = [], lastKey = '';
+  var NS = 'http://www.w3.org/2000/svg', svg = null;
   function sdBox(px, py, hx, hy, r) {
     var qx = Math.abs(px) - hx + r, qy = Math.abs(py) - hy + r;
     var ox = Math.max(qx, 0), oy = Math.max(qy, 0);
     return Math.sqrt(ox * ox + oy * oy) + Math.min(Math.max(qx, qy), 0) - r;
   }
   function buildMap(w, h, r) {
-    var bez = Math.min(18, h / 2), maxOff = 11, S = maxOff * 2.2;
+    var bez = Math.min(18, h / 2), maxOff = Math.min(11, h / 4), S = maxOff * 2.2;
     var c = document.createElement('canvas'); c.width = w; c.height = h;
     var g = c.getContext('2d'), im = g.createImageData(w, h), d = im.data;
     var hx = w / 2, hy = h / 2, rs = Math.min(hx, hy, Math.max(r, bez * 1.1));
@@ -42,44 +42,72 @@
     g.putImageData(im, 0, 0);
     return { url: c.toDataURL(), S: S };
   }
-  function ensureSvg() {
-    if (svg) return;
-    svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('style', 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none');
-    svg.innerHTML = '<filter id="cn-lg" x="0" y="0" width="100%" height="100%" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">' +
-      '<feImage result="map" preserveAspectRatio="none"/>' +
+  function filterFor(id) {
+    if (!svg) {
+      svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('style', 'position:absolute;width:0;height:0;overflow:hidden;pointer-events:none');
+      document.body.appendChild(svg);
+    }
+    var f = svg.querySelector('#' + id);
+    if (f) return f;
+    f = document.createElementNS(NS, 'filter');
+    f.id = id;
+    ['x', 'y'].forEach(function (k) { f.setAttribute(k, 0); });
+    f.setAttribute('filterUnits', 'userSpaceOnUse');
+    f.setAttribute('color-interpolation-filters', 'sRGB');
+    f.innerHTML = '<feImage result="map" preserveAspectRatio="none"/>' +
       ['1,0,0,0,0 0,0,0,0,0 0,0,0,0,0 0,0,0,1,0', '0,0,0,0,0 0,1,0,0,0 0,0,0,0,0 0,0,0,1,0', '0,0,0,0,0 0,0,0,0,0 0,0,1,0,0 0,0,0,1,0'].map(function (mx, k) {
         return '<feDisplacementMap in="SourceGraphic" in2="map" xChannelSelector="R" yChannelSelector="G" result="d' + k + '"/>' +
           '<feColorMatrix in="d' + k + '" type="matrix" values="' + mx + '" result="c' + k + '"/>';
       }).join('') +
       '<feComposite in="c0" in2="c1" operator="arithmetic" k2="1" k3="1" result="rg"/>' +
-      '<feComposite in="rg" in2="c2" operator="arithmetic" k2="1" k3="1"/>' +
-      '</filter>';
-    feImg = svg.querySelector('feImage');
-    maps = [].slice.call(svg.querySelectorAll('feDisplacementMap'));
-    document.body.appendChild(svg);
+      '<feComposite in="rg" in2="c2" operator="arithmetic" k2="1" k3="1"/>';
+    svg.appendChild(f);
+    return f;
   }
-  function refract(nav) {
-    var b = nav.getBoundingClientRect(), w = Math.round(b.width), h = Math.round(b.height);
+  // Une surface de verre : la barre du bas (la nav elle-même) et la capsule du haut (le ::before de la rangée de l'en-tête).
+  var GLASS = [
+    { id: 'cn-lg', sel: SEL, size: function (el) { var b = el.getBoundingClientRect(); return { w: b.width, h: b.height, r: parseFloat(getComputedStyle(el).borderTopLeftRadius) || b.height / 2 }; } },
+    { id: 'cn-lg-top', sel: 'header[data-screen-label="Barre du haut"] > div', size: function (el) {
+      if (window.innerWidth >= 768) return null; // capsule sur mobile seulement
+      var cs = getComputedStyle(el, '::before'), b = el.getBoundingClientRect();
+      var w = b.width - (parseFloat(cs.left) || 0) - (parseFloat(cs.right) || 0), h = b.height - (parseFloat(cs.top) || 0) - (parseFloat(cs.bottom) || 0);
+      return { w: w, h: h, r: parseFloat(cs.borderTopLeftRadius) || h / 2 };
+    } }
+  ];
+  function refract(gs) {
+    var el = gs.el; if (!el || !el.isConnected) return;
+    var z = gs.size(el); if (!z) return;
+    var w = Math.round(z.w), h = Math.round(z.h);
     if (w < 40 || h < 20) return;
-    var r = parseFloat(getComputedStyle(nav).borderTopLeftRadius) || h / 2;
-    var key = w + 'x' + h + 'r' + r;
-    if (key === lastKey) return;
-    lastKey = key;
-    ensureSvg();
-    var m = buildMap(w, h, Math.min(r, h / 2));
-    feImg.setAttribute('href', m.url);
-    feImg.setAttribute('x', 0); feImg.setAttribute('y', 0);
-    feImg.setAttribute('width', w); feImg.setAttribute('height', h);
-    var f = svg.querySelector('filter'); f.setAttribute('width', w); f.setAttribute('height', h);
+    var key = w + 'x' + h + 'r' + z.r;
+    if (key === gs.key) return;
+    gs.key = key;
+    var f = filterFor(gs.id), m = buildMap(w, h, Math.min(z.r, h / 2));
+    var img = f.querySelector('feImage'), maps = f.querySelectorAll('feDisplacementMap');
+    img.setAttribute('href', m.url);
+    img.setAttribute('x', 0); img.setAttribute('y', 0);
+    img.setAttribute('width', w); img.setAttribute('height', h);
+    f.setAttribute('width', w); f.setAttribute('height', h);
     // dispersion : le rouge dévie un peu plus que le vert, le bleu un peu moins
     [1.18, 1, 0.82].forEach(function (k, i) { maps[i].setAttribute('scale', (m.S * k).toFixed(2)); });
     root.classList.add('cn-lg-ref');
   }
+  function watchGlass() {
+    if (!chromium) return;
+    GLASS.forEach(function (gs) {
+      var el = document.querySelector(gs.sel);
+      if (el !== gs.el) {
+        if (gs.ro) gs.ro.disconnect();
+        gs.el = el; gs.key = '';
+        if (el && window.ResizeObserver) { gs.ro = new ResizeObserver(function () { refract(gs); }); gs.ro.observe(el); }
+      }
+    });
+  }
 
   // ---- Lentille : s'étire quand l'onglet actif change
-  var cur = null, mo = null, ro = null, lastIdx = -1, flip = 0;
+  var cur = null, mo = null, lastIdx = -1, flip = 0;
   function activeIdx(nav) {
     var bs = nav.querySelectorAll('button');
     for (var i = 0; i < bs.length; i++) if (bs[i].getAttribute('aria-current') === 'page') return i;
@@ -98,14 +126,14 @@
   }
   function watch() {
     var nav = document.querySelector(SEL);
+    watchGlass();
     if (nav === cur) return;
-    if (mo) mo.disconnect(); if (ro) ro.disconnect();
-    cur = nav; lastIdx = -1; lastKey = '';
-    if (!nav) { root.classList.remove('cn-lg-ref'); return; }
+    if (mo) mo.disconnect();
+    cur = nav; lastIdx = -1;
+    if (!nav) return;
     lastIdx = activeIdx(nav);
     mo = new MutationObserver(onChange);
     mo.observe(nav, { subtree: true, attributes: true, attributeFilter: ['aria-current'] });
-    if (chromium && window.ResizeObserver) { ro = new ResizeObserver(function () { refract(nav); }); ro.observe(nav); }
   }
   function start() { watch(); setInterval(watch, 700); }
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
