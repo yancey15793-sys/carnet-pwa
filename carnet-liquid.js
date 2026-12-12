@@ -1,4 +1,4 @@
-/* Carnet — Liquid Glass de la barre d'onglets du bas (v28) et de la barre du haut sur mobile (v29).
+/* Carnet — Liquid Glass de la barre d'onglets du bas (v28), de la barre du haut sur mobile (v29) et du mini-lecteur (v30).
    Le style vient du bloc <style> « Liquid Glass » d'index.html ; ce module ajoute deux choses :
    1. la lentille de la barre du bas de l'onglet actif s'étire pendant qu'elle glisse (classe sur <html>, aucun nœud géré par React n'est touché) ;
    2. sur Chromium seulement, une vraie réfraction des bords : un filtre SVG (feDisplacementMap + dispersion
@@ -74,7 +74,8 @@
       var cs = getComputedStyle(el, '::before'), b = el.getBoundingClientRect();
       var w = b.width - (parseFloat(cs.left) || 0) - (parseFloat(cs.right) || 0), h = b.height - (parseFloat(cs.top) || 0) - (parseFloat(cs.bottom) || 0);
       return { w: w, h: h, r: parseFloat(cs.borderTopLeftRadius) || h / 2 };
-    } }
+    } },
+    { id: 'cn-lg-vx', sel: '[data-screen-label="Lecteur vocal"]', size: function (el) { var b = el.getBoundingClientRect(); return { w: b.width, h: b.height, r: parseFloat(getComputedStyle(el).borderTopLeftRadius) || b.height / 2 }; } }
   ];
   function refract(gs) {
     var el = gs.el; if (!el || !el.isConnected) return;
