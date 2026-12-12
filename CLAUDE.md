@@ -39,7 +39,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v35`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v36`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -153,6 +153,12 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   capsule de verre en `::after` (8 px des côtés, 4 px en haut et en bas, rayon 22 px, marges du contenu 22 px) ; ouverte, la capsule
   devient un panneau arrondi autour de la liste (`--gl-sheet`, sans réfraction). Le `::before` de la v22 n'apparaît plus qu'une fois
   collée (`data-stuck`), où il prolonge la plaque de l'en-tête derrière la capsule. Réfraction Chromium `#cn-lg-fd`, liste fermée.
+- Liquid Glass des cartes du flux (v36, choix de l'utilisateur : « tuiles de verre ») : bloc `<style>` juste après celui de la v35.
+  Chaque article du flux devient une tuile arrondie (rayon 22 px, 18 px en Grille sous 600 px) : voile `--lg-card` (blanc à 58 % sur le
+  fond en clair, 6 % en sombre), anneau spéculaire en `::after`, ombres internes et ombre portée `--lg-card-sh`. **Sans `backdrop-filter`**
+  (fond uni derrière, et performance sur iPhone avec des dizaines de cartes) : c'est l'exception voulue à la règle v12 « articles opaques ».
+  Racines marquées `data-lg-card` : `v` (article vedette), `l` (Liste), `c` (Cartes, bureau), `cm` (Cartes, mobile), `g` (Grille).
+  Les traits entre articles (Liste, Grille) sont retirés. `prefers-reduced-transparency` rend les tuiles opaques (`--surface`).
 - Barre des dossiers fondue dans l'en-tête (v22) : la barre « Tous ⌄ » (`Dossiers · Liste verticale`) colle à `top: 52px` (hauteur
   de l'en-tête sans sa bordure) et prend le même verre, porté par un `::before` qui, sur bureau (≥ 768 px), déborde de la colonne sur toute la largeur (v23 ;
   `html`/`body` sont en `overflow-x: clip`, donc pas de défilement horizontal). Une fois collée (`data-stuck`, lu de `cnRailStuck`),
@@ -273,6 +279,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - v33 : menus en « Liquid Glass » (réglages de lecture, feuille Menu) ; le menu des réglages floute enfin l'article derrière lui.
 - v34 : feuilles Brief et Profil en « Liquid Glass » (anneau et ombres internes).
 - v35 : barre des dossiers en « Liquid Glass » sur mobile (capsule, panneau arrondi quand la liste est ouverte).
+- v36 : cartes du flux en « tuiles de verre » (Liste, Cartes, Grille, article vedette ; voile, anneau, relief, sans flou).
 - v19 : Tamis complet : mémoire « déjà lu » 14 jours, mini-jeu « Même histoire ? », bouton Séparer, arbitre IA Groq.
 - v18 : le relais de Carnet devient le relais par défaut ; « Flux protégés » vide = relais de Carnet.
 - v17 : relais des flux (2 déc. 2026). État des relais publics : allorigins hors ligne, Jina exige une clé (401), Feedly ne renvoie
