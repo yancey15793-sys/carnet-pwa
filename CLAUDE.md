@@ -39,7 +39,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v45`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v46`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -208,6 +208,13 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   au-dessus du contenu (`sc` reçoit leur place), progression en trait dans la capsule du haut. Thèmes en tuiles `data-lg-card="ob"`,
   champs `data-lg-field` (anneau d'encre au focus), Suivre `data-lg-pill="c"`, choix d'organisation `data-lg-pill="r"`, dossiers et
   panneaux `data-lg-tile`, petits boutons gris `data-lg-pill="g"`. Variante B (grille) non traitée : elle n'est pas utilisée.
+- Intercalaire dans le Brief (v46, choix de l'utilisateur) : `Intercalaire.dc.html` (variante d : Météo, Phrase, Chiffre, Histoire du jour,
+  onglets qui tournent toutes les 7 s) n'était utilisé que dans l'ancien accueil « Ancien », jamais affiché. Il est maintenant en haut de la
+  feuille Brief du jour (`data-bf-if`, sous le compteur de lecture), avec `titles` = `cnBf.ifT` (titres du brief puis 40 titres des sources
+  suivies : la Phrase et le Chiffre en sont tirés ; sans titre chiffré, pas d'onglet Chiffre). La météo localise l'appareil par son adresse IP
+  (`ipapi.co`, repli Paris) puis interroge Open-Meteo ; l'Histoire vient de l'API Wikimédia « onthisday ». Indépendant de `meteo()` /
+  `carnet-meteo-v1` (ville = prop `ville`). Liquid Glass : bloc `<style>` juste après celui de la v45 ; tuile `data-lg-if` + `data-lg-tile`,
+  onglets en rail `data-lg-seg` (onglet affiché en encre, soulignement d'origine masqué).
 - Barre des dossiers fondue dans l'en-tête (v22) : la barre « Tous ⌄ » (`Dossiers · Liste verticale`) colle à `top: 52px` (hauteur
   de l'en-tête sans sa bordure) et prend le même verre, porté par un `::before` qui, sur bureau (≥ 768 px), déborde de la colonne sur toute la largeur (v23 ;
   `html`/`body` sont en `overflow-x: clip`, donc pas de défilement horizontal). Une fois collée (`data-stuck`, lu de `cnRailStuck`),
@@ -329,6 +336,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - v34 : feuilles Brief et Profil en « Liquid Glass » (anneau et ombres internes).
 - v35 : barre des dossiers en « Liquid Glass » sur mobile (capsule, panneau arrondi quand la liste est ouverte).
 - v36 : cartes du flux en « tuiles de verre » (Liste, Cartes, Grille, article vedette ; voile, anneau, relief, sans flou).
+- v46 : Intercalaire (Météo, Phrase, Chiffre, Histoire du jour) en « Liquid Glass », placé en haut du Brief du jour.
 - v45 : Premiers pas en « Liquid Glass » et rouvrables depuis le Profil (« Refaire les premiers pas », choix actuels repris, Annuler).
 - v44 : page Flux en « Liquid Glass » (recherche, filtres, choix d'affichage, boutons des cartes, pastilles du Tamis, anneau des vignettes).
 - v43 : contenu du Menu en « Liquid Glass » (raccourcis, rubriques et réglages en groupes de verre, pastilles).

@@ -42,8 +42,8 @@
     </div>
   </sc-if>
   <sc-if value="{{ vD }}" hint-placeholder-val="{{ false }}">
-    <div onMouseEnter="{{ pause }}" onMouseLeave="{{ resume }}" onTouchStart="{{ pause }}" style="height:168px;box-sizing:border-box;color:var(--ink,#1D1D1F);display:flex;flex-direction:column;gap:14px">
-      <div role="tablist" style="flex:none;display:flex;gap:20px;border-bottom:1px solid var(--line,rgba(0,0,0,0.1));overflow-x:auto;scrollbar-width:none">
+    <div data-lg-if="" data-lg-tile="" onMouseEnter="{{ pause }}" onMouseLeave="{{ resume }}" onTouchStart="{{ pause }}" style="height:168px;box-sizing:border-box;color:var(--ink,#1D1D1F);display:flex;flex-direction:column;gap:14px">
+      <div data-lg-seg="" role="tablist" style="flex:none;display:flex;gap:20px;border-bottom:1px solid var(--line,rgba(0,0,0,0.1));overflow-x:auto;scrollbar-width:none">
         <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
           <button role="tab" aria-selected="{{ t.on }}" aria-label="{{ t.lw }}" onClick="{{ t.go }}" style="position:relative;flex:none;height:30px;border:0;background:transparent;padding:0;cursor:pointer;display:flex;align-items:center;color:var(--ink,#1D1D1F);opacity:{{ t.opD }};transition:opacity .3s"><span style="font-family:'Inter',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:11px;letter-spacing:1px">{{ t.l }}</span><span style="position:absolute;left:0;right:0;bottom:-1.5px;height:2px;border-radius:1px;background:{{ t.barD }};transition:background .3s"></span></button>
         </sc-for>
