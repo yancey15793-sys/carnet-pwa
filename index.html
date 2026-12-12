@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<script>window.CN_BUILD='v39';if('serviceWorker' in navigator){var cnHad=!!navigator.serviceWorker.controller,cnT0=Date.now(),cnRl=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(cnHad&&!cnRl&&Date.now()-cnT0<20000){cnRl=true;location.reload();}});addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(r){if(r&&r.update)r.update().catch(function(){});}).catch(function(){});});}</script>
+<script>window.CN_BUILD='v40';if('serviceWorker' in navigator){var cnHad=!!navigator.serviceWorker.controller,cnT0=Date.now(),cnRl=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(cnHad&&!cnRl&&Date.now()-cnT0<20000){cnRl=true;location.reload();}});addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(r){if(r&&r.update)r.update().catch(function(){});}).catch(function(){});});}</script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -149,6 +149,9 @@ div:has(> [data-lg-card="g"]){padding-top:4px!important}
 @media (max-width:767px){html:has(nav[aria-label="Navigation principale"]) [data-lg-pl]{bottom:calc(var(--cn-navtop) + 10px)!important}}
 [data-lg-pl]::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(135deg,var(--lg-hi),var(--lg-lo) 28%,var(--lg-lo) 72%,var(--lg-hi));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 @media (prefers-reduced-transparency:reduce){[data-lg-pl],[data-lg-orb]{background:var(--surface)!important}html.cn-lg-ref{--lg-blur-pl:none}}</style>
+<style>/* Liquid Glass de la page Mémoire (v40) : onglets (data-lg-seg, v38), éléments gardés (articles, événements, notes) en tuiles de verre comme les cartes du flux (data-lg-card="m", v36 : voile, anneau, relief, sans flou ; le trait entre les éléments est retiré), petits boutons Retirer / déplacer en pastilles de verre (data-lg-pill="g", v37-v38). */
+[data-lg-card="m"]{padding:16px 18px!important;margin-top:12px}
+</style>
 <script src="./carnet-catalogue.js"></script>
 <script src="./carnet-engine.js"></script>
 <script src="./carnet-traduction.js"></script>
@@ -2420,24 +2423,24 @@ div:has(> [data-lg-card="g"]){padding-top:4px!important}
         <h1 style="margin:0;font-size:clamp(32px,7vw,44px);line-height:1.18;font-weight:600;letter-spacing:-0.05em">Mémoire</h1>
         <p style="margin:10px 0 0;font-size:clamp(16px,3.4vw,18px);line-height:1.6;max-width:680px;text-wrap:pretty">Ce que vous avez choisi de garder : articles, événements et notes.</p>
         <span style="margin-top:12px;display:flex;align-items:center;gap:8px;font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.5px;color:var(--t6)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:16px;color:var(--acc)">offline_pin</span>{{ offMemLine }}</span>
-        <div style="margin-top:28px;display:flex;gap:4px;background:var(--panel);padding:4px;border-radius:18px;width:max-content;max-width:100%;flex-wrap:wrap">
+        <div data-lg-seg="" style="margin-top:28px;display:flex;gap:4px;background:var(--panel);padding:4px;border-radius:18px;width:max-content;max-width:100%;flex-wrap:wrap">
           <sc-for list="{{ mTabs }}" as="t" hint-placeholder-count="4"><button sc-camel-on-click="{{ t.pick }}" style="border:0;background:{{ t.bg }};color:{{ t.fg }};font-size:13px;font-weight:600;padding:6px 13px;border-radius:14px;cursor:pointer">{{ t.label }}</button></sc-for>
         </div>
         <div style="margin-top:16px">
           <sc-for list="{{ mEvents }}" as="e" hint-placeholder-count="0">
-            <div style="padding:18px 0;border-bottom:1px solid var(--panel);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+            <div data-lg-card="m" style="padding:18px 0;border-bottom:1px solid var(--panel);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
               <a href="#" sc-camel-on-click="{{ e.open }}" style="display:flex;flex-direction:column;gap:4px;flex:1 1 300px"><span style="font-size:10px;font-weight:600;letter-spacing:0.8px;text-transform:uppercase;color:var(--acc)">Événement · {{ e.meta }}</span><span style="font-size:17px;line-height:24px;font-weight:600;letter-spacing:-0.02em">{{ e.title }}</span></a>
-              <button sc-camel-on-click="{{ e.remove }}" style="height:28px;padding:0 11px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-size:12px;font-weight:600;cursor:pointer">Retirer</button>
+              <button data-lg-pill="g" sc-camel-on-click="{{ e.remove }}" style="height:28px;padding:0 11px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-size:12px;font-weight:600;cursor:pointer">Retirer</button>
             </div>
           </sc-for>
           <sc-for list="{{ mItems }}" as="m" hint-placeholder-count="3">
-            <div style="padding:18px 0;border-bottom:1px solid var(--panel);display:flex;justify-content:space-between;align-items:center;gap:12px 16px;flex-wrap:wrap">
+            <div data-lg-card="m" style="padding:18px 0;border-bottom:1px solid var(--panel);display:flex;justify-content:space-between;align-items:center;gap:12px 16px;flex-wrap:wrap">
               <a href="#" sc-camel-on-click="{{ m.open }}" style="display:flex;flex-direction:column;gap:4px;flex:1 1 300px"><span style="display:flex;align-items:center;gap:7px"><span aria-hidden="true" style="flex:none;width:18px;height:18px;border-radius:50%;background:{{ m.slogo }};box-shadow:0 0 0 1px var(--line-soft)"></span><span style="font-size:10px;font-weight:600;letter-spacing:0.8px;text-transform:uppercase;color:var(--t4)">{{ m.src }} · {{ m.when }}</span><sc-if value="{{ m.off }}"><span style="font-family:'Inter',system-ui,sans-serif;font-size:10px;letter-spacing:0.5px;color:var(--acc)">HORS LIGNE</span></sc-if></span><span style="font-size:17px;line-height:24px;font-weight:600;text-wrap:pretty;letter-spacing:-0.02em">{{ m.t }}</span></a>
-              <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ m.moves }}" as="x"><button sc-camel-on-click="{{ x.go }}" style="height:28px;padding:0 11px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-size:12px;font-weight:600;cursor:pointer" style-hover="border-color:var(--ink)">{{ x.label }}</button></sc-for></div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap"><sc-for list="{{ m.moves }}" as="x"><button data-lg-pill="g" sc-camel-on-click="{{ x.go }}" style="height:28px;padding:0 11px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-size:12px;font-weight:600;cursor:pointer" style-hover="border-color:var(--ink)">{{ x.label }}</button></sc-for></div>
             </div>
           </sc-for>
           <sc-for list="{{ mNotes }}" as="n" hint-placeholder-count="0">
-            <div style="padding:18px 0;border-bottom:1px solid var(--panel);display:flex;flex-direction:column;gap:6px">
+            <div data-lg-card="m" style="padding:18px 0;border-bottom:1px solid var(--panel);display:flex;flex-direction:column;gap:6px">
               <span style="font-family:'Inter',system-ui,sans-serif;font-size:10.5px;color:var(--t6)">NOTE · {{ n.when }}</span>
               <span style="font-size:16px;line-height:25px;text-wrap:pretty;white-space:pre-wrap">{{ n.text }}</span>
               <a href="#" sc-camel-on-click="{{ n.open }}" style="font-size:12.5px;color:var(--t3);text-decoration:underline">À propos de : {{ n.ref }}</a>

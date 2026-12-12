@@ -39,7 +39,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v39`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v40`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -178,6 +178,9 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   `data-lg-orb` : bouton lecture rond sur la pochette à la une (verre blanc flouté, lisible en clair et en sombre).
   `data-lg-pl` : lecteur podcast flottant en Liquid Glass (voile, flou, anneau, réfraction Chromium `#cn-lg-pl`). Sur mobile, il est
   remonté au-dessus de la barre d'onglets (`--cn-navtop` + 10 px) : avant la v39, il se cachait dessous.
+- Liquid Glass de la page Mémoire (v40) : bloc `<style>` juste après celui de la v39. Onglets (À lire, Sauvegardés, Notes, Archives) en
+  `data-lg-seg` ; chaque élément gardé (article, événement, note) en tuile de verre `data-lg-card="m"` (règles de la v36, marges 16 × 18 px,
+  12 px entre les tuiles, trait de séparation retiré) ; boutons Retirer / → À lire / → Archives en `data-lg-pill="g"`.
 - Barre des dossiers fondue dans l'en-tête (v22) : la barre « Tous ⌄ » (`Dossiers · Liste verticale`) colle à `top: 52px` (hauteur
   de l'en-tête sans sa bordure) et prend le même verre, porté par un `::before` qui, sur bureau (≥ 768 px), déborde de la colonne sur toute la largeur (v23 ;
   `html`/`body` sont en `overflow-x: clip`, donc pas de défilement horizontal). Une fois collée (`data-stuck`, lu de `cnRailStuck`),
@@ -299,6 +302,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - v34 : feuilles Brief et Profil en « Liquid Glass » (anneau et ombres internes).
 - v35 : barre des dossiers en « Liquid Glass » sur mobile (capsule, panneau arrondi quand la liste est ouverte).
 - v36 : cartes du flux en « tuiles de verre » (Liste, Cartes, Grille, article vedette ; voile, anneau, relief, sans flou).
+- v40 : page Mémoire en « Liquid Glass » (onglets, éléments gardés en tuiles de verre, petits boutons en pastilles).
 - v39 : page Podcast en « Liquid Glass » (onglets, pastilles, pochettes, lecteur en verre remonté au-dessus des onglets).
 - v38 : page Veilles en « Liquid Glass » (onglets segmentés, pastilles, champs, panneaux ; illustrations inchangées, avec anneau et ombre).
 - v37 : vue article en « Liquid Glass » (barre d'outils en capsule flottante avec progression intégrée, pastilles et carte « Article suivant » en relief).
