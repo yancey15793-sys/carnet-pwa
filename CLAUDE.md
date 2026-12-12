@@ -39,7 +39,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v44`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v45`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -197,6 +197,17 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   filtres (Tout, Essentiel, …) et boutons Sauvegarder en `data-lg-pill="c"` (verre quand `aria-pressed="false"`, encre quand actifs),
   boutons de veille et pastilles « ×N » du Tamis en `data-lg-pill="g"`, choix d'affichage (Liste / Cartes / Grille) en `data-lg-seg`,
   panneau des sources d'un dossier en `data-lg-tile`. Vignettes `[data-fx-th]` : anneau spéculaire en `::after`, ombres des piles inchangées.
+- Premiers pas (v45) : `boot()` met toujours `onboarded` à vrai (`const ob = true`, depuis la v1), donc les Premiers pas ne s'ouvrent
+  jamais seuls. Profil → Données → « Refaire les premiers pas » (`onbAgain`) les ouvre (`Carnet - Premiers pas Proto.dc.html`, variante A)
+  avec `init` = `{ urls, folders: [{ name, urls }] }` : sources suivies cochées, dossiers actuels repris (étape 2 sur « Des dossiers »).
+  « Annuler » (à la place de « Passer ») ou le geste retour à l'étape 1 appellent `onbCancel` : rien ne change. À la fin, `onbV2Done`
+  garde l'identifiant d'un dossier dont le nom n'a pas changé (veilles liées à un dossier, réglages) ; une source personnelle dont le
+  dossier disparaît passe dans « Non rangés ». L'ancienne fonction `onbRedo` (format « Ancien ») n'est branchée nulle part.
+- Liquid Glass des Premiers pas (v45) : bloc `<style>` juste après celui de la v44. Page toujours claire (couleurs en dur) : les jetons
+  de verre sont fixés en clair sur la racine (`data-lg-ob="root"`). Barres du haut (`top`) et du bas (`bar`) en capsules flottantes
+  au-dessus du contenu (`sc` reçoit leur place), progression en trait dans la capsule du haut. Thèmes en tuiles `data-lg-card="ob"`,
+  champs `data-lg-field` (anneau d'encre au focus), Suivre `data-lg-pill="c"`, choix d'organisation `data-lg-pill="r"`, dossiers et
+  panneaux `data-lg-tile`, petits boutons gris `data-lg-pill="g"`. Variante B (grille) non traitée : elle n'est pas utilisée.
 - Barre des dossiers fondue dans l'en-tête (v22) : la barre « Tous ⌄ » (`Dossiers · Liste verticale`) colle à `top: 52px` (hauteur
   de l'en-tête sans sa bordure) et prend le même verre, porté par un `::before` qui, sur bureau (≥ 768 px), déborde de la colonne sur toute la largeur (v23 ;
   `html`/`body` sont en `overflow-x: clip`, donc pas de défilement horizontal). Une fois collée (`data-stuck`, lu de `cnRailStuck`),
@@ -318,6 +329,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - v34 : feuilles Brief et Profil en « Liquid Glass » (anneau et ombres internes).
 - v35 : barre des dossiers en « Liquid Glass » sur mobile (capsule, panneau arrondi quand la liste est ouverte).
 - v36 : cartes du flux en « tuiles de verre » (Liste, Cartes, Grille, article vedette ; voile, anneau, relief, sans flou).
+- v45 : Premiers pas en « Liquid Glass » et rouvrables depuis le Profil (« Refaire les premiers pas », choix actuels repris, Annuler).
 - v44 : page Flux en « Liquid Glass » (recherche, filtres, choix d'affichage, boutons des cartes, pastilles du Tamis, anneau des vignettes).
 - v43 : contenu du Menu en « Liquid Glass » (raccourcis, rubriques et réglages en groupes de verre, pastilles).
 - v42 : contenu du Brief en « Liquid Glass » (articles en tuiles de verre, vignettes, boutons du pied).

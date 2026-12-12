@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<script>window.CN_BUILD='v44';if('serviceWorker' in navigator){var cnHad=!!navigator.serviceWorker.controller,cnT0=Date.now(),cnRl=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(cnHad&&!cnRl&&Date.now()-cnT0<20000){cnRl=true;location.reload();}});addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(r){if(r&&r.update)r.update().catch(function(){});}).catch(function(){});});}</script>
+<script>window.CN_BUILD='v45';if('serviceWorker' in navigator){var cnHad=!!navigator.serviceWorker.controller,cnT0=Date.now(),cnRl=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(cnHad&&!cnRl&&Date.now()-cnT0<20000){cnRl=true;location.reload();}});addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(r){if(r&&r.update)r.update().catch(function(){});}).catch(function(){});});}</script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -173,6 +173,25 @@ div:has(> [data-lg-card="g"]){padding-top:4px!important}
 [data-fx-th]::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(135deg,var(--lg-hi),var(--lg-lo) 28%,var(--lg-lo) 72%,var(--lg-hi));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 [data-lg-seg][role="group"]{border-radius:999px}
 </style>
+<style>/* Liquid Glass des Premiers pas (v45, gabarit « Carnet - Premiers pas Proto.dc.html », rouvert depuis le Profil : « Refaire les premiers pas »). La page reste claire quel que soit le thème (ses couleurs sont écrites en dur) : les jetons de verre y sont fixés en clair sur la racine (data-lg-ob="root"). Barre du haut (data-lg-ob="top") et barre du bas (data-lg-ob="bar") deviennent des capsules de verre flottantes au-dessus du contenu qui défile dessous (data-lg-ob="sc" reçoit la place des barres) ; la progression devient un trait dans la capsule du haut. Thèmes en tuiles de verre (data-lg-card="ob"), recherche et nom de dossier en champs (data-lg-field, anneau d'encre au focus), Suivre en pastille (data-lg-pill="c"), choix « Une seule liste / Des dossiers » en tuiles (data-lg-pill="r", verre quand non choisi), dossiers, « Tous les flux » et « À ranger » en panneaux (data-lg-tile), petits boutons gris en pastilles (data-lg-pill="g"). */
+[data-lg-ob="root"]{--bg:#F5F5F7;--ink:#1D1D1F;--panel:#E8E8ED;--surface:#FFFFFF;--lg-card:rgba(255,255,255,.66);--lg-hi:rgba(255,255,255,.95);--lg-lo:rgba(255,255,255,.18);--lg-in:rgba(255,255,255,.9);--lg-card-sh:0 1px 2px rgba(0,0,0,.05),0 10px 28px -14px rgba(0,0,0,.22);--lg-ob-fill:rgba(245,245,247,.58)}
+[data-lg-ob="top"]{position:absolute!important;top:0;left:0;right:0;background:linear-gradient(rgba(245,245,247,.7),rgba(245,245,247,0))!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+[data-lg-ob="top"]>div:first-child{position:relative;height:60px!important;padding:0 26px!important}
+[data-lg-ob="top"]>div:first-child::before{content:"";position:absolute;inset:8px 10px 6px;z-index:-1;border-radius:23px;background:var(--lg-ob-fill);-webkit-backdrop-filter:blur(14px) saturate(1.9);backdrop-filter:blur(14px) saturate(1.9);box-shadow:inset 0 1px 1px var(--lg-in),inset 0 -1px 1px color-mix(in srgb,var(--lg-in) 40%,transparent),0 12px 32px -10px rgba(0,0,0,.24),0 2px 6px -2px rgba(0,0,0,.1)}
+[data-lg-ob="top"]>div:first-child::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(135deg,var(--lg-hi),var(--lg-lo) 28%,var(--lg-lo) 72%,var(--lg-hi));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);inset:8px 10px 6px;border-radius:23px}
+[data-lg-ob="top"]>div:last-child{position:absolute;left:32px;right:32px;bottom:11px;height:2px!important;border-radius:1px;overflow:hidden;background:rgba(18,18,18,.08)!important}
+[data-lg-ob="sc"]{padding-top:64px;padding-bottom:calc(84px + max(0px,env(safe-area-inset-bottom) - 10px));scroll-padding-top:70px}
+[data-lg-ob="bar"]{position:absolute!important;left:0;right:0;bottom:max(0px,calc(env(safe-area-inset-bottom) - 10px));background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-top:0!important}
+[data-lg-ob="bar"]>div{position:relative;padding:12px 22px 14px!important}
+[data-lg-ob="bar"]>div::before{content:"";position:absolute;inset:4px 10px 6px;z-index:-1;border-radius:34px;background:var(--lg-ob-fill);-webkit-backdrop-filter:blur(14px) saturate(1.9);backdrop-filter:blur(14px) saturate(1.9);box-shadow:inset 0 1px 1px var(--lg-in),inset 0 -1px 1px color-mix(in srgb,var(--lg-in) 40%,transparent),0 12px 32px -10px rgba(0,0,0,.28),0 2px 6px -2px rgba(0,0,0,.12)}
+[data-lg-ob="bar"]>div::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(135deg,var(--lg-hi),var(--lg-lo) 28%,var(--lg-lo) 72%,var(--lg-hi));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);inset:4px 10px 6px;border-radius:34px}
+[data-lg-ob="list"]{border-top:0!important;gap:10px}
+[data-lg-card="ob"]{padding:0 16px}
+[data-lg-ob="root"] [data-lg-field]:focus{box-shadow:inset 0 1px 1px var(--lg-in),inset 0 -1px 1px color-mix(in srgb,var(--lg-in) 40%,transparent),0 0 0 1.5px var(--ink)!important}
+[data-lg-pill="c"][aria-pressed="false"],[data-lg-pill="r"][aria-checked="false"]{background:var(--lg-card)!important}
+[data-lg-pill="r"]{box-shadow:inset 0 1px 1px var(--lg-in),inset 0 -1px 1px color-mix(in srgb,var(--lg-in) 40%,transparent),0 1px 2px rgba(0,0,0,.05),0 10px 28px -14px rgba(0,0,0,.22)!important}
+[data-lg-pill="r"][aria-checked="true"]{box-shadow:inset 0 1px 1px rgba(255,255,255,.22),0 2px 6px -2px rgba(0,0,0,.35),0 12px 28px -14px rgba(0,0,0,.4)!important}
+@media (prefers-reduced-transparency:reduce){[data-lg-ob="root"]{--lg-ob-fill:#F5F5F7;--lg-card:#FFFFFF}[data-lg-ob] *::before{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}</style>
 <script src="./carnet-catalogue.js"></script>
 <script src="./carnet-engine.js"></script>
 <script src="./carnet-traduction.js"></script>
@@ -418,7 +437,7 @@ div:has(> [data-lg-card="g"]){padding-top:4px!important}
   <sc-if value="{{ onbNew }}" hint-placeholder-val="{{ false }}">
     <div data-screen-label="Premiers pas" style="position:fixed;inset:0;z-index:95;background:#141414;display:flex;flex-direction:column">
       <sc-if value="{{ onbIdx }}" hint-placeholder-val="{{ true }}"><dc-import name="Carnet - Premiers pas Index" variant="{{ onbIdxV }}" on-done="{{ onbV2Done }}" hint-size="100%,100%" style="flex:1;min-height:0;width:100%;height:100%"></dc-import></sc-if>
-      <sc-if value="{{ onbOld }}" hint-placeholder-val="{{ false }}"><dc-import name="Carnet - Premiers pas Proto" variant="A" on-done="{{ onbV2Done }}" hint-size="100%,100%" style="flex:1;min-height:0;width:100%;height:100%"></dc-import></sc-if>
+      <sc-if value="{{ onbOld }}" hint-placeholder-val="{{ false }}"><dc-import name="Carnet - Premiers pas Proto" variant="A" init="{{ onbInit }}" on-cancel="{{ onbCancel }}" on-done="{{ onbV2Done }}" hint-size="100%,100%" style="flex:1;min-height:0;width:100%;height:100%"></dc-import></sc-if>
     </div>
   </sc-if>
   <sc-if value="{{ onbOpen }}" hint-placeholder-val="{{ false }}">
@@ -3058,7 +3077,8 @@ div:has(> [data-lg-card="g"]){padding-top:4px!important}
           <section data-pfr="" aria-label="Données" style="display:flex;flex-direction:column;gap:10px">
             <span style="font-size:13px;font-weight:600;letter-spacing:0.02em;text-transform:uppercase;color:var(--ink)">DONNÉES</span>
             <div style="border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)">
-              <button sc-camel-on-click="{{ cnPf.exportD }}" style="width:100%;min-height:60px;box-sizing:border-box;border:0;background:transparent;padding:10px 0;display:flex;align-items:center;gap:12px;cursor:pointer;font-family:inherit;color:var(--ink);text-align:left;transition:background-color 0.15s ease" style-active="background:var(--hov)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';flex:none;width:24px;font-size:22px;color:var(--acc);font-variation-settings:'wght' 400,'FILL' 1,'opsz' 24">ios_share</span><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px">Exporter mes données</span><span style="font-size:12.5px;color:var(--t4)">Un fichier à garder ou à transférer</span></span></button>
+              <button sc-camel-on-click="{{ cnPf.onbGo }}" style="width:100%;min-height:60px;box-sizing:border-box;border:0;background:transparent;padding:10px 0;display:flex;align-items:center;gap:12px;cursor:pointer;font-family:inherit;color:var(--ink);text-align:left;transition:background-color 0.15s ease" style-active="background:var(--hov)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';flex:none;width:24px;font-size:22px;color:var(--acc);font-variation-settings:'wght' 400,'FILL' 1,'opsz' 24">restart_alt</span><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px">Refaire les premiers pas</span><span style="font-size:12.5px;color:var(--t4)">Choisir et ranger vos sources · vos choix actuels sont repris</span></span></button>
+              <button sc-camel-on-click="{{ cnPf.exportD }}" style="width:100%;min-height:60px;box-sizing:border-box;border:0;border-top:1px solid var(--line-soft);background:transparent;padding:10px 0;display:flex;align-items:center;gap:12px;cursor:pointer;font-family:inherit;color:var(--ink);text-align:left;transition:background-color 0.15s ease" style-active="background:var(--hov)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';flex:none;width:24px;font-size:22px;color:var(--acc);font-variation-settings:'wght' 400,'FILL' 1,'opsz' 24">ios_share</span><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px">Exporter mes données</span><span style="font-size:12.5px;color:var(--t4)">Un fichier à garder ou à transférer</span></span></button>
               <label style="width:100%;min-height:60px;box-sizing:border-box;border:0;background:transparent;padding:10px 0;display:flex;align-items:center;gap:12px;cursor:pointer;font-family:inherit;color:var(--ink);text-align:left;transition:background-color 0.15s ease;position:relative;border-top:1px solid var(--line-soft)" style-active="background:var(--hov)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';flex:none;width:24px;font-size:22px;color:var(--acc);font-variation-settings:'wght' 400,'FILL' 1,'opsz' 24">download</span><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px">Importer des données</span><span style="font-size:12.5px;color:var(--t4)">Remplace les données de cet appareil</span></span><input type="file" accept="application/json,.json" sc-camel-on-change="{{ cnPf.importD }}" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none"></label>
               <button sc-camel-on-click="{{ cnPf.wipeT }}" aria-expanded="{{ cnPf.wipeS }}" style="width:100%;min-height:60px;box-sizing:border-box;border:0;background:transparent;padding:10px 0;display:flex;align-items:center;gap:12px;cursor:pointer;font-family:inherit;color:var(--ink);text-align:left;transition:background-color 0.15s ease;min-height:52px;border-top:1px solid var(--line-soft);color:var(--err)" style-active="background:var(--hov)"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';flex:none;width:24px;font-size:22px;color:var(--err);font-variation-settings:'wght' 400,'FILL' 1,'opsz' 24">delete</span><span style="flex:1;min-width:0;font-size:16px">Tout effacer</span></button>
               <sc-if value="{{ cnPf.wipeAsk }}">
@@ -4248,18 +4268,30 @@ class Component extends DCLogic {
       return { srcs, folders, onboarded: true, onb: null, fFolder: 'all', fSrc: null, bFolder: 'all', dFolder: folders[0].id, nuFolder: folders[0].id };
     }, () => { this.go('flux'); this.feeds = {}; this.rebuild(); this.loadAll(true); });
   }
+  /* Refaire les premiers pas (v45, ligne du Profil) : les Premiers pas s'ouvrent avec les sources suivies cochées et les dossiers
+     actuels (init) ; « Annuler » ou le geste retour referment sans rien changer. */
+  onbAgain() {
+    const st = this.state, on = Object.keys(st.srcs).filter(k => st.srcs[k].followed && !st.srcs[k].custom && st.srcs[k].feed);
+    const inF = (k, id) => st.srcs[k].folder === id || (st.srcs[k].folders || []).includes(id);
+    const init = { urls: on.map(k => st.srcs[k].feed), folders: (st.folders || []).map(f => ({ name: f.name, urls: on.filter(k => inF(k, f.id)).map(k => st.srcs[k].feed) })) };
+    this.setState({ onboarded: false, onb: { again: true }, onbInit: init });
+  }
+  onbCancel = () => this.setState({ onboarded: true, onb: null, onbInit: null });
   onbV2Done = ({ urls, folders: fz }) => {
     const key = (u) => 's' + hsh(u), on = new Set((urls || []).map(key));
-    let folders = (fz || []).map((f, i) => ({ id: 'u' + i + '-' + Date.now().toString(36), name: f.name, ks: (f.urls || []).map(key).filter(k => on.has(k)) }));
-    const filed = new Set(folders.flatMap(f => f.ks)), loose = [...on].filter(k => !filed.has(k));
-    if (!folders.length || loose.length) folders.push({ id: 'tous', name: folders.length ? 'Non rangés' : 'Mes flux', ks: loose });
+    const old = {}, used = new Set(); (this.state.folders || []).forEach(f => { if (!old[f.name]) old[f.name] = f.id; });
+    const fid = (name, dflt) => { const o = old[name]; if (o && !used.has(o)) { used.add(o); return o; } return dflt; };
+    let folders = (fz || []).map((f, i) => ({ id: fid(f.name, 'u' + i + '-' + Date.now().toString(36)), name: f.name, ks: (f.urls || []).map(key).filter(k => on.has(k)) }));
+    const ids0 = new Set(folders.map(f => f.id)), S0 = this.state.srcs, orph = Object.keys(S0).filter(k => S0[k].custom && S0[k].followed && !ids0.has(S0[k].folder));
+    const filed = new Set(folders.flatMap(f => f.ks)), loose = [...on].filter(k => !filed.has(k)).concat(orph);
+    if (!folders.length || loose.length) { const nm = folders.length ? 'Non rangés' : 'Mes flux'; folders.push({ id: fid(nm, 'tous'), name: nm, ks: loose }); }
     folders = folders.filter(f => f.ks.length || f.id !== 'tous');
     const fOf = {}; folders.forEach(f => f.ks.forEach(k => { (fOf[k] = fOf[k] || []).push(f.id); }));
     const FD = folders.map(f => ({ id: f.id, name: f.name }));
     this.setState(s => { const srcs = {};
       Object.keys(s.srcs).forEach(k => { const x = s.srcs[k], a = fOf[k] || [];
-        srcs[k] = on.has(k) && a.length ? { ...x, followed: true, hidden: false, folder: a[0], folders: a.slice(1) } : (x.custom ? x : { ...x, followed: false, folders: [] }); });
-      return { srcs, folders: FD, onboarded: true, onb: null, fFolder: 'all', fSrc: null, bFolder: 'all', dFolder: FD[0].id, nuFolder: FD[0].id };
+        srcs[k] = (on.has(k) || x.custom) && a.length ? { ...x, followed: x.custom ? x.followed : true, hidden: x.custom ? x.hidden : false, folder: a[0], folders: a.slice(1) } : (x.custom ? x : { ...x, followed: false, folders: [] }); });
+      return { srcs, folders: FD, onboarded: true, onb: null, onbInit: null, fFolder: 'all', fSrc: null, bFolder: 'all', dFolder: FD[0].id, nuFolder: FD[0].id };
     }, () => { this.go(['Premiers pas v2', 'Ancien'].includes(this.props.onboarding ?? 'Feuille') ? 'flux' : 'brief'); this.feeds = {}; this.rebuild(); this.loadAll(true); });
   };
   cp() { return window.CarnetEngine ? window.CarnetEngine.companion : null; }
@@ -5568,7 +5600,7 @@ class Component extends DCLogic {
       themes, sizes, sizeL: (SZ.find(z => z[0] === rs) || [0, 'Personnalisée'])[1], langs: LG.map(([v, label]) => ({ v, label })), lang,
       setLang: (e) => { const v = e.target.value; this.cnPSet({ lang: v }); if (window.CarnetTraduction && CarnetTraduction.setLang && CarnetTraduction.setLang(this.trLang())) { this.setState({ full: {} }); if (this.schedule) this.schedule(); } this.cnToast({ icon: 'translate', t: 'Traduction', sub: ' · ' + (LG.find(z => z[0] === v) || ['', 'Auto'])[1] }); },
       briefH: P.briefH || '07:30', setBriefH: (e) => this.cnPSet({ briefH: e.target.value || '07:30' }), ...this.cnGroqVals(), ...this.vxPfVals(seg),
-      exportD: () => this.cnExport(), importD: (e) => this.cnImport(e), wipeAsk: !!st.cnPfWipe, wipeS: String(!!st.cnPfWipe), wipeT: () => this.setState(s => ({ cnPfWipe: !s.cnPfWipe })), wipeGo: () => this.cnWipe() };
+      onbGo: () => { this.cnClose('pf'); setTimeout(() => this.onbAgain(), 220); }, exportD: () => this.cnExport(), importD: (e) => this.cnImport(e), wipeAsk: !!st.cnPfWipe, wipeS: String(!!st.cnPfWipe), wipeT: () => this.setState(s => ({ cnPfWipe: !s.cnPfWipe })), wipeGo: () => this.cnWipe() };
   }
   cnTheme(k) { const sys = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light', v = k === 'auto' ? sys : k === 'sombre' ? 'dark' : 'light';
     try { if (k === 'auto') localStorage.removeItem('carnet-theme'); else localStorage.setItem('carnet-theme', v); } catch (e) {} document.documentElement.dataset.theme = v; this.setState({ theme: v }); this.cnPSet({ theme: k }); }
@@ -6011,7 +6043,7 @@ class Component extends DCLogic {
     const st = this.state, o = st.onb;
     if (st.onboarded || !o) return { onbOpen: false, onbNew: false, rdZ0: 60, rdZ1: 61 };
     const obP = this.props.onboarding ?? 'Feuille';
-    if (obP !== 'Ancien') return { onbOpen: false, onbNew: true, onbIdx: obP !== 'Premiers pas v2', onbOld: obP === 'Premiers pas v2', onbIdxV: obP === 'Grand' ? 'Grand' : 'Feuille', onbV2Done: this.onbV2Done, rdZ0: 95, rdZ1: 96 };
+    if (obP !== 'Ancien') return { onbOpen: false, onbNew: true, onbIdx: obP !== 'Premiers pas v2', onbOld: obP === 'Premiers pas v2', onbIdxV: obP === 'Grand' ? 'Grand' : 'Feuille', onbV2Done: this.onbV2Done, onbInit: st.onbInit || null, onbCancel: this.onbCancel, rdZ0: 95, rdZ1: 96 };
     const TH = window.CARNET_THEMES || [], keys = Object.keys(st.srcs).filter(k => !st.srcs[k].custom);
     const selK = keys.filter(k => o.sel[k]), q = norm(o.q || '').trim();
     const PAL = [25, 5, 340, 300, 280, 255, 235, 190, 150, 65].map(h => 'oklch(0.52 0.05 ' + h + ')');

@@ -15,20 +15,20 @@
 <style>@keyframes ppPulse{0%,100%{opacity:1}50%{opacity:0.45}}[data-pp-car]::-webkit-scrollbar{display:none;height:0}</style>
 <style>a{color:#1F3A68;text-decoration:none}a:hover{color:#1D1D1F}</style>
 </helmet>
-<div ref="{{ rootRef }}" data-screen-label="Premiers pas" style="position:relative;width:100%;height:100%;min-height:480px;display:flex;flex-direction:column;background:#F5F5F7;color:#1D1D1F;font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;container-type:inline-size">
-  <div style="flex:none;position:relative;z-index:3;background:rgba(245,245,247,0.86);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6)">
+<div ref="{{ rootRef }}" data-lg-ob="root" data-screen-label="Premiers pas" style="position:relative;width:100%;height:100%;min-height:480px;display:flex;flex-direction:column;background:#F5F5F7;color:#1D1D1F;font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;container-type:inline-size">
+  <div data-lg-ob="top" style="flex:none;position:relative;z-index:3;background:rgba(245,245,247,0.86);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6)">
     <div style="height:56px;max-width:1040px;margin:0 auto;padding:0 clamp(18px,4cqi,32px);box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px">
       <span style="font-family:'Inter',system-ui,sans-serif;font-size:24px;line-height:1;font-weight:600;letter-spacing:-0.04em">Carnet<span style="color:#1F3A68">.</span></span>
       <span style="font-family:'Inter',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:11px;letter-spacing:0.6px;color:#6E6E73">{{ stepLabel }}</span>
       <sc-if value="{{ canSkip }}" hint-placeholder-val="{{ true }}">
-        <button onClick="{{ skip }}" style="height:36px;padding:0 4px;border:0;background:transparent;font-family:inherit;font-size:15px;font-weight:600;color:#1F3A68;cursor:pointer" style-hover="color:#1D1D1F">Passer</button>
+        <button onClick="{{ skip }}" style="height:36px;padding:0 4px;border:0;background:transparent;font-family:inherit;font-size:15px;font-weight:600;color:#1F3A68;cursor:pointer" style-hover="color:#1D1D1F">{{ skipTx }}</button>
       </sc-if>
       <sc-if value="{{ isDone }}" hint-placeholder-val="{{ false }}"><span style="width:48px"></span></sc-if>
     </div>
     <div style="height:2px;background:#E8E8ED"><div style="height:100%;width:{{ prog }};background:#1D1D1F;transition:width 0.5s cubic-bezier(0.32,0.72,0,1)"></div></div>
   </div>
 
-  <div ref="{{ scRef }}" style="flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin">
+  <div ref="{{ scRef }}" data-lg-ob="sc" style="flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin">
     <sc-if value="{{ notReady }}" hint-placeholder-val="{{ false }}"><div style="padding:40px 24px;font-family:'Inter',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:11px;color:#6E6E73">CHARGEMENT DU CATALOGUE…</div></sc-if>
 
     <sc-if value="{{ isS1 }}" hint-placeholder-val="{{ true }}">
@@ -38,7 +38,7 @@
           <p style="margin:0;max-width:540px;font-size:clamp(16px,2.2cqi,19px);line-height:1.45;color:#6E6E73;text-wrap:pretty">{{ intro }}</p>
           <label style="position:relative;display:block;max-width:520px;margin-top:6px">
             <span aria-hidden="true" style="position:absolute;left:16px;top:50%;transform:translateY(-50%);font-family:'Material Symbols Rounded';font-size:20px;line-height:1;font-feature-settings:'liga';color:#6E6E73;pointer-events:none">search</span>
-            <input value="{{ q }}" onChange="{{ setQ }}" placeholder="Rechercher une source ou un thème" aria-label="Rechercher une source ou un thème" style="width:100%;box-sizing:border-box;height:48px;padding:0 44px 0 46px;border-radius:24px;border:1px solid #E8E8ED;background:#FFFFFF;font-family:inherit;font-size:16px;color:#1D1D1F;outline:none" style-focus="border-color:#1D1D1F"></input>
+            <input data-lg-field="" value="{{ q }}" onChange="{{ setQ }}" placeholder="Rechercher une source ou un thème" aria-label="Rechercher une source ou un thème" style="width:100%;box-sizing:border-box;height:48px;padding:0 44px 0 46px;border-radius:24px;border:1px solid #E8E8ED;background:#FFFFFF;font-family:inherit;font-size:16px;color:#1D1D1F;outline:none" style-focus="border-color:#1D1D1F"></input>
             <sc-if value="{{ hasQ }}"><button onClick="{{ clearQ }}" aria-label="Effacer" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:18px;border:0;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:'Material Symbols Rounded';font-size:20px;line-height:1;font-feature-settings:'liga';color:#6E6E73">close</button></sc-if>
           </label>
         </div>
@@ -60,9 +60,9 @@
         </sc-if>
 
         <sc-if value="{{ listA }}" hint-placeholder-val="{{ true }}">
-          <div style="display:flex;flex-direction:column;border-top:1px solid #D2D2D7">
+          <div data-lg-ob="list" style="display:flex;flex-direction:column;border-top:1px solid #D2D2D7">
             <sc-for list="{{ themes }}" as="t" hint-placeholder-count="6">
-              <div style="display:flex;flex-direction:column;border-bottom:1px solid #D2D2D7">
+              <div data-lg-card="ob" style="display:flex;flex-direction:column;border-bottom:1px solid #D2D2D7">
                 <div onClick="{{ t.tap }}" role="button" tabIndex="0" aria-expanded="{{ t.openS }}" style="display:flex;align-items:center;gap:14px;min-height:76px;padding:12px 0;cursor:pointer">
                   <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">
                     <span style="display:flex;align-items:baseline;gap:10px;flex-wrap:wrap"><span style="font-size:clamp(19px,2.8cqi,24px);line-height:1.15;font-weight:600;letter-spacing:-0.04em">{{ t.name }}</span><sc-if value="{{ t.hasSel }}"><span style="font-family:'Inter',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:11px;letter-spacing:0.4px;color:#1F3A68">{{ t.selTx }}</span></sc-if></span>
@@ -87,8 +87,8 @@
                           <div style="position:relative;display:flex;flex-direction:column;border-top:0.5px solid #D2D2D7">
                             <div onClick="{{ s.tapRow }}" role="button" tabIndex="0" aria-expanded="{{ s.openS }}" aria-label="{{ s.name }}" style="display:flex;align-items:center;gap:clamp(10px,2cqi,20px);padding:clamp(16px,2.6cqi,24px) 0;cursor:pointer;-webkit-tap-highlight-color:transparent">
                               <span style="flex:1;min-width:0;font-size:clamp(24px,3.7cqi,40px);line-height:1.04;font-weight:600;letter-spacing:-0.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ s.name }}</span>
-                              <button onClick="{{ s.toggle }}" aria-pressed="{{ s.on }}" style="flex:none;height:34px;padding:0 14px 0 10px;border-radius:17px;border:0;display:flex;align-items:center;gap:4px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;background:{{ s.btnBg }};color:{{ s.btnFg }};transition:background-color 0.25s ease,color 0.25s ease" style-active="transform:scale(0.96)"><span style="font-family:'Material Symbols Rounded';font-weight:normal;line-height:1;font-feature-settings:'liga';font-size:19px;font-variation-settings:'wght' 500">{{ s.btnIco }}</span>{{ s.btnTx }}</button>
-                              <span aria-hidden="true" style="flex:none;width:34px;height:34px;border-radius:17px;display:grid;place-items:center;background:rgba(18,18,18,0.07);color:#1D1D1F"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="transform:{{ s.rot }};transition:transform 0.55s cubic-bezier(0.34,1.36,0.64,1)"><path d="M8 2.5v11M2.5 8h11"></path></svg></span>
+                              <button data-lg-pill="c" onClick="{{ s.toggle }}" aria-pressed="{{ s.on }}" style="flex:none;height:34px;padding:0 14px 0 10px;border-radius:17px;border:0;display:flex;align-items:center;gap:4px;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;background:{{ s.btnBg }};color:{{ s.btnFg }};transition:background-color 0.25s ease,color 0.25s ease" style-active="transform:scale(0.96)"><span style="font-family:'Material Symbols Rounded';font-weight:normal;line-height:1;font-feature-settings:'liga';font-size:19px;font-variation-settings:'wght' 500">{{ s.btnIco }}</span>{{ s.btnTx }}</button>
+                              <span data-lg-pill="g" aria-hidden="true" style="flex:none;width:34px;height:34px;border-radius:17px;display:grid;place-items:center;background:rgba(18,18,18,0.07);color:#1D1D1F"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="transform:{{ s.rot }};transition:transform 0.55s cubic-bezier(0.34,1.36,0.64,1)"><path d="M8 2.5v11M2.5 8h11"></path></svg></span>
                             </div>
                             <div style="display:grid;grid-template-rows:{{ s.rows }};transition:grid-template-rows 0.5s cubic-bezier(.22,1,.36,1)">
                               <div style="min-height:0;overflow:hidden">
@@ -192,7 +192,7 @@
         </div>
         <div role="radiogroup" aria-label="Organisation" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px">
           <sc-for list="{{ s2opts }}" as="o" hint-placeholder-count="2">
-            <button onClick="{{ o.go }}" role="radio" aria-checked="{{ o.on }}" style="display:flex;align-items:flex-start;gap:14px;padding:18px 18px 18px 16px;border-radius:20px;border:0;background:{{ o.bg }};color:{{ o.fg }};box-shadow:{{ o.sh }};font-family:inherit;text-align:left;cursor:pointer;transition:background-color 0.22s ease,color 0.22s ease,box-shadow 0.22s ease">
+            <button data-lg-pill="r" onClick="{{ o.go }}" role="radio" aria-checked="{{ o.on }}" style="display:flex;align-items:flex-start;gap:14px;padding:18px 18px 18px 16px;border-radius:20px;border:0;background:{{ o.bg }};color:{{ o.fg }};box-shadow:{{ o.sh }};font-family:inherit;text-align:left;cursor:pointer;transition:background-color 0.22s ease,color 0.22s ease,box-shadow 0.22s ease">
               <span aria-hidden="true" style="flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:{{ o.icBg }};font-family:'Material Symbols Rounded';font-weight:normal;line-height:1;font-feature-settings:'liga';font-size:22px">{{ o.ico }}</span>
               <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px"><span style="font-size:18px;line-height:1.2;font-weight:600;letter-spacing:-0.02em">{{ o.label }}</span><span style="font-size:14px;line-height:1.4;color:{{ o.subFg }};text-wrap:pretty">{{ o.desc }}</span></span>
               <span aria-hidden="true" style="flex:none;margin-top:2px;width:22px;height:22px;border-radius:11px;box-sizing:border-box;border:{{ o.dotBd }};background:{{ o.dotBg }}"></span>
@@ -201,7 +201,7 @@
         </div>
 
         <sc-if value="{{ s2None }}" hint-placeholder-val="{{ false }}">
-          <div style="display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:20px;background:#FFFFFF;box-shadow:0 0 0 0.5px #E8E8ED">
+          <div data-lg-tile="" style="display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:20px;background:#FFFFFF;box-shadow:0 0 0 0.5px #E8E8ED">
             <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px"><span style="font-size:20px;font-weight:600;letter-spacing:-0.04em">Tous les flux</span><span style="font-family:'Inter',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:10.5px;letter-spacing:0.6px;color:#6E6E73">{{ allUp }}</span></div>
             <div style="display:flex;flex-wrap:wrap;gap:6px">
               <sc-for list="{{ allChips }}" as="ch" hint-placeholder-count="4">
@@ -223,14 +223,14 @@
             <div style="display:flex;flex-direction:column;gap:12px">
               <span style="font-family:'Inter',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:10.5px;letter-spacing:0.6px;color:#6E6E73">{{ newUp }}</span>
               <div style="display:flex;gap:8px">
-                <input value="{{ draft }}" onChange="{{ setDraft }}" onKeyDown="{{ draftKey }}" placeholder="{{ draftPh }}" aria-label="Nom du dossier" maxLength="40" style="flex:1;min-width:0;box-sizing:border-box;height:52px;padding:0 18px;border-radius:26px;border:1px solid #D2D2D7;background:#FFFFFF;font-family:inherit;font-size:17px;font-weight:600;letter-spacing:-0.02em;color:#1D1D1F;outline:none" style-focus="border-color:#1D1D1F"></input>
-                <button onClick="{{ create }}" disabled="{{ createDis }}" style="flex:none;height:52px;padding:0 22px;border-radius:26px;border:0;background:#1D1D1F;color:#F5F5F7;opacity:{{ createOp }};font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:opacity 0.2s ease">Créer</button>
+                <input data-lg-field="" value="{{ draft }}" onChange="{{ setDraft }}" onKeyDown="{{ draftKey }}" placeholder="{{ draftPh }}" aria-label="Nom du dossier" maxLength="40" style="flex:1;min-width:0;box-sizing:border-box;height:52px;padding:0 18px;border-radius:26px;border:1px solid #D2D2D7;background:#FFFFFF;font-family:inherit;font-size:17px;font-weight:600;letter-spacing:-0.02em;color:#1D1D1F;outline:none" style-focus="border-color:#1D1D1F"></input>
+                <button data-lg-pill="" onClick="{{ create }}" disabled="{{ createDis }}" style="flex:none;height:52px;padding:0 22px;border-radius:26px;border:0;background:#1D1D1F;color:#F5F5F7;opacity:{{ createOp }};font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:opacity 0.2s ease">Créer</button>
               </div>
               <sc-if value="{{ hasSugg }}">
                 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px">
                   <span style="font-size:13.5px;color:#6E6E73;padding-right:4px">Idées</span>
                   <sc-for list="{{ sugg }}" as="sg" hint-placeholder-count="4">
-                    <button onClick="{{ sg.go }}" style="display:flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:17px;border:1px solid #D2D2D7;background:transparent;font-family:inherit;font-size:14px;font-weight:600;color:#1D1D1F;cursor:pointer" style-hover="border-color:#1D1D1F">{{ sg.name }}<sc-if value="{{ sg.hasN }}"><span style="font-family:'Inter',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:11px;font-weight:400;color:#6E6E73">{{ sg.n }}</span></sc-if></button>
+                    <button data-lg-pill="g" onClick="{{ sg.go }}" style="display:flex;align-items:center;gap:6px;height:34px;padding:0 13px;border-radius:17px;border:1px solid #D2D2D7;background:transparent;font-family:inherit;font-size:14px;font-weight:600;color:#1D1D1F;cursor:pointer" style-hover="border-color:#1D1D1F">{{ sg.name }}<sc-if value="{{ sg.hasN }}"><span style="font-family:'Inter',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:11px;font-weight:400;color:#6E6E73">{{ sg.n }}</span></sc-if></button>
                   </sc-for>
                 </div>
               </sc-if>
@@ -239,7 +239,7 @@
             <sc-if value="{{ hasFolders }}">
               <div style="display:flex;flex-direction:column;gap:10px">
                 <sc-for list="{{ fA }}" as="f" hint-placeholder-count="2">
-                  <div onClick="{{ f.pick }}" style="padding:14px 16px 16px;border-radius:20px;background:#FFFFFF;box-shadow:{{ f.sh }};display:flex;flex-direction:column;gap:12px;cursor:pointer;transition:box-shadow 0.22s ease">
+                  <div data-lg-tile="" onClick="{{ f.pick }}" style="padding:14px 16px 16px;border-radius:20px;background:#FFFFFF;box-shadow:{{ f.sh }};display:flex;flex-direction:column;gap:12px;cursor:pointer;transition:box-shadow 0.22s ease">
                     <div style="display:flex;align-items:center;gap:10px">
                       <span aria-hidden="true" style="flex:none;font-family:'Material Symbols Rounded';font-weight:normal;line-height:1;font-feature-settings:'liga';font-size:22px;color:{{ f.icFg }};font-variation-settings:'FILL' {{ f.fill }}">folder</span>
                       <input value="{{ f.name }}" onChange="{{ f.rename }}" aria-label="Nom du dossier" maxLength="40" style="flex:1;min-width:0;height:34px;padding:0;border:0;border-bottom:1px solid transparent;background:transparent;font-family:inherit;font-size:19px;font-weight:600;letter-spacing:-0.02em;color:#1D1D1F;outline:none" style-focus="border-bottom-color:#1D1D1F"></input>
@@ -249,7 +249,7 @@
                     <sc-if value="{{ f.has }}">
                       <div style="display:flex;flex-wrap:wrap;gap:6px">
                         <sc-for list="{{ f.chips }}" as="ch" hint-placeholder-count="3">
-                          <button onClick="{{ ch.out }}" aria-label="{{ ch.aria }}" style="display:flex;align-items:center;gap:7px;height:34px;padding:0 8px 0 5px;border-radius:17px;border:0;background:rgba(18,18,18,0.06);color:#1D1D1F;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer" style-hover="background:rgba(18,18,18,0.1)"><span style="width:24px;height:24px;border-radius:12px;background:{{ ch.logo }};box-shadow:inset 0 0 0 0.5px rgba(0,0,0,0.12)"></span>{{ ch.name }}<span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;line-height:1;font-feature-settings:'liga';font-size:16px;color:#6E6E73">close</span></button>
+                          <button data-lg-pill="g" onClick="{{ ch.out }}" aria-label="{{ ch.aria }}" style="display:flex;align-items:center;gap:7px;height:34px;padding:0 8px 0 5px;border-radius:17px;border:0;background:rgba(18,18,18,0.06);color:#1D1D1F;font-family:inherit;font-size:14px;font-weight:500;cursor:pointer" style-hover="background:rgba(18,18,18,0.1)"><span style="width:24px;height:24px;border-radius:12px;background:{{ ch.logo }};box-shadow:inset 0 0 0 0.5px rgba(0,0,0,0.12)"></span>{{ ch.name }}<span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;line-height:1;font-feature-settings:'liga';font-size:16px;color:#6E6E73">close</span></button>
                         </sc-for>
                       </div>
                     </sc-if>
@@ -259,12 +259,12 @@
               </div>
             </sc-if>
 
-            <div style="display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:20px;background:#E8E8ED">
+            <div data-lg-tile="" style="display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:20px;background:#E8E8ED">
               <span style="font-family:'Inter',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:10.5px;letter-spacing:0.6px;color:#424245">{{ trayUp }}</span>
               <sc-if value="{{ trayHas }}">
                 <div style="display:flex;flex-wrap:wrap;gap:6px">
                   <sc-for list="{{ tray }}" as="ch" hint-placeholder-count="4">
-                    <button onClick="{{ ch.put }}" disabled="{{ ch.dis }}" aria-label="{{ ch.aria }}" style="display:flex;align-items:center;gap:7px;height:36px;padding:0 10px 0 5px;border-radius:18px;border:0;background:#FFFFFF;color:#1D1D1F;opacity:{{ ch.op }};font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,0.06);transition:opacity 0.2s ease" style-active="transform:scale(0.96)"><span style="width:26px;height:26px;border-radius:13px;background:{{ ch.logo }};box-shadow:inset 0 0 0 0.5px rgba(0,0,0,0.12)"></span>{{ ch.name }}<span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;line-height:1;font-feature-settings:'liga';font-size:18px;color:#1F3A68">add</span></button>
+                    <button data-lg-pill="" onClick="{{ ch.put }}" disabled="{{ ch.dis }}" aria-label="{{ ch.aria }}" style="display:flex;align-items:center;gap:7px;height:36px;padding:0 10px 0 5px;border-radius:18px;border:0;background:#FFFFFF;color:#1D1D1F;opacity:{{ ch.op }};font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,0.06);transition:opacity 0.2s ease" style-active="transform:scale(0.96)"><span style="width:26px;height:26px;border-radius:13px;background:{{ ch.logo }};box-shadow:inset 0 0 0 0.5px rgba(0,0,0,0.12)"></span>{{ ch.name }}<span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;line-height:1;font-feature-settings:'liga';font-size:18px;color:#1F3A68">add</span></button>
                   </sc-for>
                 </div>
               </sc-if>
@@ -311,22 +311,22 @@
         <span style="font-family:'Inter',system-ui,sans-serif;font-variant-numeric:tabular-nums;font-size:11px;letter-spacing:0.6px;color:#6E6E73">{{ doneUp }}</span>
         <h1 style="margin:0;font-size:clamp(44px,8cqi,76px);line-height:0.96;font-weight:600;letter-spacing:-0.05em">C’est prêt<span style="color:#1F3A68">.</span></h1>
         <p style="margin:0;max-width:420px;font-size:17px;line-height:1.45;color:#6E6E73;text-wrap:pretty">Votre Carnet se remplit avec vos flux. Vous pourrez en ajouter à tout moment.</p>
-        <sc-if value="{{ hasDone }}" hint-placeholder-val="{{ false }}"><button onClick="{{ done }}" style="margin-top:12px;height:52px;padding:0 28px;border-radius:26px;border:0;background:#1D1D1F;color:#F5F5F7;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;letter-spacing:-0.02em" style-active="transform:scale(0.97)">Ouvrir mon Carnet</button></sc-if>
-        <sc-if value="{{ noDone }}" hint-placeholder-val="{{ true }}"><button onClick="{{ restart }}" style="margin-top:12px;height:48px;padding:0 24px;border-radius:24px;border:0;background:rgba(18,18,18,0.07);font-family:inherit;font-size:15px;font-weight:600;color:#1D1D1F;cursor:pointer" style-hover="background:rgba(18,18,18,0.12)">Recommencer la démo</button></sc-if>
+        <sc-if value="{{ hasDone }}" hint-placeholder-val="{{ false }}"><button data-lg-pill="" onClick="{{ done }}" style="margin-top:12px;height:52px;padding:0 28px;border-radius:26px;border:0;background:#1D1D1F;color:#F5F5F7;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;letter-spacing:-0.02em" style-active="transform:scale(0.97)">Ouvrir mon Carnet</button></sc-if>
+        <sc-if value="{{ noDone }}" hint-placeholder-val="{{ true }}"><button data-lg-pill="g" onClick="{{ restart }}" style="margin-top:12px;height:48px;padding:0 24px;border-radius:24px;border:0;background:rgba(18,18,18,0.07);font-family:inherit;font-size:15px;font-weight:600;color:#1D1D1F;cursor:pointer" style-hover="background:rgba(18,18,18,0.12)">Recommencer la démo</button></sc-if>
       </div>
     </sc-if>
   </div>
 
   <sc-if value="{{ hasBar }}" hint-placeholder-val="{{ true }}">
-    <div style="flex:none;position:relative;z-index:3;background:rgba(255,255,255,0.88);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);border-top:1px solid #E8E8ED">
+    <div data-lg-ob="bar" style="flex:none;position:relative;z-index:3;background:rgba(255,255,255,0.88);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);border-top:1px solid #E8E8ED">
       <div style="max-width:1040px;margin:0 auto;padding:12px clamp(18px,4cqi,32px) 14px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:12px">
         <span style="min-width:0;display:flex;align-items:center;gap:12px">
           <sc-if value="{{ hasPeek }}"><span style="flex:none;display:flex;align-items:center;padding-left:7px"><sc-for list="{{ peek }}" as="l" hint-placeholder-count="3"><span style="width:28px;height:28px;margin-left:-7px;border-radius:14px;background:{{ l.bg }};box-shadow:0 0 0 2px #FFFFFF,inset 0 0 0 0.5px rgba(0,0,0,0.12)"></span></sc-for></span></sc-if>
           <span style="min-width:0;display:flex;flex-direction:column;gap:1px"><span style="font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ status }}</span><span style="font-size:13px;color:#6E6E73;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ status2 }}</span></span>
         </span>
         <span style="flex:none;display:flex;gap:8px">
-          <sc-if value="{{ hasBack }}"><button onClick="{{ back }}" aria-label="Retour aux flux" style="display:flex;align-items:center;gap:4px;height:48px;padding:0 18px 0 12px;border-radius:24px;border:0;background:rgba(18,18,18,0.07);color:#1D1D1F;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer" style-hover="background:rgba(18,18,18,0.12)"><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;font-feature-settings:'liga'">arrow_back</span>Flux</button></sc-if>
-          <button onClick="{{ next }}" disabled="{{ nextDis }}" style="height:48px;padding:0 24px;border-radius:24px;border:0;background:#1D1D1F;color:#F5F5F7;opacity:{{ nextOp }};font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:opacity 0.2s ease">{{ nextTx }}</button>
+          <sc-if value="{{ hasBack }}"><button data-lg-pill="g" onClick="{{ back }}" aria-label="Retour aux flux" style="display:flex;align-items:center;gap:4px;height:48px;padding:0 18px 0 12px;border-radius:24px;border:0;background:rgba(18,18,18,0.07);color:#1D1D1F;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer" style-hover="background:rgba(18,18,18,0.12)"><span style="font-family:'Material Symbols Rounded';font-size:20px;line-height:1;font-feature-settings:'liga'">arrow_back</span>Flux</button></sc-if>
+          <button data-lg-pill="" onClick="{{ next }}" disabled="{{ nextDis }}" style="height:48px;padding:0 24px;border-radius:24px;border:0;background:#1D1D1F;color:#F5F5F7;opacity:{{ nextOp }};font-family:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:opacity 0.2s ease">{{ nextTx }}</button>
         </span>
       </div>
     </div>
@@ -347,10 +347,18 @@ class Component extends DCLogic {
   scRef = React.createRef();
   swUse(...specs) { const go = () => { if (this._swDead) return; this._swOffs = (this._swOffs || []).concat(specs.map(s => window.CarnetSwipe.add(s))); }; if (window.CarnetSwipe) return go(); let s = document.querySelector('script[data-cswipe]'); if (!s) { s = document.createElement('script'); s.src = './carnet-swipe-back.js'; s.setAttribute('data-cswipe', '1'); document.head.appendChild(s); } s.addEventListener('load', go, { once: true }); }
   swOff() { this._swDead = true; (this._swOffs || []).forEach(f => f()); this._swOffs = []; }
-  componentDidMount() { this.swUse({ level: 2, can: () => this.state.step === 2, back: () => { this.setState({ step: 1, mv: null }); this.scTop(); } }); 
+  componentDidMount() { this.swUse({ level: 2, can: () => this.state.step === 2, back: () => { this.setState({ step: 1, mv: null }); this.scTop(); } }, { level: 2, can: () => this.state.step === 1 && !!this.props.init && typeof this.props.onCancel === 'function', back: () => this.props.onCancel() }); 
     const el = this.rootRef.current;
     if (el && window.ResizeObserver) { this._ro = new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w !== this.state.w) this.setState({ w }); }); this._ro.observe(el); }
-    if (!window.CARNET_CATALOG) this._poll = setInterval(() => { if (window.CARNET_CATALOG) { clearInterval(this._poll); this.forceUpdate(); } }, 100);
+    if (!window.CARNET_CATALOG) this._poll = setInterval(() => { if (window.CARNET_CATALOG) { clearInterval(this._poll); this.applyInit(); this.forceUpdate(); } }, 100);
+    else this.applyInit();
+  }
+  applyInit() {
+    const I = this.props.init, D = this.data(); if (!I || !D || this._init) return; this._init = true;
+    const byU = Object.fromEntries(D.all.map(s => [s.u, s.k])), sel = {};
+    (I.urls || []).forEach(u => { if (byU[u]) sel[byU[u]] = true; });
+    const folders = (I.folders || []).map((f, i) => ({ id: 'i' + i, name: f.name, ks: (f.urls || []).map(u => byU[u]).filter(k => k && sel[k]) })).filter(f => f.ks.length);
+    this.setState({ sel, folders, s2: folders.length ? 'folders' : null });
   }
   componentWillUnmount() { this.swOff();  if (this._ro) this._ro.disconnect(); clearInterval(this._poll); clearTimeout(this._ct); }
   data() {
@@ -456,7 +464,7 @@ class Component extends DCLogic {
     };
     const peek = selK.slice(-4).map(s => ({ bg: logo(s.d) }));
     const out = { ...base, notReady: false, isS1: step === 1, isS2A: step === 2 && V === 'A', isS2B: step === 2 && V === 'B', isDone: step === 3,
-      canSkip: step < 3, skip: () => this.skip(), hasBar: step < 3, hasBack: step === 2, back: () => { this.setState({ step: 1, mv: null }); this.scTop(); },
+      canSkip: step < 3, skip: () => (this.props.init && typeof this.props.onCancel === 'function') ? this.props.onCancel() : this.skip(), skipTx: this.props.init ? 'Annuler' : 'Passer', hasBar: step < 3, hasBack: step === 2, back: () => { this.setState({ step: 1, mv: null }); this.scTop(); },
       stepLabel: step === 1 ? (mob ? '1 / 2 · FLUX' : 'ÉTAPE 1 SUR 2 · FLUX') : step === 2 ? (mob ? '2 / 2 · DOSSIERS' : 'ÉTAPE 2 SUR 2 · DOSSIERS') : 'TERMINÉ',
       prog: step === 1 ? '50%' : '100%', peek, hasPeek: peek.length > 0 && step === 1 };
     if (step === 1) {
