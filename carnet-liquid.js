@@ -1,4 +1,4 @@
-/* Carnet — Liquid Glass de la barre d'onglets du bas (v28), de la barre du haut sur mobile (v29) du mini-lecteur (v30) du bouton « revenir en haut » (v31) du toast (v32), des menus (v33), de la barre des dossiers sur mobile (v35) et de la barre d'outils de l'article (v37).
+/* Carnet — Liquid Glass de la barre d'onglets du bas (v28), de la barre du haut sur mobile (v29) du mini-lecteur (v30) du bouton « revenir en haut » (v31) du toast (v32), des menus (v33), de la barre des dossiers sur mobile (v35) de la barre d'outils de l'article (v37) et du lecteur podcast (v39).
    Le style vient du bloc <style> « Liquid Glass » d'index.html ; ce module ajoute deux choses :
    1. la lentille de la barre du bas de l'onglet actif s'étire pendant qu'elle glisse (classe sur <html>, aucun nœud géré par React n'est touché) ;
    2. sur Chromium seulement, une vraie réfraction des bords : un filtre SVG (feDisplacementMap + dispersion
@@ -93,7 +93,9 @@
     { id: 'cn-lg-rd', sel: '[data-rd-bar] > div:first-child', size: function (el) {
       var cs = getComputedStyle(el, '::before'), w = el.offsetWidth - (parseFloat(cs.left) || 0) - (parseFloat(cs.right) || 0), h = el.offsetHeight - (parseFloat(cs.top) || 0) - (parseFloat(cs.bottom) || 0);
       return { w: w, h: h, r: parseFloat(cs.borderTopLeftRadius) || h / 2 };
-    } }
+    } },
+    // lecteur podcast flottant (v39) : centré par translateX(-50%), donc offsetWidth
+    { id: 'cn-lg-pl', sel: '[data-lg-pl]', size: function (el) { var w = el.offsetWidth, h = el.offsetHeight; return { w: w, h: h, r: parseFloat(getComputedStyle(el).borderTopLeftRadius) || 22 }; } }
   ];
   function popSize(el) { var w = el.offsetWidth, h = el.offsetHeight; if (!w || !h) return null; return { w: w, h: h, r: parseFloat(getComputedStyle(el).borderTopLeftRadius) || 18 }; }
   function refract(gs) {
