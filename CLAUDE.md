@@ -29,13 +29,17 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   directement, modèle dans le cache `carnet-piper`). Environ 10× plus rapide que Kokoro.
 - `carnet-espeak.js` : module ES partagé par les deux workers (phonétique française d'espeak-ng via le phonétiseur
   de Piper : `frIds` pour Piper, `frIpa` pour Kokoro, `wav`). Bibliothèques et modèles : jsDelivr et Hugging Face.
+- `carnet-liquid.js` (`window.CarnetLiquid`, v28) : effet « Liquid Glass » de la barre d'onglets du bas. Étire la lentille de l'onglet
+  actif quand elle glisse (classes `cn-lg-a` / `cn-lg-b` sur `<html>`) et, sur Chromium seulement, ajoute la réfraction des bords : filtre SVG
+  `#cn-lg` (carte de déplacement calculée à la taille de la barre, dispersion R/G/B) branché par la classe `cn-lg-ref` sur `<html>`.
+  Safari/iOS n'acceptent pas `url()` dans `backdrop-filter` : sur iPhone, verre flou + reflets, sans déformation.
 - `carnet-swipe-back.js` (v14, fait dans Design) : registre partagé du retour par balayage, `window.CarnetSwipe.add({ level, can, back, veto, busy, label })`.
   L'app s'inscrit avec `swUse` (niveau 3 pour les surcouches, 1 pour le reste), Podcast avec le niveau 2.
 - `carnet-mobile-lock.js` (v14, fait dans Design) : bloque le zoom (pincement, double-tap) et la dérive horizontale ; chargé en tête du `<helmet>`.
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v27`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v28`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -120,6 +124,10 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   feuilles Brief, Profil et Menu. Les articles et le fond restent opaques (lisibilité). Les feuilles prennent le verre sur un
   `::before` : un `backdrop-filter` sur la feuille elle-même ferait de ses enfants `position:fixed` des enfants relatifs à la feuille.
   Le pied du Brief est transparent pour laisser voir le verre. `prefers-reduced-transparency` rend tout opaque.
+- Liquid Glass (v28) : bloc `<style>` « Liquid Glass » juste après celui de la barre des dossiers. La barre du bas est une capsule
+  flottante (rayon 28 px, 12 px des bords, `max-width` 440 px), anneau spéculaire en dégradé (`::after` masqué), lentille de l'onglet
+  actif (`nav > div::before`, position par `:has(button:nth-of-type(n)[aria-current=page])`, rebond). `--cn-navtop` = haut de la capsule
+  depuis le bas de l'écran ; le mini-lecteur, le bouton « haut » et `cnFxBot` s'y calent (avant : `56px + safe-area`).
 - Barre des dossiers fondue dans l'en-tête (v22) : la barre « Tous ⌄ » (`Dossiers · Liste verticale`) colle à `top: 52px` (hauteur
   de l'en-tête sans sa bordure) et prend le même verre, porté par un `::before` qui, sur bureau (≥ 768 px), déborde de la colonne sur toute la largeur (v23 ;
   `html`/`body` sont en `overflow-x: clip`, donc pas de défilement horizontal). Une fois collée (`data-stuck`, lu de `cnRailStuck`),
@@ -232,6 +240,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   la fusion avec pour base l'`index.html` de ce commit v14.
 - v12 : chrome en verre. v13 : logo Pastille.
 - v27 : affichage Grille du flux plus aéré sur bureau (≥ 900 px, 3 colonnes) : `fxGap` = clamp(44px,4.4vw,64px) entre rangées, clamp(32px,3vw,44px) entre colonnes ; mobile et tablette inchangés.
+- v28 : barre d'onglets du bas en « Liquid Glass » (capsule flottante, reflets, lentille qui glisse, réfraction sur Chromium).
 - v19 : Tamis complet : mémoire « déjà lu » 14 jours, mini-jeu « Même histoire ? », bouton Séparer, arbitre IA Groq.
 - v18 : le relais de Carnet devient le relais par défaut ; « Flux protégés » vide = relais de Carnet.
 - v17 : relais des flux (2 déc. 2026). État des relais publics : allorigins hors ligne, Jina exige une clé (401), Feedly ne renvoie
