@@ -39,7 +39,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v33`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v34`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -147,6 +147,8 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   porte son verre sur un `::before` : un `backdrop-filter` sur la barre en faisait un « backdrop root » et le menu, placé dedans, ne floutait
   pas l'article (le titre restait net derrière, défaut antérieur à la v33). Le menu « Espaces » (`spV`, `data-sp`) n'est plus atteignable
   (`NAV` n'a pas d'entrée `espaces`) : non traité.
+- Liquid Glass des feuilles Brief et Profil (v34) : bloc `<style>` juste après celui de la v33. Comme la feuille Menu : anneau spéculaire
+  en `::after`, ombres internes sur le verre du `::before` (v12, `--gl-sheet`). Pas de réfraction.
 - Barre des dossiers fondue dans l'en-tête (v22) : la barre « Tous ⌄ » (`Dossiers · Liste verticale`) colle à `top: 52px` (hauteur
   de l'en-tête sans sa bordure) et prend le même verre, porté par un `::before` qui, sur bureau (≥ 768 px), déborde de la colonne sur toute la largeur (v23 ;
   `html`/`body` sont en `overflow-x: clip`, donc pas de défilement horizontal). Une fois collée (`data-stuck`, lu de `cnRailStuck`),
@@ -265,6 +267,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - v31 : bouton « revenir en haut » en « Liquid Glass ».
 - v32 : toast en « Liquid Glass » (verre clair, texte en encre, icône dans l'accent).
 - v33 : menus en « Liquid Glass » (réglages de lecture, feuille Menu) ; le menu des réglages floute enfin l'article derrière lui.
+- v34 : feuilles Brief et Profil en « Liquid Glass » (anneau et ombres internes).
 - v19 : Tamis complet : mémoire « déjà lu » 14 jours, mini-jeu « Même histoire ? », bouton Séparer, arbitre IA Groq.
 - v18 : le relais de Carnet devient le relais par défaut ; « Flux protégés » vide = relais de Carnet.
 - v17 : relais des flux (2 déc. 2026). État des relais publics : allorigins hors ligne, Jina exige une clé (401), Feedly ne renvoie
