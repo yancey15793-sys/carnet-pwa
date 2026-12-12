@@ -39,7 +39,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v42`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v43`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -189,6 +189,10 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   brief (`<li data-bfr>`) en tuiles `data-lg-card="b"` (14 px de marge intérieure, 10 px entre elles, trait retiré), vignettes en
   `data-lg-ill`, « Commencer la lecture » et « Retour au flux » en `data-lg-pill`, casque en `data-lg-pill="v"` (verre au repos, encre
   quand il lit : la règle vise le fond `var(--hov)` dans l'attribut style).
+- Liquid Glass du contenu du Menu (v43) : bloc `<style>` juste après celui de la v42 (la feuille elle-même : v33). Raccourcis (À lire,
+  Sauvegardés, Mémoire), Rubriques et Réglages en groupes de verre `data-lg-card="mn"` (16 px de marge, rayon 20 px, traits intérieurs
+  gardés sauf le premier) ; « Dossiers · Réglages » (`data-mnhint`) et « Déplacer vers… » en `data-lg-pill="g"`. La liste des dossiers
+  (glisser-déposer) n'est pas touchée.
 - Barre des dossiers fondue dans l'en-tête (v22) : la barre « Tous ⌄ » (`Dossiers · Liste verticale`) colle à `top: 52px` (hauteur
   de l'en-tête sans sa bordure) et prend le même verre, porté par un `::before` qui, sur bureau (≥ 768 px), déborde de la colonne sur toute la largeur (v23 ;
   `html`/`body` sont en `overflow-x: clip`, donc pas de défilement horizontal). Une fois collée (`data-stuck`, lu de `cnRailStuck`),
@@ -310,6 +314,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - v34 : feuilles Brief et Profil en « Liquid Glass » (anneau et ombres internes).
 - v35 : barre des dossiers en « Liquid Glass » sur mobile (capsule, panneau arrondi quand la liste est ouverte).
 - v36 : cartes du flux en « tuiles de verre » (Liste, Cartes, Grille, article vedette ; voile, anneau, relief, sans flou).
+- v43 : contenu du Menu en « Liquid Glass » (raccourcis, rubriques et réglages en groupes de verre, pastilles).
 - v42 : contenu du Brief en « Liquid Glass » (articles en tuiles de verre, vignettes, boutons du pied).
 - v41 : contenu du Profil en « Liquid Glass » (réglages segmentés, boutons, heure du brief, carte du mini-jeu).
 - v40 : page Mémoire en « Liquid Glass » (onglets, éléments gardés en tuiles de verre, petits boutons en pastilles).

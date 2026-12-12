@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
-<script>window.CN_BUILD='v42';if('serviceWorker' in navigator){var cnHad=!!navigator.serviceWorker.controller,cnT0=Date.now(),cnRl=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(cnHad&&!cnRl&&Date.now()-cnT0<20000){cnRl=true;location.reload();}});addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(r){if(r&&r.update)r.update().catch(function(){});}).catch(function(){});});}</script>
+<script>window.CN_BUILD='v43';if('serviceWorker' in navigator){var cnHad=!!navigator.serviceWorker.controller,cnT0=Date.now(),cnRl=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(cnHad&&!cnRl&&Date.now()-cnT0<20000){cnRl=true;location.reload();}});addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(function(r){if(r&&r.update)r.update().catch(function(){});}).catch(function(){});});}</script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -161,6 +161,11 @@ div:has(> [data-lg-card="g"]){padding-top:4px!important}
 [data-lg-pill="v"]{position:relative}
 [data-lg-pill="v"][style*="var(--hov)"]{background:var(--lg-card)!important}
 </style>
+<style>/* Liquid Glass du contenu du Menu (v43) : la feuille a son verre depuis la v33. Raccourcis (À lire, Sauvegardés, Mémoire), Rubriques et Réglages deviennent des groupes de verre arrondis (data-lg-card="mn", règles de la v36 ; traits intérieurs gardés, le premier retiré) ; « Dossiers · Réglages » et « Déplacer vers… » en pastilles (data-lg-pill="g"). La liste des dossiers (glisser-déposer) ne change pas. */
+[data-lg-card="mn"]{padding:0 16px;border-radius:20px}
+[data-lg-card="mn"]>:first-child,[data-lg-card="mn"]>:first-child>span:last-child{border-top:0!important}
+[data-mnhint] [data-lg-pill="g"]{padding:0 14px 0 10px;border-radius:16px}
+</style>
 <script src="./carnet-catalogue.js"></script>
 <script src="./carnet-engine.js"></script>
 <script src="./carnet-traduction.js"></script>
@@ -189,7 +194,7 @@ div:has(> [data-lg-card="g"]){padding-top:4px!important}
       </sc-if>
       <div ref="{{ mnScRef }}" data-sb-scroll="1" style="flex:1;min-height:0;overflow-y:{{ mnOvf }};overscroll-behavior:contain;touch-action:{{ mnScTa }};scrollbar-width:none">
         <div ref="{{ mnInRef }}" style="display:grid;grid-template-columns:{{ mnCols }};grid-template-areas:{{ mnAreas }};align-items:start;gap:{{ mnGap }};max-width:{{ mnMax }};margin:0 auto;box-sizing:border-box;padding:{{ mnPad }};width:100%">
-          <div data-cs="1" style="grid-area:r;display:flex;flex-direction:column;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+          <div data-lg-card="mn" data-cs="1" style="grid-area:r;display:flex;flex-direction:column;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
             <sc-for list="{{ mnShorts }}" as="s" hint-placeholder-count="3">
               <a href="#" sc-camel-on-click="{{ s.go }}" style="display:flex;align-items:center;gap:12px;color:var(--ink);transition:opacity 0.15s ease" style-active="opacity:0.5">
                 <span style="flex:none;width:30px;display:flex;justify-content:center;color:var(--acc);font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:22px;font-variation-settings:'wght' 500,'FILL' 1,'opsz' 24">{{ s.icon }}</span>
@@ -228,7 +233,7 @@ div:has(> [data-lg-card="g"]){padding-top:4px!important}
                             <button data-nodrag="1" sc-camel-on-click="{{ s.mvToggle }}" aria-expanded="{{ s.mvS }}" aria-label="Déplacer vers un autre dossier" title="Déplacer vers…" style="flex:none;width:32px;height:32px;margin-right:-6px;border:0;border-radius:16px;background:{{ s.mvBg }};color:{{ s.mvFg }};padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color 0.2s,color 0.2s"><span aria-hidden="true" style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:19px;font-variation-settings:'wght' 400,'opsz' 20">drive_file_move</span></button>
                             <span data-nodrag="1" sc-camel-on-pointer-down="{{ s.grab }}" aria-label="Déplacer la source" style="flex:none;width:44px;height:42px;margin-right:-10px;display:flex;align-items:center;justify-content:center;cursor:grab;touch-action:none;color:var(--line-5);font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:22px">drag_handle</span>
                           </div>
-                          <sc-if value="{{ s.mvOpen }}"><div data-nodrag="1" style="display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 12px 30px"><span style="width:100%;font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;color:var(--t6)">DÉPLACER VERS</span><sc-for list="{{ s.mvTo }}" as="m" hint-placeholder-count="2"><button sc-camel-on-click="{{ m.go }}" style="height:34px;padding:0 14px;border:1px solid var(--line);border-radius:17px;background:transparent;color:var(--ink);font-family:inherit;font-size:14px;font-weight:500;cursor:pointer" style-active="background:var(--hov)">{{ m.name }}</button></sc-for></div></sc-if>
+                          <sc-if value="{{ s.mvOpen }}"><div data-nodrag="1" style="display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 12px 30px"><span style="width:100%;font-family:'Inter',system-ui,sans-serif;font-size:11px;letter-spacing:0.6px;color:var(--t6)">DÉPLACER VERS</span><sc-for list="{{ s.mvTo }}" as="m" hint-placeholder-count="2"><button data-lg-pill="g" sc-camel-on-click="{{ m.go }}" style="height:34px;padding:0 14px;border:1px solid var(--line);border-radius:17px;background:transparent;color:var(--ink);font-family:inherit;font-size:14px;font-weight:500;cursor:pointer" style-active="background:var(--hov)">{{ m.name }}</button></sc-for></div></sc-if>
                           </div>
                         </sc-for>
                         <sc-if value="{{ f.empty }}"><div style="height:40px;display:flex;align-items:center;font-size:14px;color:var(--t6)">Glissez une source ici</div></sc-if>
@@ -248,7 +253,7 @@ div:has(> [data-lg-card="g"]){padding-top:4px!important}
           </div>
           <div style="grid-area:n;display:flex;flex-direction:column;gap:10px;min-width:0">
             <span data-cs="1" style="font-size:13px;font-weight:600;letter-spacing:0.02em;text-transform:uppercase;color:var(--ink)">Rubriques</span>
-            <nav style="display:flex;flex-direction:column;border-bottom:1px solid var(--line)">
+            <nav data-lg-card="mn" style="display:flex;flex-direction:column;border-bottom:1px solid var(--line)">
               <sc-for list="{{ mnRubs }}" as="n" hint-placeholder-count="4">
                 <a href="#" data-cs="1" sc-camel-on-click="{{ n.go }}" aria-current="{{ n.cur }}" style="height:52px;display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);font-size:17px;font-weight:500;letter-spacing:-0.01em;color:var(--ink);transition:color 0.15s ease" style-hover="color:var(--acc)" style-active="opacity:0.55">
                   <span style="flex:1;min-width:0">{{ n.label }}<span style="color:var(--acc);opacity:{{ n.dot }}">.</span></span>
@@ -260,7 +265,7 @@ div:has(> [data-lg-card="g"]){padding-top:4px!important}
           </div>
           <div data-tier="2" style="grid-area:s;display:flex;flex-direction:column;gap:10px;min-width:0">
             <span data-cs="1" style="font-size:13px;font-weight:600;letter-spacing:0.02em;text-transform:uppercase;color:var(--ink)">Réglages</span>
-            <div style="display:flex;flex-direction:column;border-bottom:1px solid var(--line)">
+            <div data-lg-card="mn" style="display:flex;flex-direction:column;border-bottom:1px solid var(--line)">
               <sc-for list="{{ mnSets }}" as="n" hint-placeholder-count="5">
                 <button data-cs="1" sc-camel-on-click="{{ n.go }}" style="width:100%;min-height:52px;border:0;border-top:1px solid var(--line);background:transparent;display:flex;align-items:center;gap:14px;padding:8px 0;font-family:inherit;font-size:17px;color:var(--ink);cursor:pointer;text-align:left;transition:color 0.15s ease" style-hover="color:var(--acc)" style-active="opacity:0.55">
                   <span style="flex:none;font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:21px;font-variation-settings:'wght' 300,'opsz' 24;color:var(--t4)">{{ n.icon }}</span>
@@ -278,7 +283,7 @@ div:has(> [data-lg-card="g"]){padding-top:4px!important}
       </div>
       <sc-if value="{{ sbMob }}" hint-placeholder-val="{{ true }}">
         <div data-mnhint="1" sc-camel-on-click="{{ mnToFull }}" style="position:absolute;left:0;right:0;top:0;height:84px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:14px;box-sizing:border-box;background:linear-gradient(to bottom,transparent 0%,var(--bg) 62%);cursor:pointer;opacity:0;pointer-events:none">
-          <span style="display:flex;align-items:center;gap:6px;height:32px;font-size:13px;font-weight:600;color:var(--t4)"><span style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:20px;font-variation-settings:'wght' 500,'opsz' 20">keyboard_arrow_up</span>Dossiers · Réglages</span>
+          <span data-lg-pill="g" style="display:flex;align-items:center;gap:6px;height:32px;font-size:13px;font-weight:600;color:var(--t4)"><span style="font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;font-feature-settings:'liga';font-size:20px;font-variation-settings:'wght' 500,'opsz' 20">keyboard_arrow_up</span>Dossiers · Réglages</span>
         </div>
       </sc-if>
     </div>
