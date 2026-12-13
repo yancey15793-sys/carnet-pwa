@@ -50,13 +50,21 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   traduites), `schedule(équipe)` (`/teams/{id}/schedule` = résultats, `?fixture=true` = à venir pour le football ; + Ligue des champions ; le statut
   est dans `competitions[0].status`, le score est un objet), `full(clé, t)` (match complet depuis le tableau des scores de sa journée, date de
   New York) et `teamArts(équipe, A)` (articles des 3 derniers jours).
+  v53 : compétitions en plus (`uefa.europa` Ligue Europa, `uefa.europa.conf` Ligue Conférence, `fra.2` Ligue 2 ; coupes nationales
+  `fra.coupe_de_france`, `eng.fa`, `eng.league_cup`, `esp.copa_del_rey`, `ita.coppa_italia`, `ger.dfb_pokal` marquées `pick: false` : lues pour
+  les équipes, pas proposées dans le choix). `EU` (3 coupes d'Europe) et `CUPS` (coupes de chaque championnat) : `extra(t)` = compétitions
+  lues en plus pour une équipe de football (`games`, `schedule`). `games(équipes, { leagues })` ajoute tous les matchs des ligues favorites.
+  `summary(g)` (`/summary?event=`, cache 20 s en direct, 10 min sinon) = `{ team: [{ n, h, a }], players (NBA), lineups (football :
+  formation, titulaires, entrés en jeu, buts, cartons), plays }` ; `plays` en français, du plus récent au plus ancien (NBA : paniers et fins
+  de quart-temps, score visiteur–domicile ; football : temps forts, score domicile–visiteur). `roster(t)` = noms complets de l'effectif.
+  Les journées passées et terminées sont gardées 10 min.
 - `carnet-swipe-back.js` (v14, fait dans Design) : registre partagé du retour par balayage, `window.CarnetSwipe.add({ level, can, back, veto, busy, label })`.
   L'app s'inscrit avec `swUse` (niveau 3 pour les surcouches, 1 pour le reste), Podcast avec le niveau 2.
 - `carnet-mobile-lock.js` (v14, fait dans Design) : bloque le zoom (pincement, double-tap) et la dérive horizontale ; chargé en tête du `<helmet>`.
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v52`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v53`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -292,6 +300,25 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
     Onglet Classement de la fiche masqué aussi.
   - Écouter « Le point » : bouton dans la carte (`data-sp-pt-vx`), lecture `kind: 'sp'` (`spPtQ`), le mini-lecteur dit « Le point » et rouvre la fiche.
   - Testé (Chromium 375 px, clair et sombre, vraies données ESPN ; flux et réponse Groq simulés, voix simulée). Pas encore sur iPhone.
+- Sport, étape 4 (v53, demandée par l'utilisateur : feuille de match complète, direct action par action, plus de compétitions, veille
+  d'une équipe, score en survol « moins envahissant », ligues favorites qui regroupent les équipes). Clé `carnet-sport-v1` + `leagues`
+  (ligues favorites) et `live` (bandeau du score, vrai par défaut).
+  - Bandeau du score en direct (remplace la pastille de la v51, plus de ✕) : `data-sp-live`, petite capsule de verre centrée de 30 px, sans
+    logos (« NY 98–104 MIA QT3 · 5:12 »), z-index 27, juste sous l'en-tête ou sous la barre des dossiers collée (`spLivePos` →
+    `--sp-live-top`). Il se cache (`html[data-sp-hid]`) quand on descend dans la page et quand la section Sport est à l'écran ; il revient
+    quand on remonte. Matchs des équipes suivies seulement. Réglage Profil « Score en direct à l'écran » (`data-sp-livesw`).
+  - Ligues favorites : ★ dans la feuille de choix (`data-sp-fav`, `spFav`), pastilles ★ dans le Profil. Section Sport du Flux : onglets
+    « Mes équipes » + une par ligue favorite (`data-sp-htabs`, état `spHomeT`) ; un onglet de ligue montre tous ses matchs (en direct,
+    puis ceux des équipes suivies, à venir, terminés ; 20 au plus), les équipes suivies cerclées. « Classement » suit l'onglet.
+  - Fiche de match : onglets défilants Match · Direct · Joueurs (NBA) / Compos (football) · Fil · Classement (`spSumVals`, `spSum`, chargement
+    `_spSm`, 30 s en direct). Direct (`data-sp-direct`) : 40 actions puis « Tout afficher · N » (`spDirAll`), heure, logo, icône, score.
+    Joueurs (`data-sp-box`) : MIN, PTS, REB, PD, +/-, titulaires en gras. Compos (`data-sp-xi`) : formation, numéros, postes, buts, cartons,
+    sorties ↓ / entrées ↑, « Entrés en jeu ». Choix de l'équipe (`spPlS`) et statistiques d'équipe comparées (`data-sp-tstats`).
+    Avant le match : message d'attente. Sans spoiler : les deux onglets sont masqués jusqu'à « Afficher quand même ».
+  - Page d'une équipe : « Créer une veille » / « Voir la veille » (`data-sp-tm-vl`, `spVeille`) : veille `from: 'sp:<sp>:<id>'`, mots-clés =
+    nom, nom complet, nom court (football, ou 5 lettres et plus) et 25 joueurs de l'effectif (`roster`, 6 s au plus) ; ouvre la veille.
+    Calendrier : LE, LC, CdF, FA Cup, Carabao, Coupe, Pokal marquées.
+  - Testé (Chromium 375 px, clair et sombre, sans spoiler, vraies données ESPN ; match en direct simulé pour le bandeau). Pas encore sur iPhone.
 - Barre des dossiers fondue dans l'en-tête (v22) : la barre « Tous ⌄ » (`Dossiers · Liste verticale`) colle à `top: 52px` (hauteur
   de l'en-tête sans sa bordure) et prend le même verre, porté par un `::before` qui, sur bureau (≥ 768 px), déborde de la colonne sur toute la largeur (v23 ;
   `html`/`body` sont en `overflow-x: clip`, donc pas de défilement horizontal). Une fois collée (`data-stuck`, lu de `cnRailStuck`),
@@ -413,6 +440,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - v34 : feuilles Brief et Profil en « Liquid Glass » (anneau et ombres internes).
 - v35 : barre des dossiers en « Liquid Glass » sur mobile (capsule, panneau arrondi quand la liste est ouverte).
 - v36 : cartes du flux en « tuiles de verre » (Liste, Cartes, Grille, article vedette ; voile, anneau, relief, sans flou).
+- v53 : Sport, étape 4 — fiche de match complète (Direct, Joueurs / Compos, stats d'équipe), coupes d'Europe et nationales, Ligue 2, ligues favorites dans la section Sport, veille d'une équipe, bandeau du score discret sous la barre du haut.
 - v52 : Sport, étape 3 — section Sport sur l'écran d'accueil (sortie du Brief), classements, page d'une équipe, sans spoiler dans le Flux, écouter « Le point ».
 - v51 : Sport, étape 2 — pastille du score en direct, actualisation toutes les 30 s, « Le point » IA dans la fiche, onglet Score de l'Intercalaire.
 - v50 : scores ESPN avec repli par le relais de Carnet ; cause de l'erreur affichée sous « Scores indisponibles ».

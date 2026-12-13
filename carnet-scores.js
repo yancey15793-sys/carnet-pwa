@@ -11,8 +11,22 @@
     { k: 'esp.1', p: 'soccer/esp.1', n: 'Liga', sp: 's' },
     { k: 'ita.1', p: 'soccer/ita.1', n: 'Serie A', sp: 's' },
     { k: 'ger.1', p: 'soccer/ger.1', n: 'Bundesliga', sp: 's' },
-    { k: 'uefa.champions', p: 'soccer/uefa.champions', n: 'Ligue des champions', sp: 's' }
+    { k: 'uefa.champions', p: 'soccer/uefa.champions', n: 'Ligue des champions', sp: 's' },
+    // v53 : autres compétitions. Coupes nationales et européennes lues automatiquement pour les équipes suivies (pick: false = pas dans le choix d'équipes).
+    { k: 'uefa.europa', p: 'soccer/uefa.europa', n: 'Ligue Europa', sp: 's', eu: 1 },
+    { k: 'uefa.europa.conf', p: 'soccer/uefa.europa.conf', n: 'Ligue Conférence', sp: 's', eu: 1 },
+    { k: 'fra.2', p: 'soccer/fra.2', n: 'Ligue 2', sp: 's' },
+    { k: 'fra.coupe_de_france', p: 'soccer/fra.coupe_de_france', n: 'Coupe de France', sp: 's', pick: false },
+    { k: 'eng.fa', p: 'soccer/eng.fa', n: 'FA Cup', sp: 's', pick: false },
+    { k: 'eng.league_cup', p: 'soccer/eng.league_cup', n: 'Carabao Cup', sp: 's', pick: false },
+    { k: 'esp.copa_del_rey', p: 'soccer/esp.copa_del_rey', n: 'Coupe du Roi', sp: 's', pick: false },
+    { k: 'ita.coppa_italia', p: 'soccer/ita.coppa_italia', n: 'Coupe d’Italie', sp: 's', pick: false },
+    { k: 'ger.dfb_pokal', p: 'soccer/ger.dfb_pokal', n: 'Coupe d’Allemagne', sp: 's', pick: false }
   ];
+  // Compétitions lues en plus pour une équipe de football : coupes européennes et coupes de son pays.
+  const EU = ['uefa.champions', 'uefa.europa', 'uefa.europa.conf'];
+  const CUPS = { 'fra.1': ['fra.coupe_de_france'], 'fra.2': ['fra.coupe_de_france'], 'eng.1': ['eng.fa', 'eng.league_cup'], 'esp.1': ['esp.copa_del_rey'], 'ita.1': ['ita.coppa_italia'], 'ger.1': ['ger.dfb_pokal'] };
+  const extra = (t) => t.sp === 's' ? EU.concat(CUPS[t.lg] || []) : [];
   const LG = {}; LEAGUES.forEach(l => { LG[l.k] = l; });
   const TK = 'carnet-sport-teams-v1';
 
@@ -117,8 +131,8 @@
   const dMem = {};
   async function day(lg, d) {
     const L = LG[lg]; if (!L) return []; const k = lg + '|' + d, m = dMem[k];
-    if (m && (m.p || Date.now() - m.at < (m.live ? 20e3 : 60e3))) return m.p || m.list;
-    const p = get(B + L.p + '/scoreboard?dates=' + d).then(j => { let list; try { list = (j.events || []).map(e => norm(e, lg)); } catch (e) { api.lastErr = 'lecture : ' + why(e); throw e; } dMem[k] = { at: Date.now(), list, live: list.some(g => g.st === 'in') }; return list; })
+    if (m && (m.p || Date.now() - m.at < (m.live ? 20e3 : m.done ? 10 * 6e4 : 60e3))) return m.p || m.list;
+    const p = get(B + L.p + '/scoreboard?dates=' + d).then(j => { let list; try { list = (j.events || []).map(e => norm(e, lg)); } catch (e) { api.lastErr = 'lecture : ' + why(e); throw e; } dMem[k] = { at: Date.now(), list, live: list.some(g => g.st === 'in'), done: list.every(g => g.st === 'post' || g.st === 'off') && d < ymd(new Date()) }; return list; })
       .catch(e => { if (m && m.list) { dMem[k] = { ...m, at: Date.now() }; return m.list; } delete dMem[k]; throw e; });
     dMem[k] = { ...(m || {}), p }; return p;
   }
@@ -126,14 +140,14 @@
   // Matchs des équipes suivies, de hier matin à demain soir. list = [{ lg, sp, id }].
   async function games(list, o) {
     o = o || {}; const now = Date.now(), from = now - (o.back || 36) * 36e5, to = now + (o.ahead || 20) * 36e5;
-    const want = new Set((list || []).map(t => t.sp + ':' + t.id)), lgs = new Set();
-    (list || []).forEach(t => { lgs.add(t.lg); if (t.sp === 's') lgs.add('uefa.champions'); });
+    const want = new Set((list || []).map(t => t.sp + ':' + t.id)), lgs = new Set(), favs = new Set((o.leagues || []).filter(k => LG[k]));
+    (list || []).forEach(t => { lgs.add(t.lg); extra(t).forEach(k => lgs.add(k)); }); favs.forEach(k => lgs.add(k));
     if (!lgs.size) return { list: [], err: false };
     const days = []; for (let t = from; t <= to + 864e5; t += 864e5) { const d = ymd(new Date(t)); if (!days.includes(d)) days.push(d); }
     // ESPN range les journées sur l'heure de New York : la veille couvre les matchs NBA de la nuit.
     const dd = [ymd(new Date(from - 864e5)), ...days];
     let err = 0, n = 0; const seen = {}, out = [];
-    await Promise.all([...lgs].flatMap(lg => dd.map(d => day(lg, d).then(gs => { n++; gs.forEach(g => { if (seen[g.key]) return; if (!want.has(g.sp + ':' + g.home.id) && !want.has(g.sp + ':' + g.away.id)) return; if (g.t < from || g.t > to) return; seen[g.key] = 1; out.push(g); }); }).catch(() => { err++; }))));
+    await Promise.all([...lgs].flatMap(lg => dd.map(d => day(lg, d).then(gs => { n++; gs.forEach(g => { if (seen[g.key]) return; if (!favs.has(g.lg) && !want.has(g.sp + ':' + g.home.id) && !want.has(g.sp + ':' + g.away.id)) return; if (g.t < from || g.t > to) return; seen[g.key] = 1; out.push(g); }); }).catch(() => { err++; }))));
     out.sort((a, b) => (a.st === 'in' ? 0 : 1) - (b.st === 'in' ? 0 : 1) || b.t - a.t);
     return { list: out, err: err > 0 && !n };
   }
@@ -209,7 +223,7 @@
   async function schedule(t) {
     const k = t.sp + ':' + t.id, m = cMem[k];
     if (m && (m.p || Date.now() - m.at < (m.live ? 6e4 : 5 * 6e4))) return m.p || m.list;
-    const lgs = t.sp === 'b' ? ['nba'] : [t.lg, 'uefa.champions'].filter((x, i, a) => LG[x] && a.indexOf(x) === i);
+    const lgs = t.sp === 'b' ? ['nba'] : [t.lg].concat(extra(t)).filter((x, i, a) => LG[x] && a.indexOf(x) === i);
     const urls = []; lgs.forEach(lg => { const u = B + LG[lg].p + '/teams/' + t.id + '/schedule'; urls.push([lg, u]); if (t.sp === 's') urls.push([lg, u + '?fixture=true']); });
     const p = Promise.all(urls.map(([lg, u]) => get(u).then(j => (j.events || []).map(e => { try { return norm({ ...e, status: e.status || ((e.competitions || [])[0] || {}).status, competitions: (e.competitions || []).map(c => ({ ...c, competitors: (c.competitors || []).map(fixC) })) }, lg); } catch (er) { return null; } }).filter(Boolean)).catch(() => null)))
       .then(R => { if (R.every(r => r === null)) throw new Error(api.lastErr || 'calendrier indisponible'); const seen = {}, list = [];
@@ -238,5 +252,74 @@
     out.sort((x, y) => y.at - x.at || y.sc - x.sc); return out.slice(0, o.max || 6).map(x => x.a);
   }
 
-  window.CarnetScores = Object.assign(api, { LEAGUES, LG, teams, day, games, find, arts, name, pats, ymd, standings, schedule, full, teamArts });
+  // Feuille de match et direct (v53) : /summary?event= (cache 20 s en direct, 10 min sinon).
+  const SM = {}, num = (v) => { const n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : null; };
+  const TSB = [['fieldGoalPct', 'Tirs réussis', '%'], ['threePointFieldGoalPct', 'À 3 points', '%'], ['freeThrowPct', 'Lancers francs', '%'], ['totalRebounds', 'Rebonds'], ['assists', 'Passes décisives'], ['steals', 'Interceptions'], ['blocks', 'Contres'], ['totalTurnovers', 'Balles perdues'], ['pointsInPaint', 'Points dans la raquette'], ['fastBreakPoints', 'Contre-attaque'], ['largestLead', 'Plus grande avance']];
+  const TSS = [['possessionPct', 'Possession', '%'], ['totalShots', 'Tirs'], ['shotsOnTarget', 'Tirs cadrés'], ['wonCorners', 'Corners'], ['foulsCommitted', 'Fautes'], ['offsides', 'Hors-jeu'], ['yellowCards', 'Cartons jaunes'], ['redCards', 'Cartons rouges'], ['saves', 'Arrêts'], ['accuratePasses', 'Passes réussies'], ['passPct', 'Précision des passes', '%']];
+  const POS = { G: 'G', GK: 'G', D: 'D', 'CD-L': 'D', 'CD-R': 'D', CD: 'D', LB: 'D', RB: 'D', 'LWB': 'D', 'RWB': 'D', M: 'M', CM: 'M', DM: 'M', AM: 'M', 'CM-L': 'M', 'CM-R': 'M', LM: 'M', RM: 'M', F: 'A', CF: 'A', LW: 'A', RW: 'A', 'CF-L': 'A', 'CF-R': 'A', ST: 'A' };
+  function sumNorm(j, g) {
+    const box = j.boxscore || {}, H = g.home.id, side = (id) => String(id) === H ? 'h' : 'a', names = {};
+    const stats = (box.teams || []).map(t => { const S = {}; (t.statistics || []).forEach(x => { S[x.name] = x.displayValue; }); return { side: side((t.team || {}).id), S }; });
+    const L = g.sp === 'b' ? TSB : TSS, ts = { h: (stats.find(x => x.side === 'h') || {}).S || {}, a: (stats.find(x => x.side === 'a') || {}).S || {} };
+    const fmt = (v, u) => { if (v == null || v === '') return ''; if (u === '%') { const n = num(v); return n == null ? String(v) : (n <= 1 && /\./.test(String(v)) ? Math.round(n * 100) : Math.round(n)) + ' %'; } return String(v); };
+    const team = L.map(([k, n, u]) => ({ n, h: fmt(ts.h[k], u), a: fmt(ts.a[k], u) })).filter(x => x.h !== '' || x.a !== '');
+    let players = null, lineups = null;
+    if (g.sp === 'b') {
+      players = { h: [], a: [] };
+      (box.players || []).forEach(t => { const sd = side((t.team || {}).id), st = (t.statistics || [])[0] || {}, K = st.keys || [];
+        (st.athletes || []).forEach(a => { const at = a.athlete || {}; names[at.id] = at.shortName || at.displayName; if (a.didNotPlay || !(a.stats || []).length) return; const v = (k) => a.stats[K.indexOf(k)];
+          players[sd].push({ n: at.shortName || at.displayName, full: at.displayName, st: !!a.starter, min: v('minutes'), pts: v('points'), reb: v('rebounds'), ast: v('assists'), fg: v('fieldGoalsMade-fieldGoalsAttempted'), tp: v('threePointFieldGoalsMade-threePointFieldGoalsAttempted'), pm: v('plusMinus') }); }); });
+    } else {
+      lineups = { h: null, a: null };
+      (j.rosters || []).forEach(r => { const sd = side((r.team || {}).id), P = (r.roster || []).map(a => { const at = a.athlete || {}, S = {}; (a.stats || []).forEach(x => { S[x.name] = x.value; }); names[at.id] = at.displayName;
+        return { n: at.displayName, num: a.jersey || '', pos: POS[((a.position || {}).abbreviation || '').toUpperCase()] || '', st: !!a.starter, inn: !!a.subbedIn, out: !!a.subbedOut, place: +(a.formationPlace || 99), g: S.totalGoals || 0, as: S.goalAssists || 0, y: S.yellowCards || 0, r: S.redCards || 0 }; });
+        lineups[sd] = { f: r.formation || '', xi: P.filter(p => p.st).sort((x, y) => x.place - y.place), bench: P.filter(p => !p.st && p.inn) }; });
+    }
+    // Direct : NBA = paniers et fins de quart-temps ; football = temps forts (keyEvents).
+    let plays = [];
+    if (g.sp === 'b') {
+      plays = (j.plays || []).filter(p => p.scoringPlay || /End (Period|Game)/.test((p.type || {}).text || '')).map(p => {
+        const per = ((p.period || {}).number) | 0, P = per > 4 ? 'Prol.' + (per > 5 ? ' ' + (per - 4) : '') : 'QT' + per, pp = p.participants || [], who = pp[0] ? names[(pp[0].athlete || {}).id] || '' : '', ast = pp[1] && /assist/i.test(p.text || '') ? names[(pp[1].athlete || {}).id] || '' : '';
+        if (!p.scoringPlay) return { k: 'end', t: /End Game/.test(p.type.text) ? 'Fin du match' : 'Fin du ' + (per > 4 ? 'temps' : per + (per === 1 ? 'er' : 'e') + ' quart-temps'), when: P, side: '', sc: p.awayScore + '–' + p.homeScore };
+        const v = p.scoreValue | 0, ty = String((p.type || {}).text || ''), what = v === 1 ? 'lancer franc' : v === 3 ? 'à 3 points' : /Dunk/i.test(ty) ? 'dunk' : /Layup/i.test(ty) ? 'double pas' : 'à 2 points';
+        return { k: 'pt', v, t: (who || 'Panier') + ' · ' + what + (ast ? ' (passe de ' + ast + ')' : ''), when: P + ' · ' + ((p.clock || {}).displayValue || ''), side: side((p.team || {}).id), sc: p.awayScore + '–' + p.homeScore };
+      }).filter((x, i, L) => !(x.k === 'end' && L[i + 1] && L[i + 1].t === 'Fin du match')).reverse();
+    } else {
+      let hs = 0, as = 0;
+      plays = (j.keyEvents || []).map(e => {
+        const ty = String((e.type || {}).type || ''), tx = String(e.text || ''), P = (e.participants || []).map(x => (x.athlete || {}).displayName).filter(Boolean), sd = e.team ? side(e.team.id) : '', min = String((e.clock || {}).displayValue || '').replace(/'/g, '’');
+        const m = /^Goal!.*?\s(\d+),.*?\s(\d+)\./.exec(tx); let k = '', t = '';
+        if (/own-goal/.test(ty)) { k = 'but'; t = 'But contre son camp' + (P[0] ? ' de ' + P[0] : ''); }
+        else if (/penalty---scored/.test(ty)) { k = 'but'; t = 'But de ' + (P[0] || '?') + ' sur penalty'; }
+        else if (/goal/.test(ty)) { k = 'but'; t = 'But de ' + (P[0] || '?') + (P[1] ? ' (passe de ' + P[1] + ')' : ''); }
+        else if (/penalty/.test(ty)) { k = 'info'; t = 'Penalty manqué' + (P[0] ? ' par ' + P[0] : ''); }
+        else if (/yellow/.test(ty)) { k = 'jaune'; t = 'Carton jaune pour ' + (P[0] || '?'); }
+        else if (/red/.test(ty)) { k = 'rouge'; t = 'Carton rouge pour ' + (P[0] || '?'); }
+        else if (/substitution/.test(ty)) { k = 'sub'; t = (P[0] || '?') + ' remplace ' + (P[1] || '?'); }
+        else if (/kickoff/.test(ty)) { k = 'info'; t = 'Coup d’envoi'; }
+        else if (/halftime/.test(ty)) { k = 'info'; t = 'Mi-temps'; }
+        else if (/start-2nd-half/.test(ty)) { k = 'info'; t = 'Reprise'; }
+        else if (/end-regular-time/.test(ty)) { k = 'info'; t = 'Fin du temps réglementaire'; }
+        else if (/start-extra|extra-time/.test(ty)) { k = 'info'; t = 'Prolongation'; }
+        else if (/shootout/.test(ty)) { k = 'info'; t = 'Tirs au but'; }
+        else if (/end|full-time|final/.test(ty) && !/delay/.test(ty)) { k = 'info'; t = 'Fin du match'; }
+        else return null;
+        if (k === 'but') { if (m) { hs = +m[1]; as = +m[2]; } else if (sd === 'h') hs++; else if (sd === 'a') as++; }
+        return { k, t, when: min, side: sd, sc: k === 'but' ? hs + '–' + as : '' };
+      }).filter(Boolean).reverse();
+    }
+    return { team, players, lineups, plays, at: Date.now() };
+  }
+  async function summary(g) {
+    const m = SM[g.key], ttl = g.st === 'in' ? 20e3 : 10 * 6e4;
+    if (m && (m.p || Date.now() - m.at < ttl)) return m.p || m.v;
+    const p = get(B + LG[g.lg].p + '/summary?event=' + g.id).then(j => { const v = sumNorm(j, g); SM[g.key] = { at: Date.now(), v }; return v; })
+      .catch(e => { if (m && m.v) { SM[g.key] = { at: Date.now(), v: m.v }; return m.v; } delete SM[g.key]; throw e; });
+    SM[g.key] = { ...(m || {}), p }; return p;
+  }
+  // Effectif d'une équipe (veille d'équipe) : noms complets des joueurs.
+  async function roster(t) { const lg = t.sp === 'b' ? 'nba' : (LG[t.lg] && !EU.includes(t.lg) ? t.lg : 'fra.1'); const j = await get(B + LG[lg].p + '/teams/' + t.id + '/roster');
+    const L = (j.athletes || []).flatMap(a => a && a.items ? a.items : [a]); return L.map(a => a && (a.displayName || a.fullName)).filter(Boolean); }
+
+  window.CarnetScores = Object.assign(api, { LEAGUES, LG, teams, day, games, find, arts, name, pats, ymd, standings, schedule, full, teamArts, summary, roster, EU, CUPS });
 })();
