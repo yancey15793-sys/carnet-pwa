@@ -84,7 +84,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v57`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v58`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -140,7 +140,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   l'utilisateur sur son iPhone en dépendent. Ajouter de nouvelles clés est sans risque.
 - `?demo=<cas>` : mode démonstration utilisé par la page de revue Design. Il désactive l'import et l'effacement.
 - Navigation mobile :
-  - `cnTab(k)` gère les onglets du bas (flux, brief, veilles, podcast, profil ; la Mémoire reste dans le menu).
+  - `cnTab(k)` gère les onglets du bas (flux, brief, veilles, podcast, sport depuis la v58, profil ; la Mémoire reste dans le menu).
   - `cnClose('bf'|'pf')` ferme les feuilles Brief et Profil.
   - `sbSide` correspond à la feuille du menu.
 - Balayage de retour (v14) :
@@ -405,6 +405,17 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
     centrée (blasons, score, point rouge, chrono, « +N ») ; toucher = visionneuse sur ce match. Réglage « Score en direct à l'écran » (`live`).
   - Profil : « Stories du sport dans le Flux » (`rb`) et « Ouvrir la page Sport » (`data-sp-pf-hub`).
   - Testé (Chromium 375 px, clair, sombre, sans spoiler, vraies données ESPN, match NBA en direct simulé). Pas encore sur iPhone.
+- Rubrique Sport (v58, demande de l'utilisateur : « on ne placera plus le mode sport sur l'écran d'accueil, mais on lui créera sa propre rubrique,
+  comme Flux, Podcast »). Le Flux n'a plus rien de Sport (Stories retirées de l'accueil).
+  - Onglet « Sport » entre Podcast et Profil (`cnTabs`, grille de 6, `max-width` 600 px ; lentille `--cn-i` jusqu'à 5, largeur 100 % / 6) et point
+    rouge `data-sp-tablive` pendant un match en direct (`spLiveN`). Entrée `['sport','Sport']` dans `NAV` et `NAV_ALL` (barre du bureau, rubriques du Menu).
+  - Avant, `render` ramenait la vue `sport` (héritée) sur `flux` : la ligne `const view = …` ne le fait plus que pour `brief`.
+  - Page (`isSport`, `data-sp-page`, avant le bloc Mémoire) : grand titre « Sport. », Stories des matchs juste dessous (sans le rond « Sport »),
+    puis l'ancien hub (onglets, cartes, pastilles, actus). Sans équipe ni ligue : `cnSpPg.empty` (`data-sp-empty`, « Choisir mes équipes »).
+    Le hub n'est plus une page de la feuille `cnSpX` : `spHubOpen` ouvre l'onglet. Les autres pages (classement, équipe, agenda…) restent dans la feuille.
+  - L'île du score (v57) reste dans la barre du haut, sur tous les onglets (choix de l'utilisateur). Le mini-lecteur « Point sport » rouvre l'onglet.
+  - Profil : « Stories du sport dans le Flux » et « Ouvrir la page Sport » retirés (`rb` n'est plus lu).
+  - Testé (Chromium 375 px et 1280 px, clair, sombre, sans spoiler, match NBA en direct simulé, geste retour → Flux). Pas encore sur iPhone.
 - Barre des dossiers fondue dans l'en-tête (v22) : la barre « Tous ⌄ » (`Dossiers · Liste verticale`) colle à `top: 52px` (hauteur
   de l'en-tête sans sa bordure) et prend le même verre, porté par un `::before` qui, sur bureau (≥ 768 px), déborde de la colonne sur toute la largeur (v23 ;
   `html`/`body` sont en `overflow-x: clip`, donc pas de défilement horizontal). Une fois collée (`data-stuck`, lu de `cnRailStuck`),
@@ -526,6 +537,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - v34 : feuilles Brief et Profil en « Liquid Glass » (anneau et ombres internes).
 - v35 : barre des dossiers en « Liquid Glass » sur mobile (capsule, panneau arrondi quand la liste est ouverte).
 - v36 : cartes du flux en « tuiles de verre » (Liste, Cartes, Grille, article vedette ; voile, anneau, relief, sans flou).
+- v58 : Sport devient une rubrique (onglet du bas, page Sport avec ses Stories) ; plus rien de Sport sur l'accueil du Flux.
 - v57 : Sport sur l'accueil refait : Stories des matchs, visionneuse plein écran aux couleurs des clubs, île du score dans la barre du haut.
 - v56 : Sport, étape 7 — accueil discret (ruban des scores, bouton Sport en haut, hub Sport), actus des équipes, meilleurs joueurs, onglet Analyse, mes pronostics.
 - v55 : Sport, étape 6 — avant-match (pronostic, forme, face-à-face, absents), vidéos des temps forts, page d'une compétition (tours, playoffs, calendrier), alertes de match, photo des footballeurs.
