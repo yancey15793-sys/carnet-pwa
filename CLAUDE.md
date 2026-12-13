@@ -52,7 +52,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v50`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v51`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -253,7 +253,20 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   - Sans spoiler : scores, déroulé et articles masqués (« Masqué », « Afficher le score », « Afficher quand même ») jusqu'au geste ; `shown` garde les
     matchs dévoilés (200 au plus). Le statut (« QT3 », « Terminé ») reste visible.
   - Logos : `a.espncdn.com`, sur une pastille blanche (lisibles en sombre). Chaînes TV américaines non affichées.
-  - Étape 2 (pas encore demandée) : pastille du score en direct, actualisation 30 s partout, « Le point » IA, onglet Score de l'Intercalaire.
+- Sport, étape 2 (v51, demandée par l'utilisateur) :
+  - Actualisation : minuterie globale `_spIv` (30 s, écran visible) tant que `spHot()` (un match suivi en cours, ou qui commence dans 5 min) ;
+    sinon les scores se rechargent au plus toutes les 2 min, au rendu. Retour au premier plan (`visibilitychange`) = nouveau rendu.
+  - Pastille du score en direct `cnSpLive` (`spLiveVals`, `data-sp-live`, z-index 70) : à gauche, au-dessus des onglets (et du mini-lecteur :
+    + 68 px), verre flouté. Logos, abréviations, score (masqué en mode sans spoiler), statut, « +N » s'il y a plusieurs matchs (alterne toutes
+    les 30 s). Toucher = fiche du match ; ✕ la cache pour ce match jusqu'au prochain lancement (`_spOff`). Cachée sous les feuilles et dans un
+    article. Quand le score change, il clignote (`@keyframes spFlash`, `_spFl`, 6 s).
+  - « Le point » (`spPoint`, `spPtVals`) : carte en tête de l'onglet Match de la fiche (`data-sp-point`). Résumé IA de 3 ou 4 phrases par `ai()`
+    (Groq), à partir des données ESPN (score, quarts-temps, meilleurs joueurs, bilans, buts et cartons, lieu) et de 6 articles du Fil au plus.
+    Avant le match, seulement s'il y a des articles. Repère « le match a avancé depuis » + « Mettre à jour » quand le score a changé
+    (`spSig`). Points des matchs terminés gardés dans `carnet-sport-point-v1` (30 au plus). Masqué en mode sans spoiler.
+  - Onglet Score de l'Intercalaire (variante d) : prop `score` = `cnBf.ifSc` (`spIfScore` : match en direct, sinon dernier terminé ; rien
+    en mode sans spoiler tant qu'il n'est pas dévoilé). En direct, c'est le premier onglet ; sinon après la Météo. Le toucher envoie l'événement
+    `carnet-sp-open` (détail = `lg:id`), écouté par Carnet, qui ouvre la fiche.
 - Barre des dossiers fondue dans l'en-tête (v22) : la barre « Tous ⌄ » (`Dossiers · Liste verticale`) colle à `top: 52px` (hauteur
   de l'en-tête sans sa bordure) et prend le même verre, porté par un `::before` qui, sur bureau (≥ 768 px), déborde de la colonne sur toute la largeur (v23 ;
   `html`/`body` sont en `overflow-x: clip`, donc pas de défilement horizontal). Une fois collée (`data-stuck`, lu de `cnRailStuck`),
@@ -375,6 +388,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - v34 : feuilles Brief et Profil en « Liquid Glass » (anneau et ombres internes).
 - v35 : barre des dossiers en « Liquid Glass » sur mobile (capsule, panneau arrondi quand la liste est ouverte).
 - v36 : cartes du flux en « tuiles de verre » (Liste, Cartes, Grille, article vedette ; voile, anneau, relief, sans flou).
+- v51 : Sport, étape 2 — pastille du score en direct, actualisation toutes les 30 s, « Le point » IA dans la fiche, onglet Score de l'Intercalaire.
 - v50 : scores ESPN avec repli par le relais de Carnet ; cause de l'erreur affichée sous « Scores indisponibles ».
 - v49 : Sport — équipes suivies (Profil), « Cette nuit » dans le Brief, fiche de match (Match, Fil), mode sans spoiler ; scores ESPN (`carnet-scores.js`).
 - v48 : barre d'outils de l'article sans capsule de verre (retour à la barre pleine largeur de la v33).
