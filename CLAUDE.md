@@ -84,7 +84,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v60`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v61`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -449,6 +449,27 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
     (LISEZMOI sur GitHub). `sw.js` : écouteur `push` (`{ title, body, key, tag }` → `showNotification`, clic = fiche du match).
   - Testé (Chromium 375 px et 1280 px, clair, sombre, sans spoiler, vraies données ESPN, match NBA en direct simulé ; serveur d'alertes simulé
     côté app, Worker testé par `essai.mjs` et `wrangler dev`). Pas encore sur iPhone ; l'envoi réel vers Apple n'a pas pu être essayé ici.
+- Sport, « Soir de match » + « Journal » (v61, l'utilisateur a jugé la v60 « bof » ; trois maquettes proposées, il a choisi le mélange C + A).
+  Remplace l'interface de la page Sport de la v60 (le `<style>` v60 est remplacé par celui « Sport v61 », même place). Logique inchangée.
+  - Règles : chaque match n'apparaît qu'une fois sur la page ; plus de dégradés ni de voiles de couleur sur les rangées (la couleur vient des
+    blasons) ; un seul point coloré, celui de « Sport. ».
+  - Bande « Soir de match » en tête (`spSoirVals`, `cnSpSoir`, `data-sp-soir`, `order:-1`, juste avant `spTmCards`) : panneau sombre (#0E0E10,
+    #161618 en sombre) qui contient l'en-tête (date, « Sport. », recherche, personnaliser), le match phare de vos équipes (premier carton de
+    `spUneVals` : direct, sinon à venir dans 36 h, sinon terminé depuis 20 h) en grands chiffres fins (graisse 300), halo flou aux couleurs ESPN
+    des deux clubs (`--ca`, `--cb`), bilan NBA, compte à rebours, barre d'avancement (`spProg` : foot sur 90 min, basket par quart-temps,
+    sinon rien), boutons « Suivre le match » / « Avant-match » / « Revoir le match » et nombre d'articles ; puis « Mes équipes » : les autres
+    matchs de `spUneVals` en petites cartes (`data-sp-soir-mc`). Sans équipe suivie ou bande masquée : l'ancien en-tête clair (`data-sp-phead`).
+    Masquable dans Personnaliser (clé `pg.hide.une`, rangée fixe en tête, sans flèches). Le bandeau du direct (`cnSpIl`) se tait sur la page
+    Sport quand la bande est là.
+  - Doublons : le jour « Aujourd'hui », `spBlkVals` retire des blocs les matchs déjà dans la bande (le bloc « Mes équipes » disparaît s'il
+    est vide) ; pas en « En direct » (vue explicite). Le compte « N matchs aujourd'hui » les inclut.
+  - Stories : masquées par défaut (`spPg` : `hide.sto` vaut vrai tant que l'utilisateur ne les rallume pas dans Personnaliser).
+  - Style « Journal » pour le reste : titres de section `data-sp-sh` (titre 20 px, lien gris à droite, filet de 1,5 px couleur encre) ;
+    jours en onglets soulignés (`data-sp-day`, « En direct » en rouge comme onglet) ; blocs sans cadre, rangées fines face à face
+    (`data-sp-face` : blason 28 px, nom, score au centre, statut dessous, filets) ; « Vos équipes » : rangée d'écussons (`data-sp-tmc`) ;
+    « Explorer » : liste façon table des matières (`data-sp-tool`, 2 colonnes dès 700 px) ; Actus inchangées sur le fond.
+  - Fiche du match (`data-sp-mthd`) et page équipe (`data-sp-tmban`) : même scène sombre avec halo (`spStage`), score en chiffres fins,
+    plus de blasons en filigrane.
 - Sport, refonte de l'interface (v60, demande de l'utilisateur : « logique à garder, interface qui mérite beaucoup plus de finesse », élégant,
   cohérent, simple, pour rivaliser avec les applications de sport). Logique inchangée ; méthodes `spTmColor`, `spHex`, `spStT`, `spCount`,
   `spUneVals`, `spTmCards` juste avant `spHomeVals` ; CSS dans un `<style>` « Sport, refonte de l'interface (v60) » juste après celui de la v57.
@@ -592,6 +613,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - v35 : barre des dossiers en « Liquid Glass » sur mobile (capsule, panneau arrondi quand la liste est ouverte).
 - v36 : cartes du flux en « tuiles de verre » (Liste, Cartes, Grille, article vedette ; voile, anneau, relief, sans flou).
 - v60 : Sport, refonte de l'interface — « À la une » aux couleurs des clubs, matchs plus fins, cartes « Mes équipes », tuiles « Explorer », actus éditoriales, en-têtes colorés de la fiche de match et de la page d'équipe.
+- v61 : Sport, bande « Soir de match » (match phare en grands chiffres, halo aux couleurs des clubs, autres matchs de vos équipes) et reste de la page en style « Journal » (onglets soulignés, rangées fines, écussons, Explorer en liste) ; chaque match une seule fois.
 - v59 : Sport, étape 8 — matchs face à face par blocs (Mes équipes, ligues favorites) avec Hier / Aujourd'hui / Demain / En direct, recherche, comparer deux équipes ou deux joueurs, page Sport sur mesure, alertes même app fermée (Worker `alertes/`).
 - v58 : Sport devient une rubrique (onglet du bas, page Sport avec ses Stories) ; plus rien de Sport sur l'accueil du Flux.
 - v57 : Sport sur l'accueil refait : Stories des matchs, visionneuse plein écran aux couleurs des clubs, île du score dans la barre du haut.
