@@ -74,13 +74,17 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   pas commencé, gardés dans `carnet-sport-po-v1`). `wikiPhoto(nom, id)` : ESPN n'a pas de photo des footballeurs ; vignette Wikipédia (fr puis en,
   titre qui contient le nom de famille et description qui parle de football), cache `carnet-sport-photos-v1` (300 au plus). Wikipédia est bloqué
   dans le conteneur de test : réponse simulée, pas encore vérifiée en vrai. `?seasontype=` est ignoré par ESPN ; un mois de NBA pèse environ 2 Mo.
+  v56 : `summary(g).an` (analyse : `wp` = courbe des chances de victoire NBA/NFL `winprobability`, repères de quart-temps ; `shots` = tirs du football
+  tirés du `commentary` (positions `fieldPositionX/Y`) ou de la NBA (`coordinate`) ; `per` = tirs du football par tranche de 15 min).
+  `leaders(lg)` (football : `site/v2/…/statistics` buteurs et passeurs ; autres : `site/v3/…/leaders`), cache `carnet-sport-leaders-v1` (6 h).
+  `news(t)` = actus ESPN d'une équipe (`/news?team=`, en anglais, 30 min en mémoire ; rien pour le rugby).
 - `carnet-swipe-back.js` (v14, fait dans Design) : registre partagé du retour par balayage, `window.CarnetSwipe.add({ level, can, back, veto, busy, label })`.
   L'app s'inscrit avec `swUse` (niveau 3 pour les surcouches, 1 pour le reste), Podcast avec le niveau 2.
 - `carnet-mobile-lock.js` (v14, fait dans Design) : bloque le zoom (pincement, double-tap) et la dérive horizontale ; chargé en tête du `<helmet>`.
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v55`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v56`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -371,6 +375,22 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   - Page d'un joueur de football : photo Wikipédia recadrée (`photoSt`), compétitions et nationalités en français, zéros retirés des derniers matchs.
   - Testé (Chromium 375 px, clair, sombre, sans spoiler, vraies données ESPN, Wikipédia simulé ; notifications refusées par Chromium sans écran,
     toast vérifié). Pas encore sur iPhone.
+- Sport, étape 7 (v56, demandée par l'utilisateur : accueil « bien plus discret », actus des équipes, meilleurs joueurs, stats avancées, pronostics).
+  - Accueil : la section Sport du Flux est remplacée par un ruban d'une ligne (`cnSpRb`, `data-sp-rb`, garde `data-fx-sp` pour le bandeau) :
+    « Sport › » puis des puces de score défilantes (`data-sp-rbc` : matchs des équipes suivies, en cours, à venir dans 30 h, finis depuis 24 h ;
+    ligues favorites seulement en direct). Réglage Profil « Ruban des scores dans le Flux » (`data-sp-rbsw`, `carnet-sport-v1.rb`).
+    Bouton tableau de score dans la barre du haut (`cnSpHd`, `data-sp-hd`, point rouge en direct) : ouvre le hub.
+  - Hub Sport (`spNav` `{ k: 'hub' }`, `data-sp-hub`) : l'ancien contenu de la section (onglets, cartes en grille de 2 colonnes, pastilles), plus
+    « Meilleurs joueurs », « Mes pronostics · N pts » et « Actus de mes équipes » (`data-sp-nw` : articles des sources suivies 48 h et actus ESPN
+    traduites par `CarnetTraduction`, ouvertes dans le navigateur). Page d'une équipe : « Actus ESPN » (`data-sp-tmnw`).
+  - Meilleurs joueurs (`{ k: 'ld', lg }`, `data-sp-ld`) : ligues, catégories, 5 puis tout ; aussi depuis le classement (`data-sp-ld-st`).
+  - Pronostics (`{ k: 'pr' }`, `data-sp-pr` ; carte `data-sp-pro` dans l'onglet Match) : score pour le football et le hockey (3 pts exact, 1 bon
+    résultat), vainqueur + écart ailleurs. Verrouillé au coup d'envoi, résolu à la fin. Clé `carnet-sport-pronos-v1` (300 au plus, sur l'appareil).
+    Le pronostic ESPN de l'avant-match s'appelle « Chances de victoire ».
+  - Onglet « Analyse » de la fiche (`data-sp-an`) : courbe des chances de victoire (`data-sp-wp`), carte des tirs du football (`data-sp-pitch`)
+    et tirs par quart d'heure (`data-sp-per`), demi-terrains NBA (`data-sp-court`). Titres des vidéos traduits.
+  - Sans spoiler : actus ESPN parues après le coup d'envoi masquées (hub et page d'équipe), Analyse masquée, pronostics des matchs masqués hors stats.
+  - Testé (Chromium 375 px, clair, sombre, sans spoiler, vraies données ESPN ; traduction Google simulée car refusée en 429 par le conteneur). Pas sur iPhone.
 - Barre des dossiers fondue dans l'en-tête (v22) : la barre « Tous ⌄ » (`Dossiers · Liste verticale`) colle à `top: 52px` (hauteur
   de l'en-tête sans sa bordure) et prend le même verre, porté par un `::before` qui, sur bureau (≥ 768 px), déborde de la colonne sur toute la largeur (v23 ;
   `html`/`body` sont en `overflow-x: clip`, donc pas de défilement horizontal). Une fois collée (`data-stuck`, lu de `cnRailStuck`),
@@ -492,6 +512,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - v34 : feuilles Brief et Profil en « Liquid Glass » (anneau et ombres internes).
 - v35 : barre des dossiers en « Liquid Glass » sur mobile (capsule, panneau arrondi quand la liste est ouverte).
 - v36 : cartes du flux en « tuiles de verre » (Liste, Cartes, Grille, article vedette ; voile, anneau, relief, sans flou).
+- v56 : Sport, étape 7 — accueil discret (ruban des scores, bouton Sport en haut, hub Sport), actus des équipes, meilleurs joueurs, onglet Analyse, mes pronostics.
 - v55 : Sport, étape 6 — avant-match (pronostic, forme, face-à-face, absents), vidéos des temps forts, page d'une compétition (tours, playoffs, calendrier), alertes de match, photo des footballeurs.
 - v54 : Sport, étape 5 — agenda des matchs avec ajout au calendrier (.ics), page d'un joueur, rugby, NFL, NHL, Formule 1 et tennis, « Point sport » à écouter.
 - v53 : Sport, étape 4 — fiche de match complète (Direct, Joueurs / Compos, stats d'équipe), coupes d'Europe et nationales, Ligue 2, ligues favorites dans la section Sport, veille d'une équipe, bandeau du score discret sous la barre du haut.
