@@ -146,7 +146,8 @@
       if (!goal && !red && !yel) return null; const who = (d.athletesInvolved || []).map(a => a.displayName || a.shortName).filter(Boolean)[0] || '';
       return { min: String((d.clock || {}).displayValue || '').replace(/'/g, '’'), side: String((d.team || {}).id) === H.id ? 'h' : 'a', kind: goal ? 'but' : red ? 'rouge' : 'jaune', who, x: goal ? (d.penaltyKick ? 'sp' : d.ownGoal ? 'csc' : '') : '' };
     }).filter(Boolean);
-    return { key: lg + ':' + ev.id, lg, lgN: L.n, sp: L.sp, id: String(ev.id), t: +new Date(ev.date), st: S.st, txt: S.txt, day: S.day || '', home: H, away: Aw, venue: ((c.venue || {}).fullName) || '', city: (((c.venue || {}).address || {}).city) || '', ev: ev2, note: ((c.notes || [])[0] || {}).headline || '' };
+    return { key: lg + ':' + ev.id, lg, lgN: L.n, sp: L.sp, id: String(ev.id), t: +new Date(ev.date), st: S.st, txt: S.txt, day: S.day || '', home: H, away: Aw, venue: ((c.venue || {}).fullName) || '', city: (((c.venue || {}).address || {}).city) || '', ev: ev2, note: ((c.notes || [])[0] || {}).headline || '', stage: ((ev.season || {}).slug) || '', stype: +(((ev.season || {}).type)) || 0, syear: +(((ev.season || {}).year)) || 0,
+      series: c.series ? { done: !!c.series.completed, w: Object.fromEntries((c.series.competitors || []).map(x => [String(x.id), x.wins | 0])), win: String(((c.series.competitors || []).find(x => x.winner) || {}).id || '') } : null, leg: ((c.leg || {}).value) | 0 };
   }
 
   // Une journée d'une compétition (cache mémoire 60 s, 20 s si un match est en cours).
@@ -348,10 +349,30 @@
         return { k, t, when: min, side: sd, sc: k === 'but' ? hs + '–' + as : '' };
       }).filter(Boolean).reverse();
     }
-    return { team, players, lineups, plays, at: Date.now() };
+    // v55 : avant-match (probabilités, forme, face-à-face, absents, joueurs à suivre) et vidéos.
+    const tmO = (t) => { t = t || {}; const o = { full: t.displayName, short: t.shortDisplayName }; return { id: String(t.id || ''), n: short(o) || t.abbreviation || '', logo: t.logo || ((t.logos || [])[0] || {}).href || '' }; };
+    const RES = { W: 'V', L: 'D', D: 'N', T: 'N' };
+    const form = { h: [], a: [] }; (j.lastFiveGames || []).forEach(x => { form[side((x.team || {}).id)] = (x.events || []).map(e => { const o = tmO(e.opponent); return { id: String(e.id || ''), r: RES[e.gameResult] || '', at: e.atVs === '@' ? 'à' : 'contre', o: o.n, ologo: o.logo, sc: e.homeTeamScore != null && e.awayTeamScore != null ? (e.atVs === '@' ? e.awayTeamScore + '–' + e.homeTeamScore : e.homeTeamScore + '–' + e.awayTeamScore) : String(e.score || '').replace('-', '–'), t: e.gameDate ? +new Date(e.gameDate) : 0 }; }).sort((a, b) => b.t - a.t).slice(0, 5); });
+    const ser = (j.seasonseries || []).find(x => /head-to-head/i.test(x.type || '')) || (j.seasonseries || [])[0];
+    const h2h = ser ? (ser.events || []).filter(e => (e.status || ((e.statusType || {}).state)) === 'post' || ((e.statusType || {}).completed)).map(e => { const C = e.competitors || [], h = C.find(x => x.homeAway === 'home') || C[0] || {}, a = C.find(x => x.homeAway === 'away') || C[1] || {}, th = tmO(h.team), ta = tmO(a.team);
+      return { id: String(e.id || ''), t: +new Date(e.date), h: th.n, hid: th.id, hlogo: th.logo, a: ta.n, aid: ta.id, alogo: ta.logo, hs: h.score != null ? String(h.score) : '', as: a.score != null ? String(a.score) : '', hw: !!h.winner, aw: !!a.winner }; }).sort((x, y) => y.t - x.t).slice(0, 5) : [];
+    let prob = null; const pr = j.predictor;
+    if (pr && pr.homeTeam && pr.awayTeam) { const ph = num(pr.homeTeam.gameProjection), pa = num(pr.awayTeam.gameProjection); if (ph != null && pa != null) prob = { h: Math.round(ph), a: Math.round(pa), d: null, src: 'ESPN' }; }
+    if (!prob && g.sp === 's') { const o = (j.odds || []).find(x => x && x.homeTeamOdds && x.awayTeamOdds && x.drawOdds), ip = (ml) => { ml = num(ml); return ml == null ? null : ml > 0 ? 100 / (ml + 100) : -ml / (-ml + 100); };
+      if (o) { const h = ip(o.homeTeamOdds.moneyLine), a = ip(o.awayTeamOdds.moneyLine), d = ip(o.drawOdds.moneyLine); if (h && a && d) { const T = h + a + d; prob = { h: Math.round(h / T * 100), a: Math.round(a / T * 100), d: Math.round(d / T * 100), src: 'cotes' }; prob.d = 100 - prob.h - prob.a; } } }
+    const INJ = { out: 'Absent', 'day-to-day': 'Incertain', questionable: 'Incertain', doubtful: 'Douteux', probable: 'Probable', suspension: 'Suspendu', 'injured reserve': 'Blessé (longue durée)', 'injured-reserve': 'Blessé (longue durée)' };
+    const BODY = { Ankle: 'cheville', Knee: 'genou', Hamstring: 'ischio-jambiers', Groin: 'aine', Back: 'dos', Shoulder: 'épaule', Foot: 'pied', Hip: 'hanche', Calf: 'mollet', Wrist: 'poignet', Hand: 'main', Finger: 'doigt', Concussion: 'commotion', Illness: 'maladie', Rest: 'repos', Thigh: 'cuisse', Quadriceps: 'quadriceps', Achilles: 'tendon d’Achille', Elbow: 'coude', 'Lower Body': 'bas du corps', 'Upper Body': 'haut du corps', Personal: 'raisons personnelles', Toe: 'orteil', Neck: 'cou', Head: 'tête', Ribs: 'côtes', Abdomen: 'abdomen', Chest: 'poitrine', Leg: 'jambe', Shin: 'tibia', Face: 'visage', Eye: 'œil', Nose: 'nez', Jaw: 'mâchoire' };
+    const inj = { h: [], a: [] }; (j.injuries || []).forEach(t => { const sd = side((t.team || {}).id); inj[sd] = (t.injuries || []).map(i => { const at = i.athlete || {}, d = i.details || {}, stx = String(i.status || ((i.type || {}).description) || '').toLowerCase();
+      return { id: String(at.id || ''), n: at.displayName || '', st: INJ[stx] || i.status || '', why: BODY[d.type] || (d.type ? String(d.type).toLowerCase() : ''), back: d.returnDate ? new Date(d.returnDate + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : '', out: /^out|injured|suspension/.test(stx) }; }).filter(x => x.n).slice(0, 8); });
+    const LDN = { pointsPerGame: 'Points', reboundsPerGame: 'Rebonds', assistsPerGame: 'Passes déc.', goals: 'Buts', assists: 'Passes déc.', points: 'Points', goalsLeaders: 'Buts', assistsLeaders: 'Passes déc.', passingYards: 'Yards à la passe', rushingYards: 'Yards à la course', receivingYards: 'Yards en réception', sacks: 'Sacks', totalTackles: 'Plaquages' };
+    const lead = { h: [], a: [] }; if (g.st === 'pre') (j.leaders || []).forEach(t => { const sd = side((t.team || {}).id); lead[sd] = (t.leaders || []).filter(c => LDN[c.name] && c.leaders && c.leaders[0] && c.leaders[0].athlete).slice(0, 3).map(c => { const x = c.leaders[0], at = x.athlete;
+      return { cat: LDN[c.name], id: String(at.id || ''), n: at.displayName || '', photo: (at.headshot || {}).href || '', v: String(x.displayValue || '').replace(/Matches: (\d+), Goals: (\d+)/, '$2 buts en $1 matchs').replace(/Matches: (\d+), Assists: (\d+)/, '$2 passes en $1 matchs') }; }); });
+    const pre = { prob, form, h2h, inj, lead, any: !!(prob || form.h.length || form.a.length || h2h.length || inj.h.length || inj.a.length || lead.h.length || lead.a.length) };
+    const vids = (j.videos || []).map(v => { const L = v.links || {}, src = ((L.source || {}).HD || {}).href || (L.source || {}).href || (((L.mobile || {}).source) || {}).href || ''; return { id: String(v.id || ''), t: v.headline || v.title || '', d: v.duration | 0, img: v.thumbnail || '', src }; }).filter(v => /\.mp4(\?|$)/i.test(v.src)).slice(0, 12);
+    return { team, players, lineups, plays, pre, vids, at: Date.now() };
   }
   async function summary(g) {
-    if (g.sp === 'r') return { team: [], players: null, lineups: null, plays: [], at: Date.now(), none: true };
+    if (g.sp === 'r') return { team: [], players: null, lineups: null, plays: [], pre: { any: false, form: { h: [], a: [] }, h2h: [], inj: { h: [], a: [] }, lead: { h: [], a: [] } }, vids: [], at: Date.now(), none: true };
     const m = SM[g.key], ttl = g.st === 'in' ? 20e3 : 10 * 6e4;
     if (m && (m.p || Date.now() - m.at < ttl)) return m.p || m.v;
     const p = get(B + LG[g.lg].p + '/summary?event=' + g.id).then(j => { const v = sumNorm(j, g); SM[g.key] = { at: Date.now(), v }; return v; })
@@ -456,22 +477,107 @@
   const KEEP = { b: ['GP', 'MIN', 'PTS', 'REB', 'AST', 'FG%', '3P%'], s: ['STRT', 'G', 'A', 'SHOT', 'SOG', 'YC', 'RC'] };
   const cm = (h) => { const m = /(\d+)'\s*(\d+)/.exec(h || ''); return m ? Math.round((+m[1] * 12 + +m[2]) * 2.54) + ' cm' : h || ''; };
   const kg = (w) => { const m = /(\d+)\s*lbs/.exec(w || ''); return m ? Math.round(+m[1] * 0.4536) + ' kg' : w || ''; };
+  const NAT = { France: 'France', Russia: 'Russie', Spain: 'Espagne', Germany: 'Allemagne', Italy: 'Italie', England: 'Angleterre', 'United Kingdom': 'Royaume-Uni', Scotland: 'Écosse', Wales: 'Pays de Galles', Ireland: 'Irlande', 'Northern Ireland': 'Irlande du Nord', Portugal: 'Portugal', Netherlands: 'Pays-Bas', Belgium: 'Belgique', Switzerland: 'Suisse', Austria: 'Autriche', Poland: 'Pologne', Croatia: 'Croatie', Serbia: 'Serbie', Slovenia: 'Slovénie', Denmark: 'Danemark', Sweden: 'Suède', Norway: 'Norvège', Finland: 'Finlande', Greece: 'Grèce', Turkey: 'Turquie', 'Türkiye': 'Turquie', Ukraine: 'Ukraine', Georgia: 'Géorgie', 'Czech Republic': 'Tchéquie', Czechia: 'Tchéquie', Hungary: 'Hongrie', Romania: 'Roumanie', Brazil: 'Brésil', Argentina: 'Argentine', Uruguay: 'Uruguay', Colombia: 'Colombie', Chile: 'Chili', Mexico: 'Mexique', 'United States': 'États-Unis', USA: 'États-Unis', Canada: 'Canada', Morocco: 'Maroc', Algeria: 'Algérie', Tunisia: 'Tunisie', Senegal: 'Sénégal', 'Ivory Coast': 'Côte d’Ivoire', "Cote d'Ivoire": 'Côte d’Ivoire', Cameroon: 'Cameroun', Ghana: 'Ghana', Nigeria: 'Nigeria', Mali: 'Mali', Guinea: 'Guinée', 'DR Congo': 'RD Congo', 'Congo DR': 'RD Congo', Egypt: 'Égypte', Japan: 'Japon', 'South Korea': 'Corée du Sud', 'Korea Republic': 'Corée du Sud', China: 'Chine', Australia: 'Australie', 'New Zealand': 'Nouvelle-Zélande', Lithuania: 'Lituanie', Latvia: 'Lettonie', Montenegro: 'Monténégro', 'Bosnia and Herzegovina': 'Bosnie-Herzégovine', Israel: 'Israël', Jamaica: 'Jamaïque', 'Dominican Republic': 'République dominicaine', 'South Sudan': 'Soudan du Sud', Bahamas: 'Bahamas' };
   async function athlete(lg, id) {
     const L = LG[lg]; if (!L) return null; const k = lg + ':' + id, m = aMem[k]; if (m && (m.p || Date.now() - m.at < 30 * 6e4)) return m.p || m.v;
     const base = B3 + L.p + '/athletes/' + id;
-    const p = Promise.all([get(base), get(base + '/overview').catch(() => ({}))]).then(([j, o]) => {
+    const p = Promise.all([get(base), get(base + '/overview').catch(() => ({}))]).then(async ([j, o]) => {
       const a = j.athlete || {}, tm = a.team || {}, sp = L.sp, pos = a.position || {}, ab = pos.abbreviation || '';
       const St = o.statistics || {}, lab = St.labels || [], keep = KEEP[sp] || lab.slice(0, 7), idx = keep.map(x => lab.indexOf(x)).filter(i => i >= 0);
-      const stats = { cols: idx.map(i => STL[lab[i]] || lab[i]), rows: (St.splits || []).filter(r => !/friendly/i.test(r.displayName || '')).slice(0, 3).map(r => ({ n: String(r.displayName || '').replace(/Regular Season/i, 'Saison régulière').replace(/Career/i, 'Carrière').replace(/^\d{4}-\d{2}\s*/, '').replace(/LALIGA|LaLiga/i, 'Liga').replace(/Champions League/i, 'Ligue des champions').replace(/Nations League/i, 'Ligue des nations'), v: idx.map(i => (r.stats || [])[i] || '–') })) };
+      const stats = { cols: idx.map(i => STL[lab[i]] || lab[i]), rows: (St.splits || []).filter(r => !/friendly/i.test(r.displayName || '')).slice(0, 3).map(r => ({ n: String(r.displayName || '').replace(/Regular Season/i, 'Saison régulière').replace(/Career/i, 'Carrière').replace(/^\d{4}-\d{2}\s*/, '').replace(/LALIGA|LaLiga/i, 'Liga').replace(/Champions League/i, 'Ligue des champions').replace(/Nations League/i, 'Ligue des nations').replace(/^\d{4}\s+/, '').replace(/^(UEFA|French|English|Spanish|Italian|German)\s+/i, '').replace(/Super Cup|Trophée des Champions/i, 'Supercoupe').replace(/Europa Conference League|Conference League/i, 'Ligue Conférence').replace(/Europa League/i, 'Ligue Europa').replace(/Coupe de France/i, 'Coupe de France').replace(/FA Cup/i, 'FA Cup').replace(/^Ligue des champions$/i, 'Ligue des champions'), v: idx.map(i => (r.stats || [])[i] || '–') })) };
       const GL = o.gameLog || {}, glS = ((GL.statistics || [])[0]) || {}, gl = glS.labels || [], gEv = GL.events || {}, gk = (KEEP[sp] ? KEEP[sp].filter(x => gl.includes(x)) : gl).filter(x => !/%/.test(x)).slice(0, 5);
       const log = (glS.events || []).slice(0, 5).map(x => { const e = gEv[x.eventId] || {}, op = e.opponent || {};
-        return { id: x.eventId, d: e.gameDate ? +new Date(e.gameDate) : 0, at: e.atVs === '@' ? 'à' : 'contre', o: FR[op.displayName] || op.displayName || '', ologo: ((op.logos || [])[0] || {}).href || op.logo || '', res: e.gameResult === 'W' ? 'V' : e.gameResult === 'L' ? 'D' : e.gameResult === 'T' || e.gameResult === 'D' ? 'N' : '', sc: e.score || '', line: gk.map(c => ({ n: STL[c] || c, v: (x.stats || [])[gl.indexOf(c)] })).filter(c => c.v != null && c.v !== '') }; });
+        return { id: x.eventId, d: e.gameDate ? +new Date(e.gameDate) : 0, at: e.atVs === '@' ? 'à' : 'contre', o: FR[op.displayName] || op.displayName || '', ologo: ((op.logos || [])[0] || {}).href || op.logo || '', res: e.gameResult === 'W' ? 'V' : e.gameResult === 'L' ? 'D' : e.gameResult === 'T' || e.gameResult === 'D' ? 'N' : '', sc: e.score || '', line: gk.map(c => ({ n: STL[c] || c, v: (x.stats || [])[gl.indexOf(c)] })).filter(c => c.v != null && c.v !== '' && !(sp === 's' && String(c.v) === '0')) }; });
       const v = { id: String(id), lg, sp, n: a.displayName || a.fullName || '', first: a.firstName || '', last: a.lastName || '', photo: (a.headshot || {}).href || '', pos: ((POSF[sp] || {})[ab]) || pos.displayName || '', num: a.jersey || '',
-        team: FR[tm.displayName] || tm.displayName || '', teamId: String(tm.id || ''), teamLogo: ((tm.logos || [])[0] || {}).href || '', age: a.age || '', dob: a.displayDOB || '', nat: a.citizenship || '', h: cm(a.displayHeight), w: kg(a.displayWeight), stats, log, at: Date.now() };
+        team: FR[tm.displayName] || tm.displayName || '', teamId: String(tm.id || ''), teamLogo: ((tm.logos || [])[0] || {}).href || '', age: a.age || '', dob: a.displayDOB || '', nat: NAT[a.citizenship] || a.citizenship || '', h: cm(a.displayHeight), w: kg(a.displayWeight), stats, log, at: Date.now() };
+      if (sp === 's' && !v.photo) { try { v.photo = await wikiPhoto(v.n, 's:' + id); v.wiki = !!v.photo; } catch (e) {} }
       aMem[k] = { at: Date.now(), v }; return v;
     }).catch(e => { if (m && m.v) { aMem[k] = { at: Date.now(), v: m.v }; return m.v; } delete aMem[k]; throw e; });
     aMem[k] = { ...(m || {}), p }; return p;
   }
 
-  window.CarnetScores = Object.assign(api, { LEAGUES, LG, teams, day, games, find, arts, name, pats, ymd, standings, schedule, full, teamArts, summary, roster, EU, CUPS, US, SPN, month, agenda, f1, tennis, athlete });
+  // v55 : photo d'un joueur de football (ESPN n'en a pas) : vignette de Wikipédia (fr puis en), vérifiée par le nom et la description.
+  const PK = 'carnet-sport-photos-v1', pMem = {};
+  async function wikiPhoto(n, id) {
+    if (!n) return ''; const all = LS.g(PK, {}), c = all[id];
+    if (c && Date.now() - c[1] < (c[0] ? 60 : 10) * 864e5) return c[0];
+    if (pMem[id]) return pMem[id];
+    const last = fold(String(n).split(' ').slice(-1)[0] || n).toLowerCase();
+    const one = async (lang, q, re) => {
+      const u = 'https://' + lang + '.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=4&gsrsearch=' + encodeURIComponent(q) + '&prop=pageimages|pageterms&piprop=thumbnail&pithumbsize=320&wbptterms=description';
+      const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 6000);
+      try { const r = await fetch(u, { signal: ctl.signal }); if (!r.ok) return ''; const j = await r.json(), P = Object.values((j.query || {}).pages || {}).sort((a, b) => (a.index || 0) - (b.index || 0));
+        const hit = P.find(x => x.thumbnail && fold(x.title || '').toLowerCase().includes(last) && re.test(((x.terms || {}).description || []).join(' ')));
+        return hit ? hit.thumbnail.source : ''; } catch (e) { return ''; } finally { clearTimeout(to); }
+    };
+    return (pMem[id] = (async () => {
+      let u = await one('fr', n + ' footballeur', /foot/i); if (!u) u = await one('en', n + ' footballer', /football|soccer/i);
+      const a2 = LS.g(PK, {}); a2[id] = [u, Date.now()]; const ks = Object.keys(a2); if (ks.length > 300) ks.sort((x, y) => a2[x][1] - a2[y][1]).slice(0, ks.length - 300).forEach(k => delete a2[k]); LS.s(PK, a2); pMem[id] = null; return u;
+    })());
+  }
+
+  // v55 : phases d'une compétition. Coupes (calendrier en étapes) : tours et confrontations (aller-retour cumulés) ;
+  // NBA, NHL, NFL : tableau des playoffs (ceux de la saison passée tant que les nouveaux n'ont pas commencé) ; championnats : calendrier par mois.
+  const RNDF = [[/^league phase$/i, 'Phase de ligue'], [/knockout round playoffs|^playoffs?$|play-?off round/i, 'Barrages'], [/round of 64/i, '32es de finale'], [/round of 32/i, '16es de finale'], [/^(rd|round) of 16$/i, 'Huitièmes de finale'], [/quarter/i, 'Quarts de finale'], [/semi/i, 'Demi-finales'], [/^final$/i, 'Finale'],
+    [/^first round$/i, '1er tour'], [/^second round$/i, '2e tour'], [/^third round$/i, '3e tour'], [/^fourth round$/i, '4e tour'], [/^fifth round$/i, '5e tour'], [/^sixth round$/i, '6e tour'], [/^seventh round$/i, '7e tour'], [/^eighth round$/i, '8e tour'], [/^ninth round$/i, '9e tour'], [/group/i, 'Phase de groupes'], [/regular season/i, 'Saison régulière']];
+  const rndFr = (x) => { x = String(x || '').trim(); const r = RNDF.find(([re]) => re.test(x)); return r ? r[1] : x; };
+  const POR = (h) => { h = String(h || '').replace(/\s*-\s*Game\s*\d+.*$/i, '').trim(); let m;
+    if ((m = /^(East|West)\s+(.*)$/i.exec(h))) { const cf = /east/i.test(m[1]) ? 'Est' : 'Ouest', r = m[2];
+      return /play-?in/i.test(r) ? 'Play-in · ' + cf : /1st/i.test(r) ? cf + ' · 1er tour' : /2nd|semi/i.test(r) ? cf + ' · demi-finale' : /final/i.test(r) ? 'Finale de l’' + cf : cf + ' · ' + r; }
+    if ((m = /^(AFC|NFC)\s+(.*)$/i.exec(h))) { const r = m[2]; return /wild/i.test(r) ? m[1] + ' · wild card' : /divisional/i.test(r) ? m[1] + ' · tour de division' : /champ/i.test(r) ? 'Finale ' + m[1] : m[1] + ' · ' + r; }
+    if (/NBA Finals/i.test(h)) return 'Finale NBA'; if (/Stanley Cup/i.test(h)) return 'Finale de la Coupe Stanley'; if (/super bowl/i.test(h)) return h; if (/play-?in/i.test(h)) return 'Play-in';
+    return h; };
+  const phMem = {}, POK = 'carnet-sport-po-v1';
+  async function phases(lg) {
+    const L = LG[lg]; if (!L || L.solo || L.sp === 'r') return { kind: 'none' }; const m = phMem[lg]; if (m && (m.p || Date.now() - m.at < 6 * 36e5)) return m.p || m.v;
+    const p = get(B + L.p + '/scoreboard').then(j => { const Lg = (j.leagues || [])[0] || {}, se = Lg.season || {}, cal = Lg.calendar || [], now = Date.now();
+      let v;
+      if (L.sp !== 's') v = { kind: 'po', year: +se.year || new Date().getFullYear(), sp: L.sp };
+      else if (Lg.calendarType === 'list' && cal[0] && (cal[0].entries || []).length > 1) {
+        const st = cal[0].entries.map(e => ({ k: String(e.value), n: rndFr(e.label), from: +new Date(e.startDate), to: +new Date(e.endDate) }));
+        let cur = st.findIndex(x => now >= x.from && now < x.to); if (cur < 0) cur = st.findIndex(x => x.from > now); if (cur < 0) cur = st.length - 1;
+        v = { kind: 'cup', stages: st, cur, season: se.displayName || '' };
+      } else v = { kind: 'lg', season: se.displayName || '', from: +new Date(se.startDate) || 0, to: +new Date(se.endDate) || 0 };
+      phMem[lg] = { at: Date.now(), v }; return v; }).catch(e => { delete phMem[lg]; throw e; });
+    phMem[lg] = { p }; return p;
+  }
+  const yms = (from, to) => { const out = []; const d = new Date(from); d.setDate(1); d.setHours(12, 0, 0, 0); while (+d <= to) { out.push(d.getFullYear() + pad(d.getMonth() + 1)); d.setMonth(d.getMonth() + 1); } return out; };
+  // Confrontations d'un tour de coupe (matchs aller et retour réunis).
+  function tiesOf(list) {
+    const T = {}; list.forEach(g => { const k = [g.home.id, g.away.id].sort().join('-'); (T[k] = T[k] || []).push(g); });
+    return Object.values(T).map(L => { L.sort((a, b) => a.t - b.t); const A = L[0].home, Bt = L[0].away; let a = 0, b = 0;
+      const legs = L.map(g => { const sa = g.home.id === A.id ? g.home.score : g.away.score, sb = g.home.id === A.id ? g.away.score : g.home.score; if (g.st !== 'pre') { a += +sa || 0; b += +sb || 0; } return { key: g.key, t: g.t, st: g.st, txt: g.txt, day: g.day, sa, sb, homeA: g.home.id === A.id, g }; });
+      const done = L.every(g => g.st === 'post'), last = L[L.length - 1], sw = last.series && last.series.win;
+      let win = sw === A.id ? 'a' : sw === Bt.id ? 'b' : '';
+      if (!win && done) { if (a !== b && L.length > 1) win = a > b ? 'a' : 'b'; else { const lw = last.home.win ? last.home.id : last.away.win ? last.away.id : ''; win = lw === A.id ? 'a' : lw === Bt.id ? 'b' : ''; } }
+      return { k: L[0].key, A, B: Bt, legs, a, b, two: L.length > 1, done, live: L.some(g => g.st === 'in'), win, t: L[0].t, last: last.t };
+    }).sort((x, y) => x.t - y.t);
+  }
+  async function stage(lg, st) {
+    const L = LG[lg]; if (!L) return []; const R = await Promise.all(yms(st.from, st.to).map(y => month(lg, y).catch(() => [])));
+    const list = [].concat(...R).filter(g => g.t >= st.from && g.t < st.to); const seen = {}; return tiesOf(list.filter(g => !seen[g.key] && (seen[g.key] = 1)));
+  }
+  // Playoffs NBA / NHL (avril à juin de l'année de la saison) ou NFL (janvier-février suivant).
+  async function playoffs(lg, year) {
+    const L = LG[lg]; if (!L) return null; const nfl = L.sp === 'f', now = Date.now();
+    const range = (y) => nfl ? [+new Date(y + 1, 0, 1), +new Date(y + 1, 1, 28)] : [+new Date(y, 3, 10), +new Date(y, 5, 30)];
+    let y = year, [f, t] = range(y); if (now < f) { y--; [f, t] = range(y); }
+    const ck = lg + '|' + y, all = LS.g(POK, {}); if (all[ck] && t < now - 864e5) return all[ck];
+    const R = await Promise.all(yms(f, Math.min(t, now + 864e5)).map(x => month(lg, x).catch(() => [])));
+    const list = [].concat(...R).filter(g => g.stype === 3 && !/pro bowl/i.test(g.note)), RD = {};
+    list.forEach(g => { const r = POR(g.note); (RD[r] = RD[r] || []).push(g); });
+    const rounds = Object.entries(RD).map(([n, gs]) => { const T = {}; gs.forEach(g => { const k = [g.home.id, g.away.id].sort().join('-'); (T[k] = T[k] || []).push(g); });
+      const series = Object.values(T).map(L2 => { L2.sort((a, b) => a.t - b.t); const lst = L2[L2.length - 1], first = L2[0], A = first.home.rec >= first.away.rec ? first.home : first.away, Bt = A === first.home ? first.away : first.home;
+        const s = lst.series, wa = s ? s.w[A.id] | 0 : (lst.home.id === A.id ? lst.home.win : lst.away.win) ? 1 : 0, wb = s ? s.w[Bt.id] | 0 : (lst.home.id === Bt.id ? lst.home.win : lst.away.win) ? 1 : 0;
+        const done = s ? s.done : lst.st === 'post', win = done ? (s && s.win ? (s.win === A.id ? 'a' : 'b') : wa > wb ? 'a' : wb > wa ? 'b' : '') : '';
+        const one = L2.length === 1 && !s;
+        return { k: first.key, A, B: Bt, wa, wb, done, win, one, live: L2.some(g => g.st === 'in'), games: L2.map(g => ({ key: g.key, t: g.t, st: g.st, txt: g.txt, hs: g.home.score, as: g.away.score, h: g.home.abbr, a: g.away.abbr, g })), t: first.t };
+      }).sort((a, b) => a.t - b.t);
+      return { n, series, t: Math.min(...gs.map(g => g.t)) }; }).sort((a, b) => a.t - b.t || a.n.localeCompare(b.n));
+    const v = { year: y, label: nfl ? 'Playoffs ' + y + '-' + String(y + 1).slice(2) : 'Playoffs ' + y, rounds, past: t < now };
+    if (v.past && rounds.length) { const a2 = LS.g(POK, {}); a2[ck] = v; LS.s(POK, a2); }
+    return v;
+  }
+
+  window.CarnetScores = Object.assign(api, { LEAGUES, LG, teams, day, games, find, arts, name, pats, ymd, standings, schedule, full, teamArts, summary, roster, EU, CUPS, US, SPN, month, agenda, f1, tennis, athlete, wikiPhoto, phases, stage, playoffs, rndFr });
 })();

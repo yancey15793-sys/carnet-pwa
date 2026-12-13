@@ -65,13 +65,22 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   Français d'abord) ; `athlete(lg, id)` (`apis/common/v3/…/athletes/{id}` + `/overview` : poste, âge, taille, stats, derniers matchs).
   Pièges ESPN : calendrier d'une équipe de rugby en 500 (on lit les mois de ses compétitions), feuille de match de rugby vide,
   `site.web.api.espn.com` bloqué dans le conteneur de test, `leaders` du calendrier NHL pas toujours un tableau.
+  v55 : `summary(g)` renvoie aussi `pre` (avant-match : `prob` = prévision ESPN `predictor` pour NBA/NHL/NFL, sinon probabilités tirées des cotes
+  `odds` pour le football ; `form` = `lastFiveGames` ; `h2h` = `seasonseries` ; `inj` = `injuries` traduits ; `lead` = joueurs à suivre avant le
+  match) et `vids` (vidéos ESPN `videos`, MP4 direct ; surtout NBA et NHL, rares en NFL et en football). `norm` garde `stage`, `stype`, `series`, `leg`.
+  `phases(lg)` lit le calendrier de la compétition (`leagues[0].calendar`) : coupes = `{ kind: 'cup', stages, cur }`, NBA/NHL/NFL = `{ kind: 'po' }`,
+  championnats = `{ kind: 'lg' }`. `stage(lg, étape)` = confrontations (`tiesOf` : aller-retour cumulés, vainqueur par `series` ou au cumul) ;
+  `playoffs(lg, année)` = tours et séries (mois avril-juin, ou janvier-février pour la NFL ; ceux de la saison passée tant que les nouveaux n'ont
+  pas commencé, gardés dans `carnet-sport-po-v1`). `wikiPhoto(nom, id)` : ESPN n'a pas de photo des footballeurs ; vignette Wikipédia (fr puis en,
+  titre qui contient le nom de famille et description qui parle de football), cache `carnet-sport-photos-v1` (300 au plus). Wikipédia est bloqué
+  dans le conteneur de test : réponse simulée, pas encore vérifiée en vrai. `?seasontype=` est ignoré par ESPN ; un mois de NBA pèse environ 2 Mo.
 - `carnet-swipe-back.js` (v14, fait dans Design) : registre partagé du retour par balayage, `window.CarnetSwipe.add({ level, can, back, veto, busy, label })`.
   L'app s'inscrit avec `swUse` (niveau 3 pour les surcouches, 1 pour le reste), Podcast avec le niveau 2.
 - `carnet-mobile-lock.js` (v14, fait dans Design) : bloque le zoom (pincement, double-tap) et la dérive horizontale ; chargé en tête du `<helmet>`.
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v54`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v55`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -342,6 +351,26 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   - « Point sport » (pastille `data-sp-bf`, lecture `kind: 'sp'`, id `sp-brief`) : texte prêt tout de suite (geste iOS) : résultats des
     équipes suivies sur 30 h (rien en mode sans spoiler), « Le point » déjà calculés, matchs en cours et à venir dans 30 h, F1.
   - Testé (Chromium 375 px, clair, sombre, sans spoiler, vraies données ESPN, voix simulée). Pas encore sur iPhone.
+- Sport, étape 6 (v55, demandée par l'utilisateur : avant-match, vidéos, phases finales et tableaux, alertes de match, photo des footballeurs).
+  Méthodes `spAvVals`, `spVidVals`, `spCpOpen`, `spCpVals`, `spCpDays`, `spAlVals`, `spAlAsk`, `spAlToggle`, `spAlerts`, `spAlFire` (avant « Écouter « Le point » »).
+  - Avant-match (onglet Match d'un match à venir, `data-sp-av`) : pronostic (`data-sp-prob`), forme sur 5 matchs (`data-sp-form`), face-à-face
+    (`data-sp-h2h`), absents (`data-sp-inj`), joueurs à suivre (`data-sp-lead`, touchés = page du joueur). Sans spoiler : forme et face-à-face
+    masqués jusqu'à « Afficher les résultats » (`spAvRv`).
+  - Onglet « Vidéos · N » (`data-sp-vid`) quand ESPN en a : vignette, durée, lecture dans la page (`<video playsinline>`, état `spVid`). Titres en
+    anglais. Sans spoiler : masqué jusqu'à « Afficher quand même ». La fiche charge le résumé dès l'ouverture d'un match commencé ou terminé.
+  - Page d'une compétition (`spNav` `{ k: 'cp', lg }`, `data-sp-cp`) : Tours (coupes : étapes en pastilles, confrontations `data-sp-tie`, phase de
+    ligue ou de groupes en liste par jour), Playoffs (`data-sp-series`, tours `data-sp-round`), Calendrier (mois ‹ ›, « Mes équipes », « Ce mois-ci »).
+    Accès : bouton « Calendrier et phases » du classement (`data-sp-cp-open`), pastille « Compétition » de l'onglet d'une ligue dans la section Sport
+    (`data-sp-cp-home`), compétitions de la page d'une équipe (`data-sp-tmcps`). Sans spoiler : « Afficher les résultats » pour la page (`spCpRv`).
+  - Alertes de match (Profil → Sport, `data-sp-alsw`, réglage `carnet-sport-v1.al = { on, ko, goal, end }`) : coup d'envoi, buts (pas en NBA),
+    fin du match, équipes suivies seulement. Détectées à chaque rafraîchissement des scores en comparant avec `carnet-sport-alertes-v1` (dernier
+    état vu, aussi après une réouverture si moins de 3 h). App à l'écran = toast ; en arrière-plan = notification du système si autorisée
+    (`Notification.requestPermission` au geste, `showNotification` du service worker). `sw.js` : `notificationclick` ouvre la fiche du match
+    (message `carnet-sp-open` à la page, sinon `?sp=clé`). Sans spoiler : pas de score dans les alertes. **Rien n'arrive quand l'app est fermée** :
+    il faudrait le serveur de notifications (Worker Cloudflare, voir « Prochaines tâches »).
+  - Page d'un joueur de football : photo Wikipédia recadrée (`photoSt`), compétitions et nationalités en français, zéros retirés des derniers matchs.
+  - Testé (Chromium 375 px, clair, sombre, sans spoiler, vraies données ESPN, Wikipédia simulé ; notifications refusées par Chromium sans écran,
+    toast vérifié). Pas encore sur iPhone.
 - Barre des dossiers fondue dans l'en-tête (v22) : la barre « Tous ⌄ » (`Dossiers · Liste verticale`) colle à `top: 52px` (hauteur
   de l'en-tête sans sa bordure) et prend le même verre, porté par un `::before` qui, sur bureau (≥ 768 px), déborde de la colonne sur toute la largeur (v23 ;
   `html`/`body` sont en `overflow-x: clip`, donc pas de défilement horizontal). Une fois collée (`data-stuck`, lu de `cnRailStuck`),
@@ -463,6 +492,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - v34 : feuilles Brief et Profil en « Liquid Glass » (anneau et ombres internes).
 - v35 : barre des dossiers en « Liquid Glass » sur mobile (capsule, panneau arrondi quand la liste est ouverte).
 - v36 : cartes du flux en « tuiles de verre » (Liste, Cartes, Grille, article vedette ; voile, anneau, relief, sans flou).
+- v55 : Sport, étape 6 — avant-match (pronostic, forme, face-à-face, absents), vidéos des temps forts, page d'une compétition (tours, playoffs, calendrier), alertes de match, photo des footballeurs.
 - v54 : Sport, étape 5 — agenda des matchs avec ajout au calendrier (.ics), page d'un joueur, rugby, NFL, NHL, Formule 1 et tennis, « Point sport » à écouter.
 - v53 : Sport, étape 4 — fiche de match complète (Direct, Joueurs / Compos, stats d'équipe), coupes d'Europe et nationales, Ligue 2, ligues favorites dans la section Sport, veille d'une équipe, bandeau du score discret sous la barre du haut.
 - v52 : Sport, étape 3 — section Sport sur l'écran d'accueil (sortie du Brief), classements, page d'une équipe, sans spoiler dans le Flux, écouter « Le point ».

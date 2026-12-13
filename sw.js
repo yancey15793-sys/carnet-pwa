@@ -2,7 +2,7 @@
    - Fichiers de l'app (même origine) : servis depuis le cache, mis à jour en arrière-plan.
    - React / Babel (unpkg) et polices Google : cache d'abord (versions figées).
    - Flux RSS, proxys, images d'articles : réseau direct, jamais interceptés (le moteur gère son propre cache). */
-const VERSION = 'carnet-pwa-v54';
+const VERSION = 'carnet-pwa-v55';
 const SHELL = [
   './',
   './index.html',
@@ -95,4 +95,16 @@ self.addEventListener('fetch', (e) => {
     if (hit) { e.waitUntil(net); return hit; }
     return (await net) || new Response('Hors ligne', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
   }));
+});
+
+// v55 : toucher une alerte de match ouvre Carnet sur la fiche du match (message à la page ouverte, sinon ?sp=clé).
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const key = (e.notification.data && e.notification.data.sp) || '';
+  e.waitUntil((async () => {
+    const L = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const c = L.find(x => new URL(x.url).pathname.startsWith(new URL(self.registration.scope).pathname));
+    if (c) { try { await c.focus(); } catch (er) {} if (key) c.postMessage({ type: 'carnet-sp-open', key }); return; }
+    await self.clients.openWindow(self.registration.scope + (key ? '?sp=' + encodeURIComponent(key) : ''));
+  })());
 });
