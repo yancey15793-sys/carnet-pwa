@@ -84,7 +84,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v58`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v59`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -132,6 +132,16 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   Son adresse est donc publique (le site sert ce fichier, dépôt privé ou non) ; accepté par l'utilisateur : le relais ne répond qu'à l'origine
   de l'app et l'offre gratuite ne facture rien (au pire, quota du jour épuisé → relais publics). (Vérifié : flux, refus origine/SSRF, OPTIONS, 304 ;
   Carnet branché dessus : 60/60 flux en 11 s). Pour le modifier, recoller `relais.js` dans le tableau de bord Cloudflare et redéployer.
+- `alertes/alertes.js` + `alertes/LISEZMOI.md` + `alertes/essai.mjs` (v59) : serveur des alertes de match « même app fermée »
+  (Worker Cloudflare gratuit nommé `carnet-alertes`, collé par l'utilisateur dans le tableau de bord comme le relais ; KV relié sous le nom
+  `ALERTES`, déclencheur cron toutes les minutes). Web Push RFC 8291 (aes128gcm) + VAPID ES256 en WebCrypto, sans dépendance. Les clés VAPID
+  sont créées par le Worker au premier appel et gardées dans le KV (`vapid`) : aucune clé à coller. Routes : `GET /cle`, `POST /abonner`
+  (`{ sub, teams: [{ sp, id, n }], lgs: { lg: { p, n, sp } }, al, spoil }`, 20 appareils au plus), `/desabonner`, `/essai`. N'accepte que
+  l'origine de l'app (et localhost) et les services de push d'Apple, Google, Mozilla, Microsoft. Quotas KV gratuits (1 000 écritures et
+  1 000 listes par jour) : clés uniques `abos`, `plan` (matchs des équipes suivies, refait toutes les heures depuis les tableaux d'ESPN),
+  `etat` (dernier score vu), écrites seulement quand elles changent, jamais de liste. Alertes coup d'envoi, buts (pas en NBA), fin ; mêmes
+  textes que l'app ; sans spoiler = pas de but ni de score. Test : `NODE_PATH=<http_ece>/node_modules node alertes/essai.mjs` (KV, ESPN et
+  service d'Apple simulés, déchiffrement vérifié avec `http_ece`, 32 contrôles). Pas encore déployé ni essayé sur iPhone.
 - `outils/mesure-tamis.html` : outil de développement (hors app) qui charge des flux qui se recoupent et liste les doublons ratés.
 
 ## Points du code à connaître (dans index.html)
@@ -416,6 +426,29 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   - L'île du score (v57) reste dans la barre du haut, sur tous les onglets (choix de l'utilisateur). Le mini-lecteur « Point sport » rouvre l'onglet.
   - Profil : « Stories du sport dans le Flux » et « Ouvrir la page Sport » retirés (`rb` n'est plus lu).
   - Testé (Chromium 375 px et 1280 px, clair, sombre, sans spoiler, match NBA en direct simulé, geste retour → Flux). Pas encore sur iPhone.
+- Sport, étape 8 (v59, demandée par l'utilisateur : « les blocs des matchs, des favoris et ligues de manière face à face, à la sauce Carnet,
+  surtout pas de plagiat » ; recherche, comparer, page sur mesure, alertes app fermée). Méthodes juste avant `spHomeVals`.
+  - Matchs face à face (`spBlkVals`, `spFaceRow`, `cnSpBk`) : sur la page Sport, sous les Stories, sélecteur Hier / Aujourd'hui / Demain / En direct
+    (`data-sp-days`, état `spDay` = -1 | 0 | 1 | 'live') puis un bloc « Mes équipes » (lien Agenda) et un bloc par ligue favorite (lien Classement)
+    (`data-sp-blk`). Chaque match en « affiche » (`data-sp-face`) : blason au-dessus d'un nom sur 2 lignes de chaque côté, score ou heure au centre
+    (direct en rouge sur pastille teintée), équipe suivie soulignée de l'accent. 6 matchs puis « Voir les N matchs ». F1 et tennis gardent leur
+    bloc à eux. Ligues sans match : une ligne (`data-sp-quiet`). Les anciens onglets du hub ne sont plus affichés. `spWin()` : `games` lit de la
+    veille 0 h au surlendemain 0 h.
+  - Recherche (`spNav` `{ k: 'q' }`, loupe `data-sp-q-open`, `data-sp-q`) : équipes de toutes les compétitions (+ / ✓ pour suivre), ligues (★),
+    joueurs (`CarnetScores.search` : API ESPN `apis/search/v2`, cache 10 min ; un footballeur sans ligue connue est lu en `fra.1`) → page du joueur.
+  - Comparer (`{ k: 'cmp', m: 'tm'|'pl', a }`, pastille `data-sp-cmp-open`, boutons `data-sp-cmp-go` des pages équipe et joueur) : deux équipes
+    (classement de chaque sport, forme sur 5 matchs, face-à-face tiré du calendrier) ou deux joueurs (`athlete`, même compétition pour les deux,
+    barres des deux côtés, stats « plus bas = mieux » repérées). Sans spoiler : masqué jusqu'à « Afficher la comparaison ».
+  - Page sur mesure (`{ k: 'cu' }`, réglage `data-sp-cu-open`) : ordre et affichage des blocs (Stories, Matchs, Équipes et raccourcis, Actus),
+    ordre des ligues, teinte d'une équipe suivie (halo `data-sp-halo` et point du titre). Clé `carnet-sport-v1.pg = { order, hide, tint }`.
+  - Alertes même app fermée : Profil → Sport → Alertes → « Même app fermée » (`data-sp-alpush`, `spPush…`). Adresse du serveur = celle du relais
+    avec `carnet-alertes` (même sous-domaine), ou `localStorage['carnet-alertes-url']` (tests). Clé `/cle` lue d'avance, puis au geste :
+    autorisation, `pushManager.subscribe`, `POST /abonner`. Clé `carnet-sport-push-v1 = { on, ep, cle, sig, at, err }`. Équipes, réglages des
+    alertes ou mode sans spoiler changés → nouvel envoi 2 s après (`spPushSync`), et au plus une fois par jour à l'ouverture. « Essayer » appelle
+    `/essai`. Pendant ce temps, l'app ne lance plus ses propres notifications (pas de doublon), les toasts restent. Bouton « Guide d'installation »
+    (LISEZMOI sur GitHub). `sw.js` : écouteur `push` (`{ title, body, key, tag }` → `showNotification`, clic = fiche du match).
+  - Testé (Chromium 375 px et 1280 px, clair, sombre, sans spoiler, vraies données ESPN, match NBA en direct simulé ; serveur d'alertes simulé
+    côté app, Worker testé par `essai.mjs` et `wrangler dev`). Pas encore sur iPhone ; l'envoi réel vers Apple n'a pas pu être essayé ici.
 - Barre des dossiers fondue dans l'en-tête (v22) : la barre « Tous ⌄ » (`Dossiers · Liste verticale`) colle à `top: 52px` (hauteur
   de l'en-tête sans sa bordure) et prend le même verre, porté par un `::before` qui, sur bureau (≥ 768 px), déborde de la colonne sur toute la largeur (v23 ;
   `html`/`body` sont en `overflow-x: clip`, donc pas de défilement horizontal). Une fois collée (`data-stuck`, lu de `cnRailStuck`),
@@ -537,6 +570,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - v34 : feuilles Brief et Profil en « Liquid Glass » (anneau et ombres internes).
 - v35 : barre des dossiers en « Liquid Glass » sur mobile (capsule, panneau arrondi quand la liste est ouverte).
 - v36 : cartes du flux en « tuiles de verre » (Liste, Cartes, Grille, article vedette ; voile, anneau, relief, sans flou).
+- v59 : Sport, étape 8 — matchs face à face par blocs (Mes équipes, ligues favorites) avec Hier / Aujourd'hui / Demain / En direct, recherche, comparer deux équipes ou deux joueurs, page Sport sur mesure, alertes même app fermée (Worker `alertes/`).
 - v58 : Sport devient une rubrique (onglet du bas, page Sport avec ses Stories) ; plus rien de Sport sur l'accueil du Flux.
 - v57 : Sport sur l'accueil refait : Stories des matchs, visionneuse plein écran aux couleurs des clubs, île du score dans la barre du haut.
 - v56 : Sport, étape 7 — accueil discret (ruban des scores, bouton Sport en haut, hub Sport), actus des équipes, meilleurs joueurs, onglet Analyse, mes pronostics.

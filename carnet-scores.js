@@ -651,5 +651,23 @@
     return v;
   }
 
-  window.CarnetScores = Object.assign(api, { LEAGUES, LG, teams, day, games, find, arts, name, pats, ymd, standings, schedule, full, teamArts, summary, roster, EU, CUPS, US, SPN, month, agenda, f1, tennis, athlete, wikiPhoto, phases, stage, playoffs, rndFr, leaders, news });
+
+  // v59 : recherche ESPN (/apis/search/v2?query=) : joueurs, tous sports. Les équipes sont cherchées dans Carnet (teams() de chaque compétition).
+  // Football : l'adresse d'un joueur marche avec n'importe quel championnat (fra.1 par défaut si sa compétition n'est pas dans LG).
+  const qMem = {};
+  async function search(q) {
+    q = String(q || '').trim(); if (q.length < 2) return { players: [] }; const k = q.toLowerCase(), m = qMem[k];
+    if (m && (m.p || Date.now() - m.at < 10 * 6e4)) return m.p || m.v;
+    const SPX = { soccer: 's', basketball: 'b', hockey: 'h', football: 'f', rugby: 'r' };
+    const p = get('https://site.api.espn.com/apis/search/v2?query=' + encodeURIComponent(q) + '&limit=15').then(j => {
+      const R = j.results || [], of = (t) => ((R.find(r => r.type === t) || {}).contents || []);
+      const lgOf = (c) => { const sl = String(c.defaultLeagueSlug || ''), sp = SPX[c.sport]; if (LG[sl] && !LG[sl].solo) return sl; if (sp === 's' && !/\.w\.|women|nwsl|wsl/i.test(sl)) return 'fra.1'; return ''; };
+      const players = of('player').map(c => { const lg = lgOf(c), id = (String(c.uid || '').match(/a:(\d+)/) || [])[1]; if (!lg || !id) return null;
+        return { lg, sp: LG[lg].sp, id, n: c.displayName || '', team: FR[c.subtitle] || c.subtitle || '', comp: LG[c.defaultLeagueSlug] ? LG[c.defaultLeagueSlug].n : '', photo: ((c.image || {}).default) || '' }; }).filter(Boolean);
+      const v = { players, at: Date.now() }; qMem[k] = { at: Date.now(), v }; return v;
+    }).catch(e => { delete qMem[k]; throw e; });
+    qMem[k] = { p }; return p;
+  }
+
+  window.CarnetScores = Object.assign(api, { LEAGUES, LG, teams, day, games, find, arts, name, pats, ymd, standings, schedule, full, teamArts, summary, roster, EU, CUPS, US, SPN, month, agenda, f1, tennis, athlete, wikiPhoto, phases, stage, playoffs, rndFr, leaders, news, search });
 })();

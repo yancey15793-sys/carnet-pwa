@@ -2,7 +2,7 @@
    - Fichiers de l'app (même origine) : servis depuis le cache, mis à jour en arrière-plan.
    - React / Babel (unpkg) et polices Google : cache d'abord (versions figées).
    - Flux RSS, proxys, images d'articles : réseau direct, jamais interceptés (le moteur gère son propre cache). */
-const VERSION = 'carnet-pwa-v58';
+const VERSION = 'carnet-pwa-v59';
 const SHELL = [
   './',
   './index.html',
@@ -98,6 +98,16 @@ self.addEventListener('fetch', (e) => {
 });
 
 // v55 : toucher une alerte de match ouvre Carnet sur la fiche du match (message à la page ouverte, sinon ?sp=clé).
+// v59 : alertes de match envoyées par le Worker « carnet-alertes » (app fermée). Contenu chiffré : { title, body, key, tag }.
+self.addEventListener('push', (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (err) { d = { title: 'Carnet', body: e.data ? e.data.text() : '' }; }
+  e.waitUntil(self.registration.showNotification(d.title || 'Carnet', {
+    body: d.body || '', tag: d.tag || d.key || 'carnet-sp', data: { sp: d.key || '' },
+    icon: 'icons/icon-192.png', badge: 'icons/icon-192.png'
+  }));
+});
+
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();
   const key = (e.notification.data && e.notification.data.sp) || '';
