@@ -58,13 +58,20 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   formation, titulaires, entrés en jeu, buts, cartons), plays }` ; `plays` en français, du plus récent au plus ancien (NBA : paniers et fins
   de quart-temps, score visiteur–domicile ; football : temps forts, score domicile–visiteur). `roster(t)` = noms complets de l'effectif.
   Les journées passées et terminées sont gardées 10 min.
+  v54 : autres sports (`rug.top14`, `rug.6n`, `rug.cc` Champions Cup non proposée, `nfl`, `nhl`, `f1`, `atp`, `wta` ; F1 et tennis `solo: 1` :
+  pas d'équipes, une ligue favorite). Sigles du rugby `RAB`, statuts hockey (P1–P3, Prol., Tirs au but) et NFL. `month(lg, 'AAAAMM')` (tableau
+  d'un mois : ESPN refuse les plages `dates=A-B` en 400) et `monthsAround` ; `agenda(équipes, { leagues, days })` (matchs à venir + séances de F1) ;
+  `f1()` = `{ cur, next, rest }` (Grand Prix, séances, 3 premiers) ; `tennis('atp'|'wta')` (simples, en cours / 30 h passées / 20 h à venir,
+  Français d'abord) ; `athlete(lg, id)` (`apis/common/v3/…/athletes/{id}` + `/overview` : poste, âge, taille, stats, derniers matchs).
+  Pièges ESPN : calendrier d'une équipe de rugby en 500 (on lit les mois de ses compétitions), feuille de match de rugby vide,
+  `site.web.api.espn.com` bloqué dans le conteneur de test, `leaders` du calendrier NHL pas toujours un tableau.
 - `carnet-swipe-back.js` (v14, fait dans Design) : registre partagé du retour par balayage, `window.CarnetSwipe.add({ level, can, back, veto, busy, label })`.
   L'app s'inscrit avec `swUse` (niveau 3 pour les surcouches, 1 pour le reste), Podcast avec le niveau 2.
 - `carnet-mobile-lock.js` (v14, fait dans Design) : bloque le zoom (pincement, double-tap) et la dérive horizontale ; chargé en tête du `<helmet>`.
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v53`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v54`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -319,6 +326,22 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
     nom, nom complet, nom court (football, ou 5 lettres et plus) et 25 joueurs de l'effectif (`roster`, 6 s au plus) ; ouvre la veille.
     Calendrier : LE, LC, CdF, FA Cup, Carabao, Coupe, Pokal marquées.
   - Testé (Chromium 375 px, clair et sombre, sans spoiler, vraies données ESPN ; match en direct simulé pour le bandeau). Pas encore sur iPhone.
+- Sport, étape 5 (v54, demandée par l'utilisateur : agenda, page d'un joueur, autres sports, point sport audio). Méthodes juste avant
+  « Écouter « Le point » » (`spAgOpen`, `spPlOpen`, `spIcs`, `spAgVals`, `spPlVals`, `spVeilleMk`, `spSoloVals`, `spBriefQ`).
+  - Agenda (`spNav` `{ k: 'ag' }`, `data-sp-ag`, pastille « Agenda » de la section Sport) : 14 jours, filtres Tout / Mes équipes / chaque ligue
+    favorite (`spAgF`), groupés par jour. « Ajouter au calendrier » par rendez-vous (`data-sp-ics`) et « Tout ajouter » : fichier `.ics`
+    (rappel 30 min avant), ouvert sur iOS par `window.open` d'un blob (sinon lien `download`). `window.__cnIcs` garde le dernier (tests).
+    Pas encore essayé sur iPhone.
+  - Page d'un joueur (`{ k: 'pl', p }`, `data-sp-pl`) : depuis les rangées Joueurs / Compos de la fiche (`data-sp-plrow`). Photo, poste, âge,
+    taille, équipe, statistiques de la saison, derniers matchs (masqués 3 jours en mode sans spoiler), articles 7 jours, « Créer une veille »
+    (`from: 'pl:<sp>:<id>'`). Cache `_spAth` (`_spAt` existe déjà : horodatage des articles).
+  - Autres sports : rugby (Top 14, Six Nations, Champions Cup lue pour les équipes), NFL, NHL (onglet « Stats » à la place de Joueurs,
+    « Par période »), Formule 1 et tennis. F1 et tennis ne se suivent que comme ligues favorites : leur onglet dans la section Sport montre
+    le Grand Prix (séances, 3 premiers, champion en fin de saison ; `data-sp-f1`) ou le tournoi (`data-sp-tn` : drapeaux, têtes de série,
+    sets avec jeux décisifs). Sans spoiler : résultats masqués jusqu'à « Afficher ». Classements par sport (F1 pilotes / écuries).
+  - « Point sport » (pastille `data-sp-bf`, lecture `kind: 'sp'`, id `sp-brief`) : texte prêt tout de suite (geste iOS) : résultats des
+    équipes suivies sur 30 h (rien en mode sans spoiler), « Le point » déjà calculés, matchs en cours et à venir dans 30 h, F1.
+  - Testé (Chromium 375 px, clair, sombre, sans spoiler, vraies données ESPN, voix simulée). Pas encore sur iPhone.
 - Barre des dossiers fondue dans l'en-tête (v22) : la barre « Tous ⌄ » (`Dossiers · Liste verticale`) colle à `top: 52px` (hauteur
   de l'en-tête sans sa bordure) et prend le même verre, porté par un `::before` qui, sur bureau (≥ 768 px), déborde de la colonne sur toute la largeur (v23 ;
   `html`/`body` sont en `overflow-x: clip`, donc pas de défilement horizontal). Une fois collée (`data-stuck`, lu de `cnRailStuck`),
@@ -440,6 +463,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - v34 : feuilles Brief et Profil en « Liquid Glass » (anneau et ombres internes).
 - v35 : barre des dossiers en « Liquid Glass » sur mobile (capsule, panneau arrondi quand la liste est ouverte).
 - v36 : cartes du flux en « tuiles de verre » (Liste, Cartes, Grille, article vedette ; voile, anneau, relief, sans flou).
+- v54 : Sport, étape 5 — agenda des matchs avec ajout au calendrier (.ics), page d'un joueur, rugby, NFL, NHL, Formule 1 et tennis, « Point sport » à écouter.
 - v53 : Sport, étape 4 — fiche de match complète (Direct, Joueurs / Compos, stats d'équipe), coupes d'Europe et nationales, Ligue 2, ligues favorites dans la section Sport, veille d'une équipe, bandeau du score discret sous la barre du haut.
 - v52 : Sport, étape 3 — section Sport sur l'écran d'accueil (sortie du Brief), classements, page d'une équipe, sans spoiler dans le Flux, écouter « Le point ».
 - v51 : Sport, étape 2 — pastille du score en direct, actualisation toutes les 30 s, « Le point » IA dans la fiche, onglet Score de l'Intercalaire.
