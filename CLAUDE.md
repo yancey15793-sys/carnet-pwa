@@ -84,7 +84,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v61`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v62`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -449,6 +449,26 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
     (LISEZMOI sur GitHub). `sw.js` : écouteur `push` (`{ title, body, key, tag }` → `showNotification`, clic = fiche du match).
   - Testé (Chromium 375 px et 1280 px, clair, sombre, sans spoiler, vraies données ESPN, match NBA en direct simulé ; serveur d'alertes simulé
     côté app, Worker testé par `essai.mjs` et `wrangler dev`). Pas encore sur iPhone ; l'envoi réel vers Apple n'a pas pu être essayé ici.
+- Sport, « bande vivante » (v62, demande de l'utilisateur : « tu peux encore me faire bondir de mon canapé »). Même mise en page que la v61 ;
+  la bande « Soir de match » bouge. Méthodes `spCdTxt`, `spSoirZap`, `spTxt`, `spCountUp`, `spSoirPlay`, `spSoirGoal`, `spSoirFx` juste avant
+  `spSoirVals`, et `spHalo` juste avant `spStage` ; CSS ajouté à la fin du `<style>` « Sport v61 ».
+  - Animations jouées hors de React : `spSoirFx` (appelée dans `componentDidUpdate`, dans un try) pose des attributs que React ne gère pas
+    (`data-in`, `data-goal`, `data-goal-t`) et utilise `el.animate`. Les chiffres sont changés par `spTxt`, qui écrit le `nodeValue` du
+    nœud texte (les `{{ }}` sont rendus dans un `<span class="sc-interp">`) : ne jamais remplacer le `textContent` d'un élément de React.
+  - Entrée en scène (dans les 8 s après l'arrivée sur Sport) : halo qui s'ouvre, écussons qui glissent, score net à partir d'un flou,
+    chiffres qui comptent de 0. Halo : couleurs animables (`@property --ca/--cb/--wa/--wb`), il respire pendant un direct, se resserre avant
+    le match, penche vers le vainqueur après (`data-win`). `spHalo` prend la couleur ESPN, sinon `alternateColor` (nouveau champ `alt` de
+    `carnet-scores.js`) quand elle est presque blanche ou noire.
+  - Zapping : toucher une petite carte de « Mes équipes » la met à l'affiche (`state.spSoirK`), avec la même entrée en plus court.
+  - But : à chaque rafraîchissement, `spGames` note dans `this._spGoal[clé]` le camp qui a marqué ; si ce match est à l'affiche (moins de
+    20 s), le chiffre roule, une onde part de l'écusson (`spGoalRing`), le halo grandit du côté du buteur et « But · Lyon » (« Ça marque »
+    hors foot et hockey) remplace la ligne du haut pendant 6,5 s (`aria-live`). Jamais en mode sans spoiler. Animations réduites :
+    seulement le texte, sans mouvement.
+  - Compte à rebours à la seconde dans l'heure qui précède (« Coup d'envoi dans 12:34 », `data-sp-soir-cd`, minuterie `_spCdI`).
+  - Bandeau du direct (`cnSpIl`) : sur la page Sport, il revient dans la barre du haut dès que le match phare est sorti de l'écran
+    (`state.spSoirOut`, calculé dans `spLivePos`), et montre ce match-là en premier.
+  - Testé (Chromium 375 px et 1280 px, clair, sombre, sans spoiler, animations réduites ; vraies données ESPN, but simulé sur un match de
+    Ligue 1, coup d'envoi simulé dans 20 min, match terminé simulé). Pas encore sur iPhone.
 - Sport, « Soir de match » + « Journal » (v61, l'utilisateur a jugé la v60 « bof » ; trois maquettes proposées, il a choisi le mélange C + A).
   Remplace l'interface de la page Sport de la v60 (le `<style>` v60 est remplacé par celui « Sport v61 », même place). Logique inchangée.
   - Règles : chaque match n'apparaît qu'une fois sur la page ; plus de dégradés ni de voiles de couleur sur les rangées (la couleur vient des
@@ -613,6 +633,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - v35 : barre des dossiers en « Liquid Glass » sur mobile (capsule, panneau arrondi quand la liste est ouverte).
 - v36 : cartes du flux en « tuiles de verre » (Liste, Cartes, Grille, article vedette ; voile, anneau, relief, sans flou).
 - v60 : Sport, refonte de l'interface — « À la une » aux couleurs des clubs, matchs plus fins, cartes « Mes équipes », tuiles « Explorer », actus éditoriales, en-têtes colorés de la fiche de match et de la page d'équipe.
+- v62 : Sport, bande vivante — entrée en scène, halo qui respire, « But · Lyon » avec onde autour de l'écusson, zapping entre vos matchs, compte à rebours à la seconde, mini-score qui revient en haut, couleur du vainqueur.
 - v61 : Sport, bande « Soir de match » (match phare en grands chiffres, halo aux couleurs des clubs, autres matchs de vos équipes) et reste de la page en style « Journal » (onglets soulignés, rangées fines, écussons, Explorer en liste) ; chaque match une seule fois.
 - v59 : Sport, étape 8 — matchs face à face par blocs (Mes équipes, ligues favorites) avec Hier / Aujourd'hui / Demain / En direct, recherche, comparer deux équipes ou deux joueurs, page Sport sur mesure, alertes même app fermée (Worker `alertes/`).
 - v58 : Sport devient une rubrique (onglet du bas, page Sport avec ses Stories) ; plus rien de Sport sur l'accueil du Flux.

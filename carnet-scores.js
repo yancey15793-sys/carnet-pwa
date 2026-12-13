@@ -136,7 +136,7 @@
   const LEAD = { points: 'Points', rebounds: 'Rebonds', assists: 'Passes déc.' };
   function norm(ev, lg) {
     const L = LG[lg], c = (ev.competitions || [])[0] || {}, S = status(ev, L.sp);
-    const side = (x) => { const t = x.team || {}, o = { id: String(t.id), full: t.displayName, short: t.shortDisplayName, abbr: t.abbreviation, logo: t.logo || '', color: t.color || '' };
+    const side = (x) => { const t = x.team || {}, o = { id: String(t.id), full: t.displayName, short: t.shortDisplayName, abbr: t.abbreviation, logo: t.logo || '', color: t.color || '', alt: t.alternateColor || '' };
       if (L.sp === 'r') o.abbr = RAB[name(o)] || fold(name(o)).slice(0, 3).toUpperCase();
       return { ...o, fr: name(o), sh: short(o), score: x.score != null && x.score !== '' && S.st !== 'pre' ? String(x.score) : '', win: !!x.winner, rec: ((x.records || [])[0] || {}).summary || '', lines: (x.linescores || []).map(l => l.value != null ? Math.round(l.value) : l.displayValue),
         lead: (Array.isArray(x.leaders) ? x.leaders : []).filter(l => LEAD[l.name] && l.leaders && l.leaders[0]).map(l => ({ cat: LEAD[l.name], who: (l.leaders[0].athlete || {}).displayName || '', v: l.leaders[0].displayValue || '' })), sh_: x.shootoutScore };
