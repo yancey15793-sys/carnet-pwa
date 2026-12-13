@@ -89,11 +89,6 @@
       var bt = el.querySelector('button[aria-label="Choisir un dossier"]'), h = (bt ? bt.offsetHeight : 56) - 8;
       return { w: el.offsetWidth - 16, h: h, r: 22 };
     } },
-    // barre d'outils de l'article (v37) : capsule en ::before de la rangée, toutes largeurs
-    { id: 'cn-lg-rd', sel: '[data-rd-bar] > div:first-child', size: function (el) {
-      var cs = getComputedStyle(el, '::before'), w = el.offsetWidth - (parseFloat(cs.left) || 0) - (parseFloat(cs.right) || 0), h = el.offsetHeight - (parseFloat(cs.top) || 0) - (parseFloat(cs.bottom) || 0);
-      return { w: w, h: h, r: parseFloat(cs.borderTopLeftRadius) || h / 2 };
-    } },
     // lecteur podcast flottant (v39) : centré par translateX(-50%), donc offsetWidth
     { id: 'cn-lg-pl', sel: '[data-lg-pl]', size: function (el) { var w = el.offsetWidth, h = el.offsetHeight; return { w: w, h: h, r: parseFloat(getComputedStyle(el).borderTopLeftRadius) || 22 }; } }
   ];

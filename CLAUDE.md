@@ -39,7 +39,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v47`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v48`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -220,6 +220,10 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   avec leurs règles, l'anneau des vignettes du Flux (`[data-fx-th]`, v44) et celui des vignettes du Brief (`data-lg-ill`, v42). Les cartes
   retrouvent fond uni et traits de séparation. Le verre reste sur les barres, menus, feuilles, boutons, onglets, champs, l'Intercalaire, les
   groupes du Menu (`mn`), la carte du mini-jeu du Profil (`p`) et les thèmes des Premiers pas (`ob`). Ne pas remettre de tuiles sur les articles.
+- Barre d'outils de l'article sans Liquid Glass (v48, demande de l'utilisateur, capture entourée) : la capsule flottante de la v37
+  (rangée `[data-rd-bar] > div:first-child`, anneau, progression dans la capsule, voile qui s'efface, réfraction `#cn-lg-rd` retirée de
+  `carnet-liquid.js`) est supprimée. La barre redevient la plaque de verre pleine largeur de la v33, progression en trait sous la barre.
+  Les pastilles de l'article (`data-lg-pill`) gardent leur verre. Ne pas remettre de capsule sur cette barre.
 - Barre des dossiers fondue dans l'en-tête (v22) : la barre « Tous ⌄ » (`Dossiers · Liste verticale`) colle à `top: 52px` (hauteur
   de l'en-tête sans sa bordure) et prend le même verre, porté par un `::before` qui, sur bureau (≥ 768 px), déborde de la colonne sur toute la largeur (v23 ;
   `html`/`body` sont en `overflow-x: clip`, donc pas de défilement horizontal). Une fois collée (`data-stuck`, lu de `cnRailStuck`),
@@ -341,6 +345,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - v34 : feuilles Brief et Profil en « Liquid Glass » (anneau et ombres internes).
 - v35 : barre des dossiers en « Liquid Glass » sur mobile (capsule, panneau arrondi quand la liste est ouverte).
 - v36 : cartes du flux en « tuiles de verre » (Liste, Cartes, Grille, article vedette ; voile, anneau, relief, sans flou).
+- v48 : barre d'outils de l'article sans capsule de verre (retour à la barre pleine largeur de la v33).
 - v47 : effet de verre retiré de toutes les cartes d'articles (Flux, Brief, Mémoire, « Article suivant ») et de leurs vignettes.
 - v46 : Intercalaire (Météo, Phrase, Chiffre, Histoire du jour) en « Liquid Glass », placé en haut du Brief du jour.
 - v45 : Premiers pas en « Liquid Glass » et rouvrables depuis le Profil (« Refaire les premiers pas », choix actuels repris, Annuler).
