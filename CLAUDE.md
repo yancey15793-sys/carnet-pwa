@@ -84,7 +84,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v56`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v57`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -391,6 +391,20 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
     et tirs par quart d'heure (`data-sp-per`), demi-terrains NBA (`data-sp-court`). Titres des vidéos traduits.
   - Sans spoiler : actus ESPN parues après le coup d'envoi masquées (hub et page d'équipe), Analyse masquée, pronostics des matchs masqués hors stats.
   - Testé (Chromium 375 px, clair, sombre, sans spoiler, vraies données ESPN ; traduction Google simulée car refusée en 429 par le conteneur). Pas sur iPhone.
+- Sport, refonte de l'accueil (v57, demande de l'utilisateur : le ruban et le bouton de la v56 « ne me plaisent guère » ; choix « B + l'île » parmi
+  3 maquettes : A l'île, B les Stories, C l'Affiche). Ruban (`data-sp-rb`), bouton `data-sp-hd` et bandeau du score (`data-sp-live`, `cnSpLive` coupé) retirés.
+  Méthodes `spStoList`, `spStoVals`, `spSv…`, `spDark`, `spIlVals` (à la place de `spHdVals` / `spRbVals`) ; CSS dans un `<style>` juste après `carnet-scores.js`.
+  - Stories (`cnSpSt`, `data-sp-st`, garde `data-fx-sp`) sous le titre du Flux : rond noir « Sport » (→ page Sport, point rouge s'il y a du direct), puis un rond
+    par match (`data-sp-sto` : blason de l'équipe suivie sur disque blanc, nom, score ou heure). Anneau `data-sp-ring` : `live` (dégradé rouge qui tourne),
+    `soon` (accent, moins de 18 h), `new` (encre : résultat pas encore vu), `seen` / `later` (trait gris). Vus : clé `carnet-sport-vus-v1` (150 au plus).
+  - Visionneuse plein écran (`cnSpSv`, `data-sp-sv`, état `spSv = { keys, i, n }`, z-index 96) : fond aux couleurs ESPN des deux clubs (`spDark` les assombrit ;
+    blanc ou gris → bleu nuit), barres de progression, statut, blasons, score (taille selon les chiffres), buteurs et cartons rouges (football) ou meilleurs
+    joueurs (NBA…), pronostic, « Fiche du match ». Toucher à droite = suivant (passe seul après 7 s, sauf le dernier), à gauche = précédent, glisser vers
+    le bas, ✕ ou geste retour (`edgeBack`) = fermer. Sans spoiler : bouton « Score », pas de buteurs ni de points du pronostic.
+  - Île (`cnSpIl`, `data-sp-il`) : pendant un match d'une équipe suivie, le logo de la barre du haut (mobile, `data-sp-il-hide`) devient une capsule noire
+    centrée (blasons, score, point rouge, chrono, « +N ») ; toucher = visionneuse sur ce match. Réglage « Score en direct à l'écran » (`live`).
+  - Profil : « Stories du sport dans le Flux » (`rb`) et « Ouvrir la page Sport » (`data-sp-pf-hub`).
+  - Testé (Chromium 375 px, clair, sombre, sans spoiler, vraies données ESPN, match NBA en direct simulé). Pas encore sur iPhone.
 - Barre des dossiers fondue dans l'en-tête (v22) : la barre « Tous ⌄ » (`Dossiers · Liste verticale`) colle à `top: 52px` (hauteur
   de l'en-tête sans sa bordure) et prend le même verre, porté par un `::before` qui, sur bureau (≥ 768 px), déborde de la colonne sur toute la largeur (v23 ;
   `html`/`body` sont en `overflow-x: clip`, donc pas de défilement horizontal). Une fois collée (`data-stuck`, lu de `cnRailStuck`),
@@ -512,6 +526,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - v34 : feuilles Brief et Profil en « Liquid Glass » (anneau et ombres internes).
 - v35 : barre des dossiers en « Liquid Glass » sur mobile (capsule, panneau arrondi quand la liste est ouverte).
 - v36 : cartes du flux en « tuiles de verre » (Liste, Cartes, Grille, article vedette ; voile, anneau, relief, sans flou).
+- v57 : Sport sur l'accueil refait : Stories des matchs, visionneuse plein écran aux couleurs des clubs, île du score dans la barre du haut.
 - v56 : Sport, étape 7 — accueil discret (ruban des scores, bouton Sport en haut, hub Sport), actus des équipes, meilleurs joueurs, onglet Analyse, mes pronostics.
 - v55 : Sport, étape 6 — avant-match (pronostic, forme, face-à-face, absents), vidéos des temps forts, page d'une compétition (tours, playoffs, calendrier), alertes de match, photo des footballeurs.
 - v54 : Sport, étape 5 — agenda des matchs avec ajout au calendrier (.ics), page d'un joueur, rugby, NFL, NHL, Formule 1 et tennis, « Point sport » à écouter.
