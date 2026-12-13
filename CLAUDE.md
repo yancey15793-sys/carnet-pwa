@@ -84,7 +84,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v62`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v63`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -449,6 +449,42 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
     (LISEZMOI sur GitHub). `sw.js` : écouteur `push` (`{ title, body, key, tag }` → `showNotification`, clic = fiche du match).
   - Testé (Chromium 375 px et 1280 px, clair, sombre, sans spoiler, vraies données ESPN, match NBA en direct simulé ; serveur d'alertes simulé
     côté app, Worker testé par `essai.mjs` et `wrangler dev`). Pas encore sur iPhone ; l'envoi réel vers Apple n'a pas pu être essayé ici.
+- Sport, page sobre (v63, l'utilisateur trouvait qu'il manquait « l'effet The Athletic » — chaque score arrive avec ce qu'il veut dire — et
+  « le côté Apple » : sobriété, compréhension immédiate du produit). Maquettes validées puis construites. Remplace la bande sombre des v61-v62 :
+  `spUneVals`, `spProg`, `spSoirZap`, `spCountUp`, `spSoirPlay`, `spSoirGoal`, `spSoirFx`, `spSoirVals`, `spTmCards`, `spHalo`, `spStage`,
+  `cnSpSoir` et le `<style>` « Sport v61 » sont supprimés (remplacés par le `<style>` « Sport v63 », même place). Nouvelles méthodes juste
+  avant `spHomeVals` : `spOrd`, `spPts`, `spNm`, `spVs`, `spDayW`, `spTable`, `spEnjeu`, `spScorers`, `spLiveTbl`, `spTmGames`, `spTmVals`,
+  `spLvCard`, `spTopVals`, `spHdVals`, `spLvFx` (gardées : `spCdTxt`, `spTxt`).
+  - Règles : fonds clairs, cartes pleines sans ombre (`--sp-card` #fffefb, #1C1C1E en sombre, rayon 16), filets fins ; la couleur ne sert
+    qu'au direct (`--sp-live`, rouge) et aux écussons ; liens dans l'accent. Plus de halo, d'entrée en scène, de zapping ni de couleur du vainqueur.
+  - Ordre par défaut (`spPg`) : Stories (masquées), En direct, Vos équipes, À lire, Matchs. Libellés de Personnaliser revus.
+  - En-tête (`cnSpHd`, `data-sp-hd`) : date en surtitre (+ « Sans spoiler »), grand titre « Sport. », recherche et menu « ··· »
+    (`state.spMore`, `data-sp-more`) qui range les outils : Agenda, Classements, Pronostics, Meilleurs joueurs, Comparer, Point sport,
+    Équipes et ligues suivies, Personnaliser. La liste « Explorer » disparaît.
+  - En tête (`cnSpTop`, `data-sp-top`, `data-sp-lv`) : les matchs en direct de vos équipes et ceux qui commencent dans l'heure (titre
+    « En direct », « En ce moment » ou « Dans l'heure »), sinon le prochain match dans les 7 jours (« Prochain match »). Équipes l'une sous
+    l'autre, score à droite (le perdant en gris) ; avant le match, place et points (football) ou bilan (basket, hockey). Dessous :
+    « L'enjeu » / « À savoir » (`spEnjeu`), le compte à rebours dans l'heure, les buteurs (`spScorers`). Masquable (clé `pg.hide.une`).
+  - `spEnjeu`, calculé seulement à partir d'ESPN, jamais en mode sans spoiler ni après le match : football, avant le match (7 jours au plus)
+    « 4 points séparent les deux clubs. Une victoire ramènerait Lyon à 1 point de Marseille. » ; pendant, le classement si le score ne bouge
+    plus (3 pts la victoire, départage à la différence de buts) ; basket et hockey : bilan du visiteur à l'extérieur et de l'hôte à domicile
+    (nouveaux champs `rh` / `ra` de `carnet-scores.js`, tirés des `records` ESPN).
+  - Quand ça marque (`_spGoal`, noté par `spGames`) : la ligne du haut devient « But · Gouiri · 35' » pendant 90 s (le dernier but de la
+    liste seulement si elle compte autant de buts que le score, sinon le nom du club), le chiffre roule et la carte s'entoure de rouge
+    2,4 s (`spLvFx`, appelée dans `componentDidUpdate`, comme le compte à rebours `_spCdI`). Animations réduites : le cadre sans mouvement.
+    Le bandeau du direct revient en haut quand la carte du direct sort de l'écran (`spLivePos`, `state.spSoirOut`).
+  - « Vos équipes » (`cnSpTm`, `data-sp-teams`, rangées `data-sp-tmr`) : une rangée par équipe ; ligne 1 le match qui compte, en toutes
+    lettres (« En direct contre Marseille · 63' », « Hier, victoire 2–0 contre Paris FC », « Mardi à 2 h, à Chicago » : la ville pour les
+    sports américains) ; ligne 2 la place (« 1er de Ligue 1 · 8 pts d'avance », « 2e de l'Est · 16 victoires, 8 défaites »), jamais en mode
+    sans spoiler. Lien « Calendrier » (agenda) ; dernière rangée « Ajouter une équipe ou une ligue ».
+  - « À lire » : 4 titres (8 avec « Plus », `state.spNwAll`), vignette à droite, plus de grande image en tête.
+  - « Matchs » : jours en contrôle segmenté, blocs de ligue en cartes avec petit titre en capitales ; « Mes équipes » s'appelle « Vos matchs »
+    et ne répète pas les matchs déjà en tête.
+  - Fiche du match : en-tête clair (plus de scène sombre), place sous le nom (football), pastille rouge du direct, onglets en contrôle
+    segmenté ; onglet Match : « L'enjeu » puis « Classement en direct » (`spLiveTbl` : haut du tableau et voisins des deux clubs, ▲ ▼,
+    « Si le score ne bouge plus. » ; lien « Complet » vers l'onglet Classement). Page équipe : en-tête clair et centré, forme en vert/rouge/gris.
+  - Testé (Chromium 375 px et 1280 px, clair, sombre, sans spoiler ; vraies données ESPN du 13 décembre, match NBA et OL–OM en direct
+    simulés, but simulé, coup d'envoi dans 20 min simulé, match terminé simulé). Pas encore sur iPhone.
 - Sport, « bande vivante » (v62, demande de l'utilisateur : « tu peux encore me faire bondir de mon canapé »). Même mise en page que la v61 ;
   la bande « Soir de match » bouge. Méthodes `spCdTxt`, `spSoirZap`, `spTxt`, `spCountUp`, `spSoirPlay`, `spSoirGoal`, `spSoirFx` juste avant
   `spSoirVals`, et `spHalo` juste avant `spStage` ; CSS ajouté à la fin du `<style>` « Sport v61 ».
@@ -633,6 +669,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - v35 : barre des dossiers en « Liquid Glass » sur mobile (capsule, panneau arrondi quand la liste est ouverte).
 - v36 : cartes du flux en « tuiles de verre » (Liste, Cartes, Grille, article vedette ; voile, anneau, relief, sans flou).
 - v60 : Sport, refonte de l'interface — « À la une » aux couleurs des clubs, matchs plus fins, cartes « Mes équipes », tuiles « Explorer », actus éditoriales, en-têtes colorés de la fiche de match et de la page d'équipe.
+- v63 : Sport, page sobre — en tête le direct ou le prochain match avec « L'enjeu » (ce que le score change au classement), vos équipes en une phrase chacune, À lire, Matchs ; outils rangés dans « ··· » ; fiche du match claire avec classement en direct.
 - v62 : Sport, bande vivante — entrée en scène, halo qui respire, « But · Lyon » avec onde autour de l'écusson, zapping entre vos matchs, compte à rebours à la seconde, mini-score qui revient en haut, couleur du vainqueur.
 - v61 : Sport, bande « Soir de match » (match phare en grands chiffres, halo aux couleurs des clubs, autres matchs de vos équipes) et reste de la page en style « Journal » (onglets soulignés, rangées fines, écussons, Explorer en liste) ; chaque match une seule fois.
 - v59 : Sport, étape 8 — matchs face à face par blocs (Mes équipes, ligues favorites) avec Hier / Aujourd'hui / Demain / En direct, recherche, comparer deux équipes ou deux joueurs, page Sport sur mesure, alertes même app fermée (Worker `alertes/`).
