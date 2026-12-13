@@ -41,6 +41,10 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   Tout est remis en français ici (statuts « QT3 · 7:43 », « Mi-temps », « Terminé · prol. », noms FC Barcelone, Inter Milan…, `lang=fr` ne traduit rien).
   Recherche des articles : noms « forts » (PSG, OM, Barça, Knicks, noms de 2 mots…) et « faibles » (Nice, Lens, Heat, Jazz, nom de ville) ; un nom faible
   seul ne compte qu'avec l'autre équipe ou un mot du sport (NBA, basket, Ligue 1, match, but…). Fenêtre : 36 h avant à 48 h après le coup d'envoi.
+  v50 : sur l'iPhone de l'utilisateur, la v49 affichait « Scores indisponibles » (cause exacte inconnue). `get()` essaie ESPN en direct puis,
+  en cas d'échec, par le relais de Carnet (`CarnetEngine.getProxy()`, sinon `RELAIS`, `?url=` : le Worker accepte toute adresse publique,
+  pas de redéploiement). Si le relais a servi, il est pris d'emblée pendant 6 h (clé `carnet-sport-via-v1`). La dernière erreur
+  (`CarnetScores.lastErr`, ex. « direct : Load failed · relais : HTTP 403 ») s'affiche sous « Scores indisponibles » dans le Brief.
   Tests : Chromium sans écran reçoit un 403 d'Akamai sur ESPN (curl passe) ; le script de test sert ESPN par `route.fetch` avec un agent curl.
 - `carnet-swipe-back.js` (v14, fait dans Design) : registre partagé du retour par balayage, `window.CarnetSwipe.add({ level, can, back, veto, busy, label })`.
   L'app s'inscrit avec `swUse` (niveau 3 pour les surcouches, 1 pour le reste), Podcast avec le niveau 2.
@@ -48,7 +52,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v49`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v50`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -371,6 +375,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - v34 : feuilles Brief et Profil en « Liquid Glass » (anneau et ombres internes).
 - v35 : barre des dossiers en « Liquid Glass » sur mobile (capsule, panneau arrondi quand la liste est ouverte).
 - v36 : cartes du flux en « tuiles de verre » (Liste, Cartes, Grille, article vedette ; voile, anneau, relief, sans flou).
+- v50 : scores ESPN avec repli par le relais de Carnet ; cause de l'erreur affichée sous « Scores indisponibles ».
 - v49 : Sport — équipes suivies (Profil), « Cette nuit » dans le Brief, fiche de match (Match, Fil), mode sans spoiler ; scores ESPN (`carnet-scores.js`).
 - v48 : barre d'outils de l'article sans capsule de verre (retour à la barre pleine largeur de la v33).
 - v47 : effet de verre retiré de toutes les cartes d'articles (Flux, Brief, Mémoire, « Article suivant ») et de leurs vignettes.

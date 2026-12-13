@@ -46,7 +46,22 @@
   const name = (t) => FR[t.full || t.displayName] || t.full || t.displayName || t.name || '';
   const short = (t) => { const f = t.full || t.displayName || ''; if (FR[f] && FR[f].length <= 14) return FR[f]; return t.short || t.shortDisplayName || f; };
 
-  async function get(u) { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }
+  // ESPN d'abord en direct ; en cas d'échec, par le relais de Carnet (relais/relais.js, il accepte toute adresse publique).
+  // Une fois le relais nécessaire, il est utilisé d'emblée pendant 6 h (puis le direct est retenté). Dernière erreur dans CarnetScores.lastErr.
+  const RELAIS = 'https://carnet-relais.yancey15793.workers.dev/?url={url}', VK = 'carnet-sport-via-v1';
+  const api = { lastErr: '' };
+  const why = (e) => String((e && (e.message || e.name)) || e || 'erreur').slice(0, 80);
+  async function json(r, via) { const st = +(r.headers.get('x-carnet-status') || r.status); if (!r.ok || st >= 400) throw new Error('HTTP ' + st); const t = await r.text(); try { return JSON.parse(t); } catch (e) { throw new Error('réponse illisible (' + t.slice(0, 30).replace(/\s+/g, ' ') + ')'); } }
+  async function get(u) {
+    const v = LS.g(VK, null), viaR = v && v.r && Date.now() - v.at < 6 * 36e5; let e1 = null;
+    if (!viaR) { try { const j = await json(await fetch(u, { cache: 'no-store' }), 'direct'); return j; } catch (e) { e1 = e; } }
+    let P = ''; try { P = (window.CarnetEngine && window.CarnetEngine.getProxy && window.CarnetEngine.getProxy()) || ''; } catch (e) {}
+    if (!P || /\/v1\/?$/.test(P)) P = RELAIS;
+    try {
+      const j = await json(await fetch(P.includes('{url}') ? P.replace('{url}', encodeURIComponent(u)) : P + encodeURIComponent(u), { cache: 'no-store' }), 'relais');
+      if (!viaR) LS.s(VK, { r: 1, at: Date.now() }); return j;
+    } catch (e2) { api.lastErr = (e1 ? 'direct : ' + why(e1) + ' · ' : '') + 'relais : ' + why(e2); if (viaR) LS.s(VK, null); throw e2; }
+  }
 
   // Équipes d'une compétition (cache 7 jours).
   const tMem = {};
@@ -103,7 +118,7 @@
   async function day(lg, d) {
     const L = LG[lg]; if (!L) return []; const k = lg + '|' + d, m = dMem[k];
     if (m && (m.p || Date.now() - m.at < (m.live ? 20e3 : 60e3))) return m.p || m.list;
-    const p = get(B + L.p + '/scoreboard?dates=' + d).then(j => { const list = (j.events || []).map(e => norm(e, lg)); dMem[k] = { at: Date.now(), list, live: list.some(g => g.st === 'in') }; return list; })
+    const p = get(B + L.p + '/scoreboard?dates=' + d).then(j => { let list; try { list = (j.events || []).map(e => norm(e, lg)); } catch (e) { api.lastErr = 'lecture : ' + why(e); throw e; } dMem[k] = { at: Date.now(), list, live: list.some(g => g.st === 'in') }; return list; })
       .catch(e => { if (m && m.list) { dMem[k] = { ...m, at: Date.now() }; return m.list; } delete dMem[k]; throw e; });
     dMem[k] = { ...(m || {}), p }; return p;
   }
@@ -162,5 +177,5 @@
     return out.slice(0, o.max || 8).map(x => x.a);
   }
 
-  window.CarnetScores = { LEAGUES, LG, teams, day, games, find, arts, name, pats, ymd };
+  window.CarnetScores = Object.assign(api, { LEAGUES, LG, teams, day, games, find, arts, name, pats, ymd });
 })();
