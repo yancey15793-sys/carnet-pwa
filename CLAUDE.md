@@ -33,13 +33,22 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   actif quand elle glisse (classes `cn-lg-a` / `cn-lg-b` sur `<html>`) et, sur Chromium seulement, ajoute la réfraction des bords : filtre SVG
   par surface, `#cn-lg` (bas) et `#cn-lg-top` (capsule du haut, mobile), `#cn-lg-vx` (mini-lecteur), `#cn-lg-btt` (bouton « haut », mesuré par `offsetWidth` car il apparaît avec un `scale(0.9)`), `#cn-lg-ts` (toast, idem car il glisse par `transform`), `#cn-lg-rl` (réglages de lecture), `#cn-lg-fd` (barre des dossiers, liste fermée seulement), `#cn-lg-rd` (barre d'outils de l'article), `#cn-lg-pl` (lecteur podcast) (carte de déplacement calculée à la taille de la barre, dispersion R/G/B) branché par la classe `cn-lg-ref` sur `<html>`.
   Safari/iOS n'acceptent pas `url()` dans `backdrop-filter` : sur iPhone, verre flou + reflets, sans déformation.
+- `carnet-scores.js` (`window.CarnetScores`, v49) : scores des équipes suivies. Source : l'API publique non documentée d'ESPN
+  (`https://site.api.espn.com/apis/site/v2/sports/{basketball/nba | soccer/fra.1 | eng.1 | esp.1 | ita.1 | ger.1 | uefa.champions}/scoreboard?dates=AAAAMMJJ`,
+  `/teams`, `/summary?event=`), appelée directement (CORS ouvert, pas de clé). ESPN peut la changer sans prévenir : le relais serait le repli.
+  `teams(lg)` (cache 7 jours, clé `carnet-sport-teams-v1`), `day(lg, date)` (cache mémoire 60 s, 20 s en direct), `games(équipes)` (de 36 h avant
+  à 20 h après maintenant ; la veille est aussi lue car ESPN range les journées à l'heure de New York), `arts(match, A)` (articles du lecteur sur le match).
+  Tout est remis en français ici (statuts « QT3 · 7:43 », « Mi-temps », « Terminé · prol. », noms FC Barcelone, Inter Milan…, `lang=fr` ne traduit rien).
+  Recherche des articles : noms « forts » (PSG, OM, Barça, Knicks, noms de 2 mots…) et « faibles » (Nice, Lens, Heat, Jazz, nom de ville) ; un nom faible
+  seul ne compte qu'avec l'autre équipe ou un mot du sport (NBA, basket, Ligue 1, match, but…). Fenêtre : 36 h avant à 48 h après le coup d'envoi.
+  Tests : Chromium sans écran reçoit un 403 d'Akamai sur ESPN (curl passe) ; le script de test sert ESPN par `route.fetch` avec un agent curl.
 - `carnet-swipe-back.js` (v14, fait dans Design) : registre partagé du retour par balayage, `window.CarnetSwipe.add({ level, can, back, veto, busy, label })`.
   L'app s'inscrit avec `swUse` (niveau 3 pour les surcouches, 1 pour le reste), Podcast avec le niveau 2.
 - `carnet-mobile-lock.js` (v14, fait dans Design) : bloque le zoom (pincement, double-tap) et la dérive horizontale ; chargé en tête du `<helmet>`.
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v48`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v49`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -224,6 +233,23 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   (rangée `[data-rd-bar] > div:first-child`, anneau, progression dans la capsule, voile qui s'efface, réfraction `#cn-lg-rd` retirée de
   `carnet-liquid.js`) est supprimée. La barre redevient la plaque de verre pleine largeur de la v33, progression en trait sous la barre.
   Les pastilles de l'article (`data-lg-pill`) gardent leur verre. Ne pas remettre de capsule sur cette barre.
+- Sport (v49, choix de l'utilisateur, étape 1) : NBA, Ligue 1, Premier League, Liga, Serie A, Bundesliga, Ligue des champions.
+  Méthodes `sp…` juste avant `jeuVals` ; clé `carnet-sport-v1` = `{ teams: [{ lg, sp: 'b'|'s', id, full, short, fr, sh, abbr, logo }], spoil, shown }`.
+  - Profil → section « Sport » (`cnSp`, avant Préférences) : pastilles des équipes suivies (✕ pour ne plus suivre), « Ajouter une équipe »,
+    interrupteur « Sans spoiler ». Feuille de choix `cnSpPick` (état `spPick` = compétition, `spQ` = recherche, z-index 88/89) ; une équipe suivie
+    depuis la Ligue des champions est rattachée à son championnat (ses matchs de la semaine). Les identifiants d'équipe ESPN sont les mêmes d'une
+    compétition de football à l'autre : chaque équipe de football suivie fait aussi lire la Ligue des champions.
+  - Brief du jour : bloc `data-bf-sp` sous l'Intercalaire (`cnBf.sp`, « Cette nuit » de 5 h à 14 h, sinon « Vos matchs ») : 6 matchs au plus, en
+    direct d'abord, puis du plus récent ; NBA visiteur d'abord, football domicile d'abord ; 2 articles du lecteur sous chaque match (pas en mode
+    sans spoiler). Rechargé à l'ouverture (2 min, 30 s s'il y a un match en direct, minuterie tant que le Brief ou la fiche est ouvert).
+  - Fiche de match `cnSpMt` (état `spMt` = `lg:id`, `spTab` = `match`|`fil`, z-index 86/87, fermée par le geste retour) : en-tête (logos, score,
+    statut, bilan NBA), onglet Match (NBA : points par quart-temps et meilleurs joueurs ; football : buts et cartons ; date, lieu, phase),
+    onglet Fil (articles des sources suivies, `cnOpenFrom`-like `spOpenArt` : le retour de l'article rouvre la fiche et le Brief, `cnRet` k = `sp`).
+    Les liens `<a href="#">` doivent appeler `preventDefault` : sinon `#` crée une entrée d'historique, `popstate` → `edgeBack` referme l'article.
+  - Sans spoiler : scores, déroulé et articles masqués (« Masqué », « Afficher le score », « Afficher quand même ») jusqu'au geste ; `shown` garde les
+    matchs dévoilés (200 au plus). Le statut (« QT3 », « Terminé ») reste visible.
+  - Logos : `a.espncdn.com`, sur une pastille blanche (lisibles en sombre). Chaînes TV américaines non affichées.
+  - Étape 2 (pas encore demandée) : pastille du score en direct, actualisation 30 s partout, « Le point » IA, onglet Score de l'Intercalaire.
 - Barre des dossiers fondue dans l'en-tête (v22) : la barre « Tous ⌄ » (`Dossiers · Liste verticale`) colle à `top: 52px` (hauteur
   de l'en-tête sans sa bordure) et prend le même verre, porté par un `::before` qui, sur bureau (≥ 768 px), déborde de la colonne sur toute la largeur (v23 ;
   `html`/`body` sont en `overflow-x: clip`, donc pas de défilement horizontal). Une fois collée (`data-stuck`, lu de `cnRailStuck`),
@@ -345,6 +371,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - v34 : feuilles Brief et Profil en « Liquid Glass » (anneau et ombres internes).
 - v35 : barre des dossiers en « Liquid Glass » sur mobile (capsule, panneau arrondi quand la liste est ouverte).
 - v36 : cartes du flux en « tuiles de verre » (Liste, Cartes, Grille, article vedette ; voile, anneau, relief, sans flou).
+- v49 : Sport — équipes suivies (Profil), « Cette nuit » dans le Brief, fiche de match (Match, Fil), mode sans spoiler ; scores ESPN (`carnet-scores.js`).
 - v48 : barre d'outils de l'article sans capsule de verre (retour à la barre pleine largeur de la v33).
 - v47 : effet de verre retiré de toutes les cartes d'articles (Flux, Brief, Mémoire, « Article suivant ») et de leurs vignettes.
 - v46 : Intercalaire (Météo, Phrase, Chiffre, Histoire du jour) en « Liquid Glass », placé en haut du Brief du jour.
