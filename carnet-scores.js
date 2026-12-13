@@ -1,4 +1,4 @@
-/* Carnet — scores (v49). Résultats des équipes suivies : NBA, Premier League, Liga, Serie A, Bundesliga, Ligue 1, Ligue des champions.
+/* Carnet — scores (v49, classements et calendriers v52). Résultats des équipes suivies : NBA, Premier League, Liga, Serie A, Bundesliga, Ligue 1, Ligue des champions.
    Source : l'API publique (non documentée) d'ESPN, appelée directement (CORS ouvert). Tout est remis en français ici.
    window.CarnetScores : LEAGUES, teams(lg), day(lg, ymd), games(list, opts), find(key), arts(game, A), name(team). */
 (function () {
@@ -177,5 +177,66 @@
     return out.slice(0, o.max || 8).map(x => x.a);
   }
 
-  window.CarnetScores = Object.assign(api, { LEAGUES, LG, teams, day, games, find, arts, name, pats, ymd });
+  // Classement d'une compétition (v52) : /apis/v2/…/standings (cache mémoire 10 min). NBA : conférences, triées par place en playoffs.
+  const B2 = 'https://site.api.espn.com/apis/v2/sports/', sMem = {};
+  const NOTE = [[/round of 16/i, 'Qualifiés pour les 8es'], [/knockout/i, 'Barrages'], [/champions league qual/i, 'Qualif. Ligue des champions'], [/champions league/i, 'Ligue des champions'],
+    [/europa league qual/i, 'Qualif. Ligue Europa'], [/europa league/i, 'Ligue Europa'], [/conference league qual/i, 'Qualif. Ligue Conférence'], [/conference league/i, 'Ligue Conférence'],
+    [/relegation play/i, 'Barrage de relégation'], [/relegation/i, 'Relégation'], [/eliminat/i, 'Éliminés']];
+  const noteFr = (d) => { for (const [r, t] of NOTE) if (r.test(d || '')) return t; return d || ''; };
+  const GRP = { 'Eastern Conference': 'Conférence Est', 'Western Conference': 'Conférence Ouest', 'League Phase': 'Phase de ligue' };
+  async function standings(lg) {
+    const L = LG[lg]; if (!L) return null; const m = sMem[lg];
+    if (m && (m.p || Date.now() - m.at < 10 * 6e4)) return m.p || m.v;
+    const p = get(B2 + L.p + '/standings').then(j => {
+      const kids = j.children && j.children.length ? j.children : [j];
+      const groups = kids.map(c => {
+        const rows = (((c.standings || {}).entries) || []).map(e => {
+          const t = e.team || {}, S = {}; (e.stats || []).forEach(x => { S[x.name] = x.displayValue != null ? x.displayValue : x.value; });
+          const o = { id: String(t.id), full: t.displayName, short: t.shortDisplayName, abbr: t.abbreviation, logo: ((t.logos || [])[0] || {}).href || '' };
+          return { ...o, fr: name(o), sh: short(o), rank: +(S.playoffSeed || S.rank || (e.note && e.note.rank) || 0), S, note: e.note ? { c: e.note.color || '', d: noteFr(e.note.description) } : null };
+        }).sort((a, b) => (a.rank || 99) - (b.rank || 99));
+        return { n: GRP[c.name] || String(c.name || '').replace(/^.*\d{4}(-\d{2})?\s*/, '') || L.n, rows };
+      }).filter(g => g.rows.length);
+      const v = { lg, sp: L.sp, groups, at: Date.now() }; sMem[lg] = { at: Date.now(), v }; return v;
+    }).catch(e => { if (m && m.v) { sMem[lg] = { at: Date.now() - 9 * 6e4, v: m.v }; return m.v; } delete sMem[lg]; throw e; });
+    sMem[lg] = { ...(m || {}), p }; return p;
+  }
+
+  // Calendrier d'une équipe (v52) : résultats et matchs à venir de son championnat (+ Ligue des champions pour le football).
+  // /teams/{id}/schedule (résultats) et ?fixture=true (à venir). Cache mémoire 5 min (1 min si un match est en cours).
+  const cMem = {};
+  const fixC = (x) => ({ ...x, score: x.score && typeof x.score === 'object' ? (x.score.displayValue != null ? x.score.displayValue : x.score.value) : x.score, team: { ...(x.team || {}), logo: (x.team || {}).logo || (((x.team || {}).logos || [])[0] || {}).href || '' } });
+  async function schedule(t) {
+    const k = t.sp + ':' + t.id, m = cMem[k];
+    if (m && (m.p || Date.now() - m.at < (m.live ? 6e4 : 5 * 6e4))) return m.p || m.list;
+    const lgs = t.sp === 'b' ? ['nba'] : [t.lg, 'uefa.champions'].filter((x, i, a) => LG[x] && a.indexOf(x) === i);
+    const urls = []; lgs.forEach(lg => { const u = B + LG[lg].p + '/teams/' + t.id + '/schedule'; urls.push([lg, u]); if (t.sp === 's') urls.push([lg, u + '?fixture=true']); });
+    const p = Promise.all(urls.map(([lg, u]) => get(u).then(j => (j.events || []).map(e => { try { return norm({ ...e, status: e.status || ((e.competitions || [])[0] || {}).status, competitions: (e.competitions || []).map(c => ({ ...c, competitors: (c.competitors || []).map(fixC) })) }, lg); } catch (er) { return null; } }).filter(Boolean)).catch(() => null)))
+      .then(R => { if (R.every(r => r === null)) throw new Error(api.lastErr || 'calendrier indisponible'); const seen = {}, list = [];
+        R.forEach(r => (r || []).forEach(g => { if (seen[g.key]) return; seen[g.key] = 1; list.push(g); })); list.sort((a, b) => a.t - b.t);
+        cMem[k] = { at: Date.now(), list, live: list.some(g => g.st === 'in') }; return list; })
+      .catch(e => { if (m && m.list) { cMem[k] = { ...m, at: Date.now() }; return m.list; } delete cMem[k]; throw e; });
+    cMem[k] = { ...(m || {}), p }; return p;
+  }
+
+  // Match complet (quarts-temps, meilleurs joueurs, buts) : le tableau des scores de sa journée (ESPN la range à l'heure de New York).
+  async function full(key, t) {
+    const [lg, id] = String(key).split(':'); if (!LG[lg]) return null;
+    const ny = (x) => { try { const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(x)); return p.replace(/-/g, ''); } catch (e) { return ymd(new Date(x)); } };
+    for (const d of [ny(t), ymd(new Date(t))].filter((x, i, a) => a.indexOf(x) === i)) { try { const g = (await day(lg, d)).find(x => x.id === id); if (g) return g; } catch (e) {} }
+    return null;
+  }
+
+  // Articles récents sur une équipe (page de l'équipe) : mêmes règles que pour un match, sur les 3 derniers jours.
+  function teamArts(t, A, o) {
+    o = o || {}; const now = Date.now(), P = pats(t, t.sp), ctx = CTX[t.sp] || [], out = [], hit = (z, L) => L.some(p => z.includes(p));
+    (A || []).forEach(a => {
+      if (!a || !a.t || (a.h || 0) > (o.hours || 72)) return; const zt = a._sz || (a._sz = nz(a.t)), zz = a._szz || (a._szz = nz(a.t + ' ' + (a.d || '')));
+      const s = hit(zz, P.strong), w = s || hit(zz, P.weak); if (!(s || (w && hit(zz, ctx)))) return;
+      out.push({ a, sc: (s ? 3 : 1) + (hit(zt, P.strong.concat(P.weak)) ? 2 : 0), at: now - (a.h || 0) * 36e5 });
+    });
+    out.sort((x, y) => y.at - x.at || y.sc - x.sc); return out.slice(0, o.max || 6).map(x => x.a);
+  }
+
+  window.CarnetScores = Object.assign(api, { LEAGUES, LG, teams, day, games, find, arts, name, pats, ymd, standings, schedule, full, teamArts });
 })();

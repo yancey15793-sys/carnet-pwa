@@ -44,15 +44,19 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
   v50 : sur l'iPhone de l'utilisateur, la v49 affichait « Scores indisponibles » (cause exacte inconnue). `get()` essaie ESPN en direct puis,
   en cas d'échec, par le relais de Carnet (`CarnetEngine.getProxy()`, sinon `RELAIS`, `?url=` : le Worker accepte toute adresse publique,
   pas de redéploiement). Si le relais a servi, il est pris d'emblée pendant 6 h (clé `carnet-sport-via-v1`). La dernière erreur
-  (`CarnetScores.lastErr`, ex. « direct : Load failed · relais : HTTP 403 ») s'affiche sous « Scores indisponibles » dans le Brief.
+  (`CarnetScores.lastErr`, ex. « direct : Load failed · relais : HTTP 403 ») s'affiche sous « Scores indisponibles » (Brief jusqu'à la v51, section Sport du Flux depuis la v52).
   Tests : Chromium sans écran reçoit un 403 d'Akamai sur ESPN (curl passe) ; le script de test sert ESPN par `route.fetch` avec un agent curl.
+  v52 : `standings(lg)` (`/apis/v2/sports/…/standings`, cache mémoire 10 min ; NBA en conférences triées par `playoffSeed`, notes de qualification
+  traduites), `schedule(équipe)` (`/teams/{id}/schedule` = résultats, `?fixture=true` = à venir pour le football ; + Ligue des champions ; le statut
+  est dans `competitions[0].status`, le score est un objet), `full(clé, t)` (match complet depuis le tableau des scores de sa journée, date de
+  New York) et `teamArts(équipe, A)` (articles des 3 derniers jours).
 - `carnet-swipe-back.js` (v14, fait dans Design) : registre partagé du retour par balayage, `window.CarnetSwipe.add({ level, can, back, veto, busy, label })`.
   L'app s'inscrit avec `swUse` (niveau 3 pour les surcouches, 1 pour le reste), Podcast avec le niveau 2.
 - `carnet-mobile-lock.js` (v14, fait dans Design) : bloque le zoom (pincement, double-tap) et la dérive horizontale ; chargé en tête du `<helmet>`.
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v51`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v52`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -243,7 +247,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
     interrupteur « Sans spoiler ». Feuille de choix `cnSpPick` (état `spPick` = compétition, `spQ` = recherche, z-index 88/89) ; une équipe suivie
     depuis la Ligue des champions est rattachée à son championnat (ses matchs de la semaine). Les identifiants d'équipe ESPN sont les mêmes d'une
     compétition de football à l'autre : chaque équipe de football suivie fait aussi lire la Ligue des champions.
-  - Brief du jour : bloc `data-bf-sp` sous l'Intercalaire (`cnBf.sp`, « Cette nuit » de 5 h à 14 h, sinon « Vos matchs ») : 6 matchs au plus, en
+  - Brief du jour (retiré en v52, déplacé sur l'écran d'accueil) : bloc `data-bf-sp` sous l'Intercalaire (`cnBf.sp`, « Cette nuit » de 5 h à 14 h, sinon « Vos matchs ») : 6 matchs au plus, en
     direct d'abord, puis du plus récent ; NBA visiteur d'abord, football domicile d'abord ; 2 articles du lecteur sous chaque match (pas en mode
     sans spoiler). Rechargé à l'ouverture (2 min, 30 s s'il y a un match en direct, minuterie tant que le Brief ou la fiche est ouvert).
   - Fiche de match `cnSpMt` (état `spMt` = `lg:id`, `spTab` = `match`|`fil`, z-index 86/87, fermée par le geste retour) : en-tête (logos, score,
@@ -264,9 +268,30 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
     (Groq), à partir des données ESPN (score, quarts-temps, meilleurs joueurs, bilans, buts et cartons, lieu) et de 6 articles du Fil au plus.
     Avant le match, seulement s'il y a des articles. Repère « le match a avancé depuis » + « Mettre à jour » quand le score a changé
     (`spSig`). Points des matchs terminés gardés dans `carnet-sport-point-v1` (30 au plus). Masqué en mode sans spoiler.
-  - Onglet Score de l'Intercalaire (variante d) : prop `score` = `cnBf.ifSc` (`spIfScore` : match en direct, sinon dernier terminé ; rien
+  - Onglet Score de l'Intercalaire (variante d, retiré du Brief en v52 : Carnet ne passe plus la prop ; le code reste dans `Intercalaire.dc.html`) : prop `score` = `cnBf.ifSc` (`spIfScore` : match en direct, sinon dernier terminé ; rien
     en mode sans spoiler tant qu'il n'est pas dévoilé). En direct, c'est le premier onglet ; sinon après la Météo. Le toucher envoie l'événement
     `carnet-sp-open` (détail = `lg:id`), écouté par Carnet, qui ouvre la fiche.
+- Sport, étape 3 (v52, demandée par l'utilisateur : « cette section sport ne sera pas placée dans le Brief », elle va sur l'écran d'accueil avec sa propre section).
+  Méthodes juste avant `jeuVals` (`spNav…`, `spStVals`, `spzMap`, `spHomeVals`, `spXVals`, `spPtQ`).
+  - Le Brief n'a plus rien de Sport (bloc et onglet Score retirés ; `spBf`, `spIfScore` supprimés). Les titres masqués ne nourrissent pas l'Intercalaire.
+  - Section « Sport » du Flux (`cnSpHome`, `data-fx-sp`, entre « Reprendre la lecture » et la recherche, cachée pendant une recherche) : titre
+    façon tranche, « En direct », cartes de match défilant à l'horizontale (`data-sp-card`, `spRow`, nombre d'articles), puis pastilles des
+    équipes suivies (→ page de l'équipe), « Classements », « + » (choix d'équipes).
+  - Pages Sport : une feuille `cnSpX` (`data-sp-sheet="spx"`, z-index 90/91) avec une pile `spNav` : `{ k: 'st', lg, hl }` (classement) ou
+    `{ k: 'tm', t }` (équipe) ; `mt` = fiche de match à rouvrir au retour. Chevron ‹ et geste retour = `spNavBack`. La fiche d'un match ouverte
+    au-dessus passe en z-index 92/93 (`cnSpMt.z`). Ouvrir un article depuis là garde la pile (`_spRet.nav`).
+  - Classement (`spStVals`) : NBA Bilan / Écart / Série (V3, D2) par conférence ; football J / +/- / Pts, barre de couleur et légende des places
+    (Ligue des champions, relégation…). Équipes suivies et du match surlignées ; toucher une ligne = page de l'équipe.
+  - Fiche de match : 3e onglet « Classement » (groupe des deux équipes, « Tout le classement ») ; toucher un logo ou un nom = page de l'équipe.
+    Ouverte depuis un calendrier, le match est complété par `CarnetScores.full` (quarts-temps, meilleurs joueurs, buts).
+  - Page d'une équipe : logo, compétition, place (« 1er de Ligue 1 · 35 pts », « Conférence Est · 3e · 15-8 »), Suivre / Suivie, Classement,
+    À venir (5, avec LdC marquée), Derniers résultats (5, V / N / D), « Dans vos sources · 3 jours ».
+  - Sans spoiler dans le Flux (`spzMap`, `spzT`, `spzD`) : un article sur un match non dévoilé (en cours ou terminé, moins de 4 jours), paru
+    après le coup d'envoi − 15 min, devient « Titre masqué · Knicks – Heat » avec un chapô neutre (cartes du Flux, Flux Index, Brief, page
+    d'équipe). L'article s'ouvre normalement. Page d'équipe : résultats, V / N / D et place masqués jusqu'à « Afficher les résultats » (session).
+    Onglet Classement de la fiche masqué aussi.
+  - Écouter « Le point » : bouton dans la carte (`data-sp-pt-vx`), lecture `kind: 'sp'` (`spPtQ`), le mini-lecteur dit « Le point » et rouvre la fiche.
+  - Testé (Chromium 375 px, clair et sombre, vraies données ESPN ; flux et réponse Groq simulés, voix simulée). Pas encore sur iPhone.
 - Barre des dossiers fondue dans l'en-tête (v22) : la barre « Tous ⌄ » (`Dossiers · Liste verticale`) colle à `top: 52px` (hauteur
   de l'en-tête sans sa bordure) et prend le même verre, porté par un `::before` qui, sur bureau (≥ 768 px), déborde de la colonne sur toute la largeur (v23 ;
   `html`/`body` sont en `overflow-x: clip`, donc pas de défilement horizontal). Une fois collée (`data-stuck`, lu de `cnRailStuck`),
@@ -388,6 +413,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - v34 : feuilles Brief et Profil en « Liquid Glass » (anneau et ombres internes).
 - v35 : barre des dossiers en « Liquid Glass » sur mobile (capsule, panneau arrondi quand la liste est ouverte).
 - v36 : cartes du flux en « tuiles de verre » (Liste, Cartes, Grille, article vedette ; voile, anneau, relief, sans flou).
+- v52 : Sport, étape 3 — section Sport sur l'écran d'accueil (sortie du Brief), classements, page d'une équipe, sans spoiler dans le Flux, écouter « Le point ».
 - v51 : Sport, étape 2 — pastille du score en direct, actualisation toutes les 30 s, « Le point » IA dans la fiche, onglet Score de l'Intercalaire.
 - v50 : scores ESPN avec repli par le relais de Carnet ; cause de l'erreur affichée sous « Scores indisponibles ».
 - v49 : Sport — équipes suivies (Profil), « Cette nuit » dans le Brief, fiche de match (Match, Fil), mode sans spoiler ; scores ESPN (`carnet-scores.js`).
