@@ -84,7 +84,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - `carnet-*.js`, `image-slot.js`, `*.dc.html` (Podcast, Intercalaire, Premiers pas, Flux Index) : modules
   et composants importés.
 - `sw.js` : service worker. Il met en cache les fichiers de l'app et les CDN.
-  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v63`), sinon les téléphones
+  **Chaque mise en ligne doit incrémenter `VERSION`** (actuellement `carnet-pwa-v64`), sinon les téléphones
   gardent l'ancienne version.
 - Depuis la v8, `sw.js` ne sert depuis `index.html` que la navigation vers l'app (`/` ou `index.html`) ; les autres
   pages gardent leur URL. Avant, ouvrir une autre page HTML du site affichait Carnet **et remplaçait `index.html`
@@ -449,6 +449,29 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
     (LISEZMOI sur GitHub). `sw.js` : écouteur `push` (`{ title, body, key, tag }` → `showNotification`, clic = fiche du match).
   - Testé (Chromium 375 px et 1280 px, clair, sombre, sans spoiler, vraies données ESPN, match NBA en direct simulé ; serveur d'alertes simulé
     côté app, Worker testé par `essai.mjs` et `wrangler dev`). Pas encore sur iPhone ; l'envoi réel vers Apple n'a pas pu être essayé ici.
+- Sport, page « style Carnet » (v64, l'utilisateur trouvait la v63 « fade » : il veut une page charmante, accueillante, « cet effet
+  satisfaisant », qui rivalise avec les meilleures applications, sans strass ni paillettes). Même contenu et mêmes méthodes que la v63 ;
+  le `<style>` « Sport v63 » est remplacé par le `<style>` « Sport v64 » (même place). Pas de copie d'une autre application.
+  - En-tête (`cnSpHd`, `data-sp-hd`) comme Flux : salutation avec l'heure (`hello`, « Bonsoir. Nous sommes lundi 14 décembre, il est 21 h 10. »),
+    grand titre centré « Votre sport. » (point dans la teinte de la page), phrase (`lead` : « Vos 6 équipes, leurs matchs et ce qu'ils
+    changent. 2 matchs en direct, 1 plus tard. », « Sans spoiler. » en mode sans spoiler), pastilles de verre (`data-lg-pill="g"`)
+    Rechercher, Calendrier (agenda) et « ··· » (même menu, centré). Fond doux (`data-sp-mesh`, trois taches qui dérivent lentement) aux
+    couleurs `m1` / `m2` : la teinte de la page, sinon celles du premier match en tête, sinon celles de vos équipes. L'ancien halo de teinte
+    (`data-sp-halo`) est supprimé.
+  - L'affiche (`data-sp-top`, `data-sp-lv`) : face-à-face (écusson 58 px, nom, place ou bilan) avec au centre le grand score (taille selon
+    le nombre de chiffres, `scL`), l'heure avant le match (`tm`) ou « Masqué » ; éclairée en haut par les couleurs des deux clubs (`--ca` /
+    `--cb`, `spTint` écarte les couleurs presque blanches ou noires) ; « L'enjeu », le compte à rebours et les buteurs dans un encart.
+    Plusieurs matchs : carrousel à glisser (`data-multi="true"`, aimanté) avec points (`data-sp-dot`, mis à jour au défilement dans
+    `spLvFx`) ; sur ordinateur, deux colonnes. Le cadre rouge du but s'appelle `spGoalRing` (le nom `spFlash` est déjà pris par la v51).
+  - « Vos équipes » : une tuile par équipe (`data-sp-wg`, 2 colonnes, 3 dès 640 px, 4 dès 1100 px), teintée de la couleur du club (`tc`),
+    pastille « Direct », phrase du match et place ; tuile en pointillés « Ajouter une équipe ou une ligue ».
+  - « À lire » : la grande photo revient en tête (`lead`, première actu avec image), puis les autres avec vignette.
+  - « Matchs » : contrôle segmenté à curseur qui glisse (`data-sp-days-th`, `--i` / `--n` donnés par `spDayVals`).
+  - Titres de section terminés par un point (« Vos équipes. »), relief chaud (`--sp-sh`), rayons 22-26 px, rebond au toucher (ressort
+    `--sp-sp`), entrée de la page en cascade et écussons qui apparaissent (`spLvFx`, seulement en arrivant sur Sport). « Réduire les
+    animations » : rien ne bouge (fond fixe, pas de rebond, cadre du but sans mouvement).
+  - Testé (Chromium 375 px et 1280 px, clair, sombre, sans spoiler, animations réduites ; vraies données ESPN du 13 décembre, match NBA et
+    OL–OM en direct simulés, but simulé, coup d'envoi dans 20 min simulé, match terminé simulé). Pas encore sur iPhone.
 - Sport, page sobre (v63, l'utilisateur trouvait qu'il manquait « l'effet The Athletic » — chaque score arrive avec ce qu'il veut dire — et
   « le côté Apple » : sobriété, compréhension immédiate du produit). Maquettes validées puis construites. Remplace la bande sombre des v61-v62 :
   `spUneVals`, `spProg`, `spSoirZap`, `spCountUp`, `spSoirPlay`, `spSoirGoal`, `spSoirFx`, `spSoirVals`, `spTmCards`, `spHalo`, `spStage`,
@@ -669,6 +692,7 @@ Si l'utilisateur refait une partie dans Design, fusionner à la main (comparer a
 - v35 : barre des dossiers en « Liquid Glass » sur mobile (capsule, panneau arrondi quand la liste est ouverte).
 - v36 : cartes du flux en « tuiles de verre » (Liste, Cartes, Grille, article vedette ; voile, anneau, relief, sans flou).
 - v60 : Sport, refonte de l'interface — « À la une » aux couleurs des clubs, matchs plus fins, cartes « Mes équipes », tuiles « Explorer », actus éditoriales, en-têtes colorés de la fiche de match et de la page d'équipe.
+- v64 : Sport, page « style Carnet » — en-tête comme Flux (« Votre sport. », salutation, pastilles de verre) sur un fond doux aux couleurs de vos clubs, affiche du match en face-à-face éclairée par les deux couleurs (carrousel s'il y en a plusieurs), vos équipes en tuiles, grande photo en tête d'À lire, rebond au toucher et entrée en cascade.
 - v63 : Sport, page sobre — en tête le direct ou le prochain match avec « L'enjeu » (ce que le score change au classement), vos équipes en une phrase chacune, À lire, Matchs ; outils rangés dans « ··· » ; fiche du match claire avec classement en direct.
 - v62 : Sport, bande vivante — entrée en scène, halo qui respire, « But · Lyon » avec onde autour de l'écusson, zapping entre vos matchs, compte à rebours à la seconde, mini-score qui revient en haut, couleur du vainqueur.
 - v61 : Sport, bande « Soir de match » (match phare en grands chiffres, halo aux couleurs des clubs, autres matchs de vos équipes) et reste de la page en style « Journal » (onglets soulignés, rangées fines, écussons, Explorer en liste) ; chaque match une seule fois.
